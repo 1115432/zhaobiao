@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.BidProjectMapper">
+
+    <!-- ============================================================
+         ResultMap：bid_project 字段与 BidProject 属性映射
+         ============================================================ -->
+    <resultMap type="BidProject" id="BidProjectResult">
+        <id     property="projectId"        column="project_id"         />
+        <result property="projectName"      column="project_name"       />
+        <result property="projectCode"      column="project_code"       />
+        <result property="ownerOrg"         column="owner_org"          />
+        <result property="status"           column="status"             />
+        <result property="progress"         column="progress"           />
+        <result property="deadline"         column="deadline"           />
+        <result property="budget"           column="budget"             />
+        <result property="projectType"      column="project_type"       />
+        <result property="projectManagerId" column="project_manager_id" />
+        <result property="remark"           column="remark"             />
+        <result property="createTime"       column="create_time"        />
+    </resultMap>
+
+    <!-- 查询基础字段片段 -->
+    <sql id="selectProjectVo">
+        SELECT project_id, project_name, project_code, owner_org,
+               status, progress, deadline, budget,
+               project_type, project_manager_id, remark, create_time
+        FROM bid_project
+    </sql>
+
+    <!-- ============================================================
+         selectProjectListByUser：查询当前用户参与的项目列表
+         按截止日期升序排列，使紧急项目靠前
+         ============================================================ -->
+    <select id="selectProjectListByUser" resultMap="BidProjectResult">
+        <include refid="selectProjectVo"/>
+        <where>
+            AND project_manager_id = #{userId}
+            <if test="status != null and status != ''">
+                AND status = #{status}
+            </if>
+        </where>
+        ORDER BY deadline ASC
+    </select>
+
+    <!-- ============================================================
+         countActiveByUser：统计当前用户"进行中"项目数量
+         用于工作台统计卡片第1个数字
+         ============================================================ -->
+    <select id="countActiveByUser" resultType="int">
+        SELECT COUNT(*)
+        FROM bid_project
+        WHERE project_manager_id = #{userId}
+          AND status = '进行中'
+    </select>
+
+    <!-- ============================================================
+         countDeadlineThisWeekByUser：统计本周截止项目数量
+         本周 = 当前时间 到 7天后，用于工作台统计卡片第3个数字
+         ============================================================ -->
+    <select id="countDeadlineThisWeekByUser" resultType="int">
+        SELECT COUNT(*)
+        FROM bid_project
+        WHERE project_manager_id = #{userId}
+          AND deadline IS NOT NULL
+          AND deadline &gt; NOW()
+          AND deadline &lt;= DATE_ADD(NOW(), INTERVAL 7 DAY)
+    </select>
+
+    <!-- ============================================================
+         selectDeadlineWarningProjects：查询需要发送截止预警的进行中项目
+         条件：status='进行中' AND deadline 在当前到 now+days天 之间
+         用于 DeadlineWarningJob 每日扫描
+         ============================================================ -->
+    <select id="selectDeadlineWarningProjects" resultMap="BidProjectResult">
+        <include refid="selectProjectVo"/>
+        WHERE status   = '进行中'
+          AND deadline IS NOT NULL
+          AND deadline &gt; NOW()
+          AND deadline &lt;= DATE_ADD(NOW(), INTERVAL #{days} DAY)
+        ORDER BY deadline ASC
+    </select>
+
+    <!-- ============================================================
+         selectDeadlineListByUser：查询当前用户截止预警项目列表
+         用于工作台截止预警面板，按剩余天数从少到多排序
+         ============================================================ -->
+    <select id="selectDeadlineListByUser" resultMap="BidProjectResult">
+        <include refid="selectProjectVo"/>
+        WHERE project_manager_id = #{userId}
+          AND deadline IS NOT NULL
+          AND deadline &gt; NOW()
+          AND deadline &lt;= DATE_ADD(NOW(), INTERVAL #{days} DAY)
+        ORDER BY deadline ASC
+    </select>
+
+</mapper>
