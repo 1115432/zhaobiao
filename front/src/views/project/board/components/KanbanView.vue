@@ -44,13 +44,13 @@
 </template>
 
 <script>
-import { STATUS_LIST, STATUS_KANBAN_CLASS, PRIORITY_TAG_MAP } from '@/mock/project'
+import { STATUS_LIST, STATUS_KANBAN_CLASS, PRIORITY_TAG_MAP } from '@/constants/project'
 
 export default {
   name: 'KanbanView',
   props: {
-    /** 项目列表数据 */
-    projects: { type: Array, default: () => [] }
+    /** 看板分组数据（按状态分组） */
+    kanbanData: { type: Object, default: () => ({}) }
   },
   data() {
     return {
@@ -59,9 +59,9 @@ export default {
     }
   },
   methods: {
-    /** 根据状态筛选项目 */
+    /** 根据状态获取项目列表 */
     getProjectsByStatus(status) {
-      return this.projects.filter(p => p.status === status)
+      return this.kanbanData[status] || []
     },
 
     /** 看板列头样式 class */

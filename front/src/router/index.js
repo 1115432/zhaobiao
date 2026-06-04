@@ -127,6 +127,96 @@ export const constantRoutes = [
     ]
   },
   {
+    path: '/knowledge',
+    component: Layout,
+    redirect: '/knowledge/knowledge',
+    meta: { title: '知识库与成本管理', icon: 'education' },
+    alwaysShow: true,
+    children: [
+      {
+        path: 'knowledge',
+        component: () => import('@/views/knowledge/knowledge/index'),
+        name: 'KnowledgeBase',
+        permissions: ['knowledge:base:view'],
+        meta: { title: '知识库', icon: 'reading' }
+      },
+      {
+        path: 'template',
+        component: () => import('@/views/knowledge/template/index'),
+        name: 'TemplateLibrary',
+        permissions: ['knowledge:template:view'],
+        meta: { title: '模板库', icon: 'document-copy' }
+      },
+      {
+        path: 'cost',
+        component: () => import('@/views/knowledge/cost/index'),
+        name: 'CostAnalysis',
+        permissions: ['knowledge:cost:view'],
+        meta: { title: '成本分析', icon: 'data-analysis' }
+      }
+    ]
+  },
+  {
+    path: '/statistics',
+    component: Layout,
+    redirect: '/statistics/report',
+    meta: { title: '数据统计', icon: 'chart' },
+    alwaysShow: true,
+    children: [
+      {
+        path: 'report',
+        component: () => import('@/views/statistics/index'),
+        name: 'StatisticsReport',
+        permissions: ['statistics:report:view'],
+        meta: { title: '统计报表', icon: 'data-analysis' }
+      }
+    ]
+  },
+  {
+    path: '/enterprise',
+    component: Layout,
+    redirect: '/enterprise/info',
+    meta: { title: '企业信息', icon: 'company' },
+    alwaysShow: true,
+    children: [
+      {
+        path: 'info',
+        component: () => import('@/views/system/enterprise/info/index'),
+        name: 'EnterpriseInfo',
+        permissions: ['system:enterprise:info:view'],
+        meta: { title: '企业基本信息', icon: 'form' }
+      },
+      {
+        path: 'personnel',
+        component: () => import('@/views/system/enterprise/personnel/index'),
+        name: 'EnterprisePersonnel',
+        permissions: ['system:enterprise:personnel:view'],
+        meta: { title: '项目人员信息库', icon: 'peoples' }
+      },
+      {
+        path: 'certificate',
+        component: () => import('@/views/system/enterprise/certificate/index'),
+        name: 'EnterpriseCertificate',
+        permissions: ['system:enterprise:cert:view'],
+        meta: { title: '企业证书管理', icon: 'certificate' }
+      },
+      {
+        path: 'performance',
+        component: () => import('@/views/system/enterprise/performance/index'),
+        name: 'EnterprisePerformance',
+        permissions: ['system:enterprise:perf:view'],
+        meta: { title: '企业业绩档案', icon: 'example' }
+      },
+      {
+        path: 'finance',
+        component: () => import('@/views/system/enterprise/finance/index'),
+        name: 'EnterpriseFinance',
+        permissions: ['system:enterprise:finance:view'],
+        meta: { title: '财务信息维护', icon: 'money' }
+      }
+    ]
+  },
+  {
     path: '/user',
     component: Layout,
     hidden: true,

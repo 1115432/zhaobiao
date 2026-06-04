@@ -58,7 +58,7 @@
 
         <!-- 统计条 -->
         <div class="stats-strip">
-          <span>共 <strong>{{ filteredProjects.length }}</strong> 个项目</span>
+          <span>共 <strong>{{ total }}</strong> 个项目</span>
           <span>进行中 <strong>{{ runningCount }}</strong></span>
           <span>已中标 <strong>{{ wonCount }}</strong></span>
           <span>未中标 <strong>{{ lostCount }}</strong></span>
@@ -69,8 +69,9 @@
         <div class="table-wrap">
           <div class="table-container">
             <el-table
-              :data="pagedProjects"
+              :data="projects"
               size="small"
+              v-loading="loading"
               style="width: 100%"
               highlight-current-row
               @row-click="handleRowClick"
@@ -89,7 +90,7 @@
               <el-table-column label="招标单位" min-width="160" show-overflow-tooltip prop="client" />
               <el-table-column label="预算（万元）" width="110" align="right">
                 <template slot-scope="scope">
-                  <span class="budget-val">{{ scope.row.budget.toLocaleString() }}</span>
+                  <span class="budget-val">{{ scope.row.budget ? scope.row.budget.toLocaleString() : '—' }}</span>
                 </template>
               </el-table-column>
               <el-table-column label="负责人" width="80" align="center" prop="manager" />
@@ -110,14 +111,14 @@
 
         <!-- 分页 -->
         <div class="pagination">
-          <span>共 {{ filteredProjects.length }} 条</span>
+          <span>共 {{ total }} 条</span>
           <div class="pg-btns">
             <span
               v-for="p in totalPages"
               :key="p"
               class="pg-btn"
               :class="{ active: currentPage === p }"
-              @click="currentPage = p"
+              @click="changePage(p)"
             >{{ p }}</span>
           </div>
         </div>
@@ -153,12 +154,8 @@
 import DetailDrawer from './components/DetailDrawer'
 import ProjectFormDialog from './components/ProjectFormDialog'
 import StatusChangeDialog from './components/StatusChangeDialog'
-import {
-  mockProjects,
-  STATUS_LIST,
-  STATUS_TAG_MAP,
-  PRIORITY_TAG_MAP
-} from '@/mock/project'
+import { getMineList } from '@/api/project'
+import { STATUS_LIST, STATUS_TAG_MAP, PRIORITY_TAG_MAP, mapProject } from '@/constants/project'
 
 /** 每页条数 */
 const PAGE_SIZE = 10
@@ -172,8 +169,10 @@ export default {
   },
   data() {
     return {
-      /** 全部项目数据 */
+      /** 当前页项目数据（服务端分页） */
       projects: [],
+      /** 总记录数 */
+      total: 0,
       /** 筛选表单 */
       filterForm: {
         name: '',
@@ -195,68 +194,69 @@ export default {
       /** 状态变更弹窗是否可见 */
       statusDialogVisible: false,
       /** 状态变更目标项目 */
-      statusTarget: null
+      statusTarget: null,
+      /** 数据加载中 */
+      loading: false
     }
   },
   computed: {
-    /** 筛选后的项目列表 */
-    filteredProjects() {
-      let list = this.projects
-      if (this.filterForm.name) {
-        list = list.filter(p => p.name.includes(this.filterForm.name))
-      }
-      if (this.filterForm.status) {
-        list = list.filter(p => p.status === this.filterForm.status)
-      }
-      if (this.filterForm.manager) {
-        list = list.filter(p => p.manager.includes(this.filterForm.manager))
-      }
-      return list
-    },
     /** 总页数 */
     totalPages() {
-      return Math.max(1, Math.ceil(this.filteredProjects.length / PAGE_SIZE))
-    },
-    /** 当前页数据 */
-    pagedProjects() {
-      const start = (this.currentPage - 1) * PAGE_SIZE
-      return this.filteredProjects.slice(start, start + PAGE_SIZE)
+      return Math.max(1, Math.ceil(this.total / PAGE_SIZE))
     },
     /** 进行中数量 */
     runningCount() {
-      return this.filteredProjects.filter(p => p.status === '进行中').length
+      return this.projects.filter(p => p.status === '进行中').length
     },
     /** 已中标数量 */
     wonCount() {
-      return this.filteredProjects.filter(p => p.status === '已中标').length
+      return this.projects.filter(p => p.status === '已中标').length
     },
     /** 未中标数量 */
     lostCount() {
-      return this.filteredProjects.filter(p => p.status === '未中标').length
+      return this.projects.filter(p => p.status === '未中标').length
     },
     /** 归档数量 */
     archivedCount() {
-      return this.filteredProjects.filter(p => p.status === '归档').length
+      return this.projects.filter(p => p.status === '归档').length
     }
   },
   created() {
     this.loadData()
   },
   methods: {
-    /** 加载项目数据（当前使用mock） */
+    /** 加载项目数据（服务端分页） */
     loadData() {
-      this.projects = mockProjects
+      this.loading = true
+      const params = {
+        pageNum: this.currentPage,
+        pageSize: PAGE_SIZE
+      }
+      if (this.filterForm.name) params.projectName = this.filterForm.name
+      if (this.filterForm.status) params.status = this.filterForm.status
+      if (this.filterForm.manager) params.managerName = this.filterForm.manager
+
+      getMineList(params).then(res => {
+        this.projects = (res.rows || []).map(mapProject)
+        this.total = res.total || 0
+      }).catch(() => {
+        this.$message.error('项目列表加载失败')
+      }).finally(() => {
+        this.loading = false
+      })
     },
 
     /** 执行筛选查询 */
     handleSearch() {
       this.currentPage = 1
+      this.loadData()
     },
 
     /** 重置筛选条件 */
     resetFilter() {
       this.filterForm = { name: '', status: '', manager: '' }
       this.currentPage = 1
+      this.loadData()
     },
 
     /** 获取状态 Tag 类型 */
@@ -267,6 +267,12 @@ export default {
     /** 优先级标签 class */
     priorityClass(priority) {
       return PRIORITY_TAG_MAP[priority] || ''
+    },
+
+    /** 翻页 */
+    changePage(page) {
+      this.currentPage = page
+      this.loadData()
     },
 
     /** 点击表格行打开抽屉 */
@@ -306,14 +312,12 @@ export default {
     },
 
     /** 新建/编辑保存成功回调 */
-    handleFormSaved(data) {
-      this.$message.success(`项目"${data.name}"保存成功`)
+    handleFormSaved() {
       this.loadData()
     },
 
     /** 状态变更成功回调 */
-    handleStatusChanged(data) {
-      this.$message.success(`状态已变更为：${data.toStatus}`)
+    handleStatusChanged() {
       this.loadData()
       this.closeDrawer()
     }

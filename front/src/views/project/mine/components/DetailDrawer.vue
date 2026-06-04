@@ -39,7 +39,7 @@
           </div>
           <div class="info-item">
             <div class="info-label">预算金额</div>
-            <div class="info-value budget">{{ project.budget.toLocaleString() }} 万元
+            <div class="info-value budget">{{ project.budget ? project.budget.toLocaleString() : '—' }} 万元
               <span v-if="project.bidAmount" class="bid-amount">中标：{{ project.bidAmount.toLocaleString() }} 万元</span>
             </div>
           </div>
@@ -83,11 +83,11 @@
       <!-- 成员 Tab -->
       <div v-show="activeTab === 'members'" class="drawer-tab-content active">
         <div class="tab-header">
-          <span class="tab-title">项目成员（{{ project.members.length }}人）</span>
+          <span class="tab-title">项目成员（{{ members.length }}人）</span>
           <el-button type="primary" size="mini" @click="handleAddMember">+ 添加成员</el-button>
         </div>
         <div
-          v-for="m in project.members"
+          v-for="m in members"
           :key="m.userId"
           class="member-row"
         >
@@ -111,7 +111,7 @@
         </div>
         <div class="node-timeline">
           <div
-            v-for="m in project.milestones"
+            v-for="m in milestones"
             :key="m.id"
             class="node-item"
           >
@@ -128,11 +128,11 @@
       <!-- 待办 Tab -->
       <div v-show="activeTab === 'todos'" class="drawer-tab-content active">
         <div class="tab-header">
-          <span class="tab-title">待办事项（{{ project.todos.length }}条）</span>
+          <span class="tab-title">待办事项（{{ todos.length }}条）</span>
           <el-button size="mini" @click="handleAddTodo">+ 新增待办</el-button>
         </div>
         <div
-          v-for="t in project.todos"
+          v-for="t in todos"
           :key="t.id"
           class="todo-item"
         >
@@ -149,7 +149,7 @@
             </div>
           </div>
         </div>
-        <div v-if="project.todos.length === 0" class="empty-hint">暂无待办事项</div>
+        <div v-if="todos.length === 0" class="empty-hint">暂无待办事项</div>
       </div>
 
       <!-- 生命周期 Tab -->
@@ -158,7 +158,7 @@
           <span class="tab-title">项目生命周期记录</span>
         </div>
         <div
-          v-for="(e, idx) in project.lifecycle"
+          v-for="(e, idx) in lifecycle"
           :key="idx"
           class="lifecycle-item"
         >
@@ -175,7 +175,27 @@
 </template>
 
 <script>
-import { STATUS_TAG_MAP } from '@/mock/project'
+import {
+  getProjectMembers,
+  addProjectMember,
+  removeProjectMember,
+  updateMemberRole,
+  getProjectMilestones,
+  addMilestone,
+  updateMilestone,
+  getProjectTodos,
+  updateTodoStatus,
+  createProjectTodo,
+  getProjectLifecycle
+} from '@/api/project'
+import {
+  STATUS_TAG_MAP,
+  ROLE_LIST,
+  mapMember,
+  mapMilestone,
+  mapTodo,
+  mapLifecycle
+} from '@/constants/project'
 
 export default {
   name: 'DetailDrawer',
@@ -196,19 +216,60 @@ export default {
         { key: 'nodes', label: '关键节点' },
         { key: 'todos', label: '待办' },
         { key: 'lifecycle', label: '生命周期' }
-      ]
+      ],
+      /** 成员列表（从后端加载） */
+      members: [],
+      /** 里程碑列表（从后端加载） */
+      milestones: [],
+      /** 待办列表（从后端加载） */
+      todos: [],
+      /** 生命周期记录（从后端加载） */
+      lifecycle: [],
+      /** 子资源加载中 */
+      subLoading: false
     }
   },
   watch: {
-    /** 项目变化时重置 Tab */
-    project() {
+    /** 项目变化时重置 Tab 并加载子资源 */
+    project(val) {
       this.activeTab = 'basic'
+      if (val && val.id) {
+        this.loadSubResources(val.id)
+      } else {
+        this.members = []
+        this.milestones = []
+        this.todos = []
+        this.lifecycle = []
+      }
     }
   },
   methods: {
     /** 获取状态 Tag 类型 */
     getStatusTagType(status) {
       return STATUS_TAG_MAP[status] || 'info'
+    },
+
+    /** 加载项目子资源（成员、里程碑、待办、生命周期） */
+    loadSubResources(projectId) {
+      this.subLoading = true
+      const membersPromise = getProjectMembers(projectId).then(res => {
+        this.members = (res.data || []).map(mapMember)
+      }).catch(() => { this.members = [] })
+
+      const milestonesPromise = getProjectMilestones(projectId).then(res => {
+        this.milestones = (res.data || []).map(mapMilestone)
+      }).catch(() => { this.milestones = [] })
+
+      const todosPromise = getProjectTodos(projectId).then(res => {
+        this.todos = (res.data || []).map(mapTodo)
+      }).catch(() => { this.todos = [] })
+
+      const lifecyclePromise = getProjectLifecycle(projectId).then(res => {
+        this.lifecycle = (res.data || []).map(mapLifecycle)
+      }).catch(() => { this.lifecycle = [] })
+
+      Promise.all([membersPromise, milestonesPromise, todosPromise, lifecyclePromise])
+        .finally(() => { this.subLoading = false })
     },
 
     /** 里程碑节点圆点 class */
@@ -225,32 +286,119 @@ export default {
 
     /** 切换待办完成状态 */
     toggleTodo(todo) {
-      todo.done = !todo.done
+      const newStatus = todo.done ? 0 : 1
+      updateTodoStatus(todo.id, { status: newStatus }).then(() => {
+        todo.done = !todo.done
+        this.$message.success('待办状态已更新')
+      }).catch(() => {
+        this.$message.error('待办状态更新失败')
+      })
     },
 
     /** 添加成员 */
     handleAddMember() {
-      this.$message.info('添加成员功能开发中')
+      this.$prompt('请输入用户ID', '添加成员', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        inputPattern: /^\d+$/,
+        inputErrorMessage: '请输入有效的用户ID'
+      }).then(({ value }) => {
+        // 选择角色
+        this.$prompt('请输入角色（项目经理/投标专员/技术顾问/财务）', '选择角色', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          inputValue: '投标专员',
+          inputPattern: /^(项目经理|投标专员|技术顾问|财务)$/,
+          inputErrorMessage: '请输入有效角色'
+        }).then(({ value: role }) => {
+          addProjectMember(this.project.id, { userId: Number(value), role: role }).then(() => {
+            this.$message.success('成员添加成功')
+            this.loadSubResources(this.project.id)
+          }).catch(() => {
+            this.$message.error('添加成员失败')
+          })
+        })
+      }).catch(() => {})
     },
 
     /** 调整角色 */
     handleAdjustRole(member) {
-      this.$message.info('调整角色功能开发中')
+      this.$prompt('请输入新角色（项目经理/投标专员/技术顾问/财务）', '调整角色', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        inputValue: member.role,
+        inputPattern: /^(项目经理|投标专员|技术顾问|财务)$/,
+        inputErrorMessage: '请输入有效角色'
+      }).then(({ value }) => {
+        updateMemberRole(this.project.id, member.userId, { role: value }).then(() => {
+          this.$message.success('角色调整成功')
+          this.loadSubResources(this.project.id)
+        }).catch(() => {
+          this.$message.error('角色调整失败')
+        })
+      }).catch(() => {})
     },
 
     /** 移除成员 */
     handleRemoveMember(member) {
-      this.$message.info('移除成员功能开发中')
+      this.$confirm(`确认移除成员"${member.name}"？`, '提示', {
+        type: 'warning'
+      }).then(() => {
+        removeProjectMember(this.project.id, member.userId).then(() => {
+          this.$message.success('成员已移除')
+          this.loadSubResources(this.project.id)
+        }).catch(() => {
+          this.$message.error('移除成员失败')
+        })
+      }).catch(() => {})
     },
 
     /** 新增里程碑 */
     handleAddMilestone() {
-      this.$message.info('新增节点功能开发中')
+      this.$prompt('请输入里程碑名称', '新增里程碑', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消'
+      }).then(({ value: name }) => {
+        this.$prompt('请输入计划日期（yyyy-MM-dd）', '计划日期', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          inputPattern: /^\d{4}-\d{2}-\d{2}$/,
+          inputErrorMessage: '请输入有效日期格式'
+        }).then(({ value: planDate }) => {
+          addMilestone(this.project.id, { name, planDate }).then(() => {
+            this.$message.success('里程碑添加成功')
+            this.loadSubResources(this.project.id)
+          }).catch(() => {
+            this.$message.error('添加里程碑失败')
+          })
+        })
+      }).catch(() => {})
     },
 
     /** 新增待办 */
     handleAddTodo() {
-      this.$message.info('新增待办功能开发中')
+      this.$prompt('请输入待办内容', '新增待办', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消'
+      }).then(({ value: title }) => {
+        this.$prompt('请输入截止日期（yyyy-MM-dd）', '截止日期', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          inputPattern: /^\d{4}-\d{2}-\d{2}$/,
+          inputErrorMessage: '请输入有效日期格式'
+        }).then(({ value: dueDate }) => {
+          createProjectTodo(this.project.id, {
+            title,
+            taskType: 'submit',
+            dueTime: dueDate + ' 18:00:00'
+          }).then(() => {
+            this.$message.success('待办添加成功')
+            this.loadSubResources(this.project.id)
+          }).catch(() => {
+            this.$message.error('添加待办失败')
+          })
+        })
+      }).catch(() => {})
     },
 
     /** 跳转AI解析 */

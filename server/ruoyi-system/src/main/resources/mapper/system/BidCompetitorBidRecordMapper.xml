@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.BidCompetitorBidRecordMapper">
+
+    <resultMap id="CompetitorRecordResult" type="BidCompetitorBidRecord">
+        <id     property="id"            column="id"            />
+        <result property="competitorId"  column="competitor_id" />
+        <result property="projectName"   column="project_name"  />
+        <result property="bidTime"       column="bid_time"      />
+        <result property="bidAmount"     column="bid_amount"    />
+        <result property="result"        column="result"        />
+        <result property="score"         column="score"         />
+        <result property="createTime"    column="create_time"   />
+    </resultMap>
+
+    <sql id="selectRecordColumns">
+        SELECT id, competitor_id, project_name, bid_time, bid_amount,
+               result, score, create_time
+          FROM bid_competitor_bid_record
+    </sql>
+
+    <select id="selectRecentRecords" resultMap="CompetitorRecordResult">
+        <include refid="selectRecordColumns" />
+        WHERE competitor_id = #{competitorId}
+        ORDER BY bid_time DESC, create_time DESC
+        LIMIT #{limit}
+    </select>
+
+    <select id="selectRecordList" resultMap="CompetitorRecordResult">
+        <include refid="selectRecordColumns" />
+        WHERE competitor_id = #{competitorId}
+        ORDER BY bid_time DESC, create_time DESC
+    </select>
+
+    <insert id="insertRecord">
+        INSERT INTO bid_competitor_bid_record (
+            id, competitor_id, project_name, bid_time,
+            bid_amount, result, score, create_time
+        ) VALUES (
+            #{id}, #{competitorId}, #{projectName}, #{bidTime},
+            #{bidAmount}, #{result}, #{score}, #{createTime}
+        )
+    </insert>
+
+    <delete id="deleteRecordById">
+        DELETE FROM bid_competitor_bid_record WHERE id = #{id}
+    </delete>
+
+</mapper>

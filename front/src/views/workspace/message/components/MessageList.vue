@@ -52,9 +52,9 @@ export default {
       type: Array,
       default: () => []
     },
-    /** 当前选中消息 ID */
+    /** 当前选中消息 ID（Long序列化为String，兼容String/Number） */
     selectedId: {
-      type: Number,
+      type: [String, Number],
       default: null
     }
   },

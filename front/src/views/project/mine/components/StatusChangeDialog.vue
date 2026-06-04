@@ -51,7 +51,8 @@
 </template>
 
 <script>
-import { STATUS_LIST, STATUS_TAG_MAP } from '@/mock/project'
+import { changeProjectStatus } from '@/api/project'
+import { STATUS_LIST, STATUS_TAG_MAP, STATUS_TRANSITIONS } from '@/constants/project'
 
 export default {
   name: 'StatusChangeDialog',
@@ -66,14 +67,17 @@ export default {
       /** 选中的目标状态 */
       selectedStatus: '',
       /** 变更原因 */
-      reason: ''
+      reason: '',
+      /** 提交中 */
+      submitting: false
     }
   },
   computed: {
-    /** 可选的目标状态列表（排除当前状态） */
+    /** 可选的目标状态列表（根据状态流转规则过滤） */
     availableStatuses() {
       if (!this.project) return STATUS_LIST
-      return STATUS_LIST.filter(s => s !== this.project.status)
+      const allowed = STATUS_TRANSITIONS[this.project.status]
+      return allowed || []
     }
   },
   watch: {
@@ -95,11 +99,22 @@ export default {
         this.$message.warning('请选择目标状态')
         return
       }
-      this.$emit('confirmed', {
+      this.submitting = true
+      changeProjectStatus(this.project.id, {
         toStatus: this.selectedStatus,
         reason: this.reason
+      }).then(() => {
+        this.$message.success(`状态已变更为：${this.selectedStatus}`)
+        this.$emit('confirmed', {
+          toStatus: this.selectedStatus,
+          reason: this.reason
+        })
+        this.handleClose()
+      }).catch(() => {
+        this.$message.error('状态变更失败，请重试')
+      }).finally(() => {
+        this.submitting = false
       })
-      this.handleClose()
     },
 
     /** 关闭弹窗 */

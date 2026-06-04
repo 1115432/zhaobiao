@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.BidProjectMilestoneMapper">
+
+    <!-- ============================================================
+         ResultMap：bid_project_milestone 字段与 BidProjectMilestone 属性映射
+         含扩展字段（关联 bid_project 查询项目名称）
+         ============================================================ -->
+    <resultMap type="BidProjectMilestone" id="BidProjectMilestoneResult">
+        <id     property="id"           column="id"            />
+        <result property="projectId"    column="project_id"    />
+        <result property="name"         column="name"          />
+        <result property="planDate"     column="plan_date"     />
+        <result property="status"       column="status"        />
+        <result property="completeTime" column="complete_time" />
+        <result property="createTime"   column="create_time"   />
+        <!-- 扩展字段 -->
+        <result property="projectName"  column="project_name"  />
+    </resultMap>
+
+    <!-- ============================================================
+         insertMilestone：新增里程碑
+         写入全部字段，id 由调用方生成，默认状态为"待完成"
+         ============================================================ -->
+    <insert id="insertMilestone">
+        INSERT INTO bid_project_milestone (
+            id, project_id, name, plan_date, status, create_time
+        ) VALUES (
+            #{id}, #{projectId}, #{name}, #{planDate}, '待完成', NOW()
+        )
+    </insert>
+
+    <!-- ============================================================
+         updateMilestone：更新里程碑
+         用于标记完成（status=已完成, completeTime=当前时间）等操作
+         ============================================================ -->
+    <update id="updateMilestone">
+        UPDATE bid_project_milestone
+        <set>
+            <if test="name != null and name != ''">name = #{name},</if>
+            <if test="planDate != null">plan_date = #{planDate},</if>
+            <if test="status != null and status != ''">status = #{status},</if>
+            <if test="completeTime != null">complete_time = #{completeTime},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <!-- ============================================================
+         selectMilestonesByProjectId：查询项目里程碑列表
+         按计划日期升序排列
+         ============================================================ -->
+    <select id="selectMilestonesByProjectId" resultMap="BidProjectMilestoneResult">
+        SELECT id, project_id, name, plan_date, status, complete_time, create_time
+        FROM bid_project_milestone
+        WHERE project_id = #{projectId}
+        ORDER BY plan_date ASC
+    </select>
+
+    <!-- ============================================================
+         selectUpcomingMilestones：查询即将到期里程碑
+         用于 DeadlineWarningJob 里程碑预警
+         条件：plan_date 在当前到 days 天内 AND status='待完成'
+         关联 bid_project 查询项目名称
+         ============================================================ -->
+    <select id="selectUpcomingMilestones" resultMap="BidProjectMilestoneResult">
+        SELECT m.id, m.project_id, m.name, m.plan_date, m.status,
+               m.complete_time, m.create_time,
+               p.project_name
+        FROM bid_project_milestone m
+        LEFT JOIN bid_project p ON m.project_id = p.project_id
+        WHERE m.status = '待完成'
+          AND m.plan_date &gt;= CURDATE()
+          AND m.plan_date &lt;= DATE_ADD(CURDATE(), INTERVAL #{days} DAY)
+        ORDER BY m.plan_date ASC
+    </select>
+
+    <!-- ============================================================
+         batchUpdateOverdueStatus：批量更新已逾期里程碑状态
+         将 plan_date &lt; CURDATE() 且 status='待完成' 的里程碑标记为"已逾期"
+         ============================================================ -->
+    <update id="batchUpdateOverdueStatus">
+        UPDATE bid_project_milestone
+        SET status = '已逾期'
+        WHERE status = '待完成'
+          AND plan_date &lt; CURDATE()
+    </update>
+
+</mapper>

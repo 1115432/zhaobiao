@@ -28,7 +28,7 @@
 
       <el-table-column label="预算金额（万元）" width="120" align="right">
         <template slot-scope="scope">
-          <span class="budget-val">{{ scope.row.budget.toLocaleString() }}</span>
+          <span class="budget-val">{{ scope.row.budget ? scope.row.budget.toLocaleString() : '—' }}</span>
         </template>
       </el-table-column>
 
@@ -52,7 +52,7 @@
 </template>
 
 <script>
-import { STATUS_TAG_MAP, PRIORITY_TAG_MAP } from '@/mock/project'
+import { STATUS_TAG_MAP, PRIORITY_TAG_MAP } from '@/constants/project'
 
 export default {
   name: 'BoardListView',

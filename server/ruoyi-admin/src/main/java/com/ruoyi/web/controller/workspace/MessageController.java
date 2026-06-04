@@ -62,11 +62,24 @@ public class MessageController extends BaseController
     public AjaxResult markRead(@PathVariable("id") Long id)
     {
         Long userId = getUserId();
+        // 先查询消息是否存在及归属，给出精确错误提示
+        BidUserMessage msg = messageService.getMessageById(id);
+        if (msg == null)
+        {
+            return error("消息不存在");
+        }
+        if (!msg.getUserId().equals(userId))
+        {
+            return error("无权操作他人消息");
+        }
+        if (msg.getIsRead() != null && msg.getIsRead() == 1)
+        {
+            return error("消息已读，无需重复操作");
+        }
         boolean marked = messageService.markRead(id, userId);
         if (!marked)
         {
-            // 消息不存在、不属于该用户、或已是已读状态
-            return error("消息不存在或无权操作");
+            return error("标记已读失败，请稍后重试");
         }
         return success();
     }

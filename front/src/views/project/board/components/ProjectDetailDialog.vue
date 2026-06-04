@@ -32,7 +32,7 @@
         <el-col :span="12">
           <div class="detail-item">
             <label>预算金额</label>
-            <span class="val budget">{{ project.budget.toLocaleString() }} 万元</span>
+            <span class="val budget">{{ project.budget ? project.budget.toLocaleString() : '—' }} 万元</span>
             <span v-if="project.bidAmount" class="val bid-amount">中标：{{ project.bidAmount.toLocaleString() }} 万元</span>
           </div>
         </el-col>
@@ -104,7 +104,7 @@
 </template>
 
 <script>
-import { STATUS_TAG_MAP } from '@/mock/project'
+import { STATUS_TAG_MAP } from '@/constants/project'
 
 export default {
   name: 'BoardProjectDetailDialog',

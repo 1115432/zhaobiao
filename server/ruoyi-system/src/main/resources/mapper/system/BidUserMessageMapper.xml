@@ -63,6 +63,14 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </select>
 
     <!-- ============================================================
+         selectMessageById：按消息ID查询，用于判断消息是否存在及归属
+         ============================================================ -->
+    <select id="selectMessageById" resultMap="BidUserMessageResult">
+        <include refid="selectMessageVo"/>
+        WHERE message_id = #{messageId}
+    </select>
+
+    <!-- ============================================================
          updateReadStatus：标记单条消息已读，同时写入 read_time
          包含 userId 校验，防止用户标记他人消息
          ============================================================ -->

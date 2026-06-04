@@ -37,7 +37,7 @@
           size="small"
           @click="handleAction"
         >{{ message.actionLabel }}</el-button>
-        <el-button size="small" @click="$emit('mark-read', message.id)">标为已读</el-button>
+        <el-button v-if="!message.read" size="small" @click="$emit('mark-read', message.id)">标为已读</el-button>
       </div>
     </div>
 

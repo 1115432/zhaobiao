@@ -41,14 +41,8 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="负责人" prop="manager">
-            <el-select v-model="form.manager" placeholder="请选择" style="width: 100%;">
-              <el-option label="李明（项目经理）" value="李明" />
-              <el-option label="王丽华（项目经理）" value="王丽华" />
-              <el-option label="陈伟（项目经理）" value="陈伟" />
-              <el-option label="张明（项目经理）" value="张明" />
-              <el-option label="赵阳（项目经理）" value="赵阳" />
-            </el-select>
+          <el-form-item label="负责人">
+            <el-input value="创建人即为项目负责人" disabled />
           </el-form-item>
         </el-col>
         <el-col :span="12">
@@ -62,12 +56,13 @@
         </el-col>
         <el-col :span="12">
           <el-form-item label="所属部门">
-            <el-select v-model="form.dept" style="width: 100%;">
-              <el-option label="交通事业部" value="交通事业部" />
-              <el-option label="能源事业部" value="能源事业部" />
-              <el-option label="环保事业部" value="环保事业部" />
-              <el-option label="智慧城市事业部" value="智慧城市事业部" />
-              <el-option label="技术中心" value="技术中心" />
+            <el-select v-model="form.deptId" placeholder="请选择部门" style="width: 100%;">
+              <el-option
+                v-for="d in deptOptions"
+                :key="d.deptId"
+                :label="d.deptName"
+                :value="d.deptId"
+              />
             </el-select>
           </el-form-item>
         </el-col>
@@ -94,6 +89,9 @@
 </template>
 
 <script>
+import { createProject, updateProject } from '@/api/project'
+import { listDept } from '@/api/system/dept'
+
 export default {
   name: 'ProjectFormDialog',
   props: {
@@ -111,18 +109,20 @@ export default {
         client: '',
         budget: '',
         deadline: '',
-        manager: '',
         priority: '中',
-        dept: '',
+        deptId: '',
         description: ''
       },
+      /** 部门下拉选项 */
+      deptOptions: [],
       /** 表单校验规则 */
       rules: {
         name: [{ required: true, message: '请输入项目名称', trigger: 'blur' }],
         client: [{ required: true, message: '请输入招标单位', trigger: 'blur' }],
-        deadline: [{ required: true, message: '请选择截止日期', trigger: 'change' }],
-        manager: [{ required: true, message: '请选择负责人', trigger: 'change' }]
-      }
+        deadline: [{ required: true, message: '请选择截止日期', trigger: 'change' }]
+      },
+      /** 提交中 */
+      submitting: false
     }
   },
   computed: {
@@ -141,9 +141,8 @@ export default {
           client: val.client || '',
           budget: val.budget || '',
           deadline: val.deadline || '',
-          manager: val.manager || '',
           priority: val.priority || '中',
-          dept: val.dept || '',
+          deptId: val.deptId || '',
           description: val.description || ''
         }
       } else {
@@ -151,14 +150,48 @@ export default {
       }
     }
   },
+  created() {
+    this.loadDeptOptions()
+  },
   methods: {
+    /** 加载部门下拉选项 */
+    loadDeptOptions() {
+      listDept().then(res => {
+        this.deptOptions = (res.data || []).filter(d => d.status === '0')
+      }).catch(() => {
+        this.deptOptions = []
+      })
+    },
+
     /** 提交表单 */
     handleSubmit() {
       this.$refs.form.validate(valid => {
         if (!valid) return
-        // 模拟提交成功
-        this.$emit('saved', { ...this.form })
-        this.handleClose()
+        this.submitting = true
+        // 构造后端字段（ownerOrg=client, budget=数字, deptId=Long）
+        const data = {
+          projectName: this.form.name,
+          ownerOrg: this.form.client,
+          budget: this.form.budget ? Number(this.form.budget) : null,
+          deadline: this.form.deadline ? this.form.deadline + ' 00:00:00' : null,
+          priority: this.form.priority,
+          deptId: this.form.deptId ? Number(this.form.deptId) : null,
+          description: this.form.description
+        }
+
+        const promise = this.isEdit
+          ? updateProject(this.project.id, data)
+          : createProject(data)
+
+        promise.then(() => {
+          this.$message.success(this.isEdit ? '项目修改成功' : '项目创建成功')
+          this.$emit('saved', { ...this.form })
+          this.handleClose()
+        }).catch(() => {
+          this.$message.error(this.isEdit ? '修改失败，请重试' : '创建失败，请重试')
+        }).finally(() => {
+          this.submitting = false
+        })
       })
     },
 
@@ -177,9 +210,8 @@ export default {
         client: '',
         budget: '',
         deadline: '',
-        manager: '',
         priority: '中',
-        dept: '',
+        deptId: '',
         description: ''
       }
     }

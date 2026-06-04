@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.BidTemplateMapper">
+
+    <resultMap id="TemplateResult" type="BidTemplate">
+        <id     property="id"            column="id"            />
+        <result property="templateName"  column="template_name" />
+        <result property="categoryId"    column="category_id"   />
+        <result property="categoryName"  column="category_name" />
+        <result property="industry"      column="industry"      />
+        <result property="templateType"  column="template_type" />
+        <result property="status"        column="status"        />
+        <result property="fileUrl"       column="file_url"      />
+        <result property="fileName"      column="file_name"     />
+        <result property="description"   column="description"   />
+        <result property="refCount"      column="ref_count"     />
+        <result property="version"       column="version"       />
+        <result property="createBy"      column="create_by"     />
+        <result property="createTime"    column="create_time"   />
+        <result property="updateBy"      column="update_by"     />
+        <result property="updateTime"    column="update_time"   />
+    </resultMap>
+
+    <sql id="selectTemplateColumns">
+        SELECT t.id, t.template_name, t.category_id, c.category_name, t.industry,
+               t.template_type, t.status, t.file_url, t.file_name,
+               t.description, t.ref_count, t.version,
+               t.create_by, t.create_time, t.update_by, t.update_time
+          FROM bid_template t
+          LEFT JOIN bid_template_category c ON t.category_id = c.id
+    </sql>
+
+    <select id="selectTemplateById" resultMap="TemplateResult">
+        <include refid="selectTemplateColumns" />
+        WHERE t.id = #{id}
+    </select>
+
+    <select id="selectTemplateList" resultMap="TemplateResult">
+        <include refid="selectTemplateColumns" />
+        <where>
+            <if test="filter != null">
+                <if test="filter.categoryId != null">
+                    AND t.category_id = #{filter.categoryId}
+                </if>
+                <if test="filter.industry != null and filter.industry != ''">
+                    AND t.industry = #{filter.industry}
+                </if>
+                <if test="filter.status != null and filter.status != ''">
+                    AND t.status = #{filter.status}
+                </if>
+                <if test="filter.templateType != null and filter.templateType != ''">
+                    AND t.template_type = #{filter.templateType}
+                </if>
+            </if>
+            <if test="keyword != null &amp;&amp; keyword != ''">
+                AND t.template_name LIKE CONCAT('%', #{keyword}, '%')
+            </if>
+        </where>
+        ORDER BY t.update_time DESC, t.create_time DESC
+    </select>
+
+    <insert id="insertTemplate">
+        INSERT INTO bid_template (
+            id, template_name, category_id, industry,
+            template_type, status, file_url, file_name,
+            description, ref_count, version,
+            create_by, create_time, update_by, update_time
+        ) VALUES (
+            #{id}, #{templateName}, #{categoryId}, #{industry},
+            #{templateType}, #{status}, #{fileUrl}, #{fileName},
+            #{description}, #{refCount}, #{version},
+            #{createBy}, #{createTime}, #{updateBy}, #{updateTime}
+        )
+    </insert>
+
+    <update id="updateTemplate">
+        UPDATE bid_template
+        <set>
+            <if test="templateName != null and templateName != ''">template_name = #{templateName},</if>
+            <if test="categoryId != null">category_id = #{categoryId},</if>
+            <if test="industry != null">industry = #{industry},</if>
+            <if test="templateType != null">template_type = #{templateType},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="fileUrl != null">file_url = #{fileUrl},</if>
+            <if test="fileName != null">file_name = #{fileName},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="refCount != null">ref_count = #{refCount},</if>
+            <if test="version != null">version = #{version},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            update_time = #{updateTime}
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <update id="updateTemplateStatus">
+        UPDATE bid_template
+        SET status = #{status},
+            update_time = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <update id="updateTemplateRefCount">
+        UPDATE bid_template
+        SET ref_count = ref_count + #{delta},
+            update_time = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <select id="countByTemplateName" resultType="int">
+        SELECT COUNT(1)
+        FROM bid_template
+        WHERE template_name = #{templateName}
+        <if test="excludeId != null">
+            AND id &lt;&gt; #{excludeId}
+        </if>
+    </select>
+
+    <select id="countByCategory" resultType="int">
+        SELECT COUNT(1)
+        FROM bid_template
+        WHERE category_id = #{categoryId}
+    </select>
+
+</mapper>

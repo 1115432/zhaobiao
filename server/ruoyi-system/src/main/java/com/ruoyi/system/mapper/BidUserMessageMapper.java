@@ -42,6 +42,14 @@ public interface BidUserMessageMapper
      * @param userId    当前用户ID（越权保护）
      * @return 影响行数；为0说明消息不属于该用户
      */
+    /**
+     * 按消息ID查询（不含 userId 校验，仅用于 Controller 层判断消息是否存在及归属）
+     *
+     * @param messageId 消息ID
+     * @return 消息实体，不存在时返回 null
+     */
+    BidUserMessage selectMessageById(@Param("messageId") Long messageId);
+
     int updateReadStatus(@Param("messageId") Long messageId,
                          @Param("userId") Long userId);
 

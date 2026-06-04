@@ -47,4 +47,13 @@ public interface BidTodoTaskMapper
      * @return 待处理待办总数
      */
     int countPending(@Param("userId") Long userId);
+
+    /**
+     * 按来源业务ID查询待办列表
+     * 用于项目详情页展示关联待办
+     *
+     * @param sourceId 来源业务ID（项目ID）
+     * @return 待办列表
+     */
+    List<BidTodoTask> selectBySourceId(@Param("sourceId") Long sourceId);
 }

@@ -50,6 +50,18 @@ public class BidProject
     /** 项目备注 */
     private String remark;
 
+    /** 优先级（高/中/低） */
+    private String priority;
+
+    /** 项目描述/摘要 */
+    private String description;
+
+    /** 中标金额（万元），未中标时为空 */
+    private java.math.BigDecimal bidAmount;
+
+    /** 所属部门ID */
+    private Long deptId;
+
     /** 创建时间 */
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private Date createTime;
@@ -168,6 +180,46 @@ public class BidProject
         this.remark = remark;
     }
 
+    public String getPriority()
+    {
+        return priority;
+    }
+
+    public void setPriority(String priority)
+    {
+        this.priority = priority;
+    }
+
+    public String getDescription()
+    {
+        return description;
+    }
+
+    public void setDescription(String description)
+    {
+        this.description = description;
+    }
+
+    public java.math.BigDecimal getBidAmount()
+    {
+        return bidAmount;
+    }
+
+    public void setBidAmount(java.math.BigDecimal bidAmount)
+    {
+        this.bidAmount = bidAmount;
+    }
+
+    public Long getDeptId()
+    {
+        return deptId;
+    }
+
+    public void setDeptId(Long deptId)
+    {
+        this.deptId = deptId;
+    }
+
     public Date getCreateTime()
     {
         return createTime;
@@ -185,6 +237,9 @@ public class BidProject
                 + ", projectName='" + projectName + '\''
                 + ", status='" + status + '\''
                 + ", progress=" + progress
-                + ", deadline=" + deadline + '}';
+                + ", deadline=" + deadline
+                + ", priority='" + priority + '\''
+                + ", bidAmount=" + bidAmount
+                + ", deptId=" + deptId + '}';
     }
 }

@@ -85,7 +85,7 @@
 
     <!-- 看板视图 -->
     <div v-show="activeView === 'kanban'" class="view-container">
-      <kanban-view :projects="filteredProjects" @open-detail="openDetail" />
+      <kanban-view :kanban-data="kanbanData" @open-detail="openDetail" />
     </div>
 
     <!-- 列表视图 -->
@@ -95,7 +95,7 @@
 
     <!-- 时间轴视图 -->
     <div v-show="activeView === 'timeline'" class="view-container">
-      <timeline-view :projects="filteredProjects" />
+      <timeline-view :projects="timelineData" />
     </div>
 
     <!-- 里程碑面板 -->
@@ -116,11 +116,8 @@ import ListView from './components/ListView'
 import TimelineView from './components/TimelineView'
 import MilestonePanel from './components/MilestonePanel'
 import ProjectDetailDialog from './components/ProjectDetailDialog'
-import {
-  mockProjects,
-  computeStats,
-  computeWarnings
-} from '@/mock/project'
+import { getBoardStats, getBoardList, getBoardKanban, getBoardTimeline, getProjectMilestones } from '@/api/project'
+import { mapProject, mapMilestone } from '@/constants/project'
 
 export default {
   name: 'ProjectBoard',
@@ -134,8 +131,16 @@ export default {
   },
   data() {
     return {
-      /** 全部项目数据 */
+      /** 全部项目数据（列表视图用） */
       projects: [],
+      /** 看板分组数据（看板视图用） */
+      kanbanData: {},
+      /** 时间轴数据（时间轴视图用） */
+      timelineData: [],
+      /** 统计卡片数据（从后端获取） */
+      stats: { total: 0, running: 0, won: 0, lost: 0, abandoned: 0, archived: 0 },
+      /** 预警信息（从后端获取） */
+      warnings: { upcoming: 0, overdue: 0 },
       /** 当前激活的筛选状态 */
       activeFilter: 'all',
       /** 当前激活的视图 */
@@ -149,18 +154,12 @@ export default {
       /** 项目详情弹窗是否可见 */
       detailVisible: false,
       /** 当前选中的项目 */
-      selectedProject: null
+      selectedProject: null,
+      /** 数据加载中 */
+      loading: false
     }
   },
   computed: {
-    /** 统计卡片数据 */
-    stats() {
-      return computeStats(this.projects)
-    },
-    /** 预警信息 */
-    warnings() {
-      return computeWarnings(this.projects)
-    },
     /** 按状态筛选后的项目列表 */
     filteredProjects() {
       if (this.activeFilter === 'all') return this.projects
@@ -168,13 +167,70 @@ export default {
     }
   },
   created() {
-    // 页面创建时加载数据
     this.loadData()
   },
   methods: {
-    /** 加载看板数据（当前使用mock） */
+    /** 加载看板数据 */
     loadData() {
-      this.projects = mockProjects
+      this.loading = true
+      // 并行加载统计和项目列表
+      const statsPromise = getBoardStats().then(res => {
+        const d = res.data || {}
+        this.stats = {
+          total: d.total || 0,
+          running: d['进行中'] || 0,
+          won: d['已中标'] || 0,
+          lost: d['未中标'] || 0,
+          abandoned: d['已放弃'] || 0,
+          archived: d['归档'] || 0
+        }
+        this.warnings = {
+          upcoming: d.upcomingMilestones || 0,
+          overdue: d.overdueMilestones || 0
+        }
+      }).catch(() => {
+        this.$message.error('统计数据加载失败')
+      })
+
+      const listPromise = getBoardList({ pageNum: 1, pageSize: 200 }).then(res => {
+        this.projects = (res.rows || []).map(mapProject)
+        this.loadMilestones()
+      }).catch(() => {
+        this.$message.error('项目列表加载失败')
+      })
+
+      const kanbanPromise = getBoardKanban().then(res => {
+        const data = res.data || {}
+        const mapped = {}
+        for (const key of Object.keys(data)) {
+          mapped[key] = (data[key] || []).map(mapProject)
+        }
+        this.kanbanData = mapped
+      }).catch(() => {
+        this.$message.error('看板数据加载失败')
+      })
+
+      const timelinePromise = getBoardTimeline().then(res => {
+        this.timelineData = (res.data || []).map(mapProject)
+      }).catch(() => {
+        this.$message.error('时间轴数据加载失败')
+      })
+
+      Promise.all([statsPromise, listPromise, kanbanPromise, timelinePromise]).finally(() => {
+        this.loading = false
+      })
+    },
+
+    /** 批量加载各项目的里程碑（用于里程碑面板展示） */
+    loadMilestones() {
+      const promises = this.projects.map(p =>
+        getProjectMilestones(p.id).then(res => {
+          this.$set(p, 'milestones', (res.data || []).map(mapMilestone))
+        }).catch(() => {
+          this.$set(p, 'milestones', [])
+        })
+      )
+      return Promise.all(promises)
     },
 
     /** 按状态筛选项目 */

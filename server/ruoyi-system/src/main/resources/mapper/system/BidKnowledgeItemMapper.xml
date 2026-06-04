@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.BidKnowledgeItemMapper">
+
+    <!-- ============================================================
+         ResultMap：bid_knowledge_item 字段映射
+         ============================================================ -->
+    <resultMap id="KnowledgeItemResult" type="BidKnowledgeItem">
+        <id     property="id"             column="id"             />
+        <result property="itemType"       column="item_type"      />
+        <result property="title"          column="title"          />
+        <result property="industry"       column="industry"       />
+        <result property="projectId"      column="project_id"     />
+        <result property="status"         column="status"         />
+        <result property="highlight"      column="highlight"      />
+        <result property="fileUrl"        column="file_url"       />
+        <result property="fileName"       column="file_name"      />
+        <result property="validUntil"     column="valid_until"    />
+        <result property="materialType"   column="material_type"  />
+        <result property="standardCode"   column="standard_code"  />
+        <result property="standardVersion" column="standard_version" />
+        <result property="standardStatus" column="standard_status" />
+        <result property="refCount"       column="ref_count"      />
+        <result property="sourceId"       column="source_id"      />
+        <result property="createBy"       column="create_by"      />
+        <result property="createTime"     column="create_time"    />
+        <result property="updateBy"       column="update_by"      />
+        <result property="updateTime"     column="update_time"    />
+    </resultMap>
+
+    <!-- 查询列片段 -->
+    <sql id="selectKnowledgeColumns">
+        SELECT id, item_type, title, industry, project_id,
+               status, highlight, file_url, file_name,
+               valid_until, material_type, standard_code, standard_version,
+               standard_status, ref_count, source_id,
+               create_by, create_time, update_by, update_time
+          FROM bid_knowledge_item
+    </sql>
+
+    <!-- ============================================================
+         selectKnowledgeItemById：按主键查询
+         ============================================================ -->
+    <select id="selectKnowledgeItemById" resultMap="KnowledgeItemResult">
+        <include refid="selectKnowledgeColumns" />
+        WHERE id = #{id}
+    </select>
+
+    <!-- ============================================================
+         selectKnowledgeItemList：条件查询
+         ============================================================ -->
+    <select id="selectKnowledgeItemList" resultMap="KnowledgeItemResult">
+        <include refid="selectKnowledgeColumns" />
+        <where>
+            <if test="filter != null">
+                <if test="filter.itemType != null and filter.itemType != ''">
+                    AND item_type = #{filter.itemType}
+                </if>
+                <if test="filter.industry != null and filter.industry != ''">
+                    AND industry = #{filter.industry}
+                </if>
+                <if test="filter.status != null and filter.status != ''">
+                    AND status = #{filter.status}
+                </if>
+            </if>
+            <if test="keyword != null and keyword != ''">
+                AND (
+                    title LIKE CONCAT('%', #{keyword}, '%')
+                    OR highlight LIKE CONCAT('%', #{keyword}, '%')
+                )
+            </if>
+            <if test="startTime != null">
+                AND create_time &gt;= #{startTime}
+            </if>
+            <if test="endTime != null">
+                AND create_time &lt;= #{endTime}
+            </if>
+        </where>
+        ORDER BY update_time DESC, create_time DESC
+    </select>
+
+    <!-- ============================================================
+         selectArchiveBySource：查询项目归档档案条目
+         ============================================================ -->
+    <select id="selectArchiveBySource" resultMap="KnowledgeItemResult">
+        <include refid="selectKnowledgeColumns" />
+        WHERE item_type = 'ARCHIVE'
+          AND source_id = #{projectId}
+        LIMIT 1
+    </select>
+
+    <!-- ============================================================
+         insertKnowledgeItem：新增
+         ============================================================ -->
+    <insert id="insertKnowledgeItem">
+        INSERT INTO bid_knowledge_item (
+            id, item_type, title, industry, project_id,
+            status, highlight, file_url, file_name,
+            valid_until, material_type, standard_code, standard_version,
+            standard_status, ref_count, source_id,
+            create_by, create_time, update_by, update_time
+        ) VALUES (
+            #{id}, #{itemType}, #{title}, #{industry}, #{projectId},
+            #{status}, #{highlight}, #{fileUrl}, #{fileName},
+            #{validUntil}, #{materialType}, #{standardCode}, #{standardVersion},
+            #{standardStatus}, #{refCount}, #{sourceId},
+            #{createBy}, #{createTime}, #{updateBy}, #{updateTime}
+        )
+    </insert>
+
+    <!-- ============================================================
+         updateKnowledgeItem：更新
+         ============================================================ -->
+    <update id="updateKnowledgeItem">
+        UPDATE bid_knowledge_item
+        <set>
+            <if test="itemType != null and itemType != ''">item_type = #{itemType},</if>
+            <if test="title != null and title != ''">title = #{title},</if>
+            <if test="industry != null and industry != ''">industry = #{industry},</if>
+            <if test="projectId != null">project_id = #{projectId},</if>
+            <if test="status != null and status != ''">status = #{status},</if>
+            <if test="highlight != null">highlight = #{highlight},</if>
+            <if test="fileUrl != null">file_url = #{fileUrl},</if>
+            <if test="fileName != null">file_name = #{fileName},</if>
+            <if test="validUntil != null">valid_until = #{validUntil},</if>
+            <if test="materialType != null">material_type = #{materialType},</if>
+            <if test="standardCode != null">standard_code = #{standardCode},</if>
+            <if test="standardVersion != null">standard_version = #{standardVersion},</if>
+            <if test="standardStatus != null">standard_status = #{standardStatus},</if>
+            <if test="refCount != null">ref_count = #{refCount},</if>
+            <if test="sourceId != null">source_id = #{sourceId},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            update_time = #{updateTime}
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <!-- ============================================================
+         deleteKnowledgeItemById：删除
+         ============================================================ -->
+    <delete id="deleteKnowledgeItemById">
+        DELETE FROM bid_knowledge_item
+        WHERE id = #{id}
+    </delete>
+
+    <!-- ============================================================
+         updateKnowledgeItemStatus：更新状态
+         ============================================================ -->
+    <update id="updateKnowledgeItemStatus">
+        UPDATE bid_knowledge_item
+        SET status = #{status},
+            update_time = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <!-- ============================================================
+         updateKnowledgeItemRefCount：引用次数调整
+         ============================================================ -->
+    <update id="updateKnowledgeItemRefCount">
+        UPDATE bid_knowledge_item
+        SET ref_count = ref_count + #{delta},
+            update_time = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <!-- ============================================================
+         selectMaterialsWillExpire：素材到期预警
+         ============================================================ -->
+    <select id="selectMaterialsWillExpire" resultMap="KnowledgeItemResult">
+        <include refid="selectKnowledgeColumns" />
+        WHERE item_type = 'MATERIAL'
+          AND valid_until IS NOT NULL
+          AND valid_until &gt;= CURDATE()
+          AND valid_until &lt;= DATE_ADD(CURDATE(), INTERVAL #{days} DAY)
+        ORDER BY valid_until ASC
+    </select>
+
+    <!-- ============================================================
+         selectTopByKeyword：关键词检索
+         ============================================================ -->
+    <select id="selectTopByKeyword" resultMap="KnowledgeItemResult">
+        <include refid="selectKnowledgeColumns" />
+        <where>
+            <if test="itemType != null and itemType != ''">
+                AND item_type = #{itemType}
+            </if>
+            <if test="keyword != null and keyword != ''">
+                AND (
+                    title LIKE CONCAT('%', #{keyword}, '%')
+                    OR highlight LIKE CONCAT('%', #{keyword}, '%')
+                    OR standard_code LIKE CONCAT('%', #{keyword}, '%')
+                )
+            </if>
+        </where>
+        ORDER BY update_time DESC, create_time DESC
+        LIMIT #{limit}
+    </select>
+
+</mapper>

@@ -76,4 +76,16 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
           AND status  = 0
     </select>
 
+    <!-- ============================================================
+         selectBySourceId：按来源业务ID查询待办列表
+         用于项目详情页展示关联待办
+         ============================================================ -->
+    <select id="selectBySourceId" resultMap="BidTodoTaskResult">
+        <include refid="selectTodoVo"/>
+        WHERE source_id = #{sourceId}
+        ORDER BY
+            CASE WHEN due_time IS NOT NULL AND due_time &lt; NOW() THEN 0 ELSE 1 END ASC,
+            due_time ASC
+    </select>
+
 </mapper>
