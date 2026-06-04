@@ -29,7 +29,7 @@ export default {
     },
     moreRoutes() {
       const sidebarRouters = this.$store.state.permission.sidebarRouters;
-      return sidebarRouters.filter((f) => !f.hidden).slice(this.visibleNumber, sidebarRouters.length - this.visibleNumber)
+      return sidebarRouters.filter((f) => !f.hidden).slice(this.visibleNumber)
     },
     // 默认激活的菜单
     activeMenu() {
