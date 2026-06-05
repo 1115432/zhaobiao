@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.BidCheckReportMapper">
+
+    <resultMap type="com.ruoyi.system.domain.BidCheckReport" id="BidCheckReportResult">
+        <id     property="id"               column="id"                />
+        <result property="projectId"        column="project_id"        />
+        <result property="parseResultId"    column="parse_result_id"   />
+        <result property="bidFileUrl"       column="bid_file_url"      />
+        <result property="checkStatus"      column="check_status"      />
+        <result property="totalItems"       column="total_items"       />
+        <result property="compliantItems"   column="compliant_items"   />
+        <result property="nonCompliantItems" column="non_compliant_items" />
+        <result property="partialItems"     column="partial_items"     />
+        <result property="checkDetail"      column="check_detail"      />
+        <result property="suggestions"      column="suggestions"       />
+        <result property="isValid"          column="is_valid"          />
+        <result property="createUser"       column="create_user"       />
+        <result property="createTime"       column="create_time"       />
+        <result property="updateUser"       column="update_user"       />
+        <result property="updateTime"       column="update_time"       />
+        <result property="tenantId"         column="tenant_id"         />
+    </resultMap>
+
+    <sql id="selectBidCheckReportVo">
+        select id, project_id, parse_result_id, bid_file_url, check_status,
+               total_items, compliant_items, non_compliant_items, partial_items,
+               check_detail, suggestions, is_valid, create_user, create_time,
+               update_user, update_time, tenant_id
+        from bid_check_report
+    </sql>
+
+    <select id="selectBidCheckReportById" parameterType="Long" resultMap="BidCheckReportResult">
+        <include refid="selectBidCheckReportVo"/>
+        where id = #{id} and is_valid = 1
+    </select>
+
+    <select id="selectBidCheckReportByProjectId" parameterType="Long" resultMap="BidCheckReportResult">
+        <include refid="selectBidCheckReportVo"/>
+        where project_id = #{projectId} and is_valid = 1
+        order by create_time desc
+    </select>
+
+    <select id="selectBidCheckReportList" resultMap="BidCheckReportResult">
+        <include refid="selectBidCheckReportVo"/>
+        where is_valid = 1
+        <if test="checkStatus != null and checkStatus != ''">
+            AND check_status = #{checkStatus}
+        </if>
+        order by create_time desc
+    </select>
+
+    <insert id="insertBidCheckReport" parameterType="com.ruoyi.system.domain.BidCheckReport">
+        insert into bid_check_report(
+            <if test="id != null">id,</if>
+            <if test="projectId != null">project_id,</if>
+            <if test="parseResultId != null">parse_result_id,</if>
+            <if test="bidFileUrl != null and bidFileUrl != ''">bid_file_url,</if>
+            <if test="checkStatus != null and checkStatus != ''">check_status,</if>
+            <if test="totalItems != null">total_items,</if>
+            <if test="compliantItems != null">compliant_items,</if>
+            <if test="nonCompliantItems != null">non_compliant_items,</if>
+            <if test="partialItems != null">partial_items,</if>
+            <if test="checkDetail != null and checkDetail != ''">check_detail,</if>
+            <if test="suggestions != null and suggestions != ''">suggestions,</if>
+            <if test="createUser != null">create_user,</if>
+            create_time
+        )values(
+            <if test="id != null">#{id},</if>
+            <if test="projectId != null">#{projectId},</if>
+            <if test="parseResultId != null">#{parseResultId},</if>
+            <if test="bidFileUrl != null and bidFileUrl != ''">#{bidFileUrl},</if>
+            <if test="checkStatus != null and checkStatus != ''">#{checkStatus},</if>
+            <if test="totalItems != null">#{totalItems},</if>
+            <if test="compliantItems != null">#{compliantItems},</if>
+            <if test="nonCompliantItems != null">#{nonCompliantItems},</if>
+            <if test="partialItems != null">#{partialItems},</if>
+            <if test="checkDetail != null and checkDetail != ''">#{checkDetail},</if>
+            <if test="suggestions != null and suggestions != ''">#{suggestions},</if>
+            <if test="createUser != null">#{createUser},</if>
+            sysdate()
+        )
+    </insert>
+
+    <update id="updateBidCheckReport" parameterType="com.ruoyi.system.domain.BidCheckReport">
+        update bid_check_report
+        <set>
+            <if test="projectId != null">project_id = #{projectId},</if>
+            <if test="parseResultId != null">parse_result_id = #{parseResultId},</if>
+            <if test="bidFileUrl != null">bid_file_url = #{bidFileUrl},</if>
+            <if test="checkStatus != null and checkStatus != ''">check_status = #{checkStatus},</if>
+            <if test="totalItems != null">total_items = #{totalItems},</if>
+            <if test="compliantItems != null">compliant_items = #{compliantItems},</if>
+            <if test="nonCompliantItems != null">non_compliant_items = #{nonCompliantItems},</if>
+            <if test="partialItems != null">partial_items = #{partialItems},</if>
+            <if test="checkDetail != null">check_detail = #{checkDetail},</if>
+            <if test="suggestions != null">suggestions = #{suggestions},</if>
+            <if test="updateUser != null">update_user = #{updateUser},</if>
+            update_time = sysdate()
+        </set>
+        where id = #{id}
+    </update>
+
+    <update id="updateCheckStatus">
+        update bid_check_report set check_status = #{checkStatus}, update_time = sysdate()
+        where id = #{id}
+    </update>
+
+    <update id="deleteBidCheckReportById">
+        update bid_check_report set is_valid = 0, update_time = sysdate() where id = #{id}
+    </update>
+
+</mapper>

@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.BidRiskAlertMapper">
+
+    <resultMap type="com.ruoyi.system.domain.BidRiskAlert" id="BidRiskAlertResult">
+        <id     property="id"              column="id"               />
+        <result property="projectId"       column="project_id"       />
+        <result property="riskType"        column="risk_type"        />
+        <result property="riskLevel"       column="risk_level"       />
+        <result property="riskTitle"       column="risk_title"       />
+        <result property="riskDescription" column="risk_description" />
+        <result property="suggestion"      column="suggestion"       />
+        <result property="status"          column="status"           />
+        <result property="handlerId"       column="handler_id"       />
+        <result property="handleTime"      column="handle_time"      />
+        <result property="isValid"          column="is_valid"         />
+        <result property="createUser"      column="create_user"      />
+        <result property="createTime"      column="create_time"      />
+        <result property="updateUser"      column="update_user"      />
+        <result property="updateTime"      column="update_time"      />
+        <result property="tenantId"        column="tenant_id"        />
+    </resultMap>
+
+    <sql id="selectBidRiskAlertVo">
+        select id, project_id, risk_type, risk_level, risk_title, risk_description,
+               suggestion, status, handler_id, handle_time,
+               is_valid, create_user, create_time, update_user, update_time, tenant_id
+        from bid_risk_alert
+    </sql>
+
+    <select id="selectBidRiskAlertById" parameterType="Long" resultMap="BidRiskAlertResult">
+        <include refid="selectBidRiskAlertVo"/>
+        where id = #{id} and is_valid = 1
+    </select>
+
+    <select id="selectBidRiskAlertByProjectId" parameterType="Long" resultMap="BidRiskAlertResult">
+        <include refid="selectBidRiskAlertVo"/>
+        where project_id = #{projectId} and is_valid = 1
+        order by create_time desc
+    </select>
+
+    <select id="selectBidRiskAlertList" resultMap="BidRiskAlertResult">
+        <include refid="selectBidRiskAlertVo"/>
+        where is_valid = 1
+        <if test="riskType != null and riskType != ''">
+            AND risk_type = #{riskType}
+        </if>
+        <if test="riskLevel != null and riskLevel != ''">
+            AND risk_level = #{riskLevel}
+        </if>
+        <if test="status != null and status != ''">
+            AND status = #{status}
+        </if>
+        order by create_time desc
+    </select>
+
+    <insert id="insertBidRiskAlert" parameterType="com.ruoyi.system.domain.BidRiskAlert">
+        insert into bid_risk_alert(
+            <if test="id != null">id,</if>
+            <if test="projectId != null">project_id,</if>
+            <if test="riskType != null and riskType != ''">risk_type,</if>
+            <if test="riskLevel != null and riskLevel != ''">risk_level,</if>
+            <if test="riskTitle != null and riskTitle != ''">risk_title,</if>
+            <if test="riskDescription != null and riskDescription != ''">risk_description,</if>
+            <if test="suggestion != null and suggestion != ''">suggestion,</if>
+            <if test="status != null and status != ''">status,</if>
+            <if test="createUser != null">create_user,</if>
+            create_time
+        )values(
+            <if test="id != null">#{id},</if>
+            <if test="projectId != null">#{projectId},</if>
+            <if test="riskType != null and riskType != ''">#{riskType},</if>
+            <if test="riskLevel != null and riskLevel != ''">#{riskLevel},</if>
+            <if test="riskTitle != null and riskTitle != ''">#{riskTitle},</if>
+            <if test="riskDescription != null and riskDescription != ''">#{riskDescription},</if>
+            <if test="suggestion != null and suggestion != ''">#{suggestion},</if>
+            <if test="status != null and status != ''">#{status},</if>
+            <if test="createUser != null">#{createUser},</if>
+            sysdate()
+        )
+    </insert>
+
+    <update id="updateBidRiskAlert" parameterType="com.ruoyi.system.domain.BidRiskAlert">
+        update bid_risk_alert
+        <set>
+            <if test="projectId != null">project_id = #{projectId},</if>
+            <if test="riskType != null">risk_type = #{riskType},</if>
+            <if test="riskLevel != null">risk_level = #{riskLevel},</if>
+            <if test="riskTitle != null">risk_title = #{riskTitle},</if>
+            <if test="riskDescription != null">risk_description = #{riskDescription},</if>
+            <if test="suggestion != null">suggestion = #{suggestion},</if>
+            <if test="status != null and status != ''">status = #{status},</if>
+            <if test="handlerId != null">handler_id = #{handlerId},</if>
+            <if test="handleTime != null">handle_time = #{handleTime},</if>
+            <if test="updateUser != null">update_user = #{updateUser},</if>
+            update_time = sysdate()
+        </set>
+        where id = #{id}
+    </update>
+
+    <update id="updateRiskStatus">
+        update bid_risk_alert set status = #{status}, handler_id = #{handlerId},
+               handle_time = sysdate(), update_time = sysdate()
+        where id = #{id}
+    </update>
+
+    <update id="deleteBidRiskAlertById">
+        update bid_risk_alert set is_valid = 0, update_time = sysdate() where id = #{id}
+    </update>
+
+</mapper>

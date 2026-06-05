@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.BidDeviationItemMapper">
+
+    <resultMap type="com.ruoyi.system.domain.BidDeviationItem" id="BidDeviationItemResult">
+        <id     property="id"             column="id"              />
+        <result property="projectId"      column="project_id"      />
+        <result property="parseResultId"  column="parse_result_id" />
+        <result property="requirement"    column="requirement"     />
+        <result property="response"       column="response"        />
+        <result property="deviationType"  column="deviation_type"  />
+        <result property="sourceChapter"  column="source_chapter"  />
+        <result property="remark"         column="remark"          />
+        <result property="isValid"        column="is_valid"        />
+        <result property="createUser"     column="create_user"     />
+        <result property="createTime"     column="create_time"     />
+        <result property="updateUser"     column="update_user"     />
+        <result property="updateTime"     column="update_time"     />
+        <result property="tenantId"       column="tenant_id"       />
+    </resultMap>
+
+    <sql id="selectBidDeviationItemVo">
+        select id, project_id, parse_result_id, requirement, response, deviation_type,
+               source_chapter, remark, is_valid, create_user, create_time,
+               update_user, update_time, tenant_id
+        from bid_deviation_item
+    </sql>
+
+    <select id="selectBidDeviationItemById" parameterType="Long" resultMap="BidDeviationItemResult">
+        <include refid="selectBidDeviationItemVo"/>
+        where id = #{id} and is_valid = 1
+    </select>
+
+    <select id="selectBidDeviationItemByProjectId" parameterType="Long" resultMap="BidDeviationItemResult">
+        <include refid="selectBidDeviationItemVo"/>
+        where project_id = #{projectId} and is_valid = 1
+        order by create_time asc
+    </select>
+
+    <select id="selectBidDeviationItemList" resultMap="BidDeviationItemResult">
+        <include refid="selectBidDeviationItemVo"/>
+        where is_valid = 1
+        <if test="projectId != null">
+            AND project_id = #{projectId}
+        </if>
+        <if test="deviationType != null and deviationType != ''">
+            AND deviation_type = #{deviationType}
+        </if>
+        order by create_time asc
+    </select>
+
+    <insert id="insertBidDeviationItem" parameterType="com.ruoyi.system.domain.BidDeviationItem">
+        insert into bid_deviation_item(
+            <if test="id != null">id,</if>
+            <if test="projectId != null">project_id,</if>
+            <if test="parseResultId != null">parse_result_id,</if>
+            <if test="requirement != null and requirement != ''">requirement,</if>
+            <if test="response != null and response != ''">response,</if>
+            <if test="deviationType != null and deviationType != ''">deviation_type,</if>
+            <if test="sourceChapter != null and sourceChapter != ''">source_chapter,</if>
+            <if test="remark != null and remark != ''">remark,</if>
+            <if test="createUser != null">create_user,</if>
+            create_time
+        )values(
+            <if test="id != null">#{id},</if>
+            <if test="projectId != null">#{projectId},</if>
+            <if test="parseResultId != null">#{parseResultId},</if>
+            <if test="requirement != null and requirement != ''">#{requirement},</if>
+            <if test="response != null and response != ''">#{response},</if>
+            <if test="deviationType != null and deviationType != ''">#{deviationType},</if>
+            <if test="sourceChapter != null and sourceChapter != ''">#{sourceChapter},</if>
+            <if test="remark != null and remark != ''">#{remark},</if>
+            <if test="createUser != null">#{createUser},</if>
+            sysdate()
+        )
+    </insert>
+
+    <insert id="batchInsertBidDeviationItem">
+        insert into bid_deviation_item(id, project_id, parse_result_id, requirement, response,
+            deviation_type, source_chapter, remark, create_user, create_time)
+        values
+        <foreach collection="list" item="item" separator=",">
+            (#{item.id}, #{item.projectId}, #{item.parseResultId}, #{item.requirement},
+             #{item.response}, #{item.deviationType}, #{item.sourceChapter}, #{item.remark},
+             #{item.createUser}, sysdate())
+        </foreach>
+    </insert>
+
+    <update id="updateBidDeviationItem" parameterType="com.ruoyi.system.domain.BidDeviationItem">
+        update bid_deviation_item
+        <set>
+            <if test="requirement != null">requirement = #{requirement},</if>
+            <if test="response != null">response = #{response},</if>
+            <if test="deviationType != null and deviationType != ''">deviation_type = #{deviationType},</if>
+            <if test="sourceChapter != null">source_chapter = #{sourceChapter},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="updateUser != null">update_user = #{updateUser},</if>
+            update_time = sysdate()
+        </set>
+        where id = #{id}
+    </update>
+
+    <update id="deleteBidDeviationItemById">
+        update bid_deviation_item set is_valid = 0, update_time = sysdate() where id = #{id}
+    </update>
+
+    <update id="deleteBidDeviationItemByProjectId">
+        update bid_deviation_item set is_valid = 0, update_time = sysdate() where project_id = #{projectId}
+    </update>
+
+</mapper>

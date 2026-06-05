@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.BidGenerateTaskMapper">
+
+    <resultMap type="com.ruoyi.system.domain.BidGenerateTask" id="BidGenerateTaskResult">
+        <id     property="id"               column="id"                />
+        <result property="projectId"        column="project_id"        />
+        <result property="docType"          column="doc_type"          />
+        <result property="templateId"       column="template_id"       />
+        <result property="generateStatus"   column="generate_status"   />
+        <result property="generatedContent" column="generated_content" />
+        <result property="fileUrl"          column="file_url"          />
+        <result property="reviewStatus"     column="review_status"     />
+        <result property="reviewerId"       column="reviewer_id"       />
+        <result property="reviewTime"       column="review_time"       />
+        <result property="reviewComment"    column="review_comment"    />
+        <result property="isValid"          column="is_valid"          />
+        <result property="createUser"       column="create_user"       />
+        <result property="createTime"       column="create_time"       />
+        <result property="updateUser"       column="update_user"       />
+        <result property="updateTime"       column="update_time"       />
+        <result property="tenantId"         column="tenant_id"         />
+    </resultMap>
+
+    <sql id="selectBidGenerateTaskVo">
+        select id, project_id, doc_type, template_id, generate_status, generated_content,
+               file_url, review_status, reviewer_id, review_time, review_comment,
+               is_valid, create_user, create_time, update_user, update_time, tenant_id
+        from bid_generate_task
+    </sql>
+
+    <select id="selectBidGenerateTaskById" parameterType="Long" resultMap="BidGenerateTaskResult">
+        <include refid="selectBidGenerateTaskVo"/>
+        where id = #{id} and is_valid = 1
+    </select>
+
+    <select id="selectBidGenerateTaskByProjectId" parameterType="Long" resultMap="BidGenerateTaskResult">
+        <include refid="selectBidGenerateTaskVo"/>
+        where project_id = #{projectId} and is_valid = 1
+        order by create_time desc
+    </select>
+
+    <select id="selectBidGenerateTaskList" resultMap="BidGenerateTaskResult">
+        <include refid="selectBidGenerateTaskVo"/>
+        where is_valid = 1
+        <if test="generateStatus != null and generateStatus != ''">
+            AND generate_status = #{generateStatus}
+        </if>
+        <if test="reviewStatus != null and reviewStatus != ''">
+            AND review_status = #{reviewStatus}
+        </if>
+        order by create_time desc
+    </select>
+
+    <insert id="insertBidGenerateTask" parameterType="com.ruoyi.system.domain.BidGenerateTask">
+        insert into bid_generate_task(
+            <if test="id != null">id,</if>
+            <if test="projectId != null">project_id,</if>
+            <if test="docType != null and docType != ''">doc_type,</if>
+            <if test="templateId != null">template_id,</if>
+            <if test="generateStatus != null and generateStatus != ''">generate_status,</if>
+            <if test="generatedContent != null and generatedContent != ''">generated_content,</if>
+            <if test="fileUrl != null and fileUrl != ''">file_url,</if>
+            <if test="reviewStatus != null and reviewStatus != ''">review_status,</if>
+            <if test="createUser != null">create_user,</if>
+            create_time
+        )values(
+            <if test="id != null">#{id},</if>
+            <if test="projectId != null">#{projectId},</if>
+            <if test="docType != null and docType != ''">#{docType},</if>
+            <if test="templateId != null">#{templateId},</if>
+            <if test="generateStatus != null and generateStatus != ''">#{generateStatus},</if>
+            <if test="generatedContent != null and generatedContent != ''">#{generatedContent},</if>
+            <if test="fileUrl != null and fileUrl != ''">#{fileUrl},</if>
+            <if test="reviewStatus != null and reviewStatus != ''">#{reviewStatus},</if>
+            <if test="createUser != null">#{createUser},</if>
+            sysdate()
+        )
+    </insert>
+
+    <update id="updateBidGenerateTask" parameterType="com.ruoyi.system.domain.BidGenerateTask">
+        update bid_generate_task
+        <set>
+            <if test="projectId != null">project_id = #{projectId},</if>
+            <if test="docType != null">doc_type = #{docType},</if>
+            <if test="templateId != null">template_id = #{templateId},</if>
+            <if test="generateStatus != null and generateStatus != ''">generate_status = #{generateStatus},</if>
+            <if test="generatedContent != null">generated_content = #{generatedContent},</if>
+            <if test="fileUrl != null">file_url = #{fileUrl},</if>
+            <if test="reviewStatus != null and reviewStatus != ''">review_status = #{reviewStatus},</if>
+            <if test="reviewerId != null">reviewer_id = #{reviewerId},</if>
+            <if test="reviewTime != null">review_time = #{reviewTime},</if>
+            <if test="reviewComment != null">review_comment = #{reviewComment},</if>
+            <if test="updateUser != null">update_user = #{updateUser},</if>
+            update_time = sysdate()
+        </set>
+        where id = #{id}
+    </update>
+
+    <update id="updateGenerateStatus">
+        update bid_generate_task set generate_status = #{generateStatus}, update_time = sysdate()
+        where id = #{id}
+    </update>
+
+    <update id="updateReviewStatus">
+        update bid_generate_task set review_status = #{reviewStatus},
+               reviewer_id = #{reviewerId},
+               review_comment = #{reviewComment},
+               review_time = sysdate(),
+               update_time = sysdate()
+        where id = #{id}
+    </update>
+
+    <update id="deleteBidGenerateTaskById">
+        update bid_generate_task set is_valid = 0, update_time = sysdate() where id = #{id}
+    </update>
+
+</mapper>

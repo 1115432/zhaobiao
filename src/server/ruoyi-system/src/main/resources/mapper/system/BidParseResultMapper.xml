@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.BidParseResultMapper">
+
+    <!-- 结果映射 -->
+    <resultMap type="com.ruoyi.system.domain.BidParseResult" id="BidParseResultResult">
+        <id     property="id"              column="id"              />
+        <result property="projectId"       column="project_id"       />
+        <result property="fileUrl"         column="file_url"         />
+        <result property="fileName"        column="file_name"        />
+        <result property="parseStatus"     column="parse_status"     />
+        <result property="projectSummary"  column="project_summary"  />
+        <result property="qualificationReq" column="qualification_req" />
+        <result property="scoringCriteria" column="scoring_criteria" />
+        <result property="technicalParams" column="technical_params" />
+        <result property="commercialTerms" column="commercial_terms" />
+        <result property="scheduleReq"     column="schedule_req"     />
+        <result property="rawAiResponse"   column="raw_ai_response"  />
+        <result property="isValid"         column="is_valid"         />
+        <result property="createUser"      column="create_user"      />
+        <result property="createTime"      column="create_time"      />
+        <result property="updateUser"      column="update_user"      />
+        <result property="updateTime"      column="update_time"      />
+        <result property="tenantId"        column="tenant_id"        />
+    </resultMap>
+
+    <!-- 通用查询列 -->
+    <sql id="selectBidParseResultVo">
+        select id, project_id, file_url, file_name, parse_status, project_summary,
+               qualification_req, scoring_criteria, technical_params, commercial_terms,
+               schedule_req, raw_ai_response, is_valid, create_user, create_time,
+               update_user, update_time, tenant_id
+        from bid_parse_result
+    </sql>
+
+    <!-- 按主键查询 -->
+    <select id="selectBidParseResultById" parameterType="Long" resultMap="BidParseResultResult">
+        <include refid="selectBidParseResultVo"/>
+        where id = #{id} and is_valid = 1
+    </select>
+
+    <!-- 按项目ID查询 -->
+    <select id="selectBidParseResultByProjectId" parameterType="Long" resultMap="BidParseResultResult">
+        <include refid="selectBidParseResultVo"/>
+        where project_id = #{projectId} and is_valid = 1
+        order by create_time desc
+    </select>
+
+    <!-- 按状态查询列表 -->
+    <select id="selectBidParseResultList" resultMap="BidParseResultResult">
+        <include refid="selectBidParseResultVo"/>
+        where is_valid = 1
+        <if test="parseStatus != null and parseStatus != ''">
+            AND parse_status = #{parseStatus}
+        </if>
+        order by create_time desc
+    </select>
+
+    <!-- 新增 -->
+    <insert id="insertBidParseResult" parameterType="com.ruoyi.system.domain.BidParseResult">
+        insert into bid_parse_result(
+            <if test="id != null">id,</if>
+            <if test="projectId != null">project_id,</if>
+            <if test="fileUrl != null and fileUrl != ''">file_url,</if>
+            <if test="fileName != null and fileName != ''">file_name,</if>
+            <if test="parseStatus != null and parseStatus != ''">parse_status,</if>
+            <if test="projectSummary != null and projectSummary != ''">project_summary,</if>
+            <if test="qualificationReq != null and qualificationReq != ''">qualification_req,</if>
+            <if test="scoringCriteria != null and scoringCriteria != ''">scoring_criteria,</if>
+            <if test="technicalParams != null and technicalParams != ''">technical_params,</if>
+            <if test="commercialTerms != null and commercialTerms != ''">commercial_terms,</if>
+            <if test="scheduleReq != null and scheduleReq != ''">schedule_req,</if>
+            <if test="rawAiResponse != null and rawAiResponse != ''">raw_ai_response,</if>
+            <if test="createUser != null">create_user,</if>
+            create_time
+        )values(
+            <if test="id != null">#{id},</if>
+            <if test="projectId != null">#{projectId},</if>
+            <if test="fileUrl != null and fileUrl != ''">#{fileUrl},</if>
+            <if test="fileName != null and fileName != ''">#{fileName},</if>
+            <if test="parseStatus != null and parseStatus != ''">#{parseStatus},</if>
+            <if test="projectSummary != null and projectSummary != ''">#{projectSummary},</if>
+            <if test="qualificationReq != null and qualificationReq != ''">#{qualificationReq},</if>
+            <if test="scoringCriteria != null and scoringCriteria != ''">#{scoringCriteria},</if>
+            <if test="technicalParams != null and technicalParams != ''">#{technicalParams},</if>
+            <if test="commercialTerms != null and commercialTerms != ''">#{commercialTerms},</if>
+            <if test="scheduleReq != null and scheduleReq != ''">#{scheduleReq},</if>
+            <if test="rawAiResponse != null and rawAiResponse != ''">#{rawAiResponse},</if>
+            <if test="createUser != null">#{createUser},</if>
+            sysdate()
+        )
+    </insert>
+
+    <!-- 更新 -->
+    <update id="updateBidParseResult" parameterType="com.ruoyi.system.domain.BidParseResult">
+        update bid_parse_result
+        <set>
+            <if test="projectId != null">project_id = #{projectId},</if>
+            <if test="fileUrl != null">file_url = #{fileUrl},</if>
+            <if test="fileName != null">file_name = #{fileName},</if>
+            <if test="parseStatus != null and parseStatus != ''">parse_status = #{parseStatus},</if>
+            <if test="projectSummary != null">project_summary = #{projectSummary},</if>
+            <if test="qualificationReq != null">qualification_req = #{qualificationReq},</if>
+            <if test="scoringCriteria != null">scoring_criteria = #{scoringCriteria},</if>
+            <if test="technicalParams != null">technical_params = #{technicalParams},</if>
+            <if test="commercialTerms != null">commercial_terms = #{commercialTerms},</if>
+            <if test="scheduleReq != null">schedule_req = #{scheduleReq},</if>
+            <if test="rawAiResponse != null">raw_ai_response = #{rawAiResponse},</if>
+            <if test="updateUser != null">update_user = #{updateUser},</if>
+            update_time = sysdate()
+        </set>
+        where id = #{id}
+    </update>
+
+    <!-- 更新解析状态 -->
+    <update id="updateParseStatus">
+        update bid_parse_result set parse_status = #{parseStatus}, update_time = sysdate()
+        where id = #{id}
+    </update>
+
+    <!-- 逻辑删除 -->
+    <update id="deleteBidParseResultById">
+        update bid_parse_result set is_valid = 0, update_time = sysdate() where id = #{id}
+    </update>
+
+</mapper>
