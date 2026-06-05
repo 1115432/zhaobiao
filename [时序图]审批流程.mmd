@@ -1,0 +1,49 @@
+sequenceDiagram
+    participant App as 发起人
+    participant FE as 前端审批页面
+    participant AS as 审批流程服务
+    participant DB as 数据库
+    participant MSG as 消息中心
+    participant TODO as 待办任务
+    participant A1 as 审批人1
+    participant A2 as 审批人2
+
+    App->>FE: 点击"发起审批"
+    FE->>AS: POST /approval/flow
+    Note right of FE: 携带:项目ID/文件版本ID/模板ID/审批说明
+    AS->>DB: 查询bid_approval_flow_template
+    AS->>DB: 写入bid_approval_flow
+    AS->>DB: 写入bid_approval_node(按模板生成节点)
+    AS->>DB: 更新bid_doc_version(is_approval_locked=1)
+    AS->>MSG: 推送审批待办通知
+    AS->>TODO: 创建待办任务(approval类型)
+    MSG-->>A1: 收到待审批通知
+    TODO-->>A1: 待办列表新增
+
+    A1->>FE: 进入审批页面
+    FE->>AS: GET /approval/flow/{id}
+    AS-->>FE: 返回审批单详情+流程图
+    A1->>FE: 在线查阅投标文件
+    A1->>FE: 填写审批意见选择"通过"
+    FE->>AS: PUT /approval/flow/{id}/approve
+    Note right of FE: 携带:审批意见(必填)
+    AS->>DB: 写入bid_approval_record(result=approved)
+    AS->>DB: 更新bid_approval_flow(current_node_order+1)
+    AS->>MSG: 推送至下一节点审批人
+    AS->>TODO: 创建下一节点待办
+    MSG-->>A2: 收到待审批通知
+
+    A2->>FE: 查阅文件并签批
+    A2->>FE: 填写意见选择"退回"
+    FE->>AS: PUT /approval/flow/{id}/reject
+    AS->>DB: 写入bid_approval_record(result=rejected)
+    AS->>DB: 更新bid_approval_flow(status=rejected)
+    AS->>DB: 更新bid_doc_version(is_approval_locked=0)
+    AS->>MSG: 推送退回通知至发起人
+    MSG-->>App: 收到退回通知含审批意见
+
+    App->>FE: 修改文件后重新提交
+    FE->>AS: POST /approval/flow(重新发起)
+    Note right of FE: 流程从第一节点重新开始
+    AS->>DB: 创建新审批单
+    AS->>MSG: 推送至第一节点审批人

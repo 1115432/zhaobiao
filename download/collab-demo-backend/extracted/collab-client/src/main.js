@@ -1,0 +1,6 @@
+import 'quill/dist/quill.core.css'
+import 'quill/dist/quill.snow.css'
+import './style.css'
+import { createApp } from './app.js'
+
+createApp()

@@ -1,0 +1,38 @@
+sequenceDiagram
+    participant User as 用户
+    participant FE as 前端版本管理页
+    participant VS as 版本管理服务
+    participant DB as 数据库
+
+    User->>FE: 进入版本管理页面
+    FE->>VS: GET /doc/version/list
+    VS->>DB: 查询bid_doc_version(按version_seq倒序)
+    VS-->>FE: 返回版本历史列表
+    FE-->>User: 展示版本列表
+
+    User->>FE: 点击某版本查看详情
+    FE->>VS: GET /doc/version/{id}
+    VS->>DB: 查询版本详情
+    VS-->>FE: 返回版本信息+内容快照
+    FE-->>User: 展示版本详情
+
+    User->>FE: 勾选2个版本点击"比较版本"
+    FE->>VS: GET /doc/version/diff?leftId=&rightId=
+    VS->>VS: 执行文本diff算法
+    VS-->>FE: 返回差异标注(增删改)
+    FE-->>User: 左右对比视图展示差异
+
+    User->>FE: 为版本添加标签/备注
+    FE->>VS: PUT /doc/version/{id}/label
+    Note right of FE: 携带:标签名称/备注
+    VS->>DB: 更新bid_doc_version(label/remark)
+    VS-->>FE: 更新成功
+    FE-->>User: 列表显示标签徽章
+
+    User->>FE: 点击"回滚"至历史版本
+    FE->>VS: POST /doc/version/{id}/rollback
+    VS->>DB: 读取目标版本内容快照
+    VS->>DB: 覆盖当前文件内容
+    VS->>DB: 写入bid_doc_version新记录(rollback_from=来源版本号)
+    VS-->>FE: 回滚成功
+    FE-->>User: 版本列表刷新显示新版本

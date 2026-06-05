@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[业务关联图]协同与审批（PC端）</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei","SimHei","PingFang SC",sans-serif;background:#f5f6f8;color:#333;padding:24px;min-height:100vh}
+h1{text-align:center;color:#1c3a6e;font-size:20px;margin-bottom:6px}
+.sub{text-align:center;color:#888;font-size:13px;margin-bottom:24px}
+.canvas{background:#fff;border:1px solid #dce3ef;border-radius:6px;padding:30px;position:relative;min-height:700px;overflow:hidden}
+.module{position:absolute;border:2px solid;border-radius:8px;padding:14px 18px;min-width:160px;text-align:center;cursor:default;transition:all .2s}
+.module:hover{box-shadow:0 4px 16px rgba(0,0,0,.12);transform:translateY(-2px)}
+.module .name{font-size:15px;font-weight:bold;margin-bottom:4px}
+.module .desc{font-size:11px;color:#888;line-height:1.4}
+.module .badge{display:inline-block;font-size:10px;padding:1px 8px;border-radius:2px;margin-top:6px}
+.m-collab{border-color:#25aac4;background:#f0fdff;top:40px;left:50%;transform:translateX(-50%);width:200px}
+.m-collab .name{color:#25aac4}
+.m-collab .badge{background:#e0f7fa;color:#25aac4}
+.m-version{border-color:#3aad6e;background:#f0fff6;top:200px;left:15%;width:200px}
+.m-version .name{color:#3aad6e}
+.m-version .badge{background:#e8f8ef;color:#3aad6e}
+.m-approval{border-color:#1c3a6e;background:#eef3fc;top:200px;right:15%;width:200px}
+.m-approval .name{color:#1c3a6e}
+.m-approval .badge{background:#eef3fc;color:#1c3a6e}
+.m-project{border-color:#888;background:#fafafa;top:380px;left:50%;transform:translateX(-50%);width:200px}
+.m-project .name{color:#555}
+.m-project .badge{background:#f5f5f5;color:#888}
+.m-message{border-color:#c4a825;background:#fffdf0;top:540px;left:20%;width:180px}
+.m-message .name{color:#c4a825}
+.m-message .badge{background:#fff8e6;color:#c4a825}
+.m-todo{border-color:#8a5fc8;background:#f7f0ff;top:540px;right:20%;width:180px}
+.m-todo .name{color:#8a5fc8}
+.m-todo .badge{background:#f0e6ff;color:#8a5fc8}
+.line{position:absolute;z-index:0}
+.arrow{fill:none;stroke-width:2}
+.arrow-text{font-size:10px;fill:#888;text-anchor:middle}
+.label-new{background:#ff4444;color:#fff;font-size:9px;padding:1px 5px;border-radius:2px;position:absolute;top:-8px;right:-8px}
+svg{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
+.legend{margin-top:16px;display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:12px;color:#666}
+.legend-dot{width:12px;height:12px;border-radius:2px;border:2px solid}
+</style>
+</head>
+<body>
+<h1>协同与审批（PC端）— 业务关联图</h1>
+<div class="sub">展示模块间数据流转与业务依赖关系 | 红色标记为新增模块</div>
+<div class="canvas" id="canvas">
+<svg id="svgLines"></svg>
+
+<div class="module m-collab">
+  <span class="label-new">新增</span>
+  <div class="name">协同编辑</div>
+  <div class="desc">多人在线编辑<br>评论批注<br>任务分配跟踪</div>
+  <span class="badge">bid_collab_comment/task</span>
+</div>
+
+<div class="module m-version">
+  <span class="label-new">新增</span>
+  <div class="name">版本管理</div>
+  <div class="desc">版本历史记录<br>差异对比<br>标签备注/回滚</div>
+  <span class="badge">bid_doc_version</span>
+</div>
+
+<div class="module m-approval">
+  <span class="label-new">新增</span>
+  <div class="name">审批流程</div>
+  <div class="desc">发起审批<br>多级顺序签批<br>退回/催办/定稿</div>
+  <span class="badge">bid_approval_flow/record</span>
+</div>
+
+<div class="module m-project">
+  <div class="name">项目管理</div>
+  <div class="desc">项目基础数据<br>成员管理<br>里程碑管理</div>
+  <span class="badge">bid_project/member</span>
+</div>
+
+<div class="module m-message">
+  <div class="name">消息中心</div>
+  <div class="desc">审批待办通知<br>催办通知<br>结果通知</div>
+  <span class="badge">bid_user_message</span>
+</div>
+
+<div class="module m-todo">
+  <div class="name">待办任务</div>
+  <div class="desc">审批待办<br>编辑任务<br>状态更新</div>
+  <span class="badge">bid_todo_task</span>
+</div>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="border-color:#25aac4;background:#f0fdff"></div>协同编辑(新增)</div>
+  <div class="legend-item"><div class="legend-dot" style="border-color:#3aad6e;background:#f0fff6"></div>版本管理(新增)</div>
+  <div class="legend-item"><div class="legend-dot" style="border-color:#1c3a6e;background:#eef3fc"></div>审批流程(新增)</div>
+  <div class="legend-item"><div class="legend-dot" style="border-color:#888;background:#fafafa"></div>已有模块</div>
+  <div class="legend-item"><span style="background:#ff4444;color:#fff;font-size:9px;padding:1px 5px;border-radius:2px">新增</span>新增模块/表</div>
+</div>
+
+<script>
+var canvas=document.getElementById('canvas');
+var modules=canvas.querySelectorAll('.module');
+var svg=document.getElementById('svgLines');
+var connections=[
+  {from:'m-collab',to:'m-version',label:'自动保存版本',color:'#3aad6e'},
+  {from:'m-collab',to:'m-approval',label:'提交审批',color:'#1c3a6e'},
+  {from:'m-collab',to:'m-message',label:'@提及/任务通知',color:'#c4a825'},
+  {from:'m-version',to:'m-approval',label:'版本锁定/定稿',color:'#1c3a6e'},
+  {from:'m-approval',to:'m-message',label:'审批/催办通知',color:'#c4a825'},
+  {from:'m-approval',to:'m-todo',label:'创建审批待办',color:'#8a5fc8'},
+  {from:'m-approval',to:'m-collab',label:'退回修改',color:'#25aac4',dashed:true},
+  {from:'m-project',to:'m-collab',label:'项目成员数据',color:'#25aac4'},
+  {from:'m-project',to:'m-approval',label:'项目审批单',color:'#1c3a6e'},
+  {from:'m-project',to:'m-version',label:'项目版本',color:'#3aad6e'},
+  {from:'m-message',to:'m-todo',label:'通知联动',color:'#8a5fc8'}
+];
+
+function getCenter(el){
+  var r=el.getBoundingClientRect();
+  var cr=canvas.getBoundingClientRect();
+  return{x:r.left-cr.left+r.width/2,y:r.top-cr.top+r.height/2,w:r.width,h:r.height};
+}
+
+function drawLines(){
+  svg.innerHTML='';
+  connections.forEach(function(c){
+    var fromEl=canvas.querySelector('.'+c.from);
+    var toEl=canvas.querySelector('.'+c.to);
+    if(!fromEl||!toEl)return;
+    var f=getCenter(fromEl);
+    var t=getCenter(toEl);
+    var fx=f.x,fy=f.y,tx=t.x,ty=t.y;
+    var dx=tx-fx,dy=ty-fy;
+    var len=Math.sqrt(dx*dx+dy*dy);
+    if(len===0)return;
+    var ux=dx/len,uy=dy/len;
+    var sx=fx+ux*(f.w/2+4);
+    var sy=fy+uy*(f.h/2+4);
+    var ex=tx-ux*(t.w/2+4);
+    var ey=ty-uy*(t.h/2+4);
+    var dash=c.dashed?'stroke-dasharray="6,3"':'';
+    var path=document.createElementNS('http://www.w3.org/2000/svg','path');
+    path.setAttribute('d','M'+sx+','+sy+' L'+ex+','+ey);
+    path.setAttribute('stroke',c.color);
+    path.setAttribute('stroke-width','2');
+    path.setAttribute('fill','none');
+    path.setAttribute('marker-end','url(#arrow-'+c.color.replace('#','')+')');
+    if(c.dashed)path.setAttribute('stroke-dasharray','6,3');
+    svg.appendChild(path);
+    var mx=(sx+ex)/2;
+    var my=(sy+ey)/2;
+    var text=document.createElementNS('http://www.w3.org/2000/svg','text');
+    text.setAttribute('x',mx);
+    text.setAttribute('y',my-6);
+    text.setAttribute('text-anchor','middle');
+    text.setAttribute('font-size','10');
+    text.setAttribute('fill','#888');
+    text.textContent=c.label;
+    svg.appendChild(text);
+  });
+  connections.forEach(function(c){
+    var id='arrow-'+c.color.replace('#','');
+    var existing=document.getElementById(id);
+    if(existing)return;
+    var marker=document.createElementNS('http://www.w3.org/2000/svg','marker');
+    marker.setAttribute('id',id);
+    marker.setAttribute('viewBox','0 0 10 10');
+    marker.setAttribute('refX','9');
+    marker.setAttribute('refY','5');
+    marker.setAttribute('markerWidth','6');
+    marker.setAttribute('markerHeight','6');
+    marker.setAttribute('orient','auto');
+    var p=document.createElementNS('http://www.w3.org/2000/svg','path');
+    p.setAttribute('d','M 0 0 L 10 5 L 0 10 z');
+    p.setAttribute('fill',c.color);
+    marker.appendChild(p);
+    svg.appendChild(marker);
+  });
+}
+
+window.addEventListener('load',drawLines);
+window.addEventListener('resize',drawLines);
+</script>
+</body>
+</html>

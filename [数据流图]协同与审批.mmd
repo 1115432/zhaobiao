@@ -1,0 +1,39 @@
+flowchart LR
+    subgraph 协同编辑
+        CE1[项目经理分配编辑任务] -->|写入| T1[(bid_collab_task)]
+        T1 -->|推送| M1[(bid_user_message)]
+        CE2[多成员WebSocket连接] -->|实时同步| CE3[编辑内容广播]
+        CE3 -->|写入| V1[(bid_doc_version)]
+        CE4[发起评论批注] -->|写入| C1[(bid_collab_comment)]
+        C1 -->|推送| M1
+        CE5[标记评论已解决] -->|更新| C1
+        CE6[完成任务] -->|更新| T1
+    end
+
+    subgraph 版本管理
+        VM1[自动保存触发] -->|写入| V1
+        VM2[差异对比] -->|查询两版本| V1
+        VM2 -->|执行diff算法| VM3[差异标注结果]
+        VM4[添加标签备注] -->|更新| V1
+        VM5[回滚操作] -->|读取目标版本| V1
+        VM5 -->|覆盖当前内容| V1
+        VM5 -->|生成新版本记录| V1
+    end
+
+    subgraph 审批流程
+        AP1[发起审批] -->|写入| F1[(bid_approval_flow)]
+        AP1 -->|写入| N1[(bid_approval_node)]
+        AP1 -->|锁定版本| V1
+        AP2[审批通过] -->|写入| R1[(bid_approval_record)]
+        AP2 -->|推送下一节点| M1
+        AP2 -->|创建待办| TD1[(bid_todo_task)]
+        AP3[审批退回] -->|写入| R1
+        AP3 -->|解锁版本| V1
+        AP3 -->|推送退回通知| M1
+        AP4[全部通过定稿] -->|锁定文件| V1
+        AP5[超时催办] -->|推送| M1
+    end
+
+    CE1 ==>|编辑完成| VM1
+    VM1 ==>|提交审批| AP1
+    AP3 ==>|退回修改| CE2

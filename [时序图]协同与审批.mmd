@@ -1,0 +1,59 @@
+sequenceDiagram
+    participant PM as 项目经理
+    participant FE as 前端协同编辑页
+    participant WS as WebSocket服务
+    participant BS as 协同编辑服务
+    participant DB as 数据库
+    participant MSG as 消息中心
+    participant Member as 团队成员
+
+    PM->>FE: 打开协同编辑页面
+    FE->>BS: GET /collab/edit/connect(WebSocket)
+    BS->>BS: 验证用户身份和项目成员资格
+    BS-->>FE: WebSocket连接建立成功
+    FE->>BS: GET /collab/members/online
+    BS-->>FE: 返回在线成员列表
+
+    PM->>FE: 分配编辑任务(@提及成员)
+    FE->>BS: POST /collab/task
+    BS->>DB: 写入bid_collab_task
+    BS->>MSG: 推送任务通知
+    MSG-->>Member: 收到消息通知
+
+    Member->>FE: 进入协同编辑
+    Member->>BS: GET /collab/edit/connect(WebSocket)
+    BS-->>Member: WebSocket连接建立
+
+    Member->>FE: 编辑文件内容
+    FE->>WS: 发送编辑操作(段落ID/操作类型/增量)
+    WS->>BS: 转发编辑操作
+    BS->>DB: 写入操作日志
+    BS->>WS: 广播至其他在线成员
+    WS-->>FE: 其他成员实时同步显示
+
+    Member->>FE: 发起评论/批注
+    FE->>BS: POST /collab/comment
+    BS->>DB: 写入bid_collab_comment
+    BS->>MSG: 推送@提及通知
+    MSG-->>PM: 收到评论通知
+
+    PM->>FE: 回复评论
+    FE->>BS: POST /collab/comment/{id}/reply
+    BS->>DB: 写入bid_collab_comment(parent_id)
+    BS->>MSG: 推送回复通知
+    MSG-->>Member: 收到回复通知
+
+    Member->>FE: 标记评论已解决
+    FE->>BS: PUT /collab/comment/{id}/resolve
+    BS->>DB: 更新is_resolved=1
+    BS-->>FE: 评论状态更新
+
+    Note over BS,DB: 系统定时自动保存
+    BS->>DB: 写入bid_doc_version(自动保存)
+    BS-->>FE: 状态栏更新保存时间
+
+    Member->>FE: 标记任务完成
+    FE->>BS: PUT /collab/task/{id}/status
+    BS->>DB: 更新bid_collab_task状态为done
+    BS->>MSG: 通知项目经理
+    MSG-->>PM: 收到任务完成通知

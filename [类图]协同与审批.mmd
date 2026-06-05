@@ -1,0 +1,148 @@
+classDiagram
+    class CollabEditController {
+        +connect(WebSocketSession session) void
+        +syncEdit(EditMessage msg) AjaxResult
+        +getOnlineMembers(Long projectId) List~OnlineMemberVO~
+    }
+
+    class CollabCommentController {
+        +listComments(Long docVersionId) List~CollabCommentVO~
+        +addComment(CollabCommentDTO dto) AjaxResult
+        +replyComment(Long commentId, CollabCommentDTO dto) AjaxResult
+        +resolveComment(Long commentId) AjaxResult
+    }
+
+    class CollabTaskController {
+        +listTasks(Long docVersionId) List~CollabTaskVO~
+        +createTask(CollabTaskDTO dto) AjaxResult
+        +updateTaskStatus(Long taskId, String status) AjaxResult
+    }
+
+    class DocVersionController {
+        +listVersions(Long projectId, Long fileId) List~DocVersionVO~
+        +getVersionDetail(Long versionId) DocVersionVO
+        +diffVersions(Long leftId, Long rightId) DiffResultVO
+        +rollbackVersion(Long versionId) AjaxResult
+        +updateLabel(Long versionId, LabelDTO dto) AjaxResult
+    }
+
+    class ApprovalFlowController {
+        +listTemplates() List~FlowTemplateVO~
+        +getTemplateDetail(Long templateId) FlowTemplateVO
+        +createFlow(ApprovalFlowDTO dto) AjaxResult
+        +getFlowDetail(Long flowId) ApprovalFlowVO
+        +approveFlow(Long flowId, ApprovalActionDTO dto) AjaxResult
+        +rejectFlow(Long flowId, ApprovalActionDTO dto) AjaxResult
+        +recallFlow(Long flowId) AjaxResult
+        +listMineApproval() List~ApprovalFlowVO~
+        +listSentApproval() List~ApprovalFlowVO~
+        +listDoneApproval() List~ApprovalFlowVO~
+        +getFlowRecords(Long flowId) List~ApprovalRecordVO~
+    }
+
+    class ICollabEditService {
+        <<interface>>
+        +handleConnect(Long userId, Long fileId) WebSocketSession
+        +handleSync(EditMessage msg) void
+        +getOnlineMembers(Long fileId) List~OnlineMemberVO~
+    }
+
+    class ICollabCommentService {
+        <<interface>>
+        +listComments(Long docVersionId) List~CollabComment~
+        +addComment(CollabCommentDTO dto) Long
+        +replyComment(Long parentCommentId, CollabCommentDTO dto) Long
+        +resolveComment(Long commentId) void
+    }
+
+    class ICollabTaskService {
+        <<interface>>
+        +listTasks(Long docVersionId) List~CollabTask~
+        +createTask(CollabTaskDTO dto) Long
+        +updateTaskStatus(Long taskId, String status) void
+        +checkOverdueTasks() void
+    }
+
+    class IDocVersionService {
+        <<interface>>
+        +listVersions(Long projectId, Long fileId) List~DocVersion~
+        +getVersionDetail(Long versionId) DocVersion
+        +diffVersions(Long leftId, Long rightId) DiffResultVO
+        +rollbackVersion(Long versionId) DocVersion
+        +updateLabel(Long versionId, String label, String remark) void
+        +autoSaveVersion(Long projectId, Long fileId, Long userId) DocVersion
+    }
+
+    class IApprovalFlowService {
+        <<interface>>
+        +listTemplates() List~ApprovalFlowTemplate~
+        +getTemplateDetail(Long templateId) FlowTemplateDetailVO
+        +createFlow(ApprovalFlowDTO dto) Long
+        +getFlowDetail(Long flowId) ApprovalFlowDetailVO
+        +approveFlow(Long flowId, Long approverId, String opinion) void
+        +rejectFlow(Long flowId, Long approverId, String opinion) void
+        +recallFlow(Long flowId, Long applicantId) void
+        +listMineApproval(Long userId) List~ApprovalFlow~
+        +listSentApproval(Long userId) List~ApprovalFlow~
+        +listDoneApproval(Long userId) List~ApprovalRecord~
+        +getFlowRecords(Long flowId) List~ApprovalRecord~
+        +checkTimeoutNodes() void
+    }
+
+    class CollabCommentMapper {
+        +selectByDocVersionId(Long docVersionId) List~CollabComment~
+        +insertComment(CollabComment comment) int
+        +updateResolved(Long id, int isResolved) int
+    }
+
+    class CollabTaskMapper {
+        +selectByDocVersionId(Long docVersionId) List~CollabTask~
+        +insertTask(CollabTask task) int
+        +updateStatus(Long id, String status) int
+        +selectOverdueTasks() List~CollabTask~
+    }
+
+    class DocVersionMapper {
+        +selectByProjectIdAndFileId(Long projectId, Long fileId) List~DocVersion~
+        +selectById(Long id) DocVersion
+        +insertVersion(DocVersion version) int
+        +updateLabel(DocVersion version) int
+    }
+
+    class ApprovalFlowTemplateMapper {
+        +selectEnabledTemplates() List~ApprovalFlowTemplate~
+        +selectById(Long id) ApprovalFlowTemplate
+    }
+
+    class ApprovalNodeTemplateMapper {
+        +selectByTemplateId(Long templateId) List~ApprovalNodeTemplate~
+    }
+
+    class ApprovalFlowMapper {
+        +selectById(Long id) ApprovalFlow
+        +insertFlow(ApprovalFlow flow) int
+        +updateStatus(ApprovalFlow flow) int
+        +selectByApplicantId(Long applicantId) List~ApprovalFlow~
+        +selectByCurrentApprover(Long approverId) List~ApprovalFlow~
+    }
+
+    class ApprovalRecordMapper {
+        +selectByFlowId(Long flowId) List~ApprovalRecord~
+        +insertRecord(ApprovalRecord record) int
+        +selectByApproverId(Long approverId) List~ApprovalRecord~
+    }
+
+    CollabEditController --> ICollabEditService
+    CollabCommentController --> ICollabCommentService
+    CollabTaskController --> ICollabTaskService
+    DocVersionController --> IDocVersionService
+    ApprovalFlowController --> IApprovalFlowService
+
+    ICollabCommentService --> CollabCommentMapper
+    ICollabTaskService --> CollabTaskMapper
+    IDocVersionService --> DocVersionMapper
+    IApprovalFlowService --> ApprovalFlowMapper
+    IApprovalFlowService --> ApprovalFlowTemplateMapper
+    IApprovalFlowService --> ApprovalNodeTemplateMapper
+    IApprovalFlowService --> ApprovalRecordMapper
+    IApprovalFlowService --> DocVersionMapper

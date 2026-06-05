@@ -1,0 +1,117 @@
+erDiagram
+    BID_PROJECT ||--o{ BID_DOC_VERSION : "拥有多个文件版本"
+    BID_PROJECT ||--o{ BID_APPROVAL_FLOW : "拥有多个审批单"
+    BID_PROJECT ||--o{ BID_COLLAB_TASK : "拥有多个协同任务"
+    BID_DOC_VERSION ||--o| BID_APPROVAL_FLOW : "关联审批单"
+    BID_DOC_VERSION ||--o{ BID_COLLAB_COMMENT : "拥有多条评论"
+    BID_DOC_VERSION ||--o{ BID_COLLAB_TASK : "拥有多个协同任务"
+    BID_APPROVAL_FLOW_TEMPLATE ||--o{ BID_APPROVAL_NODE_TEMPLATE : "模板包含多个节点"
+    BID_APPROVAL_FLOW ||--o{ BID_APPROVAL_RECORD : "审批单包含多条记录"
+    BID_COLLAB_COMMENT ||--o{ BID_COLLAB_COMMENT : "评论支持多级回复"
+
+    BID_PROJECT {
+        bigint id PK "项目ID"
+        varchar project_code UK "项目编号"
+        varchar project_name "项目名称"
+        varchar status "状态"
+        bigint manager_id "项目经理ID"
+        date deadline "截止日期"
+        datetime create_time "创建时间"
+    }
+
+    BID_DOC_VERSION {
+        bigint id PK "版本ID-新增"
+        bigint project_id FK "关联项目ID"
+        varchar file_name "文件名-新增"
+        varchar version_no "版本号-新增"
+        int version_seq "版本序号-新增"
+        longtext content_snapshot "文件内容快照-新增"
+        varchar file_url "文件存储URL-新增"
+        bigint operator_id "操作人ID-新增"
+        varchar label "版本标签-新增"
+        varchar remark "版本备注-新增"
+        tinyint is_approval_locked "是否审批锁定-新增"
+        varchar rollback_from "回滚来源版本号-新增"
+        datetime create_time "创建时间"
+    }
+
+    BID_COLLAB_COMMENT {
+        bigint id PK "评论ID-新增"
+        bigint project_id FK "关联项目ID-新增"
+        bigint doc_version_id FK "关联文件版本ID-新增"
+        varchar paragraph_id "段落标识-新增"
+        text content "评论内容-新增"
+        bigint author_id "评论人ID-新增"
+        bigint parent_id "父评论ID-新增"
+        tinyint is_resolved "是否已解决-新增"
+        varchar mention_user_ids "@提及用户ID列表-新增"
+        datetime create_time "创建时间-新增"
+        datetime update_time "更新时间-新增"
+    }
+
+    BID_COLLAB_TASK {
+        bigint id PK "任务ID-新增"
+        bigint project_id FK "关联项目ID-新增"
+        bigint doc_version_id FK "关联文件版本ID-新增"
+        varchar title "任务标题-新增"
+        bigint assignee_id "被分配人ID-新增"
+        bigint assigner_id "分配人ID-新增"
+        text description "任务说明-新增"
+        datetime due_time "截止时间-新增"
+        varchar status "状态-新增"
+        datetime create_time "创建时间-新增"
+        datetime update_time "更新时间-新增"
+    }
+
+    BID_APPROVAL_FLOW_TEMPLATE {
+        bigint id PK "模板ID-新增"
+        varchar template_name "模板名称-新增"
+        int node_count "节点数量-新增"
+        tinyint is_urgent_supported "是否支持紧急审批-新增"
+        varchar status "状态-新增"
+        bigint create_user "创建人-新增"
+        datetime create_time "创建时间-新增"
+        bigint update_user "更新人-新增"
+        datetime update_time "更新时间-新增"
+    }
+
+    BID_APPROVAL_NODE_TEMPLATE {
+        bigint id PK "节点模板ID-新增"
+        bigint template_id FK "关联模板ID-新增"
+        int node_order "节点顺序-新增"
+        varchar node_name "节点名称-新增"
+        varchar approver_type "审批人类型-新增"
+        bigint approver_id "固定审批人用户ID-新增"
+        varchar approver_role "审批人角色-新增"
+        int timeout_hours "超时时限小时-新增"
+        datetime create_time "创建时间-新增"
+    }
+
+    BID_APPROVAL_FLOW {
+        bigint id PK "审批单ID-新增"
+        varchar flow_no UK "审批单号-新增"
+        bigint project_id FK "关联项目ID-新增"
+        bigint doc_version_id FK "关联文件版本ID-新增"
+        bigint template_id FK "关联流程模板ID-新增"
+        bigint applicant_id "发起人用户ID-新增"
+        text application_note "审批说明-新增"
+        varchar attachment_url "附件URL-新增"
+        int current_node_order "当前节点顺序-新增"
+        varchar status "状态-新增"
+        tinyint is_urgent "是否紧急-新增"
+        datetime create_time "创建时间-新增"
+        datetime update_time "更新时间-新增"
+    }
+
+    BID_APPROVAL_RECORD {
+        bigint id PK "审批记录ID-新增"
+        bigint flow_id FK "关联审批单ID-新增"
+        int node_order "节点顺序-新增"
+        varchar node_name "节点名称-新增"
+        bigint approver_id "审批人用户ID-新增"
+        varchar result "处理结果-新增"
+        text opinion "审批意见-新增"
+        datetime handle_time "处理时间-新增"
+        tinyint is_timeout "是否超时处理-新增"
+        datetime create_time "创建时间-新增"
+    }
