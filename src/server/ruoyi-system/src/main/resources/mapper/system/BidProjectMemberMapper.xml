@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.BidProjectMemberMapper">
+
+    <!-- ============================================================
+         ResultMap：bid_project_member 字段与 BidProjectMember 属性映射
+         含扩展字段（关联 sys_user / sys_dept 查询）
+         ============================================================ -->
+    <resultMap type="BidProjectMember" id="BidProjectMemberResult">
+        <id     property="id"        column="id"         />
+        <result property="projectId" column="project_id" />
+        <result property="userId"    column="user_id"    />
+        <result property="role"      column="role"       />
+        <result property="joinTime"  column="join_time"  />
+        <result property="createTime" column="create_time" />
+        <!-- 扩展字段 -->
+        <result property="userName"  column="user_name"  />
+        <result property="nickName"  column="nick_name"  />
+        <result property="deptName"  column="dept_name"  />
+    </resultMap>
+
+    <!-- ============================================================
+         insertProjectMember：添加项目成员
+         写入全部字段，id 由调用方生成
+         ============================================================ -->
+    <insert id="insertProjectMember">
+        INSERT INTO bid_project_member (
+            id, project_id, user_id, role, join_time, create_time
+        ) VALUES (
+            #{id}, #{projectId}, #{userId}, #{role}, NOW(), NOW()
+        )
+    </insert>
+
+    <!-- ============================================================
+         deleteProjectMember：移除项目成员
+         按 projectId + userId 删除
+         ============================================================ -->
+    <delete id="deleteProjectMember">
+        DELETE FROM bid_project_member
+        WHERE project_id = #{projectId}
+          AND user_id = #{userId}
+    </delete>
+
+    <!-- ============================================================
+         updateMemberRole：调整成员角色
+         仅更新 role 字段
+         ============================================================ -->
+    <update id="updateMemberRole">
+        UPDATE bid_project_member
+        SET role = #{role}
+        WHERE project_id = #{projectId}
+          AND user_id = #{userId}
+    </update>
+
+    <!-- ============================================================
+         selectMembersByProjectId：查询项目成员列表
+         关联 sys_user 查询用户名称和昵称
+         关联 sys_dept 查询部门名称
+         ============================================================ -->
+    <select id="selectMembersByProjectId" resultMap="BidProjectMemberResult">
+        SELECT m.id, m.project_id, m.user_id, m.role,
+               m.join_time, m.create_time,
+               u.user_name, u.nick_name,
+               d.dept_name
+        FROM bid_project_member m
+        LEFT JOIN sys_user u ON m.user_id = u.user_id
+        LEFT JOIN sys_dept d ON u.dept_id = d.dept_id
+        WHERE m.project_id = #{projectId}
+        ORDER BY m.join_time ASC
+    </select>
+
+    <!-- ============================================================
+         selectUserIdsByProjectId：查询项目成员用户ID列表
+         用于 DeadlineWarningJob 预警推送
+         ============================================================ -->
+    <select id="selectUserIdsByProjectId" resultType="java.lang.Long">
+        SELECT user_id
+        FROM bid_project_member
+        WHERE project_id = #{projectId}
+    </select>
+
+    <!-- ============================================================
+         countProjectManagers：统计项目经理数量
+         用于添加成员时校验唯一项目经理约束
+         ============================================================ -->
+    <select id="countProjectManagers" resultType="int">
+        SELECT COUNT(*)
+        FROM bid_project_member
+        WHERE project_id = #{projectId}
+          AND role = '项目经理'
+    </select>
+
+    <!-- ============================================================
+         checkUserIsMember：校验用户是否为项目成员
+         用于 IDOR 权限校验
+         ============================================================ -->
+    <select id="checkUserIsMember" resultType="int">
+        SELECT COUNT(*)
+        FROM bid_project_member
+        WHERE user_id = #{userId}
+          AND project_id = #{projectId}
+    </select>
+
+</mapper>

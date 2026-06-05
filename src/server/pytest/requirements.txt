@@ -1,0 +1,4 @@
+# pytest接口测试依赖
+pytest>=6.0.0
+requests>=2.25.0
+pytest-html>=3.1.0

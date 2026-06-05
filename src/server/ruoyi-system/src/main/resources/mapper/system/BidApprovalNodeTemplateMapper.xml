@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.BidApprovalNodeTemplateMapper">
+
+    <!-- ResultMap：bid_approval_node_template 字段映射 -->
+    <resultMap type="BidApprovalNodeTemplate" id="BidApprovalNodeTemplateResult">
+        <id     property="id"              column="id"               />
+        <result property="templateId"      column="template_id"      />
+        <result property="nodeOrder"       column="node_order"       />
+        <result property="nodeName"        column="node_name"        />
+        <result property="approverType"    column="approver_type"    />
+        <result property="approverId"      column="approver_id"      />
+        <result property="timeoutHours"    column="timeout_hours"    />
+        <result property="createTime"      column="create_time"      />
+        <result property="approverName"    column="approver_name"    />
+    </resultMap>
+
+    <!-- 批量插入节点模板 -->
+    <insert id="insertBatch">
+        INSERT INTO bid_approval_node_template (
+            template_id, node_order, node_name, approver_type,
+            approver_id, timeout_hours, create_time
+        ) VALUES
+        <foreach collection="nodes" item="node" separator=",">
+            (#{node.templateId}, #{node.nodeOrder}, #{node.nodeName},
+             #{node.approverType}, #{node.approverId}, #{node.timeoutHours}, NOW())
+        </foreach>
+    </insert>
+
+    <!-- 按模板ID查询节点列表（按node_order升序） -->
+    <select id="selectByTemplateId" resultMap="BidApprovalNodeTemplateResult">
+        SELECT n.id, n.template_id, n.node_order, n.node_name,
+               n.approver_type, n.approver_id, n.timeout_hours, n.create_time,
+               u.nick_name AS approver_name
+        FROM bid_approval_node_template n
+        LEFT JOIN sys_user u ON n.approver_type = 'user' AND n.approver_id = u.user_id
+        WHERE n.template_id = #{templateId}
+        ORDER BY n.node_order ASC
+    </select>
+
+</mapper>

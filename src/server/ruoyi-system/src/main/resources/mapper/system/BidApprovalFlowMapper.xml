@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.BidApprovalFlowMapper">
+
+    <!-- ResultMap：bid_approval_flow 字段映射 -->
+    <resultMap type="BidApprovalFlow" id="BidApprovalFlowResult">
+        <id     property="id"              column="id"               />
+        <result property="flowNo"          column="flow_no"          />
+        <result property="templateId"      column="template_id"      />
+        <result property="title"           column="title"            />
+        <result property="description"     column="description"      />
+        <result property="docName"         column="doc_name"         />
+        <result property="projectId"       column="project_id"       />
+        <result property="applicantId"     column="applicant_id"     />
+        <result property="applicantName"   column="applicant_name"   />
+        <result property="currentNode"     column="current_node"     />
+        <result property="status"          column="status"           />
+        <result property="urgentFlag"      column="urgent_flag"      />
+        <result property="createTime"      column="create_time"      />
+        <result property="updateTime"      column="update_time"      />
+        <result property="projectName"     column="project_name"     />
+    </resultMap>
+
+    <!-- 查询基础字段片段（含项目名称关联） -->
+    <sql id="selectFlowVo">
+        SELECT f.id, f.flow_no, f.template_id, f.title, f.description,
+               f.doc_name, f.project_id, f.applicant_id, f.applicant_name,
+               f.current_node, f.status, f.urgent_flag,
+               f.create_time, f.update_time,
+               p.project_name
+        FROM bid_approval_flow f
+        LEFT JOIN bid_project p ON f.project_id = p.project_id
+    </sql>
+
+    <!-- 新增审批流程实例 -->
+    <insert id="insertFlow" parameterType="BidApprovalFlow" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO bid_approval_flow (
+            flow_no, template_id, title, description,
+            doc_name, project_id, applicant_id, applicant_name,
+            current_node, status, urgent_flag, create_time
+        ) VALUES (
+            #{flowNo}, #{templateId}, #{title}, #{description},
+            #{docName}, #{projectId}, #{applicantId}, #{applicantName},
+            #{currentNode}, #{status}, #{urgentFlag}, NOW()
+        )
+    </insert>
+
+    <!-- 按主键查询审批流程 -->
+    <select id="selectById" resultMap="BidApprovalFlowResult">
+        <include refid="selectFlowVo"/>
+        WHERE f.id = #{id}
+    </select>
+
+    <!-- 查询我发起的审批列表 -->
+    <select id="selectByApplicant" resultMap="BidApprovalFlowResult">
+        <include refid="selectFlowVo"/>
+        WHERE f.applicant_id = #{applicantId}
+        <if test="status != null">
+            AND f.status = #{status}
+        </if>
+        ORDER BY f.create_time DESC
+    </select>
+
+    <!-- 查询待我审批的流程列表 -->
+    <select id="selectByApprover" resultMap="BidApprovalFlowResult">
+        <include refid="selectFlowVo"/>
+        INNER JOIN bid_approval_record r ON f.id = r.flow_id
+        WHERE r.approver_id = #{approverId}
+          AND r.action IS NULL
+          AND f.status = 0
+        ORDER BY f.urgent_flag DESC, f.create_time ASC
+    </select>
+
+    <!-- 查询已处理的审批列表 -->
+    <select id="selectDoneByApprover" resultMap="BidApprovalFlowResult">
+        <include refid="selectFlowVo"/>
+        INNER JOIN bid_approval_record r ON f.id = r.flow_id
+        WHERE r.approver_id = #{approverId}
+          AND r.action IS NOT NULL
+        ORDER BY r.action_time DESC
+    </select>
+
+    <!-- 更新审批流程状态 -->
+    <update id="updateStatus">
+        UPDATE bid_approval_flow
+        SET status = #{status}, update_time = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <!-- 更新当前节点序号 -->
+    <update id="updateCurrentNode">
+        UPDATE bid_approval_flow
+        SET current_node = #{currentNode}, update_time = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <!-- 查询所有审批中的流程（超时催办用） -->
+    <select id="selectAllPending" resultMap="BidApprovalFlowResult">
+        <include refid="selectFlowVo"/>
+        WHERE f.status = 0
+    </select>
+
+</mapper>

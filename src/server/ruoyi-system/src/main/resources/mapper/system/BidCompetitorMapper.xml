@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.BidCompetitorMapper">
+
+    <resultMap id="CompetitorResult" type="BidCompetitor">
+        <id     property="id"               column="id"               />
+        <result property="companyName"      column="company_name"     />
+        <result property="industry"         column="industry"         />
+        <result property="competitionType"  column="competition_type" />
+        <result property="companyNature"    column="company_nature"   />
+        <result property="registeredCapital" column="registered_capital" />
+        <result property="advantage"        column="advantage"        />
+        <result property="weakness"         column="weakness"         />
+        <result property="createBy"         column="create_by"        />
+        <result property="createTime"       column="create_time"      />
+        <result property="updateBy"         column="update_by"        />
+        <result property="updateTime"       column="update_time"      />
+    </resultMap>
+
+    <sql id="selectCompetitorColumns">
+        SELECT id, company_name, industry, competition_type,
+               company_nature, registered_capital, advantage, weakness,
+               create_by, create_time, update_by, update_time
+          FROM bid_competitor
+    </sql>
+
+    <select id="selectCompetitorById" resultMap="CompetitorResult">
+        <include refid="selectCompetitorColumns" />
+        WHERE id = #{id}
+    </select>
+
+    <select id="selectCompetitorList" resultMap="CompetitorResult">
+        <include refid="selectCompetitorColumns" />
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (
+                    company_name LIKE CONCAT('%', #{keyword}, '%')
+                    OR industry LIKE CONCAT('%', #{keyword}, '%')
+                )
+            </if>
+            <if test="industry != null and industry != ''">
+                AND FIND_IN_SET(#{industry}, industry)
+            </if>
+        </where>
+        ORDER BY update_time DESC, create_time DESC
+    </select>
+
+    <insert id="insertCompetitor">
+        INSERT INTO bid_competitor (
+            id, company_name, industry, competition_type,
+            company_nature, registered_capital, advantage, weakness,
+            create_by, create_time, update_by, update_time
+        ) VALUES (
+            #{id}, #{companyName}, #{industry}, #{competitionType},
+            #{companyNature}, #{registeredCapital}, #{advantage}, #{weakness},
+            #{createBy}, #{createTime}, #{updateBy}, #{updateTime}
+        )
+    </insert>
+
+    <update id="updateCompetitor">
+        UPDATE bid_competitor
+        <set>
+            <if test="companyName != null and companyName != ''">company_name = #{companyName},</if>
+            <if test="industry != null">industry = #{industry},</if>
+            <if test="competitionType != null">competition_type = #{competitionType},</if>
+            <if test="companyNature != null">company_nature = #{companyNature},</if>
+            <if test="registeredCapital != null">registered_capital = #{registeredCapital},</if>
+            <if test="advantage != null">advantage = #{advantage},</if>
+            <if test="weakness != null">weakness = #{weakness},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            update_time = #{updateTime}
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteCompetitorById">
+        DELETE FROM bid_competitor WHERE id = #{id}
+    </delete>
+
+    <select id="countByCompanyName" resultType="int">
+        SELECT COUNT(1)
+        FROM bid_competitor
+        WHERE company_name = #{companyName}
+        <if test="excludeId != null">
+            AND id &lt;&gt; #{excludeId}
+        </if>
+    </select>
+
+    <select id="selectCompetitorStats" resultType="java.util.Map">
+        SELECT competitor_id   AS competitorId,
+               COUNT(1)        AS totalTimes,
+               SUM(CASE WHEN result = 'WIN' THEN 1 ELSE 0 END) AS winTimes
+          FROM bid_competitor_bid_record
+         WHERE competitor_id IN
+               <foreach collection="ids" item="id" open="(" separator="," close=")">
+                   #{id}
+               </foreach>
+         GROUP BY competitor_id
+    </select>
+
+</mapper>

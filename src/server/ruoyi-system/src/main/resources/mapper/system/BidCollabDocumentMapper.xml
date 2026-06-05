@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.BidCollabDocumentMapper">
+
+    <!-- ResultMap：bid_collab_document 字段与 BidCollabDocument 属性映射 -->
+    <resultMap type="BidCollabDocument" id="BidCollabDocumentResult">
+        <id     property="id"              column="id"               />
+        <result property="docName"         column="doc_name"         />
+        <result property="docTitle"        column="doc_title"        />
+        <result property="docType"         column="doc_type"         />
+        <result property="projectId"      column="project_id"       />
+        <result property="currentVersion"  column="current_version"  />
+        <result property="createdBy"       column="created_by"       />
+        <result property="createTime"     column="create_time"      />
+        <result property="updatedBy"       column="updated_by"       />
+        <result property="updateTime"     column="update_time"      />
+        <result property="delFlag"        column="del_flag"         />
+        <result property="projectName"    column="project_name"     />
+    </resultMap>
+
+    <!-- 查询基础字段片段（含项目名称关联） -->
+    <sql id="selectDocumentVo">
+        SELECT d.id, d.doc_name, d.doc_title, d.doc_type,
+               d.project_id, d.current_version, d.created_by,
+               d.create_time, d.updated_by, d.update_time, d.del_flag,
+               p.project_name
+        FROM bid_collab_document d
+        LEFT JOIN bid_project p ON d.project_id = p.project_id
+    </sql>
+
+    <!-- 新增协同文档 -->
+    <insert id="insertDocument" parameterType="BidCollabDocument" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO bid_collab_document (
+            doc_name, doc_title, doc_type, project_id,
+            current_version, created_by, create_time, del_flag
+        ) VALUES (
+            #{docName}, #{docTitle}, #{docType}, #{projectId},
+            #{currentVersion}, #{createdBy}, NOW(), '0'
+        )
+    </insert>
+
+    <!-- 按文档唯一标识查询 -->
+    <select id="selectByDocName" resultMap="BidCollabDocumentResult">
+        <include refid="selectDocumentVo"/>
+        WHERE d.doc_name = #{docName} AND d.del_flag = '0'
+    </select>
+
+    <!-- 按项目ID查询文档列表 -->
+    <select id="selectByProjectId" resultMap="BidCollabDocumentResult">
+        <include refid="selectDocumentVo"/>
+        WHERE d.project_id = #{projectId} AND d.del_flag = '0'
+        ORDER BY d.update_time DESC
+    </select>
+
+    <!-- 查询所有文档列表 -->
+    <select id="selectAll" resultMap="BidCollabDocumentResult">
+        <include refid="selectDocumentVo"/>
+        WHERE d.del_flag = '0'
+        ORDER BY d.update_time DESC
+    </select>
+
+    <!-- 更新文档版本号 -->
+    <update id="updateVersion">
+        UPDATE bid_collab_document
+        SET current_version = #{currentVersion},
+            updated_by = #{updatedBy},
+            update_time = NOW()
+        WHERE doc_name = #{docName} AND del_flag = '0'
+    </update>
+
+    <!-- 逻辑删除文档 -->
+    <update id="deleteDocument">
+        UPDATE bid_collab_document
+        SET del_flag = '2'
+        WHERE doc_name = #{docName}
+    </update>
+
+</mapper>

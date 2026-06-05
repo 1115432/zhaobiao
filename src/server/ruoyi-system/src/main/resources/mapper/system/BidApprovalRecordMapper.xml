@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.BidApprovalRecordMapper">
+
+    <!-- ResultMap：bid_approval_record 字段映射 -->
+    <resultMap type="BidApprovalRecord" id="BidApprovalRecordResult">
+        <id     property="id"               column="id"                />
+        <result property="flowId"           column="flow_id"           />
+        <result property="nodeOrder"        column="node_order"        />
+        <result property="nodeName"         column="node_name"         />
+        <result property="approverId"       column="approver_id"       />
+        <result property="approverName"     column="approver_name"     />
+        <result property="action"           column="action"            />
+        <result property="comment"          column="comment"           />
+        <result property="actionTime"       column="action_time"       />
+        <result property="timeoutReminded"  column="timeout_reminded"  />
+        <result property="createTime"       column="create_time"       />
+    </resultMap>
+
+    <!-- 新增审批记录 -->
+    <insert id="insertRecord" parameterType="BidApprovalRecord" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO bid_approval_record (
+            flow_id, node_order, node_name, approver_id, approver_name,
+            action, comment, action_time, timeout_reminded, create_time
+        ) VALUES (
+            #{flowId}, #{nodeOrder}, #{nodeName}, #{approverId}, #{approverName},
+            #{action}, #{comment}, #{actionTime}, #{timeoutReminded}, NOW()
+        )
+    </insert>
+
+    <!-- 批量插入审批记录 -->
+    <insert id="insertBatch">
+        INSERT INTO bid_approval_record (
+            flow_id, node_order, node_name, approver_id, approver_name,
+            timeout_reminded, create_time
+        ) VALUES
+        <foreach collection="records" item="record" separator=",">
+            (#{record.flowId}, #{record.nodeOrder}, #{record.nodeName},
+             #{record.approverId}, #{record.approverName}, 0, NOW())
+        </foreach>
+    </insert>
+
+    <!-- 按流程ID查询审批记录（按节点序号升序） -->
+    <select id="selectByFlowId" resultMap="BidApprovalRecordResult">
+        SELECT id, flow_id, node_order, node_name, approver_id, approver_name,
+               action, comment, action_time, timeout_reminded, create_time
+        FROM bid_approval_record
+        WHERE flow_id = #{flowId}
+        ORDER BY node_order ASC
+    </select>
+
+    <!-- 查询当前节点待审批的记录 -->
+    <select id="selectPendingByFlowAndNode" resultMap="BidApprovalRecordResult">
+        SELECT id, flow_id, node_order, node_name, approver_id, approver_name,
+               action, comment, action_time, timeout_reminded, create_time
+        FROM bid_approval_record
+        WHERE flow_id = #{flowId} AND node_order = #{nodeOrder} AND action IS NULL
+    </select>
+
+    <!-- 更新审批动作 -->
+    <update id="updateAction">
+        UPDATE bid_approval_record
+        SET action = #{action},
+            comment = #{comment},
+            action_time = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <!-- 更新催办标志 -->
+    <update id="updateTimeoutReminded">
+        UPDATE bid_approval_record
+        SET timeout_reminded = 1
+        WHERE id = #{id}
+    </update>
+
+    <!-- 查询审批人待处理的审批记录 -->
+    <select id="selectPendingByApprover" resultMap="BidApprovalRecordResult">
+        SELECT id, flow_id, node_order, node_name, approver_id, approver_name,
+               action, comment, action_time, timeout_reminded, create_time
+        FROM bid_approval_record
+        WHERE approver_id = #{approverId} AND action IS NULL
+        ORDER BY flow_id ASC, node_order ASC
+    </select>
+
+</mapper>

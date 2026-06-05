@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.BidCollabDocumentSnapshotMapper">
+
+    <!-- ResultMap：bid_collab_document_snapshot 字段映射 -->
+    <resultMap type="BidCollabDocumentSnapshot" id="BidCollabDocumentSnapshotResult">
+        <id     property="id"            column="id"             />
+        <result property="docName"       column="doc_name"       />
+        <result property="snapshotData"  column="snapshot_data"  />
+        <result property="version"       column="version"        />
+        <result property="createdTime"   column="created_time"   />
+    </resultMap>
+
+    <!-- 新增文档快照 -->
+    <insert id="insertSnapshot" parameterType="BidCollabDocumentSnapshot" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO bid_collab_document_snapshot (
+            doc_name, snapshot_data, version, created_time
+        ) VALUES (
+            #{docName}, #{snapshotData}, #{version}, NOW()
+        )
+    </insert>
+
+    <!-- 按文档标识查询快照列表（按版本号降序） -->
+    <select id="selectByDocName" resultMap="BidCollabDocumentSnapshotResult">
+        SELECT id, doc_name, snapshot_data, version, created_time
+        FROM bid_collab_document_snapshot
+        WHERE doc_name = #{docName}
+        ORDER BY version DESC
+    </select>
+
+    <!-- 按文档标识和版本号查询快照 -->
+    <select id="selectByDocNameAndVersion" resultMap="BidCollabDocumentSnapshotResult">
+        SELECT id, doc_name, snapshot_data, version, created_time
+        FROM bid_collab_document_snapshot
+        WHERE doc_name = #{docName} AND version = #{version}
+    </select>
+
+    <!-- 按主键查询快照 -->
+    <select id="selectById" resultMap="BidCollabDocumentSnapshotResult">
+        SELECT id, doc_name, snapshot_data, version, created_time
+        FROM bid_collab_document_snapshot
+        WHERE id = #{id}
+    </select>
+
+</mapper>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.BidDocVersionMapper">
+
+    <!-- ResultMap：bid_doc_version 字段映射 -->
+    <resultMap type="BidDocVersion" id="BidDocVersionResult">
+        <id     property="id"              column="id"               />
+        <result property="docName"         column="doc_name"         />
+        <result property="versionNo"       column="version_no"       />
+        <result property="versionLabel"    column="version_label"    />
+        <result property="snapshotId"      column="snapshot_id"      />
+        <result property="contentText"     column="content_text"     />
+        <result property="fileSize"        column="file_size"        />
+        <result property="operatorId"      column="operator_id"      />
+        <result property="operatorName"    column="operator_name"    />
+        <result property="remark"          column="remark"           />
+        <result property="createTime"      column="create_time"      />
+    </resultMap>
+
+    <!-- 新增版本记录 -->
+    <insert id="insertVersion" parameterType="BidDocVersion" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO bid_doc_version (
+            doc_name, version_no, version_label, snapshot_id,
+            content_text, file_size, operator_id, operator_name, remark,
+            create_time
+        ) VALUES (
+            #{docName}, #{versionNo}, #{versionLabel}, #{snapshotId},
+            #{contentText}, #{fileSize}, #{operatorId}, #{operatorName}, #{remark},
+            NOW()
+        )
+    </insert>
+
+    <!-- 按文档标识查询版本列表（按版本号降序） -->
+    <select id="selectByDocName" resultMap="BidDocVersionResult">
+        SELECT id, doc_name, version_no, version_label, snapshot_id,
+               content_text, file_size, operator_id, operator_name, remark,
+               create_time
+        FROM bid_doc_version
+        WHERE doc_name = #{docName}
+        ORDER BY version_no DESC
+    </select>
+
+    <!-- 按主键查询版本 -->
+    <select id="selectByVersionId" resultMap="BidDocVersionResult">
+        SELECT id, doc_name, version_no, version_label, snapshot_id,
+               content_text, file_size, operator_id, operator_name, remark,
+               create_time
+        FROM bid_doc_version
+        WHERE id = #{id}
+    </select>
+
+    <!-- 更新版本标签和备注 -->
+    <update id="updateLabel">
+        UPDATE bid_doc_version
+        SET version_label = #{versionLabel},
+            remark = #{remark}
+        WHERE id = #{id}
+    </update>
+
+</mapper>

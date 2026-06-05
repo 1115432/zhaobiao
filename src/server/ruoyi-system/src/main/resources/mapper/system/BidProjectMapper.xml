@@ -1,0 +1,468 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.BidProjectMapper">
+
+    <!-- ============================================================
+         ResultMap：bid_project 字段与 BidProject 属性映射
+         ============================================================ -->
+    <resultMap type="BidProject" id="BidProjectResult">
+        <id     property="projectId"        column="project_id"         />
+        <result property="projectName"      column="project_name"       />
+        <result property="projectCode"      column="project_code"       />
+        <result property="ownerOrg"         column="owner_org"          />
+        <result property="status"           column="status"             />
+        <result property="progress"         column="progress"           />
+        <result property="deadline"         column="deadline"           />
+        <result property="budget"           column="budget"             />
+        <result property="projectType"      column="project_type"       />
+        <result property="projectManagerId" column="project_manager_id" />
+        <result property="remark"           column="remark"             />
+        <result property="priority"         column="priority"           />
+        <result property="description"     column="description"        />
+        <result property="bidAmount"        column="bid_amount"         />
+        <result property="deptId"           column="dept_id"            />
+        <result property="createTime"       column="create_time"        />
+    </resultMap>
+
+    <!-- 查询基础字段片段（含扩展字段） -->
+    <sql id="selectProjectVo">
+        SELECT project_id, project_name, project_code, owner_org,
+               status, progress, deadline, budget,
+               project_type, project_manager_id, remark,
+               priority, description, bid_amount, dept_id,
+               create_time
+        FROM bid_project
+    </sql>
+
+    <!-- ============================================================
+         selectProjectListByUser：查询当前用户参与的项目列表
+         按截止日期升序排列，使紧急项目靠前
+         ============================================================ -->
+    <select id="selectProjectListByUser" resultMap="BidProjectResult">
+        <include refid="selectProjectVo"/>
+        <where>
+            AND project_manager_id = #{userId}
+            <if test="status != null and status != ''">
+                AND status = #{status}
+            </if>
+        </where>
+        ORDER BY deadline ASC
+    </select>
+
+    <!-- ============================================================
+         countActiveByUser：统计当前用户"进行中"项目数量
+         用于工作台统计卡片第1个数字
+         ============================================================ -->
+    <select id="countActiveByUser" resultType="int">
+        SELECT COUNT(*)
+        FROM bid_project
+        WHERE project_manager_id = #{userId}
+          AND status = '进行中'
+    </select>
+
+    <!-- ============================================================
+         countDeadlineThisWeekByUser：统计本周截止项目数量
+         本周 = 当前时间 到 7天后，用于工作台统计卡片第3个数字
+         ============================================================ -->
+    <select id="countDeadlineThisWeekByUser" resultType="int">
+        SELECT COUNT(*)
+        FROM bid_project
+        WHERE project_manager_id = #{userId}
+          AND deadline IS NOT NULL
+          AND deadline &gt; NOW()
+          AND deadline &lt;= DATE_ADD(NOW(), INTERVAL 7 DAY)
+    </select>
+
+    <!-- ============================================================
+         selectDeadlineWarningProjects：查询需要发送截止预警的进行中项目
+         条件：status='进行中' AND deadline 在当前到 now+days天 之间
+         用于 DeadlineWarningJob 每日扫描
+         ============================================================ -->
+    <select id="selectDeadlineWarningProjects" resultMap="BidProjectResult">
+        <include refid="selectProjectVo"/>
+        WHERE status   = '进行中'
+          AND deadline IS NOT NULL
+          AND deadline &gt; NOW()
+          AND deadline &lt;= DATE_ADD(NOW(), INTERVAL #{days} DAY)
+        ORDER BY deadline ASC
+    </select>
+
+    <!-- ============================================================
+         selectDeadlineListByUser：查询当前用户截止预警项目列表
+         用于工作台截止预警面板，按剩余天数从少到多排序
+         ============================================================ -->
+    <select id="selectDeadlineListByUser" resultMap="BidProjectResult">
+        <include refid="selectProjectVo"/>
+        WHERE project_manager_id = #{userId}
+          AND deadline IS NOT NULL
+          AND deadline &gt; NOW()
+          AND deadline &lt;= DATE_ADD(NOW(), INTERVAL #{days} DAY)
+        ORDER BY deadline ASC
+    </select>
+
+    <!-- ============================================================
+         selectBidProjectById：按主键查询项目详情
+         返回项目完整信息，含扩展字段
+         ============================================================ -->
+    <select id="selectBidProjectById" resultMap="BidProjectResult">
+        <include refid="selectProjectVo"/>
+        WHERE project_id = #{id}
+    </select>
+
+    <!-- ============================================================
+         insertBidProject：新建项目
+         写入全部字段，projectId 由调用方生成
+         ============================================================ -->
+    <insert id="insertBidProject">
+        INSERT INTO bid_project (
+            project_id, project_name, project_code, owner_org,
+            status, progress, deadline, budget,
+            project_type, project_manager_id, remark,
+            priority, description, bid_amount, dept_id,
+            create_time
+        ) VALUES (
+            #{projectId}, #{projectName}, #{projectCode}, #{ownerOrg},
+            #{status}, #{progress}, #{deadline}, #{budget},
+            #{projectType}, #{projectManagerId}, #{remark},
+            #{priority}, #{description}, #{bidAmount}, #{deptId},
+            NOW()
+        )
+    </insert>
+
+    <!-- ============================================================
+         updateBidProject：更新项目信息
+         仅更新非空字段，不更新 projectId 和 createTime
+         ============================================================ -->
+    <update id="updateBidProject">
+        UPDATE bid_project
+        <set>
+            <if test="projectName != null and projectName != ''">project_name = #{projectName},</if>
+            <if test="projectCode != null and projectCode != ''">project_code = #{projectCode},</if>
+            <if test="ownerOrg != null and ownerOrg != ''">owner_org = #{ownerOrg},</if>
+            <if test="status != null and status != ''">status = #{status},</if>
+            <if test="progress != null">progress = #{progress},</if>
+            <if test="deadline != null">deadline = #{deadline},</if>
+            <if test="budget != null">budget = #{budget},</if>
+            <if test="projectType != null and projectType != ''">project_type = #{projectType},</if>
+            <if test="projectManagerId != null">project_manager_id = #{projectManagerId},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="priority != null and priority != ''">priority = #{priority},</if>
+            <if test="description != null and description != ''">description = #{description},</if>
+            <if test="bidAmount != null">bid_amount = #{bidAmount},</if>
+            <if test="deptId != null">dept_id = #{deptId},</if>
+        </set>
+        WHERE project_id = #{projectId}
+    </update>
+
+    <!-- ============================================================
+         updateBidProjectStatus：仅更新项目状态
+         用于状态变更场景，只修改 status 字段
+         ============================================================ -->
+    <update id="updateBidProjectStatus">
+        UPDATE bid_project
+        SET status = #{status}
+        WHERE project_id = #{id}
+    </update>
+
+    <!-- ============================================================
+         selectStatusGroupCount：按状态分组统计项目数量
+         返回 Map key=status, value=count
+         用于项目看板统计卡片
+         ============================================================ -->
+    <select id="selectStatusGroupCount" resultType="java.util.Map">
+        SELECT status AS `status`, COUNT(*) AS `count`
+        FROM bid_project
+        GROUP BY status
+    </select>
+
+    <!-- ============================================================
+         selectProjectListByMember：按成员关联查询项目
+         通过 bid_project_member 关联判断用户参与的项目
+         支持按状态、项目名称、负责人名称筛选
+         ============================================================ -->
+    <select id="selectProjectListByMember" resultMap="BidProjectResult">
+        <include refid="selectProjectVo"/>
+        WHERE project_id IN (
+            SELECT project_id FROM bid_project_member WHERE user_id = #{userId}
+        )
+        <if test="status != null and status != ''">
+            AND status = #{status}
+        </if>
+        <if test="projectName != null and projectName != ''">
+            AND project_name LIKE CONCAT('%', #{projectName}, '%')
+        </if>
+        <if test="managerName != null and managerName != ''">
+            AND project_manager_id IN (
+                SELECT user_id FROM sys_user WHERE nick_name LIKE CONCAT('%', #{managerName}, '%')
+            )
+        </if>
+        ORDER BY deadline ASC
+    </select>
+
+    <!-- ============================================================
+         selectBoardKanbanData：查询看板视图数据
+         按状态分组返回项目列表，用于看板视图按列展示
+         ============================================================ -->
+    <select id="selectBoardKanbanData" resultMap="BidProjectResult">
+        <include refid="selectProjectVo"/>
+        ORDER BY FIELD(status, '进行中', '已中标', '未中标', '已放弃', '归档'), deadline ASC
+    </select>
+
+    <!-- ============================================================
+         selectBoardTimelineData：查询时间轴视图数据
+         返回项目时间跨度数据，用于 ECharts 甘特图展示
+         仅返回有时间范围的项目（deadline 不为空）
+         ============================================================ -->
+    <select id="selectBoardTimelineData" resultMap="BidProjectResult">
+        <include refid="selectProjectVo"/>
+        WHERE deadline IS NOT NULL
+        ORDER BY create_time ASC
+    </select>
+
+    <!-- ============================================================
+         selectBoardListByStatus：查询列表视图数据（支持状态筛选）
+         ============================================================ -->
+    <select id="selectBoardListByStatus" resultMap="BidProjectResult">
+        <include refid="selectProjectVo"/>
+        <where>
+            <if test="status != null and status != ''">
+                status = #{status}
+            </if>
+        </where>
+        ORDER BY create_time DESC
+    </select>
+
+    <!-- ============================================================
+         以下为数据统计模块新增SQL映射
+         ============================================================ -->
+
+    <!-- 时间范围条件片段：根据 period 参数生成时间范围过滤 -->
+    <sql id="periodCondition">
+        <if test="period == 'month'">
+            AND create_time &gt;= DATE_FORMAT(NOW(), '%Y-%m-01')
+        </if>
+        <if test="period == 'quarter'">
+            AND create_time &gt;= DATE_SUB(DATE_FORMAT(NOW(), '%Y-%m-01'), INTERVAL (QUARTER(NOW()) - 1) * 3 MONTH)
+        </if>
+        <if test="period == 'year'">
+            AND create_time &gt;= DATE_FORMAT(NOW(), '%Y-01-01')
+        </if>
+    </sql>
+
+    <!-- 部门过滤条件片段 -->
+    <sql id="deptCondition">
+        <if test="deptId != null">
+            AND dept_id = #{deptId}
+        </if>
+    </sql>
+
+    <!-- 时间分组格式片段：根据 period 参数决定分组粒度 -->
+    <sql id="timeGroupFormat">
+        <if test="period == 'month'">'%Y-%m'</if>
+        <if test="period == 'quarter'">CONCAT(YEAR(create_time), '-Q', QUARTER(create_time))</if>
+        <if test="period == 'year'">'%Y'</if>
+    </sql>
+
+    <!-- ============================================================
+         selectStatusGroupCountByDept：按部门过滤的状态分组统计
+         ============================================================ -->
+    <select id="selectStatusGroupCountByDept" resultType="java.util.Map">
+        SELECT status AS `status`, COUNT(*) AS `count`
+        FROM bid_project
+        <where>
+            <include refid="deptCondition"/>
+        </where>
+        GROUP BY status
+    </select>
+
+    <!-- ============================================================
+         selectWinRateStats：全公司中标率统计
+         ============================================================ -->
+    <select id="selectWinRateStats" resultType="java.util.Map">
+        SELECT SUM(CASE WHEN status = '已中标' THEN 1 ELSE 0 END) AS wonCount,
+               SUM(CASE WHEN status = '未中标' THEN 1 ELSE 0 END) AS lostCount
+        FROM bid_project
+        WHERE status IN ('已中标', '未中标')
+        <include refid="periodCondition"/>
+    </select>
+
+    <!-- ============================================================
+         selectWinRateStatsByDept：按部门过滤的中标率统计
+         ============================================================ -->
+    <select id="selectWinRateStatsByDept" resultType="java.util.Map">
+        SELECT SUM(CASE WHEN status = '已中标' THEN 1 ELSE 0 END) AS wonCount,
+               SUM(CASE WHEN status = '未中标' THEN 1 ELSE 0 END) AS lostCount
+        FROM bid_project
+        WHERE status IN ('已中标', '未中标')
+        <include refid="deptCondition"/>
+        <include refid="periodCondition"/>
+    </select>
+
+    <!-- ============================================================
+         selectAmountSummary：全公司金额汇总
+         ============================================================ -->
+    <select id="selectAmountSummary" resultType="java.util.Map">
+        SELECT IFNULL(SUM(budget), 0) AS budgetTotal,
+               IFNULL(SUM(bid_amount), 0) AS bidAmountTotal
+        FROM bid_project
+        <where>
+            <include refid="periodCondition"/>
+        </where>
+    </select>
+
+    <!-- ============================================================
+         selectAmountSummaryByDept：按部门过滤的金额汇总
+         ============================================================ -->
+    <select id="selectAmountSummaryByDept" resultType="java.util.Map">
+        SELECT IFNULL(SUM(budget), 0) AS budgetTotal,
+               IFNULL(SUM(bid_amount), 0) AS bidAmountTotal
+        FROM bid_project
+        <where>
+            <include refid="deptCondition"/>
+            <include refid="periodCondition"/>
+        </where>
+    </select>
+
+    <!-- ============================================================
+         selectTimeGroupCount：按时间段分组的项目数量统计
+         ============================================================ -->
+    <select id="selectTimeGroupCount" resultType="java.util.Map">
+        SELECT DATE_FORMAT(create_time, <include refid="timeGroupFormat"/>) AS `period`,
+               COUNT(*) AS bidCount,
+               SUM(CASE WHEN status = '已中标' THEN 1 ELSE 0 END) AS wonCount,
+               SUM(CASE WHEN status = '未中标' THEN 1 ELSE 0 END) AS lostCount
+        FROM bid_project
+        <where>
+            <include refid="deptCondition"/>
+        </where>
+        GROUP BY DATE_FORMAT(create_time, <include refid="timeGroupFormat"/>)
+        ORDER BY `period` ASC
+    </select>
+
+    <!-- ============================================================
+         selectTimeWinRate：按时间段分组的中标率
+         ============================================================ -->
+    <select id="selectTimeWinRate" resultType="java.util.Map">
+        SELECT DATE_FORMAT(create_time, <include refid="timeGroupFormat"/>) AS `period`,
+               SUM(CASE WHEN status = '已中标' THEN 1 ELSE 0 END) AS wonCount,
+               SUM(CASE WHEN status = '未中标' THEN 1 ELSE 0 END) AS lostCount
+        FROM bid_project
+        WHERE status IN ('已中标', '未中标')
+        <include refid="deptCondition"/>
+        GROUP BY DATE_FORMAT(create_time, <include refid="timeGroupFormat"/>)
+        ORDER BY `period` ASC
+    </select>
+
+    <!-- ============================================================
+         selectTimeAmountTrend：按时间段分组的金额趋势
+         ============================================================ -->
+    <select id="selectTimeAmountTrend" resultType="java.util.Map">
+        SELECT DATE_FORMAT(create_time, <include refid="timeGroupFormat"/>) AS `period`,
+               IFNULL(SUM(budget), 0) AS budgetTotal,
+               IFNULL(SUM(bid_amount), 0) AS bidAmountTotal
+        FROM bid_project
+        <where>
+            <include refid="deptCondition"/>
+        </where>
+        GROUP BY DATE_FORMAT(create_time, <include refid="timeGroupFormat"/>)
+        ORDER BY `period` ASC
+    </select>
+
+    <!-- ============================================================
+         selectDeptGroupCount：按部门分组的项目数量统计
+         ============================================================ -->
+    <select id="selectDeptGroupCount" resultType="java.util.Map">
+        SELECT d.dept_name AS deptName,
+               p.status AS `status`,
+               COUNT(*) AS `count`
+        FROM bid_project p
+        JOIN sys_dept d ON p.dept_id = d.dept_id
+        <where>
+            <if test="deptId != null">
+                AND p.dept_id = #{deptId}
+            </if>
+        </where>
+        GROUP BY d.dept_name, p.status
+        ORDER BY d.dept_name
+    </select>
+
+    <!-- ============================================================
+         selectDeptWinRate：按部门分组的中标率
+         ============================================================ -->
+    <select id="selectDeptWinRate" resultType="java.util.Map">
+        SELECT d.dept_name AS deptName,
+               SUM(CASE WHEN p.status = '已中标' THEN 1 ELSE 0 END) AS wonCount,
+               SUM(CASE WHEN p.status = '未中标' THEN 1 ELSE 0 END) AS lostCount
+        FROM bid_project p
+        JOIN sys_dept d ON p.dept_id = d.dept_id
+        WHERE p.status IN ('已中标', '未中标')
+        <if test="deptId != null">
+            AND p.dept_id = #{deptId}
+        </if>
+        GROUP BY d.dept_name
+        ORDER BY d.dept_name
+    </select>
+
+    <!-- ============================================================
+         selectAmountDistCount：按金额区间分组的项目数量统计
+         ============================================================ -->
+    <select id="selectAmountDistCount" resultType="java.util.Map">
+        SELECT CASE
+                   WHEN budget &lt; 100 THEN '100万以下'
+                   WHEN budget &gt;= 100 AND budget &lt; 500 THEN '100-500万'
+                   WHEN budget &gt;= 500 AND budget &lt; 1000 THEN '500-1000万'
+                   ELSE '1000万以上'
+               END AS amountRange,
+               COUNT(*) AS `count`
+        FROM bid_project
+        <where>
+            <include refid="deptCondition"/>
+        </where>
+        GROUP BY amountRange
+        ORDER BY FIELD(amountRange, '100万以下', '100-500万', '500-1000万', '1000万以上')
+    </select>
+
+    <!-- ============================================================
+         selectAmountDistWinRate：按金额区间分组的中标率
+         ============================================================ -->
+    <select id="selectAmountDistWinRate" resultType="java.util.Map">
+        SELECT CASE
+                   WHEN budget &lt; 100 THEN '100万以下'
+                   WHEN budget &gt;= 100 AND budget &lt; 500 THEN '100-500万'
+                   WHEN budget &gt;= 500 AND budget &lt; 1000 THEN '500-1000万'
+                   ELSE '1000万以上'
+               END AS amountRange,
+               SUM(CASE WHEN status = '已中标' THEN 1 ELSE 0 END) AS wonCount,
+               SUM(CASE WHEN status = '未中标' THEN 1 ELSE 0 END) AS lostCount
+        FROM bid_project
+        WHERE status IN ('已中标', '未中标')
+        <include refid="deptCondition"/>
+        GROUP BY amountRange
+        ORDER BY FIELD(amountRange, '100万以下', '100-500万', '500-1000万', '1000万以上')
+    </select>
+
+    <!-- ============================================================
+         selectExportData：导出数据查询
+         ============================================================ -->
+    <select id="selectExportData" resultMap="BidProjectResult">
+        <include refid="selectProjectVo"/>
+        <where>
+            <if test="timeStart != null and timeStart != ''">
+                AND create_time &gt;= #{timeStart}
+            </if>
+            <if test="timeEnd != null and timeEnd != ''">
+                AND create_time &lt;= CONCAT(#{timeEnd}, ' 23:59:59')
+            </if>
+            <if test="deptScope != null and deptScope != ''">
+                AND dept_id IN
+                <foreach collection="deptScope.split(',')" item="deptIdItem" open="(" separator="," close=")">
+                    #{deptIdItem}
+                </foreach>
+            </if>
+        </where>
+        ORDER BY create_time DESC
+    </select>
+
+</mapper>

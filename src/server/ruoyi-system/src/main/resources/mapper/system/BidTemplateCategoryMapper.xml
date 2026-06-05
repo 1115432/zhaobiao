@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.BidTemplateCategoryMapper">
+
+    <resultMap id="CategoryResult" type="BidTemplateCategory">
+        <id     property="id"            column="id"            />
+        <result property="categoryName"  column="category_name" />
+        <result property="industry"      column="industry"      />
+        <result property="description"   column="description"   />
+        <result property="templateCount" column="template_count" />
+        <result property="createTime"    column="create_time"   />
+        <result property="updateTime"    column="update_time"   />
+        <result property="createBy"      column="create_by"     />
+        <result property="updateBy"      column="update_by"     />
+    </resultMap>
+
+    <sql id="selectCategoryColumns">
+        SELECT id, category_name, industry, description,
+               template_count, create_time, update_time,
+               create_by, update_by
+          FROM bid_template_category
+    </sql>
+
+    <select id="selectCategoryList" resultMap="CategoryResult">
+        <include refid="selectCategoryColumns" />
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND category_name LIKE CONCAT('%', #{keyword}, '%')
+            </if>
+        </where>
+        ORDER BY update_time DESC, create_time DESC
+    </select>
+
+    <select id="selectCategoryById" resultMap="CategoryResult">
+        <include refid="selectCategoryColumns" />
+        WHERE id = #{id}
+    </select>
+
+    <insert id="insertCategory">
+        INSERT INTO bid_template_category (
+            id, category_name, industry, description,
+            template_count, create_time, update_time,
+            create_by, update_by
+        ) VALUES (
+            #{id}, #{categoryName}, #{industry}, #{description},
+            #{templateCount}, #{createTime}, #{updateTime},
+            #{createBy}, #{updateBy}
+        )
+    </insert>
+
+    <update id="updateCategory">
+        UPDATE bid_template_category
+        <set>
+            <if test="categoryName != null and categoryName != ''">category_name = #{categoryName},</if>
+            <if test="industry != null">industry = #{industry},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="templateCount != null">template_count = #{templateCount},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            update_time = #{updateTime}
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteCategory">
+        DELETE FROM bid_template_category WHERE id = #{id}
+    </delete>
+
+    <select id="countByCategoryName" resultType="int">
+        SELECT COUNT(1)
+        FROM bid_template_category
+        WHERE category_name = #{categoryName}
+        <if test="excludeId != null">
+            AND id &lt;&gt; #{excludeId}
+        </if>
+    </select>
+
+</mapper>

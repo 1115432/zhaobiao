@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.BidUserMessageMapper">
+
+    <!-- ============================================================
+         ResultMap：bid_user_message 字段与 BidUserMessage 属性映射
+         ============================================================ -->
+    <resultMap type="BidUserMessage" id="BidUserMessageResult">
+        <id     property="messageId"   column="message_id"   />
+        <result property="userId"      column="user_id"      />
+        <result property="messageType" column="message_type" />
+        <result property="title"       column="title"        />
+        <result property="content"     column="content"      />
+        <result property="sourceId"    column="source_id"    />
+        <result property="sourceType"  column="source_type"  />
+        <result property="sender"      column="sender"       />
+        <result property="isRead"      column="is_read"      />
+        <result property="readTime"    column="read_time"    />
+        <result property="createTime"  column="create_time"  />
+    </resultMap>
+
+    <!-- 查询基础字段片段，content 字段使用 CAST 确保返回字符类型 -->
+    <sql id="selectMessageVo">
+        SELECT message_id, user_id, message_type, title,
+               CAST(content AS CHAR) AS content,
+               source_id, source_type, sender,
+               is_read, read_time, create_time
+        FROM bid_user_message
+    </sql>
+
+    <!-- ============================================================
+         insertMessage：写入一条业务消息
+         ============================================================ -->
+    <insert id="insertMessage" parameterType="BidUserMessage">
+        INSERT INTO bid_user_message (
+            message_id, user_id, message_type, title, content,
+            source_id, source_type, sender, is_read, create_time
+        ) VALUES (
+            #{messageId}, #{userId}, #{messageType}, #{title}, #{content},
+            #{sourceId}, #{sourceType}, #{sender}, 0, NOW()
+        )
+    </insert>
+
+    <!-- ============================================================
+         selectMessageList：分页查询消息列表，支持 messageType / isRead 可选过滤
+         PageHelper 在 Service 层 startPage() 后自动对此 SQL 分页
+         ============================================================ -->
+    <select id="selectMessageList" resultMap="BidUserMessageResult">
+        <include refid="selectMessageVo"/>
+        <where>
+            <!-- 必须按用户隔离，防止越权查看他人消息 -->
+            AND user_id = #{userId}
+            <if test="messageType != null and messageType != ''">
+                AND message_type = #{messageType}
+            </if>
+            <if test="isRead != null">
+                AND is_read = #{isRead}
+            </if>
+        </where>
+        ORDER BY create_time DESC
+    </select>
+
+    <!-- ============================================================
+         selectMessageById：按消息ID查询，用于判断消息是否存在及归属
+         ============================================================ -->
+    <select id="selectMessageById" resultMap="BidUserMessageResult">
+        <include refid="selectMessageVo"/>
+        WHERE message_id = #{messageId}
+    </select>
+
+    <!-- ============================================================
+         updateReadStatus：标记单条消息已读，同时写入 read_time
+         包含 userId 校验，防止用户标记他人消息
+         ============================================================ -->
+    <update id="updateReadStatus">
+        UPDATE bid_user_message
+        SET is_read = 1, read_time = NOW()
+        WHERE message_id = #{messageId}
+          AND user_id    = #{userId}
+          AND is_read    = 0
+    </update>
+
+    <!-- ============================================================
+         updateReadStatusBatch：批量标记当前用户全部或指定类型消息为已读
+         messageType 为 null 时标记该用户所有未读消息
+         ============================================================ -->
+    <update id="updateReadStatusBatch">
+        UPDATE bid_user_message
+        SET is_read = 1, read_time = NOW()
+        <where>
+            AND user_id = #{userId}
+            AND is_read = 0
+            <if test="messageType != null and messageType != ''">
+                AND message_type = #{messageType}
+            </if>
+        </where>
+    </update>
+
+    <!-- ============================================================
+         selectUnreadCount：查询当前用户未读消息总数
+         ============================================================ -->
+    <select id="selectUnreadCount" resultType="int">
+        SELECT COUNT(*)
+        FROM bid_user_message
+        WHERE user_id = #{userId}
+          AND is_read = 0
+    </select>
+
+    <!-- ============================================================
+         selectUnreadCountByType：按 message_type 统计各类型未读数
+         返回 List<Map>，每条 Map：{messageType, unreadCount}
+         ============================================================ -->
+    <select id="selectUnreadCountByType" resultType="java.util.Map">
+        SELECT message_type AS messageType,
+               COUNT(*)     AS unreadCount
+        FROM bid_user_message
+        WHERE user_id = #{userId}
+          AND is_read = 0
+        GROUP BY message_type
+    </select>
+
+    <!-- ============================================================
+         countTodayDeadlineWarning：防重推送检查
+         检查今日是否已对该用户+项目推送过截止预警
+         ============================================================ -->
+    <select id="countTodayDeadlineWarning" resultType="int">
+        SELECT COUNT(*)
+        FROM bid_user_message
+        WHERE user_id      = #{userId}
+          AND source_id    = #{sourceId}
+          AND message_type = 'deadline'
+          AND DATE(create_time) = CURDATE()
+    </select>
+
+</mapper>

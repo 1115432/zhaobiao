@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.BidCollabCommentMapper">
+
+    <!-- ResultMap：bid_collab_comment 字段映射 -->
+    <resultMap type="BidCollabComment" id="BidCollabCommentResult">
+        <id     property="id"            column="id"             />
+        <result property="docName"       column="doc_name"       />
+        <result property="userId"        column="user_id"        />
+        <result property="userName"      column="user_name"      />
+        <result property="content"       column="content"        />
+        <result property="status"        column="status"         />
+        <result property="anchorIndex"   column="anchor_index"   />
+        <result property="anchorLength"  column="anchor_length"  />
+        <result property="parentId"      column="parent_id"      />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="delFlag"       column="del_flag"       />
+    </resultMap>
+
+    <!-- 查询基础字段片段 -->
+    <sql id="selectCommentVo">
+        SELECT id, doc_name, user_id, user_name, content,
+               status, anchor_index, anchor_length, parent_id,
+               create_time, update_time, del_flag
+        FROM bid_collab_comment
+    </sql>
+
+    <!-- 新增批注 -->
+    <insert id="insertComment" parameterType="BidCollabComment" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO bid_collab_comment (
+            doc_name, user_id, user_name, content,
+            status, anchor_index, anchor_length, parent_id,
+            create_time, del_flag
+        ) VALUES (
+            #{docName}, #{userId}, #{userName}, #{content},
+            0, #{anchorIndex}, #{anchorLength}, #{parentId},
+            NOW(), '0'
+        )
+    </insert>
+
+    <!-- 按文档标识查询批注列表（按创建时间升序） -->
+    <select id="selectByDocName" resultMap="BidCollabCommentResult">
+        <include refid="selectCommentVo"/>
+        WHERE doc_name = #{docName} AND del_flag = '0'
+        ORDER BY create_time ASC
+    </select>
+
+    <!-- 按主键查询批注 -->
+    <select id="selectById" resultMap="BidCollabCommentResult">
+        <include refid="selectCommentVo"/>
+        WHERE id = #{id} AND del_flag = '0'
+    </select>
+
+    <!-- 更新批注状态为已解决 -->
+    <update id="updateStatus">
+        UPDATE bid_collab_comment
+        SET status = 1, update_time = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <!-- 逻辑删除批注 -->
+    <update id="deleteComment">
+        UPDATE bid_collab_comment
+        SET del_flag = '2', update_time = NOW()
+        WHERE id = #{id}
+    </update>
+
+</mapper>
