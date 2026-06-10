@@ -51,6 +51,8 @@ spring:
   messages:
     # 国际化资源文件路径
     basename: i18n/messages
+  config:
+    import: optional:classpath:application-local.yml
   profiles:
     active: druid
   # 文件上传
@@ -68,6 +70,21 @@ spring:
     restart:
       # 热部署开关
       enabled: true
+  ai:
+    milvus:
+      client:
+        host: ${MILVUS_HOST:182.150.117.139}
+        port: ${MILVUS_PORT:19530}
+        database: default
+    model:
+      embedding: ollama
+    ollama:
+      base-url: ${OLLAMA_BASE_URL:http://182.150.117.139:11434}
+      embedding:
+        options:
+          model: bge-m3:latest
+          truncate: true
+          dimension: 1024
   data:
     # redis 配置
     redis:
@@ -136,6 +153,44 @@ referer:
   enabled: false
   # 允许的域名列表
   allowed-domains: localhost,127.0.0.1,ruoyi.vip,www.ruoyi.vip
+
+# RAG 知识库配置
+rag:
+  milvus:
+    enabled: true
+    host: ${MILVUS_HOST:182.150.117.139}
+    port: ${MILVUS_PORT:19530}
+    database: default
+  embedding:
+    provider: ollama
+    url:
+    dimension: 1024
+    truncate: true
+    ollama:
+      base-url: ${OLLAMA_BASE_URL:http://182.150.117.139:11434}
+      model: bge-m3:latest
+  minio:
+    enabled: false
+    endpoint:
+    bucket: rag
+    access-key:
+    secret-key:
+
+# AI 助手对话配置（未配置 api-key 时使用 Mock 流式模拟）
+ai:
+  chat:
+    deepseek:
+      base-url: https://api.deepseek.com
+      api-key: ${DEEPSEEK_API_KEY:}
+      model: deepseek-chat
+    glm:
+      base-url: https://open.bigmodel.cn/api/paas/v4
+      api-key:
+      model: glm-4-flash
+    kimi:
+      base-url: https://api.moonshot.cn/v1
+      api-key:
+      model: moonshot-v1-8k
 
 # 防止XSS攻击
 xss:

@@ -37,6 +37,10 @@ nbdist/
 .nb-gradle/
 
 ######################################################################
+# Local secrets (API keys, etc.)
+ruoyi-admin/src/main/resources/application-local.yml
+
+######################################################################
 # Others
 *.log
 *.xml.versionsBackup

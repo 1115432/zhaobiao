@@ -29,11 +29,13 @@ export default {
     return {
       /** 当前激活的菜单 */
       activeMenu: 'knowledge',
-      /** 菜单列表 */
+      /** 菜单列表（对齐售前原型五项菜单） */
       menuList: [
-        { key: 'knowledge', label: '知识库', icon: 'el-icon-reading' },
+        { key: 'rag', label: 'RAG知识库', icon: 'el-icon-coin' },
+        { key: 'knowledge', label: '知识子库', icon: 'el-icon-reading' },
         { key: 'template', label: '模板库', icon: 'el-icon-document-copy' },
-        { key: 'cost', label: '成本分析', icon: 'el-icon-data-analysis' }
+        { key: 'cost', label: '成本分析', icon: 'el-icon-data-analysis' },
+        { key: 'mount', label: '项目知识挂载', icon: 'el-icon-link' }
       ]
     }
   },
@@ -42,8 +44,10 @@ export default {
     $route: {
       immediate: true,
       handler(route) {
-        if (route.path.includes('/knowledge/template')) this.activeMenu = 'template'
+        if (route.path.includes('/knowledge/rag')) this.activeMenu = 'rag'
+        else if (route.path.includes('/knowledge/template')) this.activeMenu = 'template'
         else if (route.path.includes('/knowledge/cost')) this.activeMenu = 'cost'
+        else if (route.path.includes('/knowledge/mount')) this.activeMenu = 'mount'
         else this.activeMenu = 'knowledge'
       }
     }

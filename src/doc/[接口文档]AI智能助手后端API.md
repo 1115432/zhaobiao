@@ -47,6 +47,13 @@
 | 审核 | PUT | `/generate/{id}/review?reviewStatus=&reviewComment=` | 自动填充reviewerId |
 | 删除 | DELETE | `/generate/{id}` | |
 
+**生成编排流程（executeGenerate）：**
+
+1. **大纲规划**：基于解析结果全量字段 + 模板 + RAG检索历史标书结构 → AI规划章节目录
+2. **分章节生成**：每章独立RAG检索专业知识 + AI生成章节正文
+3. **偏离表生成**：AI逐条比对招标要求与生成内容，提取偏离项
+4. **汇总组装**：合并大纲+章节+偏离表，落库并写入版本记录
+
 **BidGenerateTask 字段：**
 
 | 字段 | 类型 | 说明 |
@@ -56,12 +63,33 @@
 | docType | String | 文件类型：technical/business/qualification |
 | templateId | Long | 引用模板ID |
 | generateStatus | String | 生成状态：draft/generating/completed/failed |
-| generatedContent | String | 生成内容 |
+| generatedContent | String | 生成内容（JSON，结构见下方） |
 | fileUrl | String | 定稿文件URL |
+| versionNo | Integer | 生成版本号 |
 | reviewStatus | String | 审核状态：pending/approved/rejected |
 | reviewerId | Long | 审核人ID |
 | reviewTime | Date | 审核时间 |
 | reviewComment | String | 审核意见 |
+
+**generatedContent JSON 结构：**
+
+```json
+{
+  "templateName": "模板名称",
+  "outline": {
+    "templateName": "模板名称",
+    "chapters": [
+      { "title": "章节标题", "keyPoints": ["要点1"], "keywords": "RAG关键词", "estimatedWords": 800, "format": "markdown" }
+    ]
+  },
+  "chapters": [
+    { "title": "章节标题", "content": "Markdown正文", "format": "markdown" }
+  ],
+  "deviationItems": [
+    { "requirement": "招标要求条款", "response": "投标响应内容", "deviationType": "完全响应/正偏离/负偏离/未响应", "sourceChapter": "来源章节" }
+  ]
+}
+```
 
 ---
 

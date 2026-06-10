@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.ProjectKnowledgeBaseMountMapper">
+
+    <resultMap id="MountResult" type="MountVO">
+        <result property="mountId"     column="mount_id" />
+        <result property="kbId"        column="kb_id" />
+        <result property="kbName"      column="kb_name" />
+        <result property="kbAttr"      column="kb_attr" />
+        <result property="icon"        column="icon" />
+        <result property="iconColor"   column="icon_color" />
+        <result property="fileCount"   column="file_count" />
+        <result property="vectorCount" column="vector_count" />
+        <result property="mountTime"   column="mount_time" />
+    </resultMap>
+
+    <resultMap id="ProjectMountResult" type="ProjectKnowledgeBaseMount">
+        <id     property="id"         column="id" />
+        <result property="projectId"  column="project_id" />
+        <result property="kbId"       column="kb_id" />
+        <result property="mountUser"  column="mount_user" />
+        <result property="mountTime"  column="mount_time" />
+        <result property="delFlag"    column="del_flag" />
+    </resultMap>
+
+    <select id="selectById" resultMap="ProjectMountResult">
+        SELECT id, project_id, kb_id, mount_user, mount_time, del_flag
+          FROM project_knowledge_base_mount
+         WHERE id = #{id} AND del_flag = '0'
+    </select>
+
+    <select id="selectMountedByProjectId" resultMap="MountResult">
+        SELECT CAST(m.id AS CHAR) AS mount_id,
+               CAST(m.kb_id AS CHAR) AS kb_id,
+               kb.name AS kb_name,
+               kb.attr AS kb_attr,
+               kb.icon, kb.icon_color,
+               kb.file_count, kb.vector_count,
+               m.mount_time
+          FROM project_knowledge_base_mount m
+          JOIN rag_knowledge_base kb ON kb.id = m.kb_id AND kb.del_flag = '0'
+         WHERE m.project_id = #{projectId} AND m.del_flag = '0'
+         ORDER BY m.mount_time DESC
+    </select>
+
+    <select id="selectKbIdsByProjectId" resultType="long">
+        SELECT kb_id FROM project_knowledge_base_mount
+         WHERE project_id = #{projectId} AND del_flag = '0'
+    </select>
+
+    <select id="countByProjectId" resultType="int">
+        SELECT COUNT(1) FROM project_knowledge_base_mount
+         WHERE project_id = #{projectId} AND del_flag = '0'
+    </select>
+
+    <select id="countByProjectAndKb" resultType="int">
+        SELECT COUNT(1) FROM project_knowledge_base_mount
+         WHERE project_id = #{projectId} AND kb_id = #{kbId} AND del_flag = '0'
+    </select>
+
+    <select id="countByKbId" resultType="int">
+        SELECT COUNT(1) FROM project_knowledge_base_mount
+         WHERE kb_id = #{kbId} AND del_flag = '0'
+    </select>
+
+    <insert id="insert" parameterType="ProjectKnowledgeBaseMount">
+        INSERT INTO project_knowledge_base_mount (id, project_id, kb_id, mount_user, mount_time, del_flag)
+        VALUES (#{id}, #{projectId}, #{kbId}, #{mountUser}, #{mountTime}, '0')
+    </insert>
+
+    <update id="softDelete">
+        UPDATE project_knowledge_base_mount SET del_flag = '2' WHERE id = #{id} AND del_flag = '0'
+    </update>
+
+    <select id="selectByProjectAndKb" resultMap="ProjectMountResult">
+        SELECT id, project_id, kb_id, mount_user, mount_time, del_flag
+          FROM project_knowledge_base_mount
+         WHERE project_id = #{projectId} AND kb_id = #{kbId} AND del_flag = '0'
+         LIMIT 1
+    </select>
+
+    <update id="softDeleteByProjectAndKb">
+        UPDATE project_knowledge_base_mount SET del_flag = '2'
+         WHERE project_id = #{projectId} AND kb_id = #{kbId} AND del_flag = '0'
+    </update>
+
+</mapper>

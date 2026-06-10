@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.RagCapacityMapper">
+
+    <resultMap id="RagCapacityResult" type="RagCapacity">
+        <id     property="id"            column="id" />
+        <result property="ownerType"     column="owner_type" />
+        <result property="ownerId"       column="owner_id" />
+        <result property="totalCapacity" column="total_capacity" />
+        <result property="usedCapacity"  column="used_capacity" />
+        <result property="updateTime"    column="update_time" />
+    </resultMap>
+
+    <select id="selectByOwner" resultMap="RagCapacityResult">
+        SELECT id, owner_type, owner_id, total_capacity, used_capacity, update_time
+          FROM rag_capacity
+         WHERE owner_type = #{ownerType} AND owner_id = #{ownerId}
+    </select>
+
+    <insert id="insert" parameterType="RagCapacity">
+        INSERT INTO rag_capacity (id, owner_type, owner_id, total_capacity, used_capacity)
+        VALUES (#{id}, #{ownerType}, #{ownerId}, #{totalCapacity}, #{usedCapacity})
+    </insert>
+
+    <update id="updateUsedCapacity">
+        UPDATE rag_capacity
+           SET used_capacity = GREATEST(0, used_capacity + #{delta}),
+               update_time = NOW()
+         WHERE owner_type = #{ownerType} AND owner_id = #{ownerId}
+    </update>
+
+</mapper>

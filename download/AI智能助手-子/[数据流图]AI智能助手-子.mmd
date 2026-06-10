@@ -1,0 +1,61 @@
+flowchart LR
+    subgraph 输入层
+        A1[招标文件PDF/Word/Excel/图片]
+        A2[项目已挂载知识库]
+        A3[企业信息库资质数据]
+        A4[模板库]
+        A5[投标文件版本]
+    end
+
+    subgraph 处理层
+        B1[招标文件解析]
+        B2[RAG语义检索]
+        B3[AI结构化提取]
+        B4[投标文件生成]
+        B5[文件智能检查]
+    end
+
+    subgraph 存储层
+        C1[(bid_parse_result)]
+        C2[(bid_risk_alert)]
+        C3[(bid_compliance_item)]
+        C4[(bid_generate_task)]
+        C5[(bid_deviation_item)]
+        C6[(bid_check_report)]
+        C7[(bid_project)]
+    end
+
+    subgraph 输出层
+        D1[结构化解析结果]
+        D2[风险预警与合规项]
+        D3[投标文件草稿]
+        D4[偏离表]
+        D5[检查报告与问题列表]
+        D6[审批提交]
+    end
+
+    A1 --> B1
+    A2 --> B2
+    B2 --> B3
+    B1 --> B3
+    B3 --> C1
+    B3 --> C2
+    B3 --> C3
+    C1 --> D1
+    C2 --> D2
+    C3 --> D2
+    C1 --> B4
+    A3 --> B4
+    A4 --> B4
+    B4 --> C4
+    B4 --> C5
+    C4 --> D3
+    C5 --> D4
+    C1 --> B5
+    A5 --> B5
+    B5 --> C6
+    C6 --> D5
+    D5 --> D6
+    C7 -.项目关联.-> C1
+    C7 -.项目关联.-> C4
+    C7 -.项目关联.-> C6

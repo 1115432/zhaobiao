@@ -21,6 +21,9 @@ public class BidCheckReport
     /** 关联解析结果ID */
     private Long parseResultId;
 
+    /** 被检查的生成任务ID */
+    private Long generateTaskId;
+
     /** 投标文件URL */
     private String bidFileUrl;
 
@@ -38,6 +41,18 @@ public class BidCheckReport
 
     /** 部分合规项数 */
     private Integer partialItems;
+
+    /** 综合评分0-100 */
+    private Integer totalScore;
+
+    /** 高危问题数 */
+    private Integer highIssueCount;
+
+    /** 中级警告数 */
+    private Integer mediumIssueCount;
+
+    /** 低级提示数 */
+    private Integer lowIssueCount;
 
     /** 检查明细（JSON格式） */
     private String checkDetail;
@@ -78,6 +93,9 @@ public class BidCheckReport
     public Long getParseResultId() { return parseResultId; }
     public void setParseResultId(Long parseResultId) { this.parseResultId = parseResultId; }
 
+    public Long getGenerateTaskId() { return generateTaskId; }
+    public void setGenerateTaskId(Long generateTaskId) { this.generateTaskId = generateTaskId; }
+
     public String getBidFileUrl() { return bidFileUrl; }
     public void setBidFileUrl(String bidFileUrl) { this.bidFileUrl = bidFileUrl; }
 
@@ -95,6 +113,18 @@ public class BidCheckReport
 
     public Integer getPartialItems() { return partialItems; }
     public void setPartialItems(Integer partialItems) { this.partialItems = partialItems; }
+
+    public Integer getTotalScore() { return totalScore; }
+    public void setTotalScore(Integer totalScore) { this.totalScore = totalScore; }
+
+    public Integer getHighIssueCount() { return highIssueCount; }
+    public void setHighIssueCount(Integer highIssueCount) { this.highIssueCount = highIssueCount; }
+
+    public Integer getMediumIssueCount() { return mediumIssueCount; }
+    public void setMediumIssueCount(Integer mediumIssueCount) { this.mediumIssueCount = mediumIssueCount; }
+
+    public Integer getLowIssueCount() { return lowIssueCount; }
+    public void setLowIssueCount(Integer lowIssueCount) { this.lowIssueCount = lowIssueCount; }
 
     public String getCheckDetail() { return checkDetail; }
     public void setCheckDetail(String checkDetail) { this.checkDetail = checkDetail; }

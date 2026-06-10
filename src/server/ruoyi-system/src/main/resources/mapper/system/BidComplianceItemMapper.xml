@@ -5,6 +5,7 @@
     <resultMap type="com.ruoyi.system.domain.BidComplianceItem" id="BidComplianceItemResult">
         <id     property="id"             column="id"              />
         <result property="projectId"      column="project_id"      />
+        <result property="parseResultId"  column="parse_result_id" />
         <result property="checkReportId"  column="check_report_id" />
         <result property="category"       column="category"        />
         <result property="itemName"       column="item_name"       />
@@ -20,7 +21,7 @@
     </resultMap>
 
     <sql id="selectBidComplianceItemVo">
-        select id, project_id, check_report_id, category, item_name, status,
+        select id, project_id, parse_result_id, check_report_id, category, item_name, status,
                detail, suggestion, is_valid, create_user, create_time,
                update_user, update_time, tenant_id
         from bid_compliance_item
@@ -56,6 +57,7 @@
         insert into bid_compliance_item(
             <if test="id != null">id,</if>
             <if test="projectId != null">project_id,</if>
+            <if test="parseResultId != null">parse_result_id,</if>
             <if test="checkReportId != null">check_report_id,</if>
             <if test="category != null and category != ''">category,</if>
             <if test="itemName != null and itemName != ''">item_name,</if>
@@ -67,6 +69,7 @@
         )values(
             <if test="id != null">#{id},</if>
             <if test="projectId != null">#{projectId},</if>
+            <if test="parseResultId != null">#{parseResultId},</if>
             <if test="checkReportId != null">#{checkReportId},</if>
             <if test="category != null and category != ''">#{category},</if>
             <if test="itemName != null and itemName != ''">#{itemName},</if>
@@ -79,11 +82,11 @@
     </insert>
 
     <insert id="batchInsertBidComplianceItem">
-        insert into bid_compliance_item(id, project_id, check_report_id, category, item_name,
+        insert into bid_compliance_item(id, project_id, parse_result_id, check_report_id, category, item_name,
             status, detail, suggestion, create_user, create_time)
         values
         <foreach collection="list" item="item" separator=",">
-            (#{item.id}, #{item.projectId}, #{item.checkReportId}, #{item.category},
+            (#{item.id}, #{item.projectId}, #{item.parseResultId}, #{item.checkReportId}, #{item.category},
              #{item.itemName}, #{item.status}, #{item.detail}, #{item.suggestion},
              #{item.createUser}, sysdate())
         </foreach>
@@ -110,5 +113,20 @@
     <update id="deleteBidComplianceItemByProjectId">
         update bid_compliance_item set is_valid = 0, update_time = sysdate() where project_id = #{projectId}
     </update>
+
+    <update id="deleteByParseResultId">
+        update bid_compliance_item set is_valid = 0, update_time = sysdate() where parse_result_id = #{parseResultId}
+    </update>
+
+    <select id="selectByCheckReportId" parameterType="Long" resultMap="BidComplianceItemResult">
+        <include refid="selectBidComplianceItemVo"/>
+        where check_report_id = #{checkReportId} and is_valid = 1
+        order by category, create_time asc
+    </select>
+
+    <select id="countUnfixedHighIssues" parameterType="Long" resultType="int">
+        select count(*) from bid_compliance_item
+        where check_report_id = #{checkReportId} and is_valid = 1 and status = 'fail'
+    </select>
 
 </mapper>

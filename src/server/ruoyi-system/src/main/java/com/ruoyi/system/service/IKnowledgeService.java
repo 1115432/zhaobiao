@@ -5,6 +5,7 @@ import java.util.List;
 import com.ruoyi.system.domain.BidCompetitor;
 import com.ruoyi.system.domain.BidCompetitorBidRecord;
 import com.ruoyi.system.domain.BidKnowledgeItem;
+import com.ruoyi.system.domain.vo.SearchResultVO;
 
 /**
  * 知识库管理服务接口
@@ -82,6 +83,16 @@ public interface IKnowledgeService
      * @return 知识条目列表
      */
     List<BidKnowledgeItem> searchKnowledge(String keyword, String itemType, int limit);
+
+    /**
+     * 语义检索（基于项目挂载的 RAG 知识库）
+     *
+     * @param keyword   检索词
+     * @param projectId 项目ID
+     * @param limit     返回数量
+     * @return 检索结果
+     */
+    List<SearchResultVO> semanticSearch(String keyword, Long projectId, int limit);
 
     /**
      * 查询竞争对手档案列表

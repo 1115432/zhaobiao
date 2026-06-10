@@ -1,0 +1,58 @@
+flowchart LR
+    subgraph 输入层
+        A1[用户自然语言问题]
+        A2[当前选中解析文件]
+        A3[项目已挂载知识库]
+        A4[对话历史消息]
+        A5[所选AI模型]
+    end
+
+    subgraph 处理层
+        B1[上下文模式校验]
+        B2[解析结果摘要加载]
+        B3[RAG语义检索]
+        B4[问答Prompt组装]
+        B5[大模型流式生成]
+        B6[会话消息持久化]
+    end
+
+    subgraph 存储层
+        C1[(bid_parse_result)]
+        C2[(project_knowledge_base_mount)]
+        C3[(rag_knowledge_base)]
+        C4[(bid_ai_chat_session)]
+        C5[(bid_ai_chat_message)]
+        C6[(Milvus向量库)]
+    end
+
+    subgraph 输出层
+        D1[AI回复含模型标识]
+        D2[知识来源标注]
+        D3[历史会话列表]
+        D4[多轮追问上下文]
+    end
+
+    A1 --> B1
+    A2 --> B1
+    A5 --> B5
+    A4 --> B4
+    B1 -->|当前文件模式| B2
+    B1 -->|全局模式| B4
+    B2 --> C1
+    C1 --> B2
+    A3 --> B3
+    C2 --> B3
+    C3 --> B3
+    B3 --> C6
+    C6 --> B3
+    B2 --> B4
+    B3 --> B4
+    B4 --> B5
+    B5 --> B6
+    B6 --> C4
+    B6 --> C5
+    B5 --> D1
+    B3 --> D2
+    C4 --> D3
+    C5 --> D4
+    D4 --> B4

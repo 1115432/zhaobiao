@@ -1,0 +1,84 @@
+sequenceDiagram
+    participant U as 用户
+    participant V as Vue前端
+    participant RC as RagKnowledgeController
+    participant RS as RagKnowledgeService
+    participant VT as VectorTaskService
+    participant DB as MySQL
+    participant MO as MinIO
+    participant MV as Milvus
+
+    Note over U,MV: 场景一：创建知识库
+    U->>V: 填写名称描述选择属性
+    V->>RC: POST /rag/knowledge-base
+    RC->>RS: createKnowledgeBase(dto)
+    RS->>DB: INSERT rag_knowledge_base
+    RS->>MV: createCollection(collectionName)
+    MV-->>RS: 集合创建成功
+    RS-->>RC: RagKnowledgeBase
+    RC-->>V: AjaxResult success
+    V-->>U: 展示知识库列表
+
+    Note over U,MV: 场景二：上传文件并向量化
+    U->>V: 选择知识库上传文件
+    V->>RC: POST /rag/files/upload
+    RC->>RS: uploadFile(kbId, file)
+    RS->>MO: putObject(minioPath)
+    MO-->>RS: 存储成功
+    RS->>DB: INSERT rag_knowledge_file parseStatus=0
+    RS->>VT: submitParseTask(fileId)
+    RS-->>RC: fileId
+    RC-->>V: 上传成功解析中
+    VT->>MO: getObject(minioPath)
+    MO-->>VT: 文件内容
+    VT->>VT: parseAndChunk(content)
+    alt 解析成功
+        VT->>MV: insertVectors(chunks)
+        MV-->>VT: vectorCount
+        VT->>DB: UPDATE parseStatus=2 vectorStatus=2
+        VT->>DB: UPDATE rag_knowledge_base vectorCount
+    else 解析失败
+        VT->>DB: UPDATE parseStatus=3 parseError
+    end
+    V->>RC: GET /rag/files?kbId=
+    RC-->>V: 文件列表含状态
+    V-->>U: 展示解析向量化状态
+
+    Note over U,MV: 场景三：知识库内语义检索
+    U->>V: 输入自然语言关键词
+    V->>RC: GET /rag/search?keyword=
+    RC->>RS: semanticSearch(kbId, keyword)
+    RS->>MV: vectorSearch(keyword, topK=5)
+    MV-->>RS: 相关片段列表
+    RS->>DB: SELECT rag_knowledge_file
+    RS-->>RC: List SearchResultVO
+    RC-->>V: 片段来源相关度
+    V-->>U: 侧栏展示检索结果
+
+    Note over U,MV: 场景四：项目挂载知识库
+    U->>V: 进入项目知识挂载页
+    V->>RC: GET /project/mount/list?projectId=
+    RC->>RS: listMounted(projectId)
+    RS->>DB: SELECT project_knowledge_base_mount
+    RS-->>RC: 已挂载列表
+    RC-->>V: mountedList
+    U->>V: 点击挂载
+    V->>RC: POST /project/mount
+    RC->>RS: mount(projectId, kbId)
+    RS->>DB: INSERT project_knowledge_base_mount
+    RS->>DB: UPDATE rag_knowledge_base mountCount+1
+    RS-->>RC: void
+    RC-->>V: success
+    V-->>U: Toast挂载成功
+
+    Note over U,MV: 场景五：AI助手项目对话检索
+    U->>V: AI助手提问
+    V->>RC: POST /ai-assistant/chat
+    RC->>RS: searchByProjectMount(projectId, query)
+    RS->>DB: SELECT kb_id FROM project_knowledge_base_mount
+    RS->>MV: vectorSearch(kbIds, query, topK=5)
+    MV-->>RS: 知识片段
+    RS-->>RC: contextChunks
+    RC->>RC: 注入LLM上下文生成回答
+    RC-->>V: 带法规依据的回答
+    V-->>U: 展示AI回答

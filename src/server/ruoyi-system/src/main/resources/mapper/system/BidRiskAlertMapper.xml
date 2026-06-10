@@ -5,6 +5,7 @@
     <resultMap type="com.ruoyi.system.domain.BidRiskAlert" id="BidRiskAlertResult">
         <id     property="id"              column="id"               />
         <result property="projectId"       column="project_id"       />
+        <result property="parseResultId"   column="parse_result_id"  />
         <result property="riskType"        column="risk_type"        />
         <result property="riskLevel"       column="risk_level"       />
         <result property="riskTitle"       column="risk_title"       />
@@ -22,7 +23,7 @@
     </resultMap>
 
     <sql id="selectBidRiskAlertVo">
-        select id, project_id, risk_type, risk_level, risk_title, risk_description,
+        select id, project_id, parse_result_id, risk_type, risk_level, risk_title, risk_description,
                suggestion, status, handler_id, handle_time,
                is_valid, create_user, create_time, update_user, update_time, tenant_id
         from bid_risk_alert
@@ -36,6 +37,12 @@
     <select id="selectBidRiskAlertByProjectId" parameterType="Long" resultMap="BidRiskAlertResult">
         <include refid="selectBidRiskAlertVo"/>
         where project_id = #{projectId} and is_valid = 1
+        order by create_time desc
+    </select>
+
+    <select id="selectBidRiskAlertByParseResultId" parameterType="Long" resultMap="BidRiskAlertResult">
+        <include refid="selectBidRiskAlertVo"/>
+        where parse_result_id = #{parseResultId} and is_valid = 1
         order by create_time desc
     </select>
 
@@ -58,6 +65,7 @@
         insert into bid_risk_alert(
             <if test="id != null">id,</if>
             <if test="projectId != null">project_id,</if>
+            <if test="parseResultId != null">parse_result_id,</if>
             <if test="riskType != null and riskType != ''">risk_type,</if>
             <if test="riskLevel != null and riskLevel != ''">risk_level,</if>
             <if test="riskTitle != null and riskTitle != ''">risk_title,</if>
@@ -69,6 +77,7 @@
         )values(
             <if test="id != null">#{id},</if>
             <if test="projectId != null">#{projectId},</if>
+            <if test="parseResultId != null">#{parseResultId},</if>
             <if test="riskType != null and riskType != ''">#{riskType},</if>
             <if test="riskLevel != null and riskLevel != ''">#{riskLevel},</if>
             <if test="riskTitle != null and riskTitle != ''">#{riskTitle},</if>
@@ -84,6 +93,7 @@
         update bid_risk_alert
         <set>
             <if test="projectId != null">project_id = #{projectId},</if>
+            <if test="parseResultId != null">parse_result_id = #{parseResultId},</if>
             <if test="riskType != null">risk_type = #{riskType},</if>
             <if test="riskLevel != null">risk_level = #{riskLevel},</if>
             <if test="riskTitle != null">risk_title = #{riskTitle},</if>
@@ -106,6 +116,10 @@
 
     <update id="deleteBidRiskAlertById">
         update bid_risk_alert set is_valid = 0, update_time = sysdate() where id = #{id}
+    </update>
+
+    <update id="deleteByParseResultId">
+        update bid_risk_alert set is_valid = 0, update_time = sysdate() where parse_result_id = #{parseResultId}
     </update>
 
 </mapper>

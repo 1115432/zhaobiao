@@ -17,7 +17,7 @@ export default {
   computed: {
     /** 标签文本 */
     label() {
-      const map = { high: '高风险', med: '中风险', low: '低风险' }
+      const map = { high: '高风险', medium: '中风险', med: '中风险', low: '低风险' }
       return map[this.level] || '低风险'
     }
   }
@@ -33,7 +33,7 @@ export default {
   font-weight: 600;
   white-space: nowrap;
   &.high { background: #fde8e8; color: #c45757; }
-  &.med { background: #fff4e6; color: #e07b3a; }
+  &.medium, &.med { background: #fff4e6; color: #e07b3a; }
   &.low { background: #e8f6ee; color: #27a65a; }
 }
 </style>

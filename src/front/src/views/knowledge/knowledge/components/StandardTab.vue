@@ -16,6 +16,12 @@
       </el-select>
       <el-button size="small" @click="handleQuery">查询</el-button>
       <el-button size="small" @click="resetQuery">重置</el-button>
+      <div class="sep" />
+      <el-select v-model="semanticProjectId" placeholder="语义检索项目" size="small" style="width:200px" clearable>
+        <el-option v-for="p in projectOptions" :key="p.value" :label="p.label" :value="p.value" />
+      </el-select>
+      <el-input v-model="semanticKeyword" placeholder="语义检索关键词" size="small" style="width:180px" clearable />
+      <el-button type="primary" size="small" @click="handleSemanticSearch">语义检索</el-button>
     </div>
 
     <!-- 数据表格，字段名对齐后端BidKnowledgeItem -->
@@ -53,20 +59,30 @@
 
     <!-- 上传标准弹窗 -->
     <standard-upload-dialog :visible.sync="uploadVisible" @submit="handleUploadSubmit" />
+    <rag-search-drawer :visible.sync="drawerVisible" :results="searchResults" />
   </div>
 </template>
 
 <script>
 import StandardUploadDialog from './StandardUploadDialog'
+import RagSearchDrawer from '../../rag/components/RagSearchDrawer'
 import { listKnowledgeItems, createKnowledgeItem } from '@/api/knowledge'
+import { semanticSearchKnowledge } from '@/api/knowledge/ragApi'
+import { getMineList } from '@/api/project'
+import { mapSearchResult } from '@/constants/rag'
 
 export default {
   name: 'StandardTab',
-  components: { StandardUploadDialog },
+  components: { StandardUploadDialog, RagSearchDrawer },
   data() {
     return {
       /** 查询参数（standardCode对应后端standardCode，keyword对应后端keyword） */
       query: { standardCode: '', keyword: '', industry: '' },
+      semanticProjectId: null,
+      semanticKeyword: '',
+      projectOptions: [],
+      drawerVisible: false,
+      searchResults: [],
       /** 标准列表数据 */
       list: [],
       /** 分页总数 */
@@ -81,10 +97,43 @@ export default {
     }
   },
   created() {
-    /* 页面创建时加载标准列表 */
     this.loadData()
+    this.loadProjects()
   },
   methods: {
+    /** 加载投标项目列表 */
+    loadProjects() {
+      getMineList({ pageNum: 1, pageSize: 100 }).then(res => {
+        const rows = (res.data && res.data.list) || res.rows || []
+        this.projectOptions = rows.map(p => ({
+          value: String(p.projectId != null ? p.projectId : p.id),
+          label: p.projectName || p.name || '未命名'
+        }))
+        if (!this.semanticProjectId && this.projectOptions.length) {
+          this.semanticProjectId = this.projectOptions[0].value
+        }
+      })
+    },
+
+    /** 行业标准库语义检索 */
+    handleSemanticSearch() {
+      if (!this.semanticKeyword.trim()) {
+        this.$message.warning('请输入语义检索关键词')
+        return
+      }
+      if (!this.semanticProjectId) {
+        this.$message.warning('请选择关联投标项目')
+        return
+      }
+      semanticSearchKnowledge({
+        keyword: this.semanticKeyword.trim(),
+        projectId: this.semanticProjectId,
+        limit: 5
+      }).then(res => {
+        this.searchResults = (res.data || []).map(mapSearchResult)
+        this.drawerVisible = true
+      })
+    },
     /** 加载标准列表，调用后端GET /knowledge/items?itemType=STANDARD */
     loadData() {
       this.loading = true

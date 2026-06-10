@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.RagKnowledgeFileMapper">
+
+    <resultMap id="RagKnowledgeFileResult" type="RagKnowledgeFile">
+        <id     property="id"           column="id" />
+        <result property="kbId"         column="kb_id" />
+        <result property="fileName"     column="file_name" />
+        <result property="fileType"     column="file_type" />
+        <result property="fileSize"     column="file_size" />
+        <result property="minioPath"    column="minio_path" />
+        <result property="parseStatus"  column="parse_status" />
+        <result property="parseError"   column="parse_error" />
+        <result property="vectorCount"  column="vector_count" />
+        <result property="vectorStatus" column="vector_status" />
+        <result property="vectorError"  column="vector_error" />
+        <result property="chunks"       column="chunks" />
+        <result property="createBy"     column="create_by" />
+        <result property="createTime"   column="create_time" />
+        <result property="updateBy"     column="update_by" />
+        <result property="updateTime"   column="update_time" />
+        <result property="delFlag"      column="del_flag" />
+    </resultMap>
+
+    <sql id="selectColumns">
+        SELECT id, kb_id, file_name, file_type, file_size, minio_path,
+               parse_status, parse_error, vector_count, vector_status, vector_error,
+               chunks, create_by, create_time, update_by, update_time, del_flag
+          FROM rag_knowledge_file
+    </sql>
+
+    <select id="selectById" resultMap="RagKnowledgeFileResult">
+        <include refid="selectColumns" />
+        WHERE id = #{id} AND del_flag = '0'
+    </select>
+
+    <select id="selectByKbId" resultMap="RagKnowledgeFileResult">
+        <include refid="selectColumns" />
+        WHERE kb_id = #{kbId} AND del_flag = '0'
+        ORDER BY create_time DESC
+    </select>
+
+    <insert id="insert" parameterType="RagKnowledgeFile">
+        INSERT INTO rag_knowledge_file (
+            id, kb_id, file_name, file_type, file_size, minio_path,
+            parse_status, vector_status, vector_count, chunks,
+            create_by, create_time, del_flag
+        ) VALUES (
+            #{id}, #{kbId}, #{fileName}, #{fileType}, #{fileSize}, #{minioPath},
+            #{parseStatus}, #{vectorStatus}, #{vectorCount}, #{chunks},
+            #{createBy}, #{createTime}, '0'
+        )
+    </insert>
+
+    <update id="update" parameterType="RagKnowledgeFile">
+        UPDATE rag_knowledge_file
+        <set>
+            <if test="parseStatus != null">parse_status = #{parseStatus},</if>
+            parse_error = #{parseError},
+            <if test="vectorCount != null">vector_count = #{vectorCount},</if>
+            <if test="vectorStatus != null">vector_status = #{vectorStatus},</if>
+            vector_error = #{vectorError},
+            <if test="chunks != null">chunks = #{chunks},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            update_time = NOW()
+        </set>
+        WHERE id = #{id} AND del_flag = '0'
+    </update>
+
+    <update id="softDelete">
+        UPDATE rag_knowledge_file SET del_flag = '2', update_by = #{updateBy}, update_time = NOW()
+        WHERE id = #{id} AND del_flag = '0'
+    </update>
+
+    <update id="softDeleteByKbId">
+        UPDATE rag_knowledge_file SET del_flag = '2', update_by = #{updateBy}, update_time = NOW()
+        WHERE kb_id = #{kbId} AND del_flag = '0'
+    </update>
+
+</mapper>

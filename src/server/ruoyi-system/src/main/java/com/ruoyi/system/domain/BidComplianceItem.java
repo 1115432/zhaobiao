@@ -18,6 +18,9 @@ public class BidComplianceItem
     /** 关联项目ID */
     private Long projectId;
 
+    /** 关联解析结果ID（解析阶段合规项） */
+    private Long parseResultId;
+
     /** 关联检查报告ID */
     private Long checkReportId;
 
@@ -65,6 +68,9 @@ public class BidComplianceItem
 
     public Long getProjectId() { return projectId; }
     public void setProjectId(Long projectId) { this.projectId = projectId; }
+
+    public Long getParseResultId() { return parseResultId; }
+    public void setParseResultId(Long parseResultId) { this.parseResultId = parseResultId; }
 
     public Long getCheckReportId() { return checkReportId; }
     public void setCheckReportId(Long checkReportId) { this.checkReportId = checkReportId; }

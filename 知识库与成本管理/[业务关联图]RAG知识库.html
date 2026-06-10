@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG知识库业务关联图</title>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Microsoft YaHei', 'SimHei', Arial, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 1600px; margin: 0 auto; background: white; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); padding: 30px; }
+        .header { text-align: center; margin-bottom: 30px; border-bottom: 3px solid #667eea; padding-bottom: 20px; }
+        .header h1 { color: #333; font-size: 32px; margin-bottom: 10px; }
+        .header p { color: #666; font-size: 16px; }
+        .controls { display: flex; justify-content: center; gap: 15px; margin-bottom: 20px; flex-wrap: wrap; }
+        .btn { padding: 10px 20px; background: #667eea; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; transition: all 0.3s; }
+        .btn:hover { background: #5568d3; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4); }
+        .btn.active { background: #764ba2; }
+        #chart { width: 100%; height: 900px; min-height: 800px; }
+        .legend { margin-top: 20px; padding: 20px; background: #f8f9fa; border-radius: 8px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .legend-item { display: flex; align-items: center; gap: 10px; }
+        .legend-color { width: 20px; height: 20px; border-radius: 4px; }
+        .info-panel { position: fixed; top: 20px; right: 20px; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); max-width: 320px; display: none; z-index: 1000; }
+        .info-panel.show { display: block; }
+        .info-panel h3 { color: #667eea; margin-bottom: 10px; font-size: 18px; }
+        .info-panel p { color: #666; font-size: 14px; line-height: 1.6; margin-bottom: 8px; }
+        .info-panel .close { position: absolute; top: 10px; right: 10px; cursor: pointer; font-size: 20px; color: #999; }
+        .info-panel .close:hover { color: #333; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 id="pageTitle">RAG知识库业务关联图</h1>
+            <p id="pageDesc">知识库与成本管理模块 · RAG知识库子需求 · 业务领域与实体关系可视化</p>
+        </div>
+        <div class="controls">
+            <button class="btn active" onclick="switchView('all', event)">全部视图</button>
+            <button class="btn" onclick="switchView('domain', event)">业务域视图</button>
+            <button class="btn" onclick="switchView('entity', event)">实体关系视图</button>
+            <button class="btn" onclick="resetZoom()">重置缩放</button>
+        </div>
+        <div id="chart"></div>
+        <div class="legend">
+            <div class="legend-item"><div class="legend-color" style="background: #667eea;"></div><span>业务领域</span></div>
+            <div class="legend-item"><div class="legend-color" style="background: #48bb78;"></div><span>核心实体</span></div>
+            <div class="legend-item"><div class="legend-color" style="background: #ed8936;"></div><span>关联实体</span></div>
+            <div class="legend-item"><div class="legend-color" style="background: #9f7aea;"></div><span>支撑实体</span></div>
+            <div class="legend-item"><div class="legend-color" style="background: #f56565;"></div><span>新增实体（RAG增强）</span></div>
+        </div>
+    </div>
+    <div class="info-panel" id="infoPanel">
+        <span class="close" onclick="closeInfoPanel()">&times;</span>
+        <h3 id="infoTitle"></h3>
+        <div id="infoContent"></div>
+    </div>
+    <script>
+        const businessDomains = [
+            { id: 'rag_domain', name: 'RAG知识库', desc: '文件级语义知识资产管理：知识库创建、文件上传解析向量化、语义检索、容量管控', color: '#8a5fc8', entities: ['RagKnowledgeBase', 'RagKnowledgeFile', 'RagCapacity', 'RagVectorTask'] },
+            { id: 'mount_domain', name: '项目知识挂载', desc: '投标项目维度绑定知识库，AI助手与项目内检索限定已挂载库范围', color: '#4299e1', entities: ['ProjectMount', 'BidProject'] },
+            { id: 'sub_domain', name: '知识子库', desc: '结构化知识条目管理：历史档案、案例、竞争对手、行业标准、素材，支持RAG语义检索增强', color: '#48bb78', entities: ['BidKnowledgeItem', 'BidCompetitor'] },
+            { id: 'ai_domain', name: 'AI智能助手', desc: '项目对话时自动检索已挂载知识库，将Top-K片段注入LLM上下文生成带依据回答', color: '#ed8936', entities: ['AiAssistant', 'SearchResult'] },
+            { id: 'infra_domain', name: '基础设施', desc: 'MinIO文件存储、Milvus向量索引、MySQL业务数据持久化', color: '#718096', entities: ['MinIO', 'Milvus', 'MySQL'] }
+        ];
+
+        const entities = [
+            { id: 'RagKnowledgeBase', name: 'RAG知识库', domain: 'rag_domain', type: 'core', desc: '★新增★ 全局/项目/个人属性，一库一向量集合，管理文件数向量数挂载次数', isNew: true },
+            { id: 'RagKnowledgeFile', name: '知识库文件', domain: 'rag_domain', type: 'core', desc: '★新增★ 上传文件元数据，解析状态、向量化状态、MinIO路径、向量数', isNew: true },
+            { id: 'RagCapacity', name: '容量配置', domain: 'rag_domain', type: 'support', desc: '★新增★ 租户/用户维度容量配额，上传与向量化占用实时累计', isNew: true },
+            { id: 'RagVectorTask', name: '向量化任务', domain: 'rag_domain', type: 'support', desc: '★新增★ 异步解析分块向量化任务，失败可重试', isNew: true },
+            { id: 'ProjectMount', name: '项目挂载关系', domain: 'mount_domain', type: 'core', desc: '★新增★ project_knowledge_base_mount，项目与知识库多对多绑定', isNew: true },
+            { id: 'BidProject', name: '投标项目', domain: 'mount_domain', type: 'relation', desc: '已有实体，挂载与检索的项目上下文载体', isNew: false },
+            { id: 'BidKnowledgeItem', name: '知识条目', domain: 'sub_domain', type: 'core', desc: '已有实体，统一承载档案/案例/标准/素材，案例库与行业标准库支持语义检索', isNew: false },
+            { id: 'BidCompetitor', name: '竞争对手档案', domain: 'sub_domain', type: 'relation', desc: '已有实体，竞争对手信息与参标记录', isNew: false },
+            { id: 'AiAssistant', name: 'AI智能助手', domain: 'ai_domain', type: 'core', desc: '项目对话入口，对接get_file_by_rag语义检索注入上下文', isNew: false },
+            { id: 'SearchResult', name: '检索结果片段', domain: 'ai_domain', type: 'support', desc: '★新增★ Top5语义匹配片段，含来源文件名与相关度', isNew: true },
+            { id: 'MinIO', name: 'MinIO对象存储', domain: 'infra_domain', type: 'support', desc: '原始知识文件二进制存储', isNew: false },
+            { id: 'Milvus', name: 'Milvus向量库', domain: 'infra_domain', type: 'support', desc: '★新增依赖★ 语义向量索引与相似度检索', isNew: true },
+            { id: 'MySQL', name: 'MySQL数据库', domain: 'infra_domain', type: 'support', desc: '业务元数据与挂载关系持久化', isNew: false }
+        ];
+
+        const relations = [
+            { source: 'RagKnowledgeBase', target: 'RagKnowledgeFile', type: 'has', label: '包含文件' },
+            { source: 'RagKnowledgeBase', target: 'RagVectorTask', type: 'has', label: '产生任务' },
+            { source: 'RagKnowledgeFile', target: 'RagVectorTask', type: 'has', label: '关联任务' },
+            { source: 'RagKnowledgeBase', target: 'Milvus', type: 'has', label: '注册集合' },
+            { source: 'RagKnowledgeFile', target: 'MinIO', type: 'has', label: '存储原文件' },
+            { source: 'RagVectorTask', target: 'Milvus', type: 'logs', label: '写入向量' },
+            { source: 'BidProject', target: 'ProjectMount', type: 'has', label: '挂载知识库' },
+            { source: 'ProjectMount', target: 'RagKnowledgeBase', type: 'belongs', label: '绑定' },
+            { source: 'BidProject', target: 'BidKnowledgeItem', type: 'has', label: '关联条目' },
+            { source: 'AiAssistant', target: 'ProjectMount', type: 'has', label: '限定检索范围' },
+            { source: 'AiAssistant', target: 'Milvus', type: 'logs', label: '向量检索' },
+            { source: 'AiAssistant', target: 'SearchResult', type: 'has', label: '返回片段' },
+            { source: 'RagKnowledgeBase', target: 'SearchResult', type: 'has', label: '语义检索' },
+            { source: 'BidKnowledgeItem', target: 'SearchResult', type: 'has', label: '子库语义检索' },
+            { source: 'RagCapacity', target: 'RagKnowledgeBase', type: 'belongs', label: '容量管控' }
+        ];
+
+        let chart;
+        let currentView = 'all';
+
+        function getEntityColor(type, isNew) {
+            if (isNew) return '#f56565';
+            return { 'core': '#48bb78', 'relation': '#ed8936', 'support': '#9f7aea' }[type] || '#999';
+        }
+
+        function initChart() {
+            chart = echarts.init(document.getElementById('chart'));
+            updateChart('all');
+            chart.on('click', function(params) {
+                if (params.dataType === 'node') showInfoPanel(params.data);
+            });
+            window.addEventListener('resize', function() { chart.resize(); });
+        }
+
+        function updateChart(view) {
+            currentView = view;
+            let nodes = [];
+            let links = [];
+
+            if (view === 'domain') {
+                businessDomains.forEach(function(domain) {
+                    nodes.push({ id: domain.id, name: domain.name, category: 'domain', symbolSize: 80, itemStyle: { color: domain.color }, label: { show: true, fontSize: 14, fontWeight: 'bold' }, desc: domain.desc, type: 'domain' });
+                });
+            } else if (view === 'entity') {
+                entities.forEach(function(entity) {
+                    nodes.push({ id: entity.id, name: entity.name, category: entity.type, symbolSize: entity.type === 'core' ? 50 : 35, itemStyle: { color: getEntityColor(entity.type, entity.isNew) }, label: { show: true, fontSize: 12 }, desc: entity.desc, type: 'entity', domain: entity.domain, isNew: entity.isNew });
+                });
+                relations.forEach(function(rel) {
+                    links.push({ source: rel.source, target: rel.target, label: { show: true, formatter: rel.label, fontSize: 10 }, lineStyle: { color: '#999', width: 1.5 } });
+                });
+            } else {
+                businessDomains.forEach(function(domain) {
+                    nodes.push({ id: domain.id, name: domain.name, category: 'domain', symbolSize: 100, itemStyle: { color: domain.color }, label: { show: true, fontSize: 16, fontWeight: 'bold' }, desc: domain.desc, type: 'domain' });
+                });
+                entities.forEach(function(entity) {
+                    const domain = businessDomains.find(function(d) { return d.id === entity.domain; });
+                    nodes.push({ id: entity.id, name: entity.name, category: entity.type, symbolSize: entity.type === 'core' ? 50 : 40, itemStyle: { color: getEntityColor(entity.type, entity.isNew) }, label: { show: true, fontSize: 11 }, desc: entity.desc, type: 'entity', domain: entity.domain, isNew: entity.isNew });
+                    links.push({ source: entity.domain, target: entity.id, label: { show: false }, lineStyle: { color: domain ? domain.color : '#ccc', width: 1, opacity: 0.3, type: 'dashed' } });
+                });
+                relations.forEach(function(rel) {
+                    links.push({ source: rel.source, target: rel.target, label: { show: true, formatter: rel.label, fontSize: 9 }, lineStyle: { color: '#666', width: 1.5 } });
+                });
+            }
+
+            chart.setOption({
+                title: { text: { 'all': '全部视图 - RAG知识库业务领域与实体关系', 'domain': '业务域视图', 'entity': '实体关系视图' }[view], left: 'center', top: 10, textStyle: { fontSize: 20, color: '#333' } },
+                tooltip: { trigger: 'item', formatter: function(params) { if (params.dataType === 'node') return '<div style="padding:10px"><strong>' + params.data.name + '</strong><br/>' + (params.data.desc || '') + '</div>'; return params.data.source + ' → ' + params.data.target; } },
+                series: [{ type: 'graph', layout: 'force', data: nodes, links: links, roam: true, focusNodeAdjacency: true, label: { show: true, position: 'right', formatter: '{b}' }, labelLayout: { hideOverlap: true }, lineStyle: { color: 'source', curveness: 0.3 }, emphasis: { focus: 'adjacency', lineStyle: { width: 4 } }, force: { repulsion: 1200, gravity: 0.08, edgeLength: 180, layoutAnimation: true }, categories: [{ name: 'domain' }, { name: 'core' }, { name: 'relation' }, { name: 'support' }] }]
+            }, true);
+        }
+
+        function switchView(view, evt) {
+            updateChart(view);
+            document.querySelectorAll('.btn').forEach(function(btn) { btn.classList.remove('active'); });
+            if (evt && evt.target) evt.target.classList.add('active');
+        }
+
+        function resetZoom() { chart.dispatchAction({ type: 'restore' }); }
+
+        function showInfoPanel(data) {
+            document.getElementById('infoTitle').textContent = data.name;
+            let html = '<p><strong>类型：</strong>' + (data.type === 'domain' ? '业务领域' : '业务实体') + '</p>';
+            if (data.isNew) html += '<p><strong>状态：</strong><span style="color:#f56565">★ RAG增强新增</span></p>';
+            if (data.desc) html += '<p><strong>描述：</strong>' + data.desc + '</p>';
+            if (data.domain) {
+                const domain = businessDomains.find(function(d) { return d.id === data.domain; });
+                if (domain) html += '<p><strong>所属领域：</strong>' + domain.name + '</p>';
+            }
+            document.getElementById('infoContent').innerHTML = html;
+            document.getElementById('infoPanel').classList.add('show');
+        }
+
+        function closeInfoPanel() { document.getElementById('infoPanel').classList.remove('show'); }
+
+        initChart();
+    </script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.RagKnowledgeBaseMapper">
+
+    <resultMap id="RagKnowledgeBaseResult" type="RagKnowledgeBase">
+        <id     property="id"                 column="id" />
+        <result property="name"               column="name" />
+        <result property="description"        column="description" />
+        <result property="icon"               column="icon" />
+        <result property="iconColor"          column="icon_color" />
+        <result property="attr"               column="attr" />
+        <result property="fileCount"          column="file_count" />
+        <result property="totalSize"          column="total_size" />
+        <result property="vectorCount"        column="vector_count" />
+        <result property="mountCount"         column="mount_count" />
+        <result property="collectionName"     column="collection_name" />
+        <result property="embeddingDimension" column="embedding_dimension" />
+        <result property="indexType"          column="index_type" />
+        <result property="metricType"         column="metric_type" />
+        <result property="projectId"          column="project_id" />
+        <result property="createBy"           column="create_by" />
+        <result property="createTime"         column="create_time" />
+        <result property="updateBy"           column="update_by" />
+        <result property="updateTime"         column="update_time" />
+        <result property="delFlag"            column="del_flag" />
+    </resultMap>
+
+    <sql id="selectColumns">
+        SELECT id, name, description, icon, icon_color, attr, file_count, total_size,
+               vector_count, mount_count, collection_name, embedding_dimension, index_type,
+               metric_type, project_id, create_by, create_time, update_by, update_time, del_flag
+          FROM rag_knowledge_base
+    </sql>
+
+    <select id="selectById" resultMap="RagKnowledgeBaseResult">
+        <include refid="selectColumns" />
+        WHERE id = #{id} AND del_flag = '0'
+    </select>
+
+    <select id="selectList" resultMap="RagKnowledgeBaseResult">
+        <include refid="selectColumns" />
+        WHERE del_flag = '0'
+          AND (attr = 'global' OR create_by = #{userId})
+        <if test="attr != null and attr != ''">
+            AND attr = #{attr}
+        </if>
+        ORDER BY create_time DESC
+    </select>
+
+    <select id="selectMountableList" resultMap="RagKnowledgeBaseResult">
+        <include refid="selectColumns" />
+        WHERE del_flag = '0'
+          AND attr IN ('global', 'project')
+        ORDER BY create_time DESC
+    </select>
+
+    <select id="countByNameAndUser" resultType="int">
+        SELECT COUNT(1) FROM rag_knowledge_base
+        WHERE del_flag = '0' AND name = #{name} AND create_by = #{userId}
+        <if test="excludeId != null">
+            AND id != #{excludeId}
+        </if>
+    </select>
+
+    <insert id="insert" parameterType="RagKnowledgeBase">
+        INSERT INTO rag_knowledge_base (
+            id, name, description, icon, icon_color, attr, file_count, total_size,
+            vector_count, mount_count, collection_name, embedding_dimension, index_type,
+            metric_type, project_id, create_by, create_time, del_flag
+        ) VALUES (
+            #{id}, #{name}, #{description}, #{icon}, #{iconColor}, #{attr},
+            #{fileCount}, #{totalSize}, #{vectorCount}, #{mountCount}, #{collectionName},
+            #{embeddingDimension}, #{indexType}, #{metricType}, #{projectId},
+            #{createBy}, #{createTime}, '0'
+        )
+    </insert>
+
+    <update id="update" parameterType="RagKnowledgeBase">
+        UPDATE rag_knowledge_base
+        <set>
+            <if test="name != null">name = #{name},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="icon != null">icon = #{icon},</if>
+            <if test="iconColor != null">icon_color = #{iconColor},</if>
+            <if test="attr != null">attr = #{attr},</if>
+            <if test="fileCount != null">file_count = #{fileCount},</if>
+            <if test="totalSize != null">total_size = #{totalSize},</if>
+            <if test="vectorCount != null">vector_count = #{vectorCount},</if>
+            <if test="mountCount != null">mount_count = #{mountCount},</if>
+            <if test="collectionName != null">collection_name = #{collectionName},</if>
+            <if test="projectId != null">project_id = #{projectId},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            update_time = NOW()
+        </set>
+        WHERE id = #{id} AND del_flag = '0'
+    </update>
+
+    <update id="softDelete">
+        UPDATE rag_knowledge_base SET del_flag = '2', update_by = #{updateBy}, update_time = NOW()
+        WHERE id = #{id} AND del_flag = '0'
+    </update>
+
+</mapper>

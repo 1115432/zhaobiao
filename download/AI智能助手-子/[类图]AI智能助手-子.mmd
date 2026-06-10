@@ -1,0 +1,179 @@
+classDiagram
+    class AiAssistantController {
+        -IBidParseResultService parseResultService
+        -IBidGenerateTaskService generateTaskService
+        -IBidCheckReportService checkReportService
+        -IBidRiskAlertService riskAlertService
+        -IBidDeviationItemService deviationItemService
+        -IBidComplianceItemService complianceItemService
+        +listParseResult(Long projectId) TableDataInfo
+        +getParseResult(Long id) AjaxResult
+        +addParseResult(BidParseResult record) AjaxResult
+        +editParseResult(BidParseResult record) AjaxResult
+        +updateParseStatus(Long id, String parseStatus) AjaxResult
+        +removeParseResult(Long id) AjaxResult
+        +listGenerateTask(Long projectId) TableDataInfo
+        +getGenerateTask(Long id) AjaxResult
+        +addGenerateTask(BidGenerateTask record) AjaxResult
+        +updateGenerateStatus(Long id, String status) AjaxResult
+        +listCheckReport(Long projectId) TableDataInfo
+        +addCheckReport(BidCheckReport record) AjaxResult
+        +listRiskAlert(Long projectId) TableDataInfo
+        +handleRiskAlert(Long id, String status) AjaxResult
+    }
+
+    class IBidParseResultService {
+        <<interface>>
+        +selectBidParseResultById(Long id) BidParseResult
+        +selectBidParseResultByProjectId(Long projectId) List~BidParseResult~
+        +selectBidParseResultList(String parseStatus) List~BidParseResult~
+        +insertBidParseResult(BidParseResult record) int
+        +updateBidParseResult(BidParseResult record) int
+        +updateParseStatus(Long id, String parseStatus) int
+        +deleteBidParseResultById(Long id) int
+    }
+
+    class IBidGenerateTaskService {
+        <<interface>>
+        +selectBidGenerateTaskById(Long id) BidGenerateTask
+        +selectBidGenerateTaskByProjectId(Long projectId) List~BidGenerateTask~
+        +insertBidGenerateTask(BidGenerateTask record) int
+        +updateBidGenerateTask(BidGenerateTask record) int
+        +updateGenerateStatus(Long id, String status) int
+        +deleteBidGenerateTaskById(Long id) int
+    }
+
+    class IBidCheckReportService {
+        <<interface>>
+        +selectBidCheckReportById(Long id) BidCheckReport
+        +selectBidCheckReportByProjectId(Long projectId) List~BidCheckReport~
+        +insertBidCheckReport(BidCheckReport record) int
+        +updateBidCheckReport(BidCheckReport record) int
+        +deleteBidCheckReportById(Long id) int
+    }
+
+    class BidParseResult {
+        -Long id
+        -Long projectId
+        -String fileUrl
+        -String fileName
+        -String parseStatus
+        -String projectSummary
+        -String qualificationReq
+        -String scoringCriteria
+        -String rawAiResponse
+        +getId() Long
+        +setParseStatus(String status) void
+    }
+
+    class BidGenerateTask {
+        -Long id
+        -Long projectId
+        -String docType
+        -Long templateId
+        -String generateStatus
+        -String generatedContent
+        -String fileUrl
+        -String reviewStatus
+        +getId() Long
+        +setGenerateStatus(String status) void
+    }
+
+    class BidCheckReport {
+        -Long id
+        -Long projectId
+        -Long parseResultId
+        -String checkStatus
+        -Integer totalItems
+        -String checkDetail
+        +getId() Long
+        +setCheckStatus(String status) void
+    }
+
+    class BidRiskAlert {
+        -Long id
+        -Long projectId
+        -String riskType
+        -String riskLevel
+        -String riskTitle
+        -String status
+        +getId() Long
+        +setStatus(String status) void
+    }
+
+    class BidDeviationItem {
+        -Long id
+        -Long projectId
+        -Long parseResultId
+        -String requirement
+        -String response
+        -String deviationType
+        +getId() Long
+    }
+
+    class BidComplianceItem {
+        -Long id
+        -Long projectId
+        -Long checkReportId
+        -String category
+        -String itemName
+        -String status
+        +getId() Long
+    }
+
+    class AiAssistantApi {
+        <<frontend>>
+        +listParseFiles(query) Promise
+        +getParseResult(id) Promise
+        +startParse(data) Promise
+        +updateParseStatus(id, parseStatus) Promise
+        +listGenerateTasks(query) Promise
+        +startGenerate(data) Promise
+        +listCheckReports(query) Promise
+        +startCheck(data) Promise
+        +getDeviationTable(query) Promise
+        +getComplianceResult(query) Promise
+        +listRisks(query) Promise
+        +handleRiskAlert(id, status) Promise
+    }
+
+    class ParsePage {
+        <<Vue>>
+        -activeFile Object
+        -parseList Array
+        +handleStartParse() void
+        +loadParseDetail(id) void
+        +renderMountBar() void
+    }
+
+    class GeneratePage {
+        <<Vue>>
+        -currentStep Number
+        -outlineList Array
+        +handleSelectTemplate() void
+        +handleStartGenerate() void
+        +exportDeviation() void
+    }
+
+    class CheckPage {
+        <<Vue>>
+        -checkScore Number
+        -issueList Array
+        +startCheck() void
+        +filterByDim(dim) void
+        +submitApproval() void
+    }
+
+    AiAssistantController --> IBidParseResultService
+    AiAssistantController --> IBidGenerateTaskService
+    AiAssistantController --> IBidCheckReportService
+    IBidParseResultService --> BidParseResult
+    IBidGenerateTaskService --> BidGenerateTask
+    IBidCheckReportService --> BidCheckReport
+    AiAssistantController ..> BidRiskAlert
+    AiAssistantController ..> BidDeviationItem
+    AiAssistantController ..> BidComplianceItem
+    ParsePage --> AiAssistantApi
+    GeneratePage --> AiAssistantApi
+    CheckPage --> AiAssistantApi
+    AiAssistantApi ..> AiAssistantController : HTTP

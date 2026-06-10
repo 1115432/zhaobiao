@@ -254,8 +254,9 @@ public class BidProjectServiceImpl implements IBidProjectService
         String projectCode = generateProjectCode();
         project.setProjectCode(projectCode);
 
-        // 第三步：设置默认状态为"进行中"
+        // 第三步：设置默认状态为"进行中"，进度默认0
         project.setStatus("进行中");
+        project.setProgress(project.getProgress() != null ? project.getProgress() : 0);
 
         // 第四步：写入项目基本信息
         projectMapper.insertBidProject(project);

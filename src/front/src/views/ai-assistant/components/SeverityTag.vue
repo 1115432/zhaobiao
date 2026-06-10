@@ -17,7 +17,7 @@ export default {
   computed: {
     /** 标签文本 */
     label() {
-      const map = { high: '严重', med: '中等', low: '提示' }
+      const map = { high: '高危', med: '警告', low: '提示' }
       return map[this.sev] || '提示'
     }
   }

@@ -32,6 +32,21 @@ export function getParseResult(id) {
 }
 
 /**
+ * 通用文件上传（招标文件等，对接 /common/upload）
+ * @param {File} file 本地文件对象
+ */
+export function uploadCommonFile(file) {
+  const formData = new FormData()
+  formData.append('file', file)
+  return request({
+    url: '/common/upload',
+    method: 'post',
+    data: formData,
+    headers: { 'Content-Type': 'multipart/form-data' }
+  })
+}
+
+/**
  * 新增解析结果（启动AI解析）
  * @param {Object} data 解析结果数据
  */
@@ -220,15 +235,15 @@ export function updateCheckReport(data) {
 }
 
 /**
- * 更新检查状态（通过更新检查报告实现）
+ * 更新检查状态
  * @param {String} id 报告ID
  * @param {String} checkStatus 检查状态
  */
 export function updateCheckStatus(id, checkStatus) {
   return request({
-    url: '/ai-assistant/check',
+    url: '/ai-assistant/check/' + id + '/status',
     method: 'put',
-    data: { id, checkStatus }
+    params: { checkStatus }
   })
 }
 
@@ -513,5 +528,225 @@ export function deleteRiskAlert(id) {
   return request({
     url: '/ai-assistant/risk/' + id,
     method: 'delete'
+  })
+}
+
+// ============================================================
+// AI 编排接口（解析/生成/检查闭环）
+// ============================================================
+
+/**
+ * 触发 AI 招标文件解析
+ * @param {String} id 解析记录ID
+ */
+export function executeParse(id) {
+  return request({
+    url: '/ai-assistant/parse/' + id + '/execute',
+    method: 'post',
+    timeout: 180000
+  })
+}
+
+/**
+ * 参标决策
+ * @param {String} id 解析记录ID
+ * @param {Object} data { decision: bid|abandon, reason }
+ */
+export function submitBidDecision(id, data) {
+  return request({
+    url: '/ai-assistant/parse/' + id + '/decision',
+    method: 'put',
+    data: data
+  })
+}
+
+/**
+ * 按解析结果推荐模板
+ * @param {String} parseResultId 解析记录ID
+ */
+export function recommendTemplate(parseResultId) {
+  return request({
+    url: '/ai-assistant/generate/recommend',
+    method: 'get',
+    params: { parseResultId }
+  })
+}
+
+/**
+ * 触发 AI 投标文件生成
+ * @param {String} id 生成任务ID
+ * @param {Object} data 可选 { templateId, parseResultId }
+ */
+export function executeGenerate(id, data) {
+  return request({
+    url: '/ai-assistant/generate/' + id + '/execute',
+    method: 'post',
+    data: data || {},
+    timeout: 300000
+  })
+}
+
+/**
+ * 偏离表导出
+ * @param {String} id 生成任务ID
+ * @param {String} format 导出格式 excel/word
+ */
+export function exportDeviation(id, format) {
+  return request({
+    url: '/ai-assistant/generate/' + id + '/deviation/export',
+    method: 'get',
+    params: { format: format || 'excel' },
+    responseType: 'blob'
+  })
+}
+
+/**
+ * 触发 AI 智能检查
+ * @param {String} id 检查报告ID
+ * @param {Object} data 可选 { parseResultId, generateTaskId, bidFileUrl }
+ */
+export function executeCheck(id, data) {
+  return request({
+    url: '/ai-assistant/check/' + id + '/execute',
+    method: 'post',
+    data: data || {},
+    timeout: 180000
+  })
+}
+
+/**
+ * 标记检查问题为已修复
+ * @param {String} id 检查报告ID
+ * @param {Object} data { itemName, severity }
+ */
+export function ackCheckIssue(id, data) {
+  return request({
+    url: '/ai-assistant/check/' + id + '/ack-issue',
+    method: 'put',
+    data: data
+  })
+}
+
+/**
+ * 导出检查报告
+ * @param {String} id 检查报告ID
+ * @param {Object} params { format }
+ */
+export function exportCheckReport(id, params) {
+  return request({
+    url: '/ai-assistant/check/' + id + '/export',
+    method: 'get',
+    params: params || { format: 'pdf' },
+    responseType: 'blob'
+  })
+}
+
+/**
+ * 提交检查报告至协同审批
+ * @param {String} id 检查报告ID
+ */
+export function submitCheckApproval(id) {
+  return request({
+    url: '/ai-assistant/check/' + id + '/submit-approval',
+    method: 'post'
+  })
+}
+
+// ============================================================
+// 项目知识库挂载（KbMountBar 使用，后端未实现时降级 localStorage）
+// ============================================================
+
+/**
+ * 查询项目已挂载知识库列表
+ * @param {String} projectId 项目ID
+ */
+export function listProjectKbMounts(projectId) {
+  return request({
+    url: '/project/mount/list',
+    method: 'get',
+    params: { projectId },
+    skipErrorHandler: true
+  })
+}
+
+// ============================================================
+// AI 助手对话模块（招标文件解析页 AiChatPanel）
+// ============================================================
+
+/** 可选大模型列表（与后端 modelCode 一致） */
+export const CHAT_MODELS = [
+  { value: 'deepseek', label: 'DeepSeek-V3' },
+  { value: 'glm', label: 'GLM-4-Flash' },
+  { value: 'kimi', label: 'Kimi-Latest' }
+]
+
+/**
+ * 查询历史会话列表
+ * @param {Object} query { projectId, keyword }
+ */
+export function listChatSessions(query) {
+  return request({
+    url: '/ai-assistant/chat/sessions',
+    method: 'get',
+    params: query
+  })
+}
+
+/**
+ * 新建对话会话
+ * @param {Object} data { projectId, parseResultId, contextMode, modelCode, title }
+ */
+export function createChatSession(data) {
+  return request({
+    url: '/ai-assistant/chat/sessions',
+    method: 'post',
+    data: data
+  })
+}
+
+/**
+ * 重命名会话
+ * @param {String} id 会话ID
+ * @param {String} title 新标题
+ */
+export function renameChatSession(id, title) {
+  return request({
+    url: '/ai-assistant/chat/sessions/' + id,
+    method: 'put',
+    data: { title }
+  })
+}
+
+/**
+ * 删除会话（逻辑删除）
+ * @param {String} id 会话ID
+ */
+export function deleteChatSession(id) {
+  return request({
+    url: '/ai-assistant/chat/sessions/' + id,
+    method: 'delete'
+  })
+}
+
+/**
+ * 查询会话消息列表
+ * @param {String} sessionId 会话ID
+ */
+export function getChatMessages(sessionId) {
+  return request({
+    url: '/ai-assistant/chat/sessions/' + sessionId + '/messages',
+    method: 'get'
+  })
+}
+
+/**
+ * 中止 AI 生成任务
+ * @param {String} taskId 流式任务ID
+ */
+export function stopChatGeneration(taskId) {
+  return request({
+    url: '/ai-assistant/chat/stop',
+    method: 'post',
+    data: { taskId }
   })
 }

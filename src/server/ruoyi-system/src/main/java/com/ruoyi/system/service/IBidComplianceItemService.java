@@ -19,4 +19,19 @@ public interface IBidComplianceItemService
     int updateBidComplianceItem(BidComplianceItem record);
     int deleteBidComplianceItemById(Long id);
     int deleteBidComplianceItemByProjectId(Long projectId);
+
+    /**
+     * 按解析结果ID逻辑删除合规审查项
+     */
+    int deleteByParseResultId(Long parseResultId);
+
+    /**
+     * 按检查报告ID查询合规项列表
+     */
+    List<BidComplianceItem> selectByCheckReportId(Long checkReportId);
+
+    /**
+     * 统计指定检查报告下未修复的高危问题数
+     */
+    int countUnfixedHighIssues(Long checkReportId);
 }

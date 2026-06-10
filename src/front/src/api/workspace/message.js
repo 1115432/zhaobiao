@@ -128,7 +128,10 @@ function mapMessage(item) {
     content: item.content || '',
     // 后端无操作按钮字段，根据 messageType 推断
     actionLabel: getActionLabel(item.messageType),
-    actionType: getActionType(item.messageType)
+    actionType: getActionType(item.messageType),
+    // 来源业务ID和类型，用于操作按钮跳转
+    sourceId: item.sourceId || null,
+    sourceType: item.sourceType || null
   }
 }
 

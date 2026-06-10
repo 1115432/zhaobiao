@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[业务关联图]AI智能助手</title>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Microsoft YaHei', 'SimHei', Arial, sans-serif; background: linear-gradient(135deg, #1c3a6e 0%, #4a7fc1 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 1600px; margin: 0 auto; background: white; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); padding: 30px; }
+        .header { text-align: center; margin-bottom: 30px; border-bottom: 3px solid #1c3a6e; padding-bottom: 20px; }
+        .header h1 { color: #333; font-size: 32px; margin-bottom: 10px; }
+        .header p { color: #666; font-size: 16px; }
+        .controls { display: flex; justify-content: center; gap: 15px; margin-bottom: 20px; flex-wrap: wrap; }
+        .btn { padding: 10px 20px; background: #1c3a6e; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; transition: all 0.3s; }
+        .btn:hover { background: #254d91; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(28, 58, 110, 0.4); }
+        .btn.active { background: #e07b3a; }
+        #chart { width: 100%; height: 900px; min-height: 800px; }
+        .legend { margin-top: 20px; padding: 20px; background: #f8f9fa; border-radius: 8px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .legend-item { display: flex; align-items: center; gap: 10px; }
+        .legend-color { width: 20px; height: 20px; border-radius: 4px; }
+        .info-panel { position: fixed; top: 20px; right: 20px; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); max-width: 320px; display: none; z-index: 1000; }
+        .info-panel.show { display: block; }
+        .info-panel h3 { color: #1c3a6e; margin-bottom: 10px; font-size: 18px; }
+        .info-panel p { color: #666; font-size: 14px; line-height: 1.6; margin-bottom: 8px; }
+        .info-panel .close { position: absolute; top: 10px; right: 10px; cursor: pointer; font-size: 20px; color: #999; }
+        .info-panel .close:hover { color: #333; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 id="pageTitle">AI智能助手（PC端）业务关联图</h1>
+            <p id="pageDesc">解析 → 生成 → 检查 参标全流程闭环 · 业务领域与实体关系可视化</p>
+        </div>
+        <div class="controls">
+            <button class="btn active" onclick="switchView('all', event)">全部视图</button>
+            <button class="btn" onclick="switchView('domain', event)">业务域视图</button>
+            <button class="btn" onclick="switchView('entity', event)">实体关系视图</button>
+            <button class="btn" onclick="resetZoom()">重置缩放</button>
+        </div>
+        <div id="chart"></div>
+        <div class="legend">
+            <div class="legend-item"><div class="legend-color" style="background: #1c3a6e;"></div><span>业务领域</span></div>
+            <div class="legend-item"><div class="legend-color" style="background: #48bb78;"></div><span>核心实体</span></div>
+            <div class="legend-item"><div class="legend-color" style="background: #ed8936;"></div><span>关联实体</span></div>
+            <div class="legend-item"><div class="legend-color" style="background: #9f7aea;"></div><span>支撑实体</span></div>
+            <div class="legend-item"><div class="legend-color" style="background: #f56565;"></div><span>新增实体/表</span></div>
+        </div>
+    </div>
+    <div class="info-panel" id="infoPanel">
+        <span class="close" onclick="closeInfoPanel()">&times;</span>
+        <h3 id="infoTitle"></h3>
+        <div id="infoContent"></div>
+    </div>
+    <script>
+        const businessDomains = [
+            { id: 'parse_domain', name: '招标文件解析', desc: '上传招标文件，RAG增强AI提取结构化信息、风险预警、合规审查与历史对比', color: '#1c3a6e', entities: ['BidParseResult', 'BidRiskAlert', 'BidComplianceItem', 'ParsePage'] },
+            { id: 'generate_domain', name: '投标文件生成', desc: '基于解析结果推荐模板，AI生成草稿、资质填充、偏离表与版本留存', color: '#e07b3a', entities: ['BidGenerateTask', 'BidDeviationItem', 'BidTemplate', 'GeneratePage'] },
+            { id: 'check_domain', name: '文件智能检查', desc: '以解析结果为基准六维检查，输出综合评分、问题列表与检查报告', color: '#27a65a', entities: ['BidCheckReport', 'CheckPage'] },
+            { id: 'support_domain', name: '支撑模块', desc: '项目管理、知识库挂载、企业信息、模板库、协同审批', color: '#4299e1', entities: ['BidProject', 'ProjectMount', 'EnterpriseInfo', 'ApprovalFlow'] },
+            { id: 'infra_domain', name: '基础设施', desc: '后端API层、外部AI服务、MySQL业务表持久化', color: '#718096', entities: ['AiAssistantController', 'ExternalAI', 'MySQL'] }
+        ];
+
+        const entities = [
+            { id: 'BidParseResult', name: '标书解析结果', domain: 'parse_domain', type: 'core', desc: '★新增★ bid_parse_result，存储AI提取的项目概况、资质、评分标准等结构化字段', isNew: true },
+            { id: 'BidRiskAlert', name: '风险预警', domain: 'parse_domain', type: 'relation', desc: '★新增★ bid_risk_alert，高风险条款分级入库，支持确认/忽略留痕', isNew: true },
+            { id: 'BidComplianceItem', name: '合规审查项', domain: 'parse_domain', type: 'relation', desc: '★新增★ bid_compliance_item，按类别标注通过/预警/不通过', isNew: true },
+            { id: 'ParsePage', name: '招标文件解析页', domain: 'parse_domain', type: 'support', desc: 'Vue前端页面，挂载条+多Tab展示，对接/ai-assistant/parse接口', isNew: false },
+            { id: 'BidGenerateTask', name: '文件生成任务', domain: 'generate_domain', type: 'core', desc: '★新增★ bid_generate_task，AI生成草稿、版本与审核状态管理', isNew: true },
+            { id: 'BidDeviationItem', name: '偏离表项', domain: 'generate_domain', type: 'relation', desc: '★新增★ bid_deviation_item，招标要求与投标响应偏离对比', isNew: true },
+            { id: 'BidTemplate', name: '投标模板', domain: 'generate_domain', type: 'support', desc: '已有实体 bid_template，按解析结果智能推荐匹配模板', isNew: false },
+            { id: 'GeneratePage', name: '投标文件生成页', domain: 'generate_domain', type: 'support', desc: 'Vue前端页面，步骤条+大纲编辑+AI助手三栏布局', isNew: false },
+            { id: 'BidCheckReport', name: '检查报告', domain: 'check_domain', type: 'core', desc: '★新增★ bid_check_report，六维检查综合评分与问题明细', isNew: true },
+            { id: 'CheckPage', name: '文件智能检查页', domain: 'check_domain', type: 'support', desc: 'Vue前端页面，六维评分卡片+问题列表+报告摘要', isNew: false },
+            { id: 'BidProject', name: '投标项目', domain: 'support_domain', type: 'core', desc: '已有实体 bid_project，解析/生成/检查均按项目关联', isNew: false },
+            { id: 'ProjectMount', name: '项目知识挂载', domain: 'support_domain', type: 'relation', desc: '已有模块，解析时限定RAG检索范围为已挂载知识库', isNew: false },
+            { id: 'EnterpriseInfo', name: '企业信息库', domain: 'support_domain', type: 'support', desc: '已有模块，资质证书/业绩/人员数据供生成自动填充', isNew: false },
+            { id: 'ApprovalFlow', name: '协同审批', domain: 'support_domain', type: 'relation', desc: '已有模块，检查通过后提交内部审批流程', isNew: false },
+            { id: 'AiAssistantController', name: 'AI助手API层', domain: 'infra_domain', type: 'core', desc: '★新增★ 统一Controller，整合解析/生成/检查/偏离/合规/风险六大域', isNew: true },
+            { id: 'ExternalAI', name: '外部AI服务', domain: 'infra_domain', type: 'support', desc: '文档理解、内容生成、六维检查等AI能力提供方', isNew: false },
+            { id: 'MySQL', name: 'MySQL数据库', domain: 'infra_domain', type: 'support', desc: '六张业务表及项目关联数据持久化', isNew: false }
+        ];
+
+        const relations = [
+            { source: 'BidProject', target: 'BidParseResult', type: 'has', label: '关联解析' },
+            { source: 'BidParseResult', target: 'BidRiskAlert', type: 'has', label: '产生预警' },
+            { source: 'BidParseResult', target: 'BidComplianceItem', type: 'has', label: '合规审查' },
+            { source: 'ProjectMount', target: 'BidParseResult', type: 'belongs', label: 'RAG增强解析' },
+            { source: 'BidParseResult', target: 'BidGenerateTask', type: 'has', label: '驱动生成' },
+            { source: 'BidTemplate', target: 'BidGenerateTask', type: 'belongs', label: '模板推荐' },
+            { source: 'EnterpriseInfo', target: 'BidGenerateTask', type: 'belongs', label: '资质填充' },
+            { source: 'BidGenerateTask', target: 'BidDeviationItem', type: 'has', label: '生成偏离表' },
+            { source: 'BidParseResult', target: 'BidCheckReport', type: 'has', label: '检查基准' },
+            { source: 'BidGenerateTask', target: 'BidCheckReport', type: 'has', label: '待检文件' },
+            { source: 'BidCheckReport', target: 'ApprovalFlow', type: 'logs', label: '提交审批' },
+            { source: 'ParsePage', target: 'AiAssistantController', type: 'logs', label: '调用API' },
+            { source: 'GeneratePage', target: 'AiAssistantController', type: 'logs', label: '调用API' },
+            { source: 'CheckPage', target: 'AiAssistantController', type: 'logs', label: '调用API' },
+            { source: 'AiAssistantController', target: 'MySQL', type: 'logs', label: '读写数据' },
+            { source: 'AiAssistantController', target: 'ExternalAI', type: 'logs', label: 'AI调用' },
+            { source: 'BidProject', target: 'ProjectMount', type: 'has', label: '挂载知识库' }
+        ];
+
+        let chart;
+        let currentView = 'all';
+
+        function getEntityColor(type, isNew) {
+            if (isNew) return '#f56565';
+            return { 'core': '#48bb78', 'relation': '#ed8936', 'support': '#9f7aea' }[type] || '#999';
+        }
+
+        function initChart() {
+            chart = echarts.init(document.getElementById('chart'));
+            updateChart('all');
+            chart.on('click', function(params) {
+                if (params.dataType === 'node') showInfoPanel(params.data);
+            });
+            window.addEventListener('resize', function() { chart.resize(); });
+        }
+
+        function updateChart(view) {
+            currentView = view;
+            let nodes = [];
+            let links = [];
+
+            if (view === 'domain') {
+                businessDomains.forEach(function(domain) {
+                    nodes.push({ id: domain.id, name: domain.name, category: 'domain', symbolSize: 80, itemStyle: { color: domain.color }, label: { show: true, fontSize: 14, fontWeight: 'bold' }, desc: domain.desc, type: 'domain' });
+                });
+            } else if (view === 'entity') {
+                entities.forEach(function(entity) {
+                    nodes.push({ id: entity.id, name: entity.name, category: entity.type, symbolSize: entity.type === 'core' ? 50 : 35, itemStyle: { color: getEntityColor(entity.type, entity.isNew) }, label: { show: true, fontSize: 12 }, desc: entity.desc, type: 'entity', domain: entity.domain, isNew: entity.isNew });
+                });
+                relations.forEach(function(rel) {
+                    links.push({ source: rel.source, target: rel.target, label: { show: true, formatter: rel.label, fontSize: 10 }, lineStyle: { color: '#999', width: 1.5 } });
+                });
+            } else {
+                businessDomains.forEach(function(domain) {
+                    nodes.push({ id: domain.id, name: domain.name, category: 'domain', symbolSize: 100, itemStyle: { color: domain.color }, label: { show: true, fontSize: 16, fontWeight: 'bold' }, desc: domain.desc, type: 'domain' });
+                });
+                entities.forEach(function(entity) {
+                    const domain = businessDomains.find(function(d) { return d.id === entity.domain; });
+                    nodes.push({ id: entity.id, name: entity.name, category: entity.type, symbolSize: entity.type === 'core' ? 50 : 40, itemStyle: { color: getEntityColor(entity.type, entity.isNew) }, label: { show: true, fontSize: 11 }, desc: entity.desc, type: 'entity', domain: entity.domain, isNew: entity.isNew });
+                    links.push({ source: entity.domain, target: entity.id, label: { show: false }, lineStyle: { color: domain ? domain.color : '#ccc', width: 1, opacity: 0.3, type: 'dashed' } });
+                });
+                relations.forEach(function(rel) {
+                    links.push({ source: rel.source, target: rel.target, label: { show: true, formatter: rel.label, fontSize: 9 }, lineStyle: { color: '#666', width: 1.5 } });
+                });
+            }
+
+            chart.setOption({
+                title: { text: { 'all': '全部视图 - AI智能助手业务领域与实体关系', 'domain': '业务域视图', 'entity': '实体关系视图' }[view], left: 'center', top: 10, textStyle: { fontSize: 20, color: '#333' } },
+                tooltip: { trigger: 'item', formatter: function(params) { if (params.dataType === 'node') return '<div style="padding:10px"><strong>' + params.data.name + '</strong><br/>' + (params.data.desc || '') + '</div>'; return params.data.source + ' → ' + params.data.target; } },
+                series: [{ type: 'graph', layout: 'force', data: nodes, links: links, roam: true, focusNodeAdjacency: true, label: { show: true, position: 'right', formatter: '{b}' }, labelLayout: { hideOverlap: true }, lineStyle: { color: 'source', curveness: 0.3 }, emphasis: { focus: 'adjacency', lineStyle: { width: 4 } }, force: { repulsion: 1200, gravity: 0.08, edgeLength: 180, layoutAnimation: true }, categories: [{ name: 'domain' }, { name: 'core' }, { name: 'relation' }, { name: 'support' }] }]
+            }, true);
+        }
+
+        function switchView(view, evt) {
+            updateChart(view);
+            document.querySelectorAll('.btn').forEach(function(btn) { btn.classList.remove('active'); });
+            if (evt && evt.target) evt.target.classList.add('active');
+        }
+
+        function resetZoom() { chart.dispatchAction({ type: 'restore' }); }
+
+        function showInfoPanel(data) {
+            document.getElementById('infoTitle').textContent = data.name;
+            let html = '<p><strong>类型：</strong>' + (data.type === 'domain' ? '业务领域' : '业务实体') + '</p>';
+            if (data.isNew) html += '<p><strong>状态：</strong><span style="color:#f56565">★ 新增模块/表</span></p>';
+            if (data.desc) html += '<p><strong>描述：</strong>' + data.desc + '</p>';
+            if (data.domain) {
+                const domain = businessDomains.find(function(d) { return d.id === data.domain; });
+                if (domain) html += '<p><strong>所属领域：</strong>' + domain.name + '</p>';
+            }
+            document.getElementById('infoContent').innerHTML = html;
+            document.getElementById('infoPanel').classList.add('show');
+        }
+
+        function closeInfoPanel() { document.getElementById('infoPanel').classList.remove('show'); }
+
+        initChart();
+    </script>
+</body>
+</html>

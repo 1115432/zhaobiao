@@ -18,6 +18,9 @@ public class BidRiskAlert
     /** 关联项目ID */
     private Long projectId;
 
+    /** 关联解析结果ID（解析阶段风险归属） */
+    private Long parseResultId;
+
     /** 风险类型（qualification/price/schedule/legal） */
     private String riskType;
 
@@ -72,6 +75,9 @@ public class BidRiskAlert
 
     public Long getProjectId() { return projectId; }
     public void setProjectId(Long projectId) { this.projectId = projectId; }
+
+    public Long getParseResultId() { return parseResultId; }
+    public void setParseResultId(Long parseResultId) { this.parseResultId = parseResultId; }
 
     public String getRiskType() { return riskType; }
     public void setRiskType(String riskType) { this.riskType = riskType; }

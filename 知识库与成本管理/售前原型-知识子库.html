@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>知识子库</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei","SimHei",sans-serif;font-size:13px;background:#f5f6f8;color:#333;height:100vh;overflow:hidden;display:flex;flex-direction:column}
+.btn{display:inline-flex;align-items:center;padding:5px 14px;font-size:12px;border-radius:2px;cursor:pointer;border:1px solid;transition:all .12s;background:none;font-family:inherit;white-space:nowrap}
+.btn-primary{background:#8a5fc8;color:#fff;border-color:#8a5fc8}.btn-primary:hover{background:#7a4fb8}
+.btn-default{background:#fff;color:#555;border-color:#ccc}.btn-default:hover{background:#f5f5f5}
+.btn-sm{padding:3px 10px;font-size:11px}
+.lnk{background:none;border:none;color:#4a7fc1;cursor:pointer;padding:0;font-size:12px}.lnk:hover{text-decoration:underline}
+.dlnk{background:none;border:none;color:#e05050;cursor:pointer;padding:0;font-size:12px}.dlnk:hover{text-decoration:underline}
+.wlnk{background:none;border:none;color:#d97706;cursor:pointer;padding:0;font-size:12px}.wlnk:hover{text-decoration:underline}
+.fi,.fs{border:1px solid #d9d9d9;border-radius:2px;padding:5px 10px;font-size:12px;outline:none;font-family:inherit;transition:border-color .15s}
+.fi:focus,.fs:focus{border-color:#8a5fc8}.fs{background:#fff;cursor:pointer}
+.fi-120{width:120px}.fi-160{width:160px}.fi-200{width:200px}
+.page-hd{background:#fff;border-bottom:1px solid #e0e6f0;padding:12px 20px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between}
+.page-title{font-size:15px;font-weight:bold;color:#1c3a6e;border-left:4px solid #8a5fc8;padding-left:10px}
+.tab-nav{background:#fff;border-bottom:2px solid #e0e6f0;padding:0 20px;display:flex;flex-shrink:0}
+.ti{padding:10px 16px;font-size:13px;color:#666;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .15s;white-space:nowrap}
+.ti:hover{color:#8a5fc8}.ti.active{color:#8a5fc8;font-weight:bold;border-bottom-color:#8a5fc8}
+.tab-body{flex:1;overflow-y:auto;padding:16px 20px}
+.tp{display:none}.tp.active{display:block}
+.toolbar{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.sep{width:1px;height:20px;background:#e0e6f0;margin:0 4px}
+.card{background:#fff;border:1px solid #e0e6f0;border-radius:3px;overflow:hidden;margin-bottom:14px}
+table{width:100%;border-collapse:collapse}
+thead th{background:#f5f7fc;font-size:12px;font-weight:600;color:#555;padding:9px 12px;text-align:left;border-bottom:1px solid #e0e6f0;white-space:nowrap}
+tbody td{padding:9px 12px;font-size:12px;color:#444;border-bottom:1px solid #f0f2f8;vertical-align:middle}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:#faf8ff}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;white-space:nowrap}
+.bs{background:#e8f8ef;color:#2eaa62}.bd{background:#fef0f0;color:#e05050}.bw{background:#fff8e6;color:#d97706}
+.bi{background:#e8f0fd;color:#4a7fc1}.bg{background:#f0f0f0;color:#888}.bp{background:#f3eeff;color:#8a5fc8}
+.pager{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;font-size:12px;color:#888;border-top:1px solid #f0f2f8}
+.pager-btns{display:flex;gap:4px}
+.pb{padding:3px 8px;border:1px solid #ddd;border-radius:2px;cursor:pointer;font-size:12px;background:#fff}
+.pb.active{background:#8a5fc8;color:#fff;border-color:#8a5fc8}
+.mask{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:1000;justify-content:center;align-items:center}
+.mask.open{display:flex}
+.modal{background:#fff;border-radius:4px;display:flex;flex-direction:column;box-shadow:0 6px 24px rgba(0,0,0,.18);max-height:85vh}
+.modal-sm{width:480px}.modal-md{width:620px}.modal-lg{width:760px}
+.mh{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid #e0e6f0}
+.mh-title{font-weight:bold;font-size:14px;color:#1c3a6e}
+.mc-btn{cursor:pointer;color:#aaa;font-size:20px;line-height:1}.mc-btn:hover{color:#555}
+.mb{padding:20px;overflow-y:auto;flex:1}
+.mf{padding:12px 20px;border-top:1px solid #e0e6f0;display:flex;justify-content:flex-end;gap:8px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ff{grid-column:span 2}
+.fr label{display:block;font-size:12px;color:#666;margin-bottom:4px}
+.req{color:#e05050}
+.fr .fi,.fr .fs,.fr textarea{width:100%}
+textarea.fi{resize:vertical;min-height:72px;display:block}
+.dg{display:grid;grid-template-columns:110px 1fr 110px 1fr;gap:6px 0}
+.dl{font-size:12px;color:#999;padding:4px 0}
+.dv{font-size:12px;color:#333;padding:4px 12px 4px 0}
+.ds{margin-bottom:14px}
+.ds h4{font-size:13px;color:#1c3a6e;border-bottom:1px solid #e8edf5;padding-bottom:5px;margin-bottom:9px}
+.dt{font-size:12px;color:#444;line-height:1.8}
+.fbtn{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border:1px solid #d9d9d9;border-radius:2px;font-size:12px;color:#555;cursor:pointer;background:#fafafa;margin:0 6px 6px 0}
+.fbtn:hover{border-color:#8a5fc8;color:#8a5fc8}
+.warn-bar{display:flex;align-items:center;gap:8px;padding:8px 14px;background:#fff8e6;border:1px solid #fde68a;border-radius:3px;font-size:12px;color:#92400e;margin-bottom:10px}
+#toast{display:none;position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:rgba(30,30,30,.88);color:#fff;padding:8px 22px;border-radius:4px;font-size:13px;z-index:9999}
+#toast a{color:#7eb8f7;margin-left:8px;cursor:pointer;text-decoration:underline}
+.bc{font-size:12px;color:#888;padding:8px 20px;background:#fff;border-bottom:1px solid #f0f2f8;flex-shrink:0}
+.bc span{color:#8a5fc8}
+.drawer{position:fixed;top:0;right:-420px;width:400px;height:100%;background:#fff;box-shadow:-4px 0 20px rgba(0,0,0,.12);z-index:1100;transition:right .25s;display:flex;flex-direction:column}
+.drawer.open{right:0}
+.dh{padding:14px 16px;border-bottom:1px solid #e0e6f0;font-weight:bold;color:#1c3a6e;display:flex;justify-content:space-between}
+.db{flex:1;overflow-y:auto;padding:12px 16px}
+.sr-item{border:1px solid #e8edf5;border-radius:4px;padding:10px 12px;margin-bottom:10px}
+.sr-title{font-size:13px;font-weight:bold;color:#1c3a6e;margin-bottom:4px}
+.sr-snippet{font-size:12px;color:#555;line-height:1.6;margin-bottom:6px}
+.sr-meta{font-size:11px;color:#888;display:flex;justify-content:space-between}
+.sr-score{color:#8a5fc8;font-weight:bold}
+</style>
+</head>
+<body>
+
+<div class="bc">知识库与成本管理 <span>›</span> <span>知识子库</span></div>
+<div class="page-hd">
+  <div class="page-title">知识子库</div>
+</div>
+
+<div class="tab-nav">
+  <div class="ti active" onclick="switchTab('archive',this)">历史项目档案</div>
+  <div class="ti" onclick="switchTab('case',this)">案例库</div>
+  <div class="ti" onclick="switchTab('rival',this)">竞争对手库</div>
+  <div class="ti" onclick="switchTab('std',this)">行业标准库</div>
+  <div class="ti" onclick="switchTab('mat',this)">素材库</div>
+</div>
+
+<div class="tab-body">
+
+<!-- 历史项目档案 -->
+<div class="tp active" id="pane-archive">
+  <div class="toolbar">
+    <input class="fi fi-160" placeholder="项目名称 / 编号">
+    <select class="fs fi-120"><option value="">归档状态（全部）</option><option>中标</option><option>未中标</option></select>
+    <input class="fi fi-120" placeholder="负责人">
+    <button class="btn btn-default">查询</button><button class="btn btn-default">重置</button>
+  </div>
+  <div class="card">
+    <table>
+      <thead><tr><th style="width:36px"><input type="checkbox"></th><th>项目名称</th><th>项目编号</th><th>归档状态</th><th>负责人</th><th>项目金额</th><th>归档时间</th><th style="width:120px">操作</th></tr></thead>
+      <tbody>
+        <tr><td><input type="checkbox"></td><td><button class="lnk" onclick="openAD('深圳市政府信息化采购项目','SZ-2025-0312','中标','张建国','¥1,258万','2025-12-15','技术方案突出AI辅助决策与数据安全两大核心，综合评分88.5分排名第一成功中标。')">深圳市政府信息化采购项目</button></td><td>SZ-2025-0312</td><td><span class="badge bs">中标</span></td><td>张建国</td><td>¥1,258万</td><td>2025-12-15</td><td><button class="lnk" onclick="openAD('深圳市政府信息化采购项目','SZ-2025-0312','中标','张建国','¥1,258万','2025-12-15','技术方案突出AI辅助决策与数据安全两大核心，综合评分88.5分排名第一成功中标。')">查看</button>&nbsp;|&nbsp;<button class="lnk" onclick="openIC('深圳市政府信息化采购项目','政府/公共服务','¥1,258万')">入案例库</button></td></tr>
+        <tr><td><input type="checkbox"></td><td><button class="lnk" onclick="openAD('广州轨道交通系统升级项目','GZ-2024-1105','未中标','李梅','¥3,100万','2024-11-20','报价偏高，技术方案差异化不足，评分排名第三未能中标。建议后续加强报价策略。')">广州轨道交通系统升级项目</button></td><td>GZ-2024-1105</td><td><span class="badge bd">未中标</span></td><td>李梅</td><td>¥3,100万</td><td>2024-11-20</td><td><button class="lnk" onclick="openAD('广州轨道交通系统升级项目','GZ-2024-1105','未中标','李梅','¥3,100万','2024-11-20','报价偏高，技术方案差异化不足，评分排名第三未能中标。')">查看</button>&nbsp;|&nbsp;<span style="color:#ccc;font-size:12px">入案例库</span></td></tr>
+        <tr><td><input type="checkbox"></td><td><button class="lnk" onclick="openAD('杭州智慧城市平台建设项目','HZ-2025-0628','中标','王志强','¥2,860万','2025-07-02','完整覆盖评分加分项，结合本地化数据支撑技术方案，评审得分91分排名第一。')">杭州智慧城市平台建设项目</button></td><td>HZ-2025-0628</td><td><span class="badge bs">中标</span></td><td>王志强</td><td>¥2,860万</td><td>2025-07-02</td><td><button class="lnk" onclick="openAD('杭州智慧城市平台建设项目','HZ-2025-0628','中标','王志强','¥2,860万','2025-07-02','完整覆盖评分加分项，结合本地化数据支撑技术方案，评审得分91分排名第一。')">查看</button>&nbsp;|&nbsp;<button class="lnk" onclick="openIC('杭州智慧城市平台建设项目','政府/公共服务','¥2,860万')">入案例库</button></td></tr>
+        <tr><td><input type="checkbox"></td><td><button class="lnk" onclick="openAD('成都医疗信息系统集成项目','CD-2024-0815','中标','陈华','¥980万','2024-09-10','资质匹配完整，业绩证明充分，报价合理，医疗行业专项经验优势明显，评分85分成功中标。')">成都医疗信息系统集成项目</button></td><td>CD-2024-0815</td><td><span class="badge bs">中标</span></td><td>陈华</td><td>¥980万</td><td>2024-09-10</td><td><button class="lnk" onclick="openAD('成都医疗信息系统集成项目','CD-2024-0815','中标','陈华','¥980万','2024-09-10','资质匹配完整，业绩证明充分，报价合理，医疗行业专项经验优势明显，评分85分成功中标。')">查看</button>&nbsp;|&nbsp;<button class="lnk" onclick="openIC('成都医疗信息系统集成项目','医疗卫生','¥980万')">入案例库</button></td></tr>
+        <tr><td><input type="checkbox"></td><td><button class="lnk" onclick="openAD('武汉工业互联网平台项目','WH-2025-0220','未中标','刘丽','¥1,540万','2025-03-05','交标文件存在格式不符问题被扣分，技术方案竞争力不足，后续需加强合规检查流程。')">武汉工业互联网平台项目</button></td><td>WH-2025-0220</td><td><span class="badge bd">未中标</span></td><td>刘丽</td><td>¥1,540万</td><td>2025-03-05</td><td><button class="lnk" onclick="openAD('武汉工业互联网平台项目','WH-2025-0220','未中标','刘丽','¥1,540万','2025-03-05','交标文件存在格式不符问题被扣分，技术方案竞争力不足，后续需加强合规检查流程。')">查看</button>&nbsp;|&nbsp;<span style="color:#ccc;font-size:12px">入案例库</span></td></tr>
+      </tbody>
+    </table>
+    <div class="pager"><span>共 5 条记录</span><div class="pager-btns"><span class="pb active">1</span><span class="pb">2</span><span class="pb">›</span></div></div>
+  </div>
+</div>
+
+<!-- 案例库 -->
+<div class="tp" id="pane-case">
+  <div class="toolbar">
+    <input class="fi fi-200" placeholder="案例名称 / 关键词">
+    <select class="fs fi-120"><option value="">所属行业（全部）</option><option>政府/公共服务</option><option>交通运输</option><option>医疗卫生</option><option>制造业</option><option>金融</option></select>
+    <button class="btn btn-default">关键词查询</button>
+    <div class="sep"></div>
+    <input class="fi fi-200" placeholder="RAG语义检索：自然语言描述需求">
+    <button class="btn btn-primary" onclick="doRagSearch('case')">语义检索</button>
+    <button class="btn btn-default">重置</button>
+  </div>
+  <div class="card">
+    <table>
+      <thead><tr><th>案例名称</th><th>所属行业</th><th>中标金额</th><th>入库时间</th><th style="width:80px">操作</th></tr></thead>
+      <tbody>
+        <tr><td><button class="lnk" onclick="openCD('政府信息化综合管理平台建设','政府/公共服务','¥1,258万','2025-12-20','深圳市政府信息化采购项目','综合评分88.5分，技术方案突出AI辅助决策与数据安全两大核心，资质证明齐全，评委认可度高。')">政府信息化综合管理平台建设</button></td><td>政府/公共服务</td><td>¥1,258万</td><td>2025-12-20</td><td><button class="lnk" onclick="openCD('政府信息化综合管理平台建设','政府/公共服务','¥1,258万','2025-12-20','深圳市政府信息化采购项目','综合评分88.5分，技术方案突出AI辅助决策与数据安全两大核心，资质证明齐全，评委认可度高。')">查看</button></td></tr>
+        <tr><td><button class="lnk" onclick="openCD('智慧城市数字化管理平台案例','政府/公共服务','¥2,860万','2025-07-08','杭州智慧城市平台建设项目','91分排名第一，完整覆盖评分加分项，本地化数据支撑技术方案，业绩资质全面匹配。')">智慧城市数字化管理平台案例</button></td><td>政府/公共服务</td><td>¥2,860万</td><td>2025-07-08</td><td><button class="lnk" onclick="openCD('智慧城市数字化管理平台案例','政府/公共服务','¥2,860万','2025-07-08','杭州智慧城市平台建设项目','91分排名第一，完整覆盖评分加分项，本地化数据支撑技术方案，业绩资质全面匹配。')">查看</button></td></tr>
+        <tr><td><button class="lnk" onclick="openCD('医疗信息系统集成与升级案例','医疗卫生','¥980万','2024-09-15','成都医疗信息系统集成项目','85分成功中标，医疗行业专项资质齐全，强调等保三级与数据隐私保护方案，业绩证明充分。')">医疗信息系统集成与升级案例</button></td><td>医疗卫生</td><td>¥980万</td><td>2024-09-15</td><td><button class="lnk" onclick="openCD('医疗信息系统集成与升级案例','医疗卫生','¥980万','2024-09-15','成都医疗信息系统集成项目','85分成功中标，医疗行业专项资质齐全，强调等保三级与数据隐私保护方案，业绩证明充分。')">查看</button></td></tr>
+        <tr><td><button class="lnk" onclick="openCD('制造业MES系统升级改造案例','制造业','¥756万','2025-04-18','某制造集团MES升级项目','综合评分87分，MES专项经验突出，提供完整系统集成方案和详细实施计划，打消客户顾虑。')">制造业MES系统升级改造案例</button></td><td>制造业</td><td>¥756万</td><td>2025-04-18</td><td><button class="lnk" onclick="openCD('制造业MES系统升级改造案例','制造业','¥756万','2025-04-18','某制造集团MES升级项目','综合评分87分，MES专项经验突出，提供完整系统集成方案和详细实施计划，打消客户顾虑。')">查看</button></td></tr>
+        <tr><td><button class="lnk" onclick="openCD('金融数据分析与风控平台案例','金融','¥2,100万','2025-01-22','某银行数据分析平台项目','93分排名第一，风控模型精度和实时计算能力成为核心竞争力，通过金融行业安全合规审查。')">金融数据分析与风控平台案例</button></td><td>金融</td><td>¥2,100万</td><td>2025-01-22</td><td><button class="lnk" onclick="openCD('金融数据分析与风控平台案例','金融','¥2,100万','2025-01-22','某银行数据分析平台项目','93分排名第一，风控模型精度和实时计算能力成为核心竞争力，通过金融行业安全合规审查。')">查看</button></td></tr>
+      </tbody>
+    </table>
+    <div class="pager"><span>共 5 条记录</span><div class="pager-btns"><span class="pb active">1</span><span class="pb">›</span></div></div>
+  </div>
+</div>
+
+<!-- 竞争对手库 -->
+<div class="tp" id="pane-rival">
+  <div class="toolbar">
+    <button class="btn btn-primary" onclick="openRAdd()">＋ 新增档案</button>
+    <div class="sep"></div>
+    <input class="fi fi-160" placeholder="企业名称">
+    <select class="fs fi-120"><option value="">所属行业（全部）</option><option>IT/科技</option><option>大数据/AI</option><option>建筑工程</option></select>
+    <button class="btn btn-default">查询</button><button class="btn btn-default">重置</button>
+  </div>
+  <div class="card">
+    <table>
+      <thead><tr><th style="width:36px"><input type="checkbox"></th><th>企业名称</th><th>所属行业</th><th>历史参标次数</th><th>历史中标次数</th><th>最近更新时间</th><th style="width:130px">操作</th></tr></thead>
+      <tbody>
+        <tr><td><input type="checkbox"></td><td><button class="lnk" onclick="openRD('华为技术有限公司','IT/科技',62,47,'2026-03-01','全国最大IT企业之一，资质齐全，技术方案完整，报价策略灵活。擅长大型政府和交通行业项目，技术标质量高，竞争力极强。')">华为技术有限公司</button></td><td>IT/科技</td><td>62</td><td>47</td><td>2026-03-01</td><td><button class="lnk" onclick="openRD('华为技术有限公司','IT/科技',62,47,'2026-03-01','全国最大IT企业之一，资质齐全，技术方案完整，报价策略灵活。擅长大型政府和交通行业项目。')">查看</button>&nbsp;|&nbsp;<button class="lnk" onclick="openREdit('华为技术有限公司','IT/科技')">编辑</button>&nbsp;|&nbsp;<button class="dlnk" onclick="confirmDel()">删除</button></td></tr>
+        <tr><td><input type="checkbox"></td><td><button class="lnk" onclick="openRD('中软国际科技集团','IT/科技',38,23,'2026-04-15','专注政企数字化转型，擅长系统集成与软件开发，在医疗和政务领域有较多业绩，报价中等偏高。')">中软国际科技集团</button></td><td>IT/科技</td><td>38</td><td>23</td><td>2026-04-15</td><td><button class="lnk" onclick="openRD('中软国际科技集团','IT/科技',38,23,'2026-04-15','专注政企数字化转型，擅长系统集成与软件开发，在医疗和政务领域有较多业绩。')">查看</button>&nbsp;|&nbsp;<button class="lnk" onclick="openREdit('中软国际科技集团','IT/科技')">编辑</button>&nbsp;|&nbsp;<button class="dlnk" onclick="confirmDel()">删除</button></td></tr>
+        <tr><td><input type="checkbox"></td><td><button class="lnk" onclick="openRD('神州数码控股有限公司','IT/科技',29,18,'2026-02-28','IT分销起家，近年布局系统集成，资质覆盖面广，但技术方案深度偏弱，擅长以低价策略竞标。')">神州数码控股有限公司</button></td><td>IT/科技</td><td>29</td><td>18</td><td>2026-02-28</td><td><button class="lnk" onclick="openRD('神州数码控股有限公司','IT/科技',29,18,'2026-02-28','IT分销起家，近年布局系统集成，资质覆盖面广，但技术方案深度偏弱，擅长以低价策略竞标。')">查看</button>&nbsp;|&nbsp;<button class="lnk" onclick="openREdit('神州数码控股有限公司','IT/科技')">编辑</button>&nbsp;|&nbsp;<button class="dlnk" onclick="confirmDel()">删除</button></td></tr>
+        <tr><td><input type="checkbox"></td><td><button class="lnk" onclick="openRD('软通动力信息技术集团','IT/科技',45,31,'2026-05-10','人员规模大，项目经理资质丰富，擅长中大型系统集成，在政务和金融行业经验丰富，服务能力强。')">软通动力信息技术集团</button></td><td>IT/科技</td><td>45</td><td>31</td><td>2026-05-10</td><td><button class="lnk" onclick="openRD('软通动力信息技术集团','IT/科技',45,31,'2026-05-10','人员规模大，项目经理资质丰富，擅长中大型系统集成，政务和金融行业经验丰富。')">查看</button>&nbsp;|&nbsp;<button class="lnk" onclick="openREdit('软通动力信息技术集团','IT/科技')">编辑</button>&nbsp;|&nbsp;<button class="dlnk" onclick="confirmDel()">删除</button></td></tr>
+        <tr><td><input type="checkbox"></td><td><button class="lnk" onclick="openRD('东方国信科技股份有限公司','大数据/AI',20,12,'2026-01-20','大数据和AI领域专业公司，数据分析和智能决策平台技术领先，但系统集成经验相对不足。')">东方国信科技股份有限公司</button></td><td>大数据/AI</td><td>20</td><td>12</td><td>2026-01-20</td><td><button class="lnk" onclick="openRD('东方国信科技股份有限公司','大数据/AI',20,12,'2026-01-20','大数据和AI领域专业公司，数据分析和智能决策平台技术领先，但系统集成经验相对不足。')">查看</button>&nbsp;|&nbsp;<button class="lnk" onclick="openREdit('东方国信科技股份有限公司','大数据/AI')">编辑</button>&nbsp;|&nbsp;<button class="dlnk" onclick="confirmDel()">删除</button></td></tr>
+      </tbody>
+    </table>
+    <div class="pager"><span>共 5 条记录</span><div class="pager-btns"><span class="pb active">1</span><span class="pb">›</span></div></div>
+  </div>
+</div>
+
+<!-- 行业标准库 -->
+<div class="tp" id="pane-std">
+  <div class="toolbar">
+    <button class="btn btn-primary" onclick="openUStd()">↑ 上传标准</button>
+    <div class="sep"></div>
+    <input class="fi fi-160" placeholder="标准名称 / 编号">
+    <select class="fs fi-120"><option value="">适用行业（全部）</option><option>IT/信息安全</option><option>建筑工程</option><option>政府/IT</option><option>医疗卫生</option><option>电子政务</option></select>
+    <button class="btn btn-default">关键词查询</button>
+    <div class="sep"></div>
+    <input class="fi fi-200" placeholder="RAG语义检索：如 等保三级要求">
+    <button class="btn btn-primary" onclick="doRagSearch('std')">语义检索</button>
+    <button class="btn btn-default">重置</button>
+  </div>
+  <div class="card">
+    <table>
+      <thead><tr><th>标准名称</th><th>标准编号</th><th>版本</th><th>适用行业</th><th>收录时间</th><th style="width:100px">操作</th></tr></thead>
+      <tbody>
+        <tr><td>信息安全技术网络安全等级保护基本要求</td><td>GB/T 22239-2019</td><td>2019版</td><td>IT/信息安全</td><td>2024-03-10</td><td><button class="lnk" onclick="showToast('正在加载文件预览...')">预览</button>&nbsp;|&nbsp;<button class="lnk" onclick="openUStd()">更新</button></td></tr>
+        <tr><td>建设工程招标投标管理办法</td><td>建设部令第89号</td><td>最新版</td><td>建筑工程</td><td>2024-01-15</td><td><button class="lnk" onclick="showToast('正在加载文件预览...')">预览</button>&nbsp;|&nbsp;<button class="lnk" onclick="openUStd()">更新</button></td></tr>
+        <tr><td>政府信息化项目绩效评价规范</td><td>DB44/T 1234-2023</td><td>2023版</td><td>政府/IT</td><td>2024-06-20</td><td><button class="lnk" onclick="showToast('正在加载文件预览...')">预览</button>&nbsp;|&nbsp;<button class="lnk" onclick="openUStd()">更新</button></td></tr>
+        <tr><td>电子政务外网工程建设规范</td><td>GB/T 39477-2020</td><td>2020版</td><td>电子政务</td><td>2024-08-05</td><td><button class="lnk" onclick="showToast('正在加载文件预览...')">预览</button>&nbsp;|&nbsp;<button class="lnk" onclick="openUStd()">更新</button></td></tr>
+        <tr><td>医疗信息系统安全建设规范</td><td>WS 500-2016</td><td>2016版</td><td>医疗卫生</td><td>2025-02-18</td><td><button class="lnk" onclick="showToast('正在加载文件预览...')">预览</button>&nbsp;|&nbsp;<button class="lnk" onclick="openUStd()">更新</button></td></tr>
+      </tbody>
+    </table>
+    <div class="pager"><span>共 5 条记录</span><div class="pager-btns"><span class="pb active">1</span><span class="pb">›</span></div></div>
+  </div>
+</div>
+
+<!-- 素材库 -->
+<div class="tp" id="pane-mat">
+  <div class="warn-bar">⚠ 1 个证书素材即将到期（国家信息系统集成资质证书，到期日：2025-12-31），请及时更新以免影响投标资质。</div>
+  <div class="toolbar">
+    <button class="btn btn-primary" onclick="openAddMat()">＋ 新增素材</button>
+    <div class="sep"></div>
+    <input class="fi fi-160" placeholder="素材名称">
+    <select class="fs fi-120"><option value="">素材类型（全部）</option><option>资质证书</option><option>业绩证明</option><option>人员简历</option><option>其他</option></select>
+    <select class="fs fi-120"><option value="">有效期状态</option><option>正常</option><option>即将到期</option><option>已到期</option></select>
+    <button class="btn btn-default">查询</button><button class="btn btn-default">重置</button>
+  </div>
+  <div class="card">
+    <table>
+      <thead><tr><th style="width:36px"><input type="checkbox"></th><th>素材名称</th><th>类型</th><th>有效期</th><th>状态</th><th>上传时间</th><th style="width:130px">操作</th></tr></thead>
+      <tbody>
+        <tr><td><input type="checkbox"></td><td>ISO9001质量管理体系认证证书</td><td><span class="badge bp">资质证书</span></td><td>2027-06-30</td><td><span class="badge bs">正常</span></td><td>2024-07-01</td><td><button class="lnk" onclick="showToast('正在加载素材内容...')">查看</button>&nbsp;|&nbsp;<button class="lnk" onclick="showToast('已下载至本地')">下载</button></td></tr>
+        <tr><td><input type="checkbox"></td><td>国家信息系统集成资质证书</td><td><span class="badge bp">资质证书</span></td><td>2025-12-31</td><td><span class="badge bw">即将到期</span></td><td>2022-01-10</td><td><button class="lnk" onclick="showToast('正在加载素材内容...')">查看</button>&nbsp;|&nbsp;<button class="wlnk" onclick="openAddMat()">续期更新</button>&nbsp;|&nbsp;<button class="wlnk" onclick="navTo('workbench','wb-msg')">查看预警消息</button></td></tr>
+        <tr><td><input type="checkbox"></td><td>杭州智慧城市平台业绩合同</td><td><span class="badge bi">业绩证明</span></td><td>—</td><td><span class="badge bs">正常</span></td><td>2025-08-15</td><td><button class="lnk" onclick="showToast('正在加载素材内容...')">查看</button>&nbsp;|&nbsp;<button class="lnk" onclick="showToast('已下载至本地')">下载</button></td></tr>
+        <tr><td><input type="checkbox"></td><td>项目总监张建国个人简历</td><td><span class="badge bg">人员简历</span></td><td>—</td><td><span class="badge bs">正常</span></td><td>2026-01-20</td><td><button class="lnk" onclick="showToast('正在加载素材内容...')">查看</button>&nbsp;|&nbsp;<button class="lnk" onclick="showToast('已下载至本地')">下载</button></td></tr>
+        <tr><td><input type="checkbox"></td><td>网络安全等保三级认证证书</td><td><span class="badge bp">资质证书</span></td><td>2028-03-15</td><td><span class="badge bs">正常</span></td><td>2025-03-16</td><td><button class="lnk" onclick="showToast('正在加载素材内容...')">查看</button>&nbsp;|&nbsp;<button class="lnk" onclick="showToast('已下载至本地')">下载</button></td></tr>
+      </tbody>
+    </table>
+    <div class="pager"><span>共 5 条记录</span><div class="pager-btns"><span class="pb active">1</span><span class="pb">›</span></div></div>
+  </div>
+</div>
+
+</div><!-- /tab-body -->
+
+<!-- 档案详情 Modal -->
+<div class="mask" id="m-ad"><div class="modal modal-lg">
+  <div class="mh"><span class="mh-title">历史项目档案详情</span><span class="mc-btn" onclick="closeM('m-ad')">×</span></div>
+  <div class="mb">
+    <div class="ds"><h4>基本信息</h4>
+      <div class="dg">
+        <div class="dl">项目名称</div><div class="dv" id="ad-name">—</div>
+        <div class="dl">项目编号</div><div class="dv" id="ad-no">—</div>
+        <div class="dl">归档状态</div><div class="dv" id="ad-status">—</div>
+        <div class="dl">负责人</div><div class="dv" id="ad-leader">—</div>
+        <div class="dl">项目金额</div><div class="dv" id="ad-amount">—</div>
+        <div class="dl">归档时间</div><div class="dv" id="ad-date">—</div>
+      </div>
+    </div>
+    <div class="ds"><h4>归档说明</h4><p class="dt" id="ad-remark">—</p></div>
+    <div class="ds"><h4>关联文件</h4><div>
+      <span class="fbtn">📄 招标文件.pdf</span>
+      <span class="fbtn">📄 投标文件.pdf</span>
+      <span class="fbtn" id="ad-result-file">📄 中标通知书.pdf</span>
+    </div></div>
+  </div>
+  <div class="mf">
+    <button class="btn btn-primary" id="ad-incase-btn">入案例库</button>
+    <button class="btn btn-default" onclick="closeM('m-ad')">关闭</button>
+  </div>
+</div></div>
+
+<!-- 入案例库 Modal -->
+<div class="mask" id="m-ic"><div class="modal modal-sm">
+  <div class="mh"><span class="mh-title">加入案例库</span><span class="mc-btn" onclick="closeM('m-ic')">×</span></div>
+  <div class="mb"><div class="fg">
+    <div class="fr"><label>案例名称 <span class="req">*</span></label><input class="fi" id="ic-name" style="width:100%"></div>
+    <div class="fr"><label>所属行业 <span class="req">*</span></label><select class="fs" id="ic-ind" style="width:100%"><option>政府/公共服务</option><option>交通运输</option><option>医疗卫生</option><option>制造业</option><option>金融</option></select></div>
+    <div class="fr"><label>中标金额</label><input class="fi" id="ic-amount" style="width:100%"></div>
+    <div class="fr"><label>来源项目</label><input class="fi" id="ic-src" style="width:100%" readonly></div>
+    <div class="fr ff"><label>案例亮点说明 <span class="req">*</span></label><textarea class="fi" id="ic-hl" rows="4" placeholder="请填写本案例的评分亮点、创新点、评分策略等..."></textarea></div>
+  </div></div>
+  <div class="mf">
+    <button class="btn btn-primary" onclick="submitIC()">确认入库</button>
+    <button class="btn btn-default" onclick="closeM('m-ic')">取消</button>
+  </div>
+</div></div>
+
+<!-- 案例详情 Modal -->
+<div class="mask" id="m-cd"><div class="modal modal-lg">
+  <div class="mh"><span class="mh-title">案例详情</span><span class="mc-btn" onclick="closeM('m-cd')">×</span></div>
+  <div class="mb">
+    <div class="ds"><h4>基本信息</h4>
+      <div class="dg">
+        <div class="dl">案例名称</div><div class="dv" id="cd-name">—</div>
+        <div class="dl">所属行业</div><div class="dv" id="cd-ind">—</div>
+        <div class="dl">中标金额</div><div class="dv" id="cd-amount">—</div>
+        <div class="dl">入库时间</div><div class="dv" id="cd-date">—</div>
+        <div class="dl">来源项目</div><div class="dv" id="cd-src">—</div>
+      </div>
+    </div>
+    <div class="ds"><h4>案例亮点说明</h4><p class="dt" id="cd-hl">—</p></div>
+    <div class="ds"><h4>关联文件</h4><div><span class="fbtn">📄 投标文件.pdf</span><span class="fbtn">📄 中标通知书.pdf</span></div></div>
+  </div>
+  <div class="mf">
+    <button class="btn btn-primary" id="cd-tpl-btn" onclick="refineTemplate()">提炼为案例模板</button>
+    <button class="btn btn-default" onclick="closeM('m-cd')">关闭</button>
+  </div>
+</div></div>
+
+<!-- 竞争对手详情 Modal -->
+<div class="mask" id="m-rd"><div class="modal modal-md">
+  <div class="mh"><span class="mh-title">竞争对手档案详情</span><span class="mc-btn" onclick="closeM('m-rd')">×</span></div>
+  <div class="mb">
+    <div class="ds"><h4>基本信息</h4>
+      <div class="dg">
+        <div class="dl">企业名称</div><div class="dv" id="rd-name">—</div>
+        <div class="dl">所属行业</div><div class="dv" id="rd-ind">—</div>
+        <div class="dl">历史参标次数</div><div class="dv" id="rd-total">—</div>
+        <div class="dl">历史中标次数</div><div class="dv" id="rd-win">—</div>
+        <div class="dl">最近更新时间</div><div class="dv" id="rd-date">—</div>
+      </div>
+    </div>
+    <div class="ds"><h4>竞争力分析</h4><p class="dt" id="rd-remark">—</p></div>
+  </div>
+  <div class="mf">
+    <button class="btn btn-primary" onclick="closeM('m-rd');openREdit(document.getElementById('rd-name').textContent, document.getElementById('rd-ind').textContent)">编辑</button>
+    <button class="btn btn-default" onclick="closeM('m-rd')">关闭</button>
+  </div>
+</div></div>
+
+<!-- 新增/编辑竞争对手 Modal -->
+<div class="mask" id="m-redit"><div class="modal modal-md">
+  <div class="mh"><span class="mh-title" id="redit-title">新增竞争对手档案</span><span class="mc-btn" onclick="closeM('m-redit')">×</span></div>
+  <div class="mb"><div class="fg">
+    <div class="fr"><label>企业名称 <span class="req">*</span></label><input class="fi" id="re-name" style="width:100%"></div>
+    <div class="fr"><label>所属行业 <span class="req">*</span></label><select class="fs" id="re-ind" style="width:100%"><option>IT/科技</option><option>大数据/AI</option><option>建筑工程</option><option>其他</option></select></div>
+    <div class="fr ff"><label>竞争力分析 / 优劣势说明</label><textarea class="fi" id="re-remark" rows="4" placeholder="请填写该对手的竞争优势、劣势、历史策略等..."></textarea></div>
+  </div></div>
+  <div class="mf">
+    <button class="btn btn-primary" onclick="closeM('m-redit');showToast('档案已保存')">保存</button>
+    <button class="btn btn-default" onclick="closeM('m-redit')">取消</button>
+  </div>
+</div></div>
+
+<!-- 上传行业标准 Modal -->
+<div class="mask" id="m-ustd"><div class="modal modal-sm">
+  <div class="mh"><span class="mh-title">上传 / 更新行业标准</span><span class="mc-btn" onclick="closeM('m-ustd')">×</span></div>
+  <div class="mb"><div class="fg">
+    <div class="fr"><label>标准名称 <span class="req">*</span></label><input class="fi" style="width:100%" placeholder="请输入标准全称"></div>
+    <div class="fr"><label>标准编号 <span class="req">*</span></label><input class="fi" style="width:100%" placeholder="如 GB/T 22239-2019"></div>
+    <div class="fr"><label>版本</label><input class="fi" style="width:100%" placeholder="如 2023版"></div>
+    <div class="fr"><label>适用行业</label><select class="fs" style="width:100%"><option>IT/信息安全</option><option>建筑工程</option><option>政府/IT</option><option>医疗卫生</option><option>电子政务</option></select></div>
+    <div class="fr ff"><label>上传文件 <span class="req">*</span></label><input type="file" class="fi" style="width:100%;padding:4px"></div>
+  </div></div>
+  <div class="mf">
+    <button class="btn btn-primary" onclick="closeM('m-ustd');showToast('标准文件已上传')">确认上传</button>
+    <button class="btn btn-default" onclick="closeM('m-ustd')">取消</button>
+  </div>
+</div></div>
+
+<!-- 新增素材 Modal -->
+<div class="mask" id="m-addmat"><div class="modal modal-md">
+  <div class="mh"><span class="mh-title">新增素材</span><span class="mc-btn" onclick="closeM('m-addmat')">×</span></div>
+  <div class="mb"><div class="fg">
+    <div class="fr"><label>素材名称 <span class="req">*</span></label><input class="fi" style="width:100%" placeholder="请输入素材名称"></div>
+    <div class="fr"><label>素材类型 <span class="req">*</span></label><select class="fs" style="width:100%"><option>资质证书</option><option>业绩证明</option><option>人员简历</option><option>其他</option></select></div>
+    <div class="fr"><label>有效期</label><input class="fi" type="date" style="width:100%"></div>
+    <div class="fr"><label>说明备注</label><input class="fi" style="width:100%" placeholder="选填"></div>
+    <div class="fr ff"><label>上传文件 <span class="req">*</span></label><input type="file" class="fi" style="width:100%;padding:4px"></div>
+  </div></div>
+  <div class="mf">
+    <button class="btn btn-primary" onclick="closeM('m-addmat');showToast('素材已上传成功')">确认上传</button>
+    <button class="btn btn-default" onclick="closeM('m-addmat')">取消</button>
+  </div>
+</div></div>
+
+<div class="drawer" id="ragDrawer">
+  <div class="dh"><span>语义检索结果</span><span style="cursor:pointer" onclick="closeDrawer()">×</span></div>
+  <div class="db" id="ragResults"></div>
+</div>
+<div id="toast"></div>
+
+<script>
+var RAG_DATA={
+  case:[
+    {title:'政府信息化综合管理平台建设',snippet:'...技术方案突出AI辅助决策与数据安全，综合评分88.5分，资质证明齐全...',file:'政府信息化综合管理平台建设（案例）',score:94},
+    {title:'智慧城市数字化管理平台',snippet:'...完整覆盖评分加分项，本地化数据支撑技术方案，评审得分91分...',file:'智慧城市数字化管理平台案例',score:88}
+  ],
+  std:[
+    {title:'等保三级基本要求',snippet:'...应满足身份鉴别、访问控制、安全审计、入侵防范等安全技术要求...',file:'GB/T 22239-2019',score:95},
+    {title:'医疗信息系统安全建设',snippet:'...医疗数据分类分级保护，患者隐私信息须加密存储与传输...',file:'WS 500-2016',score:87}
+  ]
+};
+var _cdName='';
+function switchTab(id,el){
+  document.querySelectorAll('.tp').forEach(function(p){p.classList.remove('active')});
+  document.querySelectorAll('.ti').forEach(function(t){t.classList.remove('active')});
+  document.getElementById('pane-'+id).classList.add('active');
+  el.classList.add('active');
+}
+function openM(id){document.getElementById(id).classList.add('open')}
+function closeM(id){document.getElementById(id).classList.remove('open')}
+var _adStatus='中标',_adName='';
+function openAD(name,no,status,leader,amount,date,remark){
+  _adName=name;_adStatus=status;
+  document.getElementById('ad-name').textContent=name;
+  document.getElementById('ad-no').textContent=no;
+  document.getElementById('ad-status').innerHTML=status==='中标'?'<span class="badge bs">中标</span>':'<span class="badge bd">未中标</span>';
+  document.getElementById('ad-leader').textContent=leader;
+  document.getElementById('ad-amount').textContent=amount;
+  document.getElementById('ad-date').textContent=date;
+  document.getElementById('ad-remark').textContent=remark;
+  document.getElementById('ad-result-file').textContent=status==='中标'?'📄 中标通知书.pdf':'📄 未中标通知.pdf';
+  var btn=document.getElementById('ad-incase-btn');
+  btn.style.display=status==='中标'?'':'none';
+  btn.onclick=function(){closeM('m-ad');openIC(_adName,'政府/公共服务','')};
+  openM('m-ad');
+}
+function openIC(name,ind,amount){
+  document.getElementById('ic-name').value=name;
+  document.getElementById('ic-amount').value=amount;
+  document.getElementById('ic-src').value=name;
+  openM('m-ic');
+}
+function submitIC(){
+  closeM('m-ic');
+  var t=document.getElementById('toast');
+  t.innerHTML='案例已成功入库 <a onclick="gotoCaseTab()">前往案例库 →</a>';
+  t.style.display='block';
+  setTimeout(function(){t.style.display='none'},4000);
+}
+function gotoCaseTab(){switchTab('case',document.querySelectorAll('.ti')[1])}
+function refineTemplate(){
+  closeM('m-cd');
+  localStorage.setItem('kb_new_template',_cdName);
+  navTo('knowledge','kb-template');
+  showToast('已提炼为案例模板，正在跳转模板库...');
+}
+function doRagSearch(type){
+  var list=RAG_DATA[type]||[];
+  var html='';
+  list.forEach(function(r){html+='<div class="sr-item"><div class="sr-title">'+r.title+'</div><div class="sr-snippet">'+r.snippet+'</div><div class="sr-meta"><span>来源：'+r.file+'</span><span class="sr-score">相关度 '+r.score+'%</span></div></div>'});
+  document.getElementById('ragResults').innerHTML=html;
+  document.getElementById('ragDrawer').classList.add('open');
+}
+function closeDrawer(){document.getElementById('ragDrawer').classList.remove('open')}
+function navTo(m,id){try{window.parent.navigateTo(m,id)}catch(e){showToast('请在主架构中操作')}}
+function openCD(name,ind,amount,date,src,hl){
+  _cdName=name;
+  document.getElementById('cd-name').textContent=name;
+  document.getElementById('cd-ind').textContent=ind;
+  document.getElementById('cd-amount').textContent=amount;
+  document.getElementById('cd-date').textContent=date;
+  document.getElementById('cd-src').textContent=src;
+  document.getElementById('cd-hl').textContent=hl;
+  openM('m-cd');
+}
+function openRD(name,ind,total,win,date,remark){
+  document.getElementById('rd-name').textContent=name;
+  document.getElementById('rd-ind').textContent=ind;
+  document.getElementById('rd-total').textContent=total;
+  document.getElementById('rd-win').textContent=win;
+  document.getElementById('rd-date').textContent=date;
+  document.getElementById('rd-remark').textContent=remark;
+  openM('m-rd');
+}
+function openRAdd(){document.getElementById('redit-title').textContent='新增竞争对手档案';document.getElementById('re-name').value='';document.getElementById('re-remark').value='';openM('m-redit')}
+function openREdit(name,ind){document.getElementById('redit-title').textContent='编辑竞争对手档案';document.getElementById('re-name').value=name;document.getElementById('re-remark').value='';openM('m-redit')}
+function openUStd(){openM('m-ustd')}
+function openAddMat(){openM('m-addmat')}
+function confirmDel(){if(confirm('确认删除该档案？此操作不可恢复。'))showToast('档案已删除')}
+function showToast(msg){var t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(function(){t.style.display='none'},2500)}
+document.querySelectorAll('.mask').forEach(function(el){el.addEventListener('click',function(e){if(e.target===el)el.classList.remove('open')})});
+</script>
+</body>
+</html>

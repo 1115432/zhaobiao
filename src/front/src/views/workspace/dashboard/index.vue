@@ -229,10 +229,10 @@ export default {
     /** 快捷入口点击处理 */
     handleQuickAction(key) {
       const actionMap = {
-        'new-project': () => { this.newProjectVisible = true },
-        'upload-file': () => { this.$message.info('正在跳转至文件上传...') },
-        'start-approval': () => { this.$message.info('正在跳转至发起审批...') },
-        'file-check': () => { this.$message.info('正在跳转至文件检查...') }
+        'new-project': () => { this.$router.push('/project/mine') },
+        'upload-file': () => { this.$router.push('/knowledge/rag') },
+        'start-approval': () => { this.$router.push('/collaboration/approval') },
+        'file-check': () => { this.$router.push('/ai-assistant/check') }
       }
       if (actionMap[key]) actionMap[key]()
     },

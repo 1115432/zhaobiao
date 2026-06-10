@@ -6,12 +6,17 @@
         <id     property="id"               column="id"                />
         <result property="projectId"        column="project_id"        />
         <result property="parseResultId"    column="parse_result_id"   />
+        <result property="generateTaskId"   column="generate_task_id"  />
         <result property="bidFileUrl"       column="bid_file_url"      />
         <result property="checkStatus"      column="check_status"      />
         <result property="totalItems"       column="total_items"       />
         <result property="compliantItems"   column="compliant_items"   />
         <result property="nonCompliantItems" column="non_compliant_items" />
         <result property="partialItems"     column="partial_items"     />
+        <result property="totalScore"       column="total_score"       />
+        <result property="highIssueCount"   column="high_issue_count"  />
+        <result property="mediumIssueCount" column="medium_issue_count"/>
+        <result property="lowIssueCount"    column="low_issue_count"   />
         <result property="checkDetail"      column="check_detail"      />
         <result property="suggestions"      column="suggestions"       />
         <result property="isValid"          column="is_valid"          />
@@ -23,8 +28,9 @@
     </resultMap>
 
     <sql id="selectBidCheckReportVo">
-        select id, project_id, parse_result_id, bid_file_url, check_status,
+        select id, project_id, parse_result_id, generate_task_id, bid_file_url, check_status,
                total_items, compliant_items, non_compliant_items, partial_items,
+               total_score, high_issue_count, medium_issue_count, low_issue_count,
                check_detail, suggestions, is_valid, create_user, create_time,
                update_user, update_time, tenant_id
         from bid_check_report
@@ -55,12 +61,17 @@
             <if test="id != null">id,</if>
             <if test="projectId != null">project_id,</if>
             <if test="parseResultId != null">parse_result_id,</if>
+            <if test="generateTaskId != null">generate_task_id,</if>
             <if test="bidFileUrl != null and bidFileUrl != ''">bid_file_url,</if>
             <if test="checkStatus != null and checkStatus != ''">check_status,</if>
             <if test="totalItems != null">total_items,</if>
             <if test="compliantItems != null">compliant_items,</if>
             <if test="nonCompliantItems != null">non_compliant_items,</if>
             <if test="partialItems != null">partial_items,</if>
+            <if test="totalScore != null">total_score,</if>
+            <if test="highIssueCount != null">high_issue_count,</if>
+            <if test="mediumIssueCount != null">medium_issue_count,</if>
+            <if test="lowIssueCount != null">low_issue_count,</if>
             <if test="checkDetail != null and checkDetail != ''">check_detail,</if>
             <if test="suggestions != null and suggestions != ''">suggestions,</if>
             <if test="createUser != null">create_user,</if>
@@ -69,12 +80,17 @@
             <if test="id != null">#{id},</if>
             <if test="projectId != null">#{projectId},</if>
             <if test="parseResultId != null">#{parseResultId},</if>
+            <if test="generateTaskId != null">#{generateTaskId},</if>
             <if test="bidFileUrl != null and bidFileUrl != ''">#{bidFileUrl},</if>
             <if test="checkStatus != null and checkStatus != ''">#{checkStatus},</if>
             <if test="totalItems != null">#{totalItems},</if>
             <if test="compliantItems != null">#{compliantItems},</if>
             <if test="nonCompliantItems != null">#{nonCompliantItems},</if>
             <if test="partialItems != null">#{partialItems},</if>
+            <if test="totalScore != null">#{totalScore},</if>
+            <if test="highIssueCount != null">#{highIssueCount},</if>
+            <if test="mediumIssueCount != null">#{mediumIssueCount},</if>
+            <if test="lowIssueCount != null">#{lowIssueCount},</if>
             <if test="checkDetail != null and checkDetail != ''">#{checkDetail},</if>
             <if test="suggestions != null and suggestions != ''">#{suggestions},</if>
             <if test="createUser != null">#{createUser},</if>
@@ -87,12 +103,17 @@
         <set>
             <if test="projectId != null">project_id = #{projectId},</if>
             <if test="parseResultId != null">parse_result_id = #{parseResultId},</if>
+            <if test="generateTaskId != null">generate_task_id = #{generateTaskId},</if>
             <if test="bidFileUrl != null">bid_file_url = #{bidFileUrl},</if>
             <if test="checkStatus != null and checkStatus != ''">check_status = #{checkStatus},</if>
             <if test="totalItems != null">total_items = #{totalItems},</if>
             <if test="compliantItems != null">compliant_items = #{compliantItems},</if>
             <if test="nonCompliantItems != null">non_compliant_items = #{nonCompliantItems},</if>
             <if test="partialItems != null">partial_items = #{partialItems},</if>
+            <if test="totalScore != null">total_score = #{totalScore},</if>
+            <if test="highIssueCount != null">high_issue_count = #{highIssueCount},</if>
+            <if test="mediumIssueCount != null">medium_issue_count = #{mediumIssueCount},</if>
+            <if test="lowIssueCount != null">low_issue_count = #{lowIssueCount},</if>
             <if test="checkDetail != null">check_detail = #{checkDetail},</if>
             <if test="suggestions != null">suggestions = #{suggestions},</if>
             <if test="updateUser != null">update_user = #{updateUser},</if>

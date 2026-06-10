@@ -2,6 +2,8 @@ package com.ruoyi.system.domain;
 
 import java.util.Date;
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 
 /**
  * 标书解析结果表 bid_parse_result
@@ -13,9 +15,11 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 public class BidParseResult
 {
     /** 主键ID（雪花算法） */
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long id;
 
     /** 关联项目ID */
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long projectId;
 
     /** 原始文件URL */
@@ -47,6 +51,15 @@ public class BidParseResult
 
     /** AI原始响应 */
     private String rawAiResponse;
+
+    /** 参标决策（pending/bid/abandon） */
+    private String bidDecision;
+
+    /** 放弃参标原因 */
+    private String abandonReason;
+
+    /** RAG检索上下文JSON */
+    private String ragContext;
 
     /** 是否有效 */
     private Integer isValid;
@@ -107,6 +120,15 @@ public class BidParseResult
 
     public String getRawAiResponse() { return rawAiResponse; }
     public void setRawAiResponse(String rawAiResponse) { this.rawAiResponse = rawAiResponse; }
+
+    public String getBidDecision() { return bidDecision; }
+    public void setBidDecision(String bidDecision) { this.bidDecision = bidDecision; }
+
+    public String getAbandonReason() { return abandonReason; }
+    public void setAbandonReason(String abandonReason) { this.abandonReason = abandonReason; }
+
+    public String getRagContext() { return ragContext; }
+    public void setRagContext(String ragContext) { this.ragContext = ragContext; }
 
     public Integer getIsValid() { return isValid; }
     public void setIsValid(Integer isValid) { this.isValid = isValid; }

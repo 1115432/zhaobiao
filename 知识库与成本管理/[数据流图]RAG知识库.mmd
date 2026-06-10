@@ -1,0 +1,90 @@
+flowchart LR
+    subgraph Input["数据输入层"]
+        I1[用户上传知识文件]
+        I2[用户创建知识库元数据]
+        I3[项目挂载配置]
+        I4[自然语言检索关键词]
+        I5[AI助手对话问题]
+    end
+
+    subgraph Process["数据处理层"]
+        P1[文件格式解析]
+        P2[文本分块Chunking]
+        P3[Embedding向量化]
+        P4[向量索引构建]
+        P5[挂载关系绑定]
+        P6[语义向量检索]
+        P7[TopK片段排序]
+        P8[LLM上下文注入]
+    end
+
+    subgraph Storage["数据存储层"]
+        S1[(MySQL rag_knowledge_base)]
+        S2[(MySQL rag_knowledge_file)]
+        S3[(MySQL rag_vector_task)]
+        S4[(MySQL rag_capacity)]
+        S5[(MySQL project_knowledge_base_mount)]
+        S6[(MinIO 原始文件)]
+        S7[(Milvus 向量索引)]
+        S8[(MySQL bid_knowledge_item)]
+    end
+
+    subgraph Output["数据输出层"]
+        O1[知识库列表与容量统计]
+        O2[文件解析向量化状态]
+        O3[语义检索结果片段]
+        O4[AI助手带引用回答]
+        O5[案例库行业标准语义检索抽屉]
+        O6[项目已挂载知识库列表]
+    end
+
+    I2 --> P5
+    I2 --> S1
+    P5 --> S5
+    I3 --> P5
+    I1 --> S6
+    I1 --> S2
+    S6 --> P1
+    P1 --> P2
+    P2 --> P3
+    P3 --> P4
+    P4 --> S7
+    P1 --> S3
+    P3 --> S4
+    P4 --> S2
+    P4 --> S1
+
+    I4 --> P6
+    I5 --> P6
+    S5 --> P6
+    S7 --> P6
+    P6 --> P7
+    P7 --> O3
+    P7 --> P8
+    P8 --> O4
+    S2 --> O3
+    S1 --> O1
+    S2 --> O2
+    S4 --> O1
+    S5 --> O6
+    S8 --> O5
+    P6 --> O5
+
+    subgraph Transform["核心数据转化"]
+        T1["原始文件 → MinIO二进制对象"]
+        T2["文本内容 → 分块文本数组"]
+        T3["分块文本 → 浮点向量数组"]
+        T4["向量数组 → Milvus集合索引"]
+        T5["自然语言 → 查询向量"]
+        T6["查询向量 → 相似度排序片段"]
+        T7["项目ID → 挂载知识库ID集合"]
+    end
+
+    I1 -.-> T1
+    T1 -.-> T2
+    T2 -.-> T3
+    T3 -.-> T4
+    I4 -.-> T5
+    T5 -.-> T6
+    I3 -.-> T7
+    T7 -.-> T6

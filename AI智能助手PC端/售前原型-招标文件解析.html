@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>招标文件解析</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:"Microsoft YaHei","SimHei","PingFang SC",sans-serif;font-size:13px;background:#f5f6f8;color:#333;height:100vh;overflow:hidden;display:flex;flex-direction:column;}
+    .main-wrap{display:flex;flex:1;overflow:hidden;}
+    /* 左侧文件列表 */
+    .file-panel{width:272px;flex-shrink:0;background:#fff;border-right:1px solid #dce3ef;display:flex;flex-direction:column;overflow:hidden;}
+    .fp-header{padding:11px 14px;border-bottom:1px solid #e8edf5;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+    .fp-title{font-size:13px;font-weight:700;color:#1c3a6e;}
+    .btn-upload{background:#e07b3a;color:#fff;border:none;padding:4px 12px;border-radius:2px;cursor:pointer;font-size:12px;}
+    .btn-upload:hover{background:#c96d30;}
+    .fp-search{padding:8px 12px;border-bottom:1px solid #f0f0f0;flex-shrink:0;}
+    .fp-search input{width:100%;border:1px solid #ddd;border-radius:2px;padding:5px 8px;font-size:12px;outline:none;}
+    .fp-search input:focus{border-color:#4a7fc1;}
+    .file-list{flex:1;overflow-y:auto;}
+    .file-item{padding:10px 14px;border-bottom:1px solid #f5f5f5;cursor:pointer;transition:background .12s;}
+    .file-item:hover{background:#f7f9fc;}
+    .file-item.active{background:#eaf0fc;border-left:3px solid #e07b3a;padding-left:11px;}
+    .fi-name{font-size:12px;color:#333;font-weight:500;margin-bottom:5px;line-height:1.4;}
+    .fi-meta{display:flex;align-items:center;justify-content:space-between;}
+    .fi-date{font-size:11px;color:#aaa;}
+    .sbadge{display:inline-block;padding:2px 7px;border-radius:2px;font-size:11px;font-weight:500;}
+    .s-ok{background:#e8f6ee;color:#27a65a;}
+    .s-ing{background:#fff4e6;color:#e07b3a;}
+    .s-wait{background:#f0f0f0;color:#999;}
+    .s-fail{background:#fde8e8;color:#c45757;}
+    /* 右侧详情 */
+    .detail-panel{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+    .dp-header{padding:12px 20px;background:#fff;border-bottom:1px solid #e8edf5;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+    .dp-title{font-size:15px;font-weight:700;color:#1c3a6e;}
+    .dp-actions{display:flex;gap:8px;}
+    .btn{display:inline-block;padding:5px 14px;font-size:12px;border-radius:2px;cursor:pointer;border:1px solid;}
+    .btn-primary{background:#1c3a6e;color:#fff;border-color:#1c3a6e;}
+    .btn-primary:hover{background:#254d91;}
+    .btn-orange{background:#e07b3a;color:#fff;border-color:#e07b3a;}
+    .btn-orange:hover{background:#c96d30;}
+    .btn-def{background:#fff;color:#555;border-color:#ccc;}
+    .btn-def:hover{background:#f5f5f5;}
+    /* 信息卡片 */
+    .info-cards{display:flex;gap:10px;padding:12px 20px;background:#fff;border-bottom:1px solid #e8edf5;flex-shrink:0;flex-wrap:wrap;}
+    .icard{background:#f7f9fc;border:1px solid #e0e6f0;border-radius:3px;padding:8px 14px;min-width:130px;}
+    .icard-label{font-size:11px;color:#888;margin-bottom:3px;}
+    .icard-val{font-size:13px;color:#1c3a6e;font-weight:600;}
+    .icard-val.warn{color:#e07b3a;}
+    .icard-val.danger{color:#c45757;}
+    /* Tabs */
+    .tabs{display:flex;background:#fff;border-bottom:1px solid #dce3ef;flex-shrink:0;padding:0 20px;}
+    .tab{padding:10px 16px;font-size:13px;color:#666;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;}
+    .tab:hover{color:#1c3a6e;}
+    .tab.active{color:#1c3a6e;font-weight:700;border-bottom:2px solid #e07b3a;}
+    .tab-content{flex:1;overflow-y:auto;padding:16px 20px;}
+    .tab-pane{display:none;}
+    .tab-pane.active{display:block;}
+    /* Section */
+    .sec{background:#fff;border:1px solid #e0e6f0;border-radius:3px;margin-bottom:14px;overflow:hidden;}
+    .sec-hd{background:#f5f7fc;border-bottom:1px solid #e0e6f0;padding:8px 14px;font-size:13px;font-weight:600;color:#1c3a6e;display:flex;align-items:center;gap:8px;}
+    .sec-hd .cnt{background:#e07b3a;color:#fff;border-radius:10px;font-size:11px;padding:1px 7px;font-weight:normal;}
+    .sec-bd{padding:12px 14px;}
+    /* info table */
+    .itbl{width:100%;border-collapse:collapse;}
+    .itbl tr td{padding:6px 10px;font-size:12px;border-bottom:1px solid #f0f0f0;}
+    .itbl tr:last-child td{border-bottom:none;}
+    .itbl td:first-child{color:#888;width:130px;}
+    .itbl td:last-child{color:#333;font-weight:500;}
+    /* risk/score tables */
+    .rtbl{width:100%;border-collapse:collapse;font-size:12px;}
+    .rtbl th{background:#f5f7fc;padding:8px 10px;text-align:left;color:#555;font-weight:600;border:1px solid #e8edf5;}
+    .rtbl td{padding:8px 10px;border:1px solid #f0f0f0;vertical-align:top;line-height:1.5;}
+    .rtbl tr:hover td{background:#fafbfc;}
+    .rtag{display:inline-block;padding:2px 7px;border-radius:2px;font-size:11px;font-weight:600;}
+    .rtag.high{background:#fde8e8;color:#c45757;}
+    .rtag.med{background:#fff4e6;color:#e07b3a;}
+    .rtag.low{background:#e8f6ee;color:#27a65a;}
+    .rtag.ok{background:#e8f6ee;color:#27a65a;}
+    .rtag.fail{background:#fde8e8;color:#c45757;}
+    .cfbtn{background:none;border:1px solid #4a7fc1;color:#4a7fc1;padding:2px 8px;border-radius:2px;cursor:pointer;font-size:11px;}
+    .cfbtn.done{border-color:#27a65a;color:#27a65a;}
+    /* score bar */
+    .sbar-wrap{display:flex;align-items:center;gap:6px;}
+    .sbar-bg{flex:1;background:#f0f0f0;border-radius:2px;height:6px;}
+    .sbar-fill{height:6px;border-radius:2px;background:#4a7fc1;}
+    /* checklist */
+    .chklist{list-style:none;}
+    .chklist li{display:flex;align-items:flex-start;gap:8px;padding:5px 0;border-bottom:1px solid #f5f5f5;font-size:12px;color:#444;line-height:1.5;}
+    .chklist li:last-child{border-bottom:none;}
+    .cico{width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;margin-top:2px;font-weight:700;}
+    .cico.req{background:#fde8e8;color:#c45757;}
+    .cico.opt{background:#e8f6ee;color:#27a65a;}
+    /* Modal */
+    .mmask{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.4);z-index:100;align-items:center;justify-content:center;}
+    .mmask.show{display:flex;}
+    .modal{background:#fff;border-radius:4px;width:520px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.15);}
+    .mhd{background:#1c3a6e;color:#fff;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;}
+    .mhd-title{font-size:14px;font-weight:600;}
+    .mhd-close{background:none;border:none;color:#fff;cursor:pointer;font-size:20px;line-height:1;}
+    .mbd{padding:20px;}
+    .upload-zone{border:2px dashed #4a7fc1;border-radius:4px;padding:40px 20px;text-align:center;cursor:pointer;background:#f7f9fc;transition:background .12s;}
+    .upload-zone:hover{background:#eaf0fc;}
+    .uz-icon{font-size:36px;margin-bottom:8px;}
+    .uz-text{color:#555;font-size:13px;margin-bottom:6px;}
+    .uz-hint{color:#aaa;font-size:12px;}
+    .mft{padding:12px 20px;border-top:1px solid #f0f0f0;display:flex;justify-content:flex-end;gap:8px;}
+    /* scrollbar */
+    .file-list::-webkit-scrollbar,.tab-content::-webkit-scrollbar{width:4px;}
+    .file-list::-webkit-scrollbar-thumb,.tab-content::-webkit-scrollbar-thumb{background:#ddd;border-radius:2px;}
+    /* chart */
+    #compareChart{width:100%;height:260px;}
+    /* parsing state */
+    .parsing-tip{background:#fff4e6;border:1px solid #f9d9b0;border-radius:3px;padding:14px;margin-bottom:14px;display:flex;align-items:center;gap:10px;font-size:13px;color:#e07b3a;}
+    .parsing-spin{width:18px;height:18px;border:2px solid #f9d9b0;border-top-color:#e07b3a;border-radius:50%;animation:spin .8s linear infinite;flex-shrink:0;}
+    @keyframes spin{to{transform:rotate(360deg);}}
+    /* ===== AI 对话面板 ===== */
+    .ai-chat-panel{width:0;flex-shrink:0;background:#fff;border-left:1px solid #dce3ef;display:flex;flex-direction:column;overflow:hidden;transition:width .2s ease;}
+    .ai-chat-panel.open{width:380px;}
+    .acp-hd{background:#1c3a6e;color:#fff;padding:10px 12px;display:flex;align-items:center;gap:8px;flex-shrink:0;}
+    .acp-title{font-size:13px;font-weight:700;flex:1;white-space:nowrap;}
+    .model-sel{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:2px;padding:3px 6px;font-size:11px;outline:none;cursor:pointer;max-width:110px;}
+    .model-sel option{background:#1c3a6e;color:#fff;}
+    .acp-btn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:2px;padding:3px 8px;font-size:11px;cursor:pointer;white-space:nowrap;}
+    .acp-btn:hover{background:rgba(255,255,255,.25);}
+    .acp-close{background:none;border:none;color:#fff;font-size:20px;cursor:pointer;line-height:1;padding:0 2px;}
+    .ai-tabs{display:flex;border-bottom:1px solid #e0e6f0;background:#f9fafb;flex-shrink:0;}
+    .ait{flex:1;padding:8px 0;text-align:center;font-size:12px;color:#777;cursor:pointer;border-bottom:2px solid transparent;transition:color .1s;}
+    .ait.active{color:#1c3a6e;font-weight:700;border-bottom-color:#e07b3a;}
+    .ai-tabp{display:none;flex:1;flex-direction:column;overflow:hidden;}
+    .ai-tabp.show{display:flex;}
+    /* Chat */
+    .chat-msgs{flex:1;overflow-y:auto;padding:10px 12px;}
+    .chat-msgs::-webkit-scrollbar{width:4px;}
+    .chat-msgs::-webkit-scrollbar-thumb{background:#ddd;border-radius:2px;}
+    .cmsg{margin-bottom:10px;display:flex;gap:8px;align-items:flex-start;}
+    .cmsg.user{flex-direction:row-reverse;}
+    .cmsg-av{width:28px;height:28px;min-width:28px;min-height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;flex-shrink:0;line-height:1;overflow:hidden;box-sizing:border-box;}
+    .av-bot{background:#e07b3a;color:#fff;}
+    .av-user{background:#1c3a6e;color:#fff;}
+    .cmsg-body{max-width:82%;}
+    .cmsg-meta{font-size:10px;color:#bbb;margin-bottom:3px;}
+    .cmsg.user .cmsg-meta{text-align:right;}
+    .cmsg-bubble{background:#f5f7fc;border-radius:3px;padding:8px 10px;font-size:12px;line-height:1.6;color:#333;}
+    .cmsg.user .cmsg-bubble{background:#1c3a6e;color:#fff;}
+    .chat-ia{padding:8px 12px;border-top:1px solid #e0e6f0;flex-shrink:0;}
+    .chat-ctx{display:flex;margin-bottom:6px;}
+    .chat-ctx select{flex:1;border:1px solid #ddd;border-radius:2px;padding:3px 6px;font-size:11px;outline:none;color:#555;}
+    .chat-row{display:flex;gap:6px;}
+    .chat-ta{flex:1;border:1px solid #ccc;border-radius:2px;padding:6px 8px;font-size:12px;outline:none;resize:none;height:56px;font-family:inherit;}
+    .chat-ta:focus{border-color:#4a7fc1;}
+    .chat-send{background:#1c3a6e;color:#fff;border:none;border-radius:2px;padding:0 14px;font-size:12px;cursor:pointer;white-space:nowrap;}
+    .chat-send:hover{background:#254d91;}
+    /* History */
+    .hist-search{padding:8px 12px;border-bottom:1px solid #f0f0f0;flex-shrink:0;}
+    .hist-search input{width:100%;border:1px solid #ddd;border-radius:2px;padding:4px 8px;font-size:12px;outline:none;}
+    .hist-list{flex:1;overflow-y:auto;}
+    .hitem{padding:9px 14px;border-bottom:1px solid #f5f5f5;cursor:pointer;border-left:3px solid transparent;}
+    .hitem:hover{background:#f7f9fc;}
+    .hitem.sel{background:#eaf0fc;border-left-color:#e07b3a;padding-left:11px;}
+    .hi-ttl{font-size:12px;font-weight:600;color:#333;margin-bottom:3px;line-height:1.4;}
+    .hi-sub{font-size:11px;color:#aaa;display:flex;justify-content:space-between;}
+    /* Management */
+    .mgmt-tabs{display:flex;border-bottom:1px solid #e0e6f0;background:#f9fafb;flex-shrink:0;}
+    .mgt{flex:1;padding:7px 0;text-align:center;font-size:12px;color:#777;cursor:pointer;border-bottom:2px solid transparent;}
+    .mgt.active{color:#1c3a6e;font-weight:700;border-bottom-color:#4a7fc1;}
+    .mgmt-body{flex:1;overflow-y:auto;}
+    .mgmt-p{display:none;padding:12px;}
+    .mgmt-p.show{display:block;}
+    .mg-sec{font-size:12px;font-weight:700;color:#1c3a6e;margin:10px 0 6px;}
+    .mg-sec:first-child{margin-top:0;}
+    .mcp-ed{width:100%;height:200px;border:1px solid #ccc;border-radius:2px;padding:8px;font-size:11px;font-family:monospace;outline:none;resize:vertical;background:#f9fafb;line-height:1.5;}
+    .mcp-ed:focus{border-color:#4a7fc1;}
+    .mcp-srv{background:#f5f7fc;border:1px solid #e0e6f0;border-radius:3px;padding:7px 10px;margin-bottom:6px;display:flex;align-items:center;gap:8px;}
+    .msrv-ic{font-size:14px;flex-shrink:0;}
+    .msrv-nm{font-size:12px;font-weight:600;color:#333;}
+    .msrv-tp{font-size:11px;color:#aaa;}
+    .skill-row{display:flex;align-items:center;padding:7px 0;border-bottom:1px solid #f5f5f5;}
+    .skill-row:last-child{border-bottom:none;}
+    .sk-nm{font-size:12px;font-weight:600;color:#333;}
+    .sk-desc{font-size:11px;color:#aaa;margin-top:2px;}
+    .tog{width:32px;height:18px;border-radius:9px;cursor:pointer;border:none;flex-shrink:0;transition:background .2s;}
+    .tog.on{background:#27a65a;}
+    .tog.off{background:#ccc;}
+    .rule-row{background:#f9fafb;border:1px solid #e0e6f0;border-radius:3px;padding:8px 10px;margin-bottom:6px;}
+    .rule-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;}
+    .rule-nm{font-size:12px;font-weight:600;color:#1c3a6e;}
+    .rule-txt{font-size:11px;color:#666;line-height:1.5;}
+  </style>
+</head>
+<body>
+<div class="main-wrap">
+  <!-- 左侧文件列表 -->
+  <div class="file-panel">
+    <div class="fp-header">
+      <div class="fp-title">招标文件列表</div>
+      <button class="btn-upload" onclick="showUpload()">+ 上传文件</button>
+    </div>
+    <div class="fp-search"><input type="text" placeholder="搜索文件名..."/></div>
+    <div class="file-list">
+      <div class="file-item active" onclick="selFile(this,0)">
+        <div class="fi-name">某市政道路改造工程（一期）招标文件</div>
+        <div class="fi-meta"><span class="fi-date">2026-05-24 上传</span><span class="sbadge s-ok">已解析</span></div>
+      </div>
+      <div class="file-item" onclick="selFile(this,1)">
+        <div class="fi-name">智慧园区综合管理系统采购招标文件</div>
+        <div class="fi-meta"><span class="fi-date">2026-05-22 上传</span><span class="sbadge s-ok">已解析</span></div>
+      </div>
+      <div class="file-item" onclick="selFile(this,2)">
+        <div class="fi-name">某区域供水管网改造项目招标文件</div>
+        <div class="fi-meta"><span class="fi-date">2026-05-20 上传</span><span class="sbadge s-ing">解析中</span></div>
+      </div>
+      <div class="file-item" onclick="selFile(this,3)">
+        <div class="fi-name">污水处理厂扩建工程项目招标文件</div>
+        <div class="fi-meta"><span class="fi-date">2026-05-18 上传</span><span class="sbadge s-ok">已解析</span></div>
+      </div>
+      <div class="file-item" onclick="selFile(this,4)">
+        <div class="fi-name">某医院信息化系统建设采购招标文件</div>
+        <div class="fi-meta"><span class="fi-date">2026-05-15 上传</span><span class="sbadge s-wait">待解析</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 右侧详情 -->
+  <div class="detail-panel" id="detailPanel">
+    <div class="dp-header">
+      <div class="dp-title" id="dpTitle">某市政道路改造工程（一期）招标文件</div>
+      <div class="dp-actions">
+        <button class="btn btn-def" onclick="showUpload()">重新解析</button>
+        <button class="btn btn-def">归档项目</button>
+        <button class="btn btn-orange" onclick="alert('已成功导入至新建投标项目，可前往&quot;招投标项目管理&quot;查看。')">导入项目 · 开始投标</button>
+        <button class="btn btn-def" id="aiToggleBtn" onclick="toggleAiPanel()" style="border-color:#1c3a6e;color:#1c3a6e;">AI 助手 ◀</button>
+      </div>
+    </div>
+
+    <!-- 解析中提示（默认隐藏） -->
+    <div class="parsing-tip" id="parsingTip" style="display:none;padding:12px 20px;">
+      <div class="parsing-spin"></div>
+      <span>AI 正在解析文件，预计需要 1-3 分钟，请稍候...</span>
+    </div>
+
+    <!-- 信息卡片 -->
+    <div class="info-cards" id="infoCards">
+      <div class="icard"><div class="icard-label">项目预算</div><div class="icard-val" id="ic-budget">¥ 3,280 万元</div></div>
+      <div class="icard"><div class="icard-label">投标截止时间</div><div class="icard-val warn" id="ic-deadline">2026-06-15 14:00</div></div>
+      <div class="icard"><div class="icard-label">工期要求</div><div class="icard-val" id="ic-period">18 个月</div></div>
+      <div class="icard"><div class="icard-label">风险预警</div><div class="icard-val danger" id="ic-risk">高风险 3 项</div></div>
+      <div class="icard"><div class="icard-label">废标项</div><div class="icard-val" id="ic-waste">8 项</div></div>
+      <div class="icard"><div class="icard-label">历史相似项目</div><div class="icard-val" id="ic-hist">5 个</div></div>
+    </div>
+
+    <div class="tabs" id="tabsBar">
+      <div class="tab active" onclick="swTab(0)">解析概览</div>
+      <div class="tab" onclick="swTab(1)">资质要求</div>
+      <div class="tab" onclick="swTab(2)">评分标准</div>
+      <div class="tab" onclick="swTab(3)">废标项 &amp; 风险预警</div>
+      <div class="tab" onclick="swTab(4)">历史对比</div>
+    </div>
+
+    <div class="tab-content">
+      <!-- Tab 0: 解析概览 -->
+      <div class="tab-pane active" id="tp0">
+        <div class="sec">
+          <div class="sec-hd">项目基本信息</div>
+          <div class="sec-bd">
+            <table class="itbl">
+              <tr><td>项目名称</td><td>某市政道路改造工程（一期）</td></tr>
+              <tr><td>项目编号</td><td>SZGC-2026-0524-001</td></tr>
+              <tr><td>招标人</td><td>某市交通运输局</td></tr>
+              <tr><td>招标代理机构</td><td>某省招标代理有限公司</td></tr>
+              <tr><td>招标方式</td><td>公开招标（全国范围）</td></tr>
+              <tr><td>估算金额</td><td>人民币 3,280 万元（含税）</td></tr>
+              <tr><td>工期要求</td><td>18 个月（自合同签订之日起计算）</td></tr>
+              <tr><td>投标截止时间</td><td>2026年6月15日 14:00</td></tr>
+              <tr><td>开标时间</td><td>2026年6月15日 14:30（与投标截止时间同地点）</td></tr>
+              <tr><td>投标保证金</td><td>人民币 65.6 万元（估算金额的2%，需银行保函或转账）</td></tr>
+              <tr><td>履约保证金</td><td>合同金额的 5%（中标后签合同前缴纳）</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-hd">应标需提交文件清单 <span class="cnt">11 项</span></div>
+          <div class="sec-bd">
+            <ul class="chklist">
+              <li><span class="cico req">必</span>企业营业执照及相关资质证书（原件扫描件加盖公章）</li>
+              <li><span class="cico req">必</span>近三年（2023-2025）经审计的财务报告</li>
+              <li><span class="cico req">必</span>类似工程业绩证明文件（合同原件+竣工验收单，各不少于3个）</li>
+              <li><span class="cico req">必</span>拟投入项目班子人员一览表及相关资质证明（含社保记录）</li>
+              <li><span class="cico req">必</span>投标保证金缴纳凭证（银行出具的保函或转账回单）</li>
+              <li><span class="cico req">必</span>技术标文件（施工方案、进度计划、质量保证措施等，装订成册）</li>
+              <li><span class="cico req">必</span>商务标文件（报价单、工程量清单、报价说明，装订成册）</li>
+              <li><span class="cico req">必</span>投标文件签字盖章确认页（法定代表人或授权代理人签字）</li>
+              <li><span class="cico opt">选</span>企业信用等级证书（AA级及以上，参考加分项）</li>
+              <li><span class="cico opt">选</span>绿色施工方案（参考加分项，3分）</li>
+              <li><span class="cico opt">选</span>BIM 应用专项方案（参考加分项，2分）</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 1: 资质要求 -->
+      <div class="tab-pane" id="tp1">
+        <div class="sec">
+          <div class="sec-hd">企业资质要求</div>
+          <div class="sec-bd">
+            <table class="itbl">
+              <tr><td>营业执照</td><td>有效期内，注册地不限</td></tr>
+              <tr><td>施工资质</td><td><strong style="color:#c45757">市政公用工程施工总承包一级及以上</strong></td></tr>
+              <tr><td>安全生产许可证</td><td>在有效期内，不接受临期证书</td></tr>
+              <tr><td>注册资本</td><td>不低于人民币 2,000 万元（实缴）</td></tr>
+              <tr><td>财务要求</td><td>近三年均无亏损；资产负债率不超过 80%</td></tr>
+              <tr><td>类似业绩</td><td>近5年内合同额 500 万元以上类似市政道路工程不少于 3 项</td></tr>
+              <tr><td>企业信用</td><td>投标截止日前 3 年内，无行贿犯罪记录，无重大安全事故</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-hd">项目班子人员要求</div>
+          <div class="sec-bd">
+            <table class="rtbl">
+              <thead><tr><th>岗位</th><th>资质要求</th><th>数量</th><th>其他</th></tr></thead>
+              <tbody>
+                <tr><td>项目经理</td><td>市政公用工程注册建造师（一级），执照有效</td><td>1人</td><td>在岗证明；不得兼任其他在建项目</td></tr>
+                <tr><td>技术负责人</td><td>中级及以上工程师，市政相关专业</td><td>1人</td><td>需提供近6个月社保缴纳记录</td></tr>
+                <tr><td>安全员</td><td>安全生产考核合格证（B类），有效期内</td><td>≥1人</td><td>—</td></tr>
+                <tr><td>质检员</td><td>市政工程质量员岗位证书</td><td>≥1人</td><td>—</td></tr>
+                <tr><td>注册造价工程师</td><td>注册造价工程师，市政工程专业</td><td>1人</td><td>需提供近6个月社保缴纳记录</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: 评分标准 -->
+      <div class="tab-pane" id="tp2">
+        <div class="sec">
+          <div class="sec-hd">综合评分标准（满分 100 分）</div>
+          <div class="sec-bd">
+            <table class="rtbl">
+              <thead><tr><th>评分项</th><th style="width:60px">分值</th><th>评分方式说明</th><th style="width:120px">权重占比</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>商务标（投标报价）</td><td>40分</td>
+                  <td>以全部有效投标中的最低报价为基准报价，每偏差1%扣0.5分</td>
+                  <td><div class="sbar-wrap"><div class="sbar-bg"><div class="sbar-fill" style="width:40%"></div></div><span style="font-size:11px;color:#555;width:28px;text-align:right">40%</span></div></td>
+                </tr>
+                <tr>
+                  <td>技术标（施工方案）</td><td>30分</td>
+                  <td>专家评审，含施工方案合理性(15)、重难点处理(10)、工期保证措施(5)</td>
+                  <td><div class="sbar-wrap"><div class="sbar-bg"><div class="sbar-fill" style="width:30%"></div></div><span style="font-size:11px;color:#555;width:28px;text-align:right">30%</span></div></td>
+                </tr>
+                <tr>
+                  <td>企业类似业绩</td><td>10分</td>
+                  <td>每提供1个满足条件的类似业绩得2分，最高计10分</td>
+                  <td><div class="sbar-wrap"><div class="sbar-bg"><div class="sbar-fill" style="width:10%"></div></div><span style="font-size:11px;color:#555;width:28px;text-align:right">10%</span></div></td>
+                </tr>
+                <tr>
+                  <td>项目班子综合评分</td><td>10分</td>
+                  <td>项目经理资历(5)、技术负责人资历(3)、其他关键人员(2)</td>
+                  <td><div class="sbar-wrap"><div class="sbar-bg"><div class="sbar-fill" style="width:10%"></div></div><span style="font-size:11px;color:#555;width:28px;text-align:right">10%</span></div></td>
+                </tr>
+                <tr>
+                  <td>企业信用等级</td><td>5分</td>
+                  <td>AA级5分、A级3分、BBB级1分、其他0分</td>
+                  <td><div class="sbar-wrap"><div class="sbar-bg"><div class="sbar-fill" style="width:5%"></div></div><span style="font-size:11px;color:#555;width:28px;text-align:right">5%</span></div></td>
+                </tr>
+                <tr>
+                  <td>绿色施工方案（加分项）</td><td>3分</td>
+                  <td>提供符合要求的绿色施工专项方案得3分，否则0分</td>
+                  <td><div class="sbar-wrap"><div class="sbar-bg"><div class="sbar-fill" style="width:3%"></div></div><span style="font-size:11px;color:#555;width:28px;text-align:right">3%</span></div></td>
+                </tr>
+                <tr>
+                  <td>BIM应用方案（加分项）</td><td>2分</td>
+                  <td>提供可行的BIM应用专项方案得2分，否则0分</td>
+                  <td><div class="sbar-wrap"><div class="sbar-bg"><div class="sbar-fill" style="width:2%"></div></div><span style="font-size:11px;color:#555;width:28px;text-align:right">2%</span></div></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: 废标项 & 风险预警 -->
+      <div class="tab-pane" id="tp3">
+        <div class="sec">
+          <div class="sec-hd">废标项清单 <span class="cnt">8 项</span></div>
+          <div class="sec-bd">
+            <table class="rtbl">
+              <thead><tr><th style="width:40px">序号</th><th>废标条款描述</th><th style="width:120px">来源条款</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>投标人不具备市政公用工程施工总承包一级及以上资质</td><td>第三章 §3.1.1</td></tr>
+                <tr><td>2</td><td>项目经理不具备相应注册建造师执业资格，或执业资格已被暂停</td><td>第三章 §3.2.1</td></tr>
+                <tr><td>3</td><td>投标保证金未按规定方式、金额、时限提交</td><td>第四章 §4.3.2</td></tr>
+                <tr><td>4</td><td>投标文件未加盖投标人公章及法定代表人（或授权代理人）签字</td><td>第五章 §5.4</td></tr>
+                <tr><td>5</td><td>投标文件正副本数量不符合招标文件规定（正本1份、副本3份）</td><td>第五章 §5.6</td></tr>
+                <tr><td>6</td><td>投标人在近3年内有行贿犯罪记录</td><td>第三章 §3.1.3</td></tr>
+                <tr><td>7</td><td>投标总报价超出招标控制价（3,444万元）</td><td>第七章 §7.2</td></tr>
+                <tr><td>8</td><td>投标文件存在重大漏项或未实质响应招标文件强制性条款</td><td>第七章 §7.5</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-hd">风险预警 <span class="cnt">3项高风险</span></div>
+          <div class="sec-bd">
+            <table class="rtbl">
+              <thead><tr><th style="width:80px">风险等级</th><th>风险点描述</th><th style="width:100px">来源条款</th><th>建议措施</th><th style="width:70px">确认</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><span class="rtag high">高风险</span></td>
+                  <td>资产负债率要求不超80%，本公司近期审计值约82%，存在不满足条件风险</td>
+                  <td>第三章 §3.1.5</td>
+                  <td>核实最新审计报告数据；评估是否引入联合体参标</td>
+                  <td><button class="cfbtn" onclick="this.textContent='已确认';this.classList.add('done')">待确认</button></td>
+                </tr>
+                <tr>
+                  <td><span class="rtag high">高风险</span></td>
+                  <td>投标截止前须缴纳保证金，当前距截止仅约13个工作日，时间紧迫</td>
+                  <td>第四章 §4.3.2</td>
+                  <td>立即启动财务审批，确保保证金在截止日3个工作日前到账</td>
+                  <td><button class="cfbtn" onclick="this.textContent='已确认';this.classList.add('done')">待确认</button></td>
+                </tr>
+                <tr>
+                  <td><span class="rtag high">高风险</span></td>
+                  <td>项目经理须为本企业在职人员，需近6个月社保缴纳证明，需核实挂证情况</td>
+                  <td>第三章 §3.2.1</td>
+                  <td>确认拟派项目经理社保关系是否在本企业，避免违规挂证</td>
+                  <td><button class="cfbtn" onclick="this.textContent='已确认';this.classList.add('done')">待确认</button></td>
+                </tr>
+                <tr>
+                  <td><span class="rtag med">中风险</span></td>
+                  <td>类似业绩合同额要求500万元以上，当前部分业绩合同额需逐一核实</td>
+                  <td>第三章 §3.1.4</td>
+                  <td>整理历史业绩合同原件及竣工验收单，确认满足要求</td>
+                  <td><button class="cfbtn done">已确认</button></td>
+                </tr>
+                <tr>
+                  <td><span class="rtag low">低风险</span></td>
+                  <td>BIM应用方案为加分项（2分），可考虑准备以增强竞争优势</td>
+                  <td>第六章 §6.5</td>
+                  <td>安排技术人员准备BIM专项方案，争取额外加分</td>
+                  <td><button class="cfbtn done">已确认</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 4: 历史对比 -->
+      <div class="tab-pane" id="tp4">
+        <div class="sec">
+          <div class="sec-hd">历史相似项目金额对比</div>
+          <div class="sec-bd"><div id="compareChart"></div></div>
+        </div>
+        <div class="sec">
+          <div class="sec-hd">相似项目参标记录（近5年）</div>
+          <div class="sec-bd">
+            <table class="rtbl">
+              <thead><tr><th>项目名称</th><th>招标金额</th><th>本企业报价</th><th>中标结果</th><th>中标单位</th><th>相似度</th></tr></thead>
+              <tbody>
+                <tr><td>某市政道路修缮工程（二期）</td><td>2,850 万元</td><td>2,790 万元</td><td><span class="rtag ok">中标</span></td><td>本企业</td><td>92%</td></tr>
+                <tr><td>某开发区道路基础设施工程</td><td>4,100 万元</td><td>3,980 万元</td><td><span class="rtag fail">未中标</span></td><td>某建工集团</td><td>85%</td></tr>
+                <tr><td>某工业园区道路改造工程</td><td>1,960 万元</td><td>1,920 万元</td><td><span class="rtag ok">中标</span></td><td>本企业</td><td>78%</td></tr>
+                <tr><td>某区市政道路升级改造项目</td><td>5,200 万元</td><td>5,050 万元</td><td><span class="rtag fail">未中标</span></td><td>某路桥公司</td><td>73%</td></tr>
+                <tr><td>某街道人行道改造及绿化工程</td><td>680 万元</td><td>665 万元</td><td><span class="rtag ok">中标</span></td><td>本企业</td><td>65%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== AI 对话面板 ===== -->
+  <div class="ai-chat-panel open" id="aiChatPanel">
+    <!-- 顶部：模型选择 + 操作 -->
+    <div class="acp-hd">
+      <span class="acp-title">AI 助手</span>
+      <select class="model-sel" id="modelSel">
+        <option value="deepseek">DeepSeek-V3</option>
+        <option value="glm">GLM-4-Flash</option>
+        <option value="kimi">Kimi-Latest</option>
+      </select>
+      <button class="acp-btn" onclick="newChat()">+ 新对话</button>
+      <button class="acp-close" onclick="toggleAiPanel()">×</button>
+    </div>
+    <!-- 一级 Tab：对话 / 历史 / 管理 -->
+    <div class="ai-tabs">
+      <div class="ait active" onclick="switchAiTab('chat',this)">对话</div>
+      <div class="ait" onclick="switchAiTab('hist',this)">历史</div>
+      <div class="ait" onclick="switchAiTab('mgmt',this)">管理</div>
+    </div>
+
+    <!-- 对话 tab -->
+    <div class="ai-tabp show" id="aiTabChat">
+      <div class="chat-msgs" id="chatMsgs">
+        <div class="cmsg">
+          <div class="cmsg-av av-bot">AI</div>
+          <div class="cmsg-body">
+            <div class="cmsg-meta">DeepSeek-V3 · 09:42</div>
+            <div class="cmsg-bubble">您好！我已加载"某市政道路改造工程（一期）"的解析结果，可以帮您：<br>• 废标风险分析<br>• 评分标准详解<br>• 资质要求查询<br>• 投标策略建议<br><br>请问您想了解哪方面？</div>
+          </div>
+        </div>
+        <div class="cmsg user">
+          <div class="cmsg-av av-user">我</div>
+          <div class="cmsg-body">
+            <div class="cmsg-meta">09:43</div>
+            <div class="cmsg-bubble">帮我分析这份招标文件的主要废标风险</div>
+          </div>
+        </div>
+        <div class="cmsg">
+          <div class="cmsg-av av-bot">AI</div>
+          <div class="cmsg-body">
+            <div class="cmsg-meta">DeepSeek-V3 · 09:43</div>
+            <div class="cmsg-bubble">根据解析结果，<strong>高危废标项共3项</strong>：<br><br>🔴 <strong>资质要求</strong>：须持市政公用工程施工总承包<strong>一级</strong>资质，副本须加盖公章（§3.1）<br><br>🔴 <strong>投标保证金</strong>：须在截止前到账 <strong>50万元整</strong>，备注须填写项目编号（§4.2）<br><br>🔴 <strong>签字盖章</strong>：正本须法定代表人签字并加盖企业公章，缺一废标（§5.4）<br><br>另有5项中等风险，建议重点关注工期响应和资质附件完整性。</div>
+          </div>
+        </div>
+        <div class="cmsg user">
+          <div class="cmsg-av av-user">我</div>
+          <div class="cmsg-body">
+            <div class="cmsg-meta">09:44</div>
+            <div class="cmsg-bubble">商务标评分权重是多少？</div>
+          </div>
+        </div>
+        <div class="cmsg">
+          <div class="cmsg-av av-bot">AI</div>
+          <div class="cmsg-body">
+            <div class="cmsg-meta">DeepSeek-V3 · 09:44</div>
+            <div class="cmsg-bubble">商务标（报价）共 <strong>40分</strong>，低价优先法：<br>• 基准价 = 有效报价算术平均值<br>• 等于基准价 → 40分<br>• 每高于1% → 扣0.5分<br>• 每低于1% → 扣0.3分（最多扣10分）<br><br>💡 建议将报价控制在<strong>预估基准价 ±2%</strong>区间，得分最优。</div>
+          </div>
+        </div>
+      </div>
+      <div class="chat-ia">
+        <div class="chat-ctx">
+          <select>
+            <option>当前文件：某市政道路改造工程（一期）</option>
+            <option>全局对话（不关联文件）</option>
+            <option>智慧园区综合管理系统采购招标文件</option>
+          </select>
+        </div>
+        <div class="chat-row">
+          <textarea class="chat-ta" id="chatInput" placeholder="输入问题，Ctrl+Enter 发送..."></textarea>
+          <button class="chat-send" onclick="sendChat()">发送</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 历史 tab -->
+    <div class="ai-tabp" id="aiTabHist">
+      <div class="hist-search"><input type="text" placeholder="搜索历史对话..."></div>
+      <div class="hist-list">
+        <div class="hitem sel" onclick="loadHist(this)">
+          <div class="hi-ttl">某市政道路改造工程（一期）招标分析</div>
+          <div class="hi-sub"><span>DeepSeek-V3 · 4条</span><span>今天 09:42</span></div>
+        </div>
+        <div class="hitem" onclick="loadHist(this)">
+          <div class="hi-ttl">综合管线工程废标风险与应对策略</div>
+          <div class="hi-sub"><span>GLM-4-Flash · 6条</span><span>昨天 15:23</span></div>
+        </div>
+        <div class="hitem" onclick="loadHist(this)">
+          <div class="hi-ttl">智慧园区项目技术标评分优化建议</div>
+          <div class="hi-sub"><span>Kimi-Latest · 8条</span><span>2026-05-24</span></div>
+        </div>
+        <div class="hitem" onclick="loadHist(this)">
+          <div class="hi-ttl">污水处理厂扩建项目投标策略咨询</div>
+          <div class="hi-sub"><span>DeepSeek-V3 · 5条</span><span>2026-05-22</span></div>
+        </div>
+        <div class="hitem" onclick="loadHist(this)">
+          <div class="hi-ttl">某医院信息化系统资质要求解读</div>
+          <div class="hi-sub"><span>GLM-4-Flash · 3条</span><span>2026-05-20</span></div>
+        </div>
+        <div class="hitem" onclick="loadHist(this)">
+          <div class="hi-ttl">市政桥梁维修工程评分策略分析</div>
+          <div class="hi-sub"><span>DeepSeek-V3 · 7条</span><span>2026-05-18</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 管理 tab -->
+    <div class="ai-tabp" id="aiTabMgmt">
+      <div class="mgmt-tabs">
+        <div class="mgt active" onclick="switchMgmt('mcp',this)">MCP</div>
+        <div class="mgt" onclick="switchMgmt('skill',this)">Skill</div>
+        <div class="mgt" onclick="switchMgmt('rule',this)">Rule</div>
+      </div>
+      <div class="mgmt-body">
+        <!-- MCP -->
+        <div class="mgmt-p show" id="mgmtMcp">
+          <div class="mg-sec">MCP 配置（JSON 格式加载）</div>
+          <textarea class="mcp-ed" id="mcpEditor">{
+  "mcpServers": {
+    "bidding-kb": {
+      "command": "node",
+      "args": ["./mcp/bidding-knowledge.js"],
+      "enabled": true,
+      "description": "招标文件知识库"
+    },
+    "company-db": {
+      "command": "node",
+      "args": ["./mcp/company-database.js"],
+      "enabled": true,
+      "description": "企业资质与业绩数据库"
+    },
+    "risk-analyzer": {
+      "command": "python",
+      "args": ["./mcp/risk-analyzer.py"],
+      "enabled": true,
+      "description": "废标风险分析器"
+    },
+    "history-search": {
+      "command": "node",
+      "args": ["./mcp/history-search.js"],
+      "enabled": false,
+      "description": "历史投标案例检索"
+    }
+  }
+}</textarea>
+          <div style="display:flex;gap:6px;margin-top:8px;">
+            <button class="btn btn-primary" style="font-size:11px;padding:3px 12px;" onclick="loadMcp()">加载配置</button>
+            <button class="btn btn-def" style="font-size:11px;padding:3px 10px;" onclick="validateMcp()">验证格式</button>
+            <button class="btn btn-def" style="font-size:11px;padding:3px 10px;" onclick="document.getElementById('mcpEditor').value='{&quot;mcpServers&quot;: {}}' ">重置</button>
+          </div>
+          <div class="mg-sec" style="margin-top:14px;">已运行的 MCP 服务</div>
+          <div class="mcp-srv"><span class="msrv-ic">📚</span><div style="flex:1;"><div class="msrv-nm">bidding-kb</div><div class="msrv-tp">招标文件知识库 · node.js</div></div><span style="font-size:11px;color:#27a65a;">● 运行中</span></div>
+          <div class="mcp-srv"><span class="msrv-ic">🏢</span><div style="flex:1;"><div class="msrv-nm">company-db</div><div class="msrv-tp">企业资质与业绩数据库 · node.js</div></div><span style="font-size:11px;color:#27a65a;">● 运行中</span></div>
+          <div class="mcp-srv"><span class="msrv-ic">⚠</span><div style="flex:1;"><div class="msrv-nm">risk-analyzer</div><div class="msrv-tp">废标风险分析器 · Python</div></div><span style="font-size:11px;color:#27a65a;">● 运行中</span></div>
+          <div class="mcp-srv" style="opacity:.5;"><span class="msrv-ic">🔍</span><div style="flex:1;"><div class="msrv-nm">history-search</div><div class="msrv-tp">历史投标案例检索 · node.js</div></div><span style="font-size:11px;color:#aaa;">○ 已禁用</span></div>
+        </div>
+        <!-- Skill -->
+        <div class="mgmt-p" id="mgmtSkill">
+          <div class="mg-sec">已配置的技能</div>
+          <div class="skill-row"><div style="flex:1;"><div class="sk-nm">招标文件解析</div><div class="sk-desc">自动提取关键信息，生成结构化解析报告</div></div><button class="tog on" onclick="this.classList.toggle('on');this.classList.toggle('off')"></button></div>
+          <div class="skill-row"><div style="flex:1;"><div class="sk-nm">废标风险分析</div><div class="sk-desc">识别废标条款，评估风险等级并给出规避建议</div></div><button class="tog on" onclick="this.classList.toggle('on');this.classList.toggle('off')"></button></div>
+          <div class="skill-row"><div style="flex:1;"><div class="sk-nm">评分策略优化</div><div class="sk-desc">分析评分标准，提供报价策略和技术标得分建议</div></div><button class="tog on" onclick="this.classList.toggle('on');this.classList.toggle('off')"></button></div>
+          <div class="skill-row"><div style="flex:1;"><div class="sk-nm">历史案例检索</div><div class="sk-desc">从案例库检索相似项目，辅助竞争分析</div></div><button class="tog on" onclick="this.classList.toggle('on');this.classList.toggle('off')"></button></div>
+          <div class="skill-row"><div style="flex:1;"><div class="sk-nm">竞争对手分析</div><div class="sk-desc">分析潜在竞争对手资质、报价习惯及中标历史</div></div><button class="tog off" onclick="this.classList.toggle('on');this.classList.toggle('off')"></button></div>
+          <div class="skill-row"><div style="flex:1;"><div class="sk-nm">法规合规检查</div><div class="sk-desc">对照最新招投标法规，检查文件合规性</div></div><button class="tog off" onclick="this.classList.toggle('on');this.classList.toggle('off')"></button></div>
+        </div>
+        <!-- Rule -->
+        <div class="mgmt-p" id="mgmtRule">
+          <div class="mg-sec">系统规则</div>
+          <div class="rule-row"><div class="rule-hd"><span class="rule-nm">回答语言与格式</span><button class="tog on" onclick="this.classList.toggle('on');this.classList.toggle('off')"></button></div><div class="rule-txt">使用中文回答，关键条款加粗标注，风险项以🔴/🟡/🟢分级，结尾提供可操作建议清单。</div></div>
+          <div class="rule-row"><div class="rule-hd"><span class="rule-nm">引用规范</span><button class="tog on" onclick="this.classList.toggle('on');this.classList.toggle('off')"></button></div><div class="rule-txt">所有分析结论须注明章节来源（如"§3.1"），未确认内容标注"待核实"，不得凭空推测。</div></div>
+          <div class="rule-row"><div class="rule-hd"><span class="rule-nm">风险优先展示</span><button class="tog on" onclick="this.classList.toggle('on');this.classList.toggle('off')"></button></div><div class="rule-txt">高风险项必须在回答开头优先展示，中等风险其次，建议性内容置于最后。</div></div>
+          <div class="rule-row"><div class="rule-hd"><span class="rule-nm">回答长度限制</span><button class="tog off" onclick="this.classList.toggle('on');this.classList.toggle('off')"></button></div><div class="rule-txt">普通问题300字以内，复杂分析不超过800字，可提供"展开详情"选项。</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 上传弹窗 -->
+<div class="mmask" id="uploadModal">
+  <div class="modal">
+    <div class="mhd">
+      <div class="mhd-title">上传招标文件</div>
+      <button class="mhd-close" onclick="hideUpload()">×</button>
+    </div>
+    <div class="mbd">
+      <div class="upload-zone">
+        <div class="uz-icon">📄</div>
+        <div class="uz-text">点击选择文件，或将文件拖拽到此处</div>
+        <div class="uz-hint">支持 PDF、Word（.doc/.docx）、Excel（.xls/.xlsx）、图片（.jpg/.png）</div>
+        <div class="uz-hint" style="margin-top:4px">文件大小不超过 100MB；加密文件请先解密后上传</div>
+      </div>
+      <div style="margin-top:14px">
+        <label style="font-size:12px;color:#555;display:block;margin-bottom:6px">关联投标项目（可选，支持后续关联）</label>
+        <select style="width:100%;border:1px solid #ccc;border-radius:2px;padding:5px 8px;font-size:12px;">
+          <option>暂不关联，后续手动关联</option>
+          <option>SZGC-2026-0524-001 某市政道路改造工程（一期）</option>
+          <option>ZHYQ-2026-0520-003 智慧园区综合管理系统采购</option>
+        </select>
+      </div>
+    </div>
+    <div class="mft">
+      <button class="btn btn-def" onclick="hideUpload()">取消</button>
+      <button class="btn btn-primary" onclick="hideUpload();alert('文件上传成功，AI解析已启动，预计1-3分钟完成。')">确认上传并启动解析</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<script>
+  var FILES = [
+    {name:'某市政道路改造工程（一期）招标文件',status:'ok'},
+    {name:'智慧园区综合管理系统采购招标文件',status:'ok'},
+    {name:'某区域供水管网改造项目招标文件',status:'ing'},
+    {name:'污水处理厂扩建工程项目招标文件',status:'ok'},
+    {name:'某医院信息化系统建设采购招标文件',status:'wait'}
+  ];
+
+  function selFile(el, idx) {
+    document.querySelectorAll('.file-item').forEach(function(e){e.classList.remove('active');});
+    el.classList.add('active');
+    var f = FILES[idx];
+    document.getElementById('dpTitle').textContent = f.name;
+    var tip = document.getElementById('parsingTip');
+    var cards = document.getElementById('infoCards');
+    var tabs = document.getElementById('tabsBar');
+    var tc = document.querySelector('.tab-content');
+    if(f.status==='ing'){
+      tip.style.display='flex';
+      cards.style.display='none';
+      tabs.style.display='none';
+      tc.style.display='none';
+    } else if(f.status==='wait'){
+      tip.style.display='none';
+      cards.style.display='none';
+      tabs.style.display='none';
+      tc.innerHTML='<div style="padding:80px 20px;text-align:center;color:#bbb;"><div style="font-size:48px;margin-bottom:12px">📋</div><div style="font-size:13px;margin-bottom:16px">该文件尚未解析</div><button class="btn btn-orange" onclick="showUpload()">立即启动 AI 解析</button></div>';
+      tc.style.display='';
+    } else {
+      tip.style.display='none';
+      cards.style.display='flex';
+      tabs.style.display='flex';
+      tc.style.display='';
+    }
+  }
+
+  function swTab(idx){
+    document.querySelectorAll('.tab').forEach(function(t,i){t.classList.toggle('active',i===idx);});
+    document.querySelectorAll('.tab-pane').forEach(function(p,i){p.classList.toggle('active',i===idx);});
+    if(idx===4) setTimeout(initChart,100);
+  }
+
+  function showUpload(){document.getElementById('uploadModal').classList.add('show');}
+  function hideUpload(){document.getElementById('uploadModal').classList.remove('show');}
+  document.getElementById('uploadModal').addEventListener('click',function(e){if(e.target===this)hideUpload();});
+
+  /* ===== AI 面板交互 ===== */
+  function toggleAiPanel() {
+    var p = document.getElementById('aiChatPanel');
+    var btn = document.getElementById('aiToggleBtn');
+    p.classList.toggle('open');
+    btn.textContent = p.classList.contains('open') ? 'AI 助手 ◀' : 'AI 助手 ▶';
+  }
+
+  function switchAiTab(tab, el) {
+    document.querySelectorAll('.ait').forEach(function(e){e.classList.remove('active');});
+    el.classList.add('active');
+    var map = {chat:'aiTabChat', hist:'aiTabHist', mgmt:'aiTabMgmt'};
+    document.querySelectorAll('.ai-tabp').forEach(function(e){e.classList.remove('show');});
+    document.getElementById(map[tab]).classList.add('show');
+  }
+
+  function switchMgmt(tab, el) {
+    document.querySelectorAll('.mgt').forEach(function(e){e.classList.remove('active');});
+    el.classList.add('active');
+    document.querySelectorAll('.mgmt-p').forEach(function(e){e.classList.remove('show');});
+    var map = {mcp:'mgmtMcp', skill:'mgmtSkill', rule:'mgmtRule'};
+    document.getElementById(map[tab]).classList.add('show');
+  }
+
+  function newChat() {
+    var model = document.getElementById('modelSel');
+    var mname = model.options[model.selectedIndex].text;
+    var t = new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'});
+    document.getElementById('chatMsgs').innerHTML =
+      '<div class="cmsg"><div class="cmsg-av av-bot">AI</div><div class="cmsg-body">' +
+      '<div class="cmsg-meta">' + mname + ' · ' + t + '</div>' +
+      '<div class="cmsg-bubble">您好！新对话已开始。我已连接招标文件知识库和企业资质数据库，请问有什么可以帮您？</div>' +
+      '</div></div>';
+    document.getElementById('chatInput').value = '';
+  }
+
+  function sendChat() {
+    var inp = document.getElementById('chatInput');
+    var msg = inp.value.trim();
+    if(!msg) return;
+    var model = document.getElementById('modelSel');
+    var mname = model.options[model.selectedIndex].text;
+    var msgs = document.getElementById('chatMsgs');
+    var t = new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'});
+    msgs.innerHTML +=
+      '<div class="cmsg user"><div class="cmsg-av av-user">我</div><div class="cmsg-body">' +
+      '<div class="cmsg-meta">' + t + '</div>' +
+      '<div class="cmsg-bubble">' + msg.replace(/</g,'&lt;') + '</div>' +
+      '</div></div>';
+    inp.value = '';
+    msgs.scrollTop = msgs.scrollHeight;
+    setTimeout(function(){
+      var t2 = new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'});
+      msgs.innerHTML +=
+        '<div class="cmsg"><div class="cmsg-av av-bot">AI</div><div class="cmsg-body">' +
+        '<div class="cmsg-meta">' + mname + ' · ' + t2 + '</div>' +
+        '<div class="cmsg-bubble">正在分析，请稍候…<br><span style="color:#aaa;font-size:11px;">（原型演示，接入真实AI接口后返回实际分析结果）</span></div>' +
+        '</div></div>';
+      msgs.scrollTop = msgs.scrollHeight;
+    }, 700);
+  }
+
+  function loadHist(el) {
+    document.querySelectorAll('.hitem').forEach(function(e){e.classList.remove('sel');});
+    el.classList.add('sel');
+    switchAiTab('chat', document.querySelector('.ait'));
+  }
+
+  function loadMcp() {
+    try {
+      JSON.parse(document.getElementById('mcpEditor').value);
+      alert('MCP配置加载成功！已成功连接3个服务（bidding-kb、company-db、risk-analyzer），history-search已禁用。');
+    } catch(e) {
+      alert('JSON格式错误：' + e.message + '\n请检查配置格式后重试。');
+    }
+  }
+
+  function validateMcp() {
+    try {
+      var cfg = JSON.parse(document.getElementById('mcpEditor').value);
+      var cnt = cfg.mcpServers ? Object.keys(cfg.mcpServers).length : 0;
+      alert('格式验证通过！共定义 ' + cnt + ' 个 MCP 服务。');
+    } catch(e) {
+      alert('JSON格式错误：' + e.message);
+    }
+  }
+
+  document.getElementById('chatInput').addEventListener('keydown', function(e){
+    if(e.ctrlKey && e.key === 'Enter') sendChat();
+  });
+
+  var chartInited=false;
+  function initChart(){
+    if(chartInited)return; chartInited=true;
+    var c=echarts.init(document.getElementById('compareChart'));
+    c.setOption({
+      tooltip:{trigger:'axis'},
+      legend:{data:['招标控制价','本企业历史报价'],top:4},
+      color:['#4a7fc1','#e07b3a'],
+      xAxis:{type:'category',data:['市政道路修缮(二期)','开发区道路工程','工业园区道路改造','市政道路升级改造','街道人行道改造'],axisLabel:{fontSize:11}},
+      yAxis:{type:'value',name:'万元',axisLabel:{formatter:'{value}'}},
+      series:[
+        {name:'招标控制价',type:'bar',data:[2992,4305,2058,5460,714],itemStyle:{color:'#4a7fc1'},barMaxWidth:30},
+        {name:'本企业历史报价',type:'bar',data:[2790,3980,1920,5050,665],itemStyle:{color:'#e07b3a'},barMaxWidth:30}
+      ]
+    });
+  }
+</script>
+</body>
+</html>
+
+------------------------------------------------------------

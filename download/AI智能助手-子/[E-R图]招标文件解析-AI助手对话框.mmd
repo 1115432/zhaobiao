@@ -1,0 +1,76 @@
+erDiagram
+    BID_PROJECT ||--o{ BID_PARSE_RESULT : "关联"
+    BID_PROJECT ||--o{ BID_AI_CHAT_SESSION : "关联"
+    BID_PROJECT ||--o{ PROJECT_KNOWLEDGE_BASE_MOUNT : "挂载"
+    RAG_KNOWLEDGE_BASE ||--o{ PROJECT_KNOWLEDGE_BASE_MOUNT : "被挂载"
+    BID_PARSE_RESULT ||--o{ BID_AI_CHAT_SESSION : "可选关联"
+    BID_AI_CHAT_SESSION ||--|{ BID_AI_CHAT_MESSAGE : "包含"
+
+    BID_PROJECT {
+        bigint project_id PK "项目主键"
+        varchar project_name "项目名称"
+        varchar project_code UK "项目编号"
+        varchar status "项目状态"
+        datetime deadline "投标截止日期"
+    }
+
+    BID_PARSE_RESULT {
+        bigint id PK "主键ID"
+        bigint project_id FK "关联项目ID"
+        varchar file_name "原始文件名"
+        varchar parse_status "解析状态parsing/parsed/failed"
+        text project_summary "项目概况"
+        text scoring_criteria "评分标准JSON"
+        text qualification_req "资质要求JSON"
+        varchar bid_decision "参标决策"
+        text rag_context "RAG检索上下文JSON"
+        tinyint is_valid "是否有效"
+        datetime create_time "创建时间"
+    }
+
+    PROJECT_KNOWLEDGE_BASE_MOUNT {
+        bigint id PK "主键ID"
+        bigint project_id FK "投标项目ID"
+        bigint kb_id FK "知识库ID"
+        bigint mount_user "挂载操作人"
+        datetime mount_time "挂载时间"
+        char del_flag "删除标志0正常2删除"
+    }
+
+    RAG_KNOWLEDGE_BASE {
+        bigint id PK "主键ID"
+        varchar name "知识库名称"
+        varchar attr "属性global/project/personal"
+        int vector_count "向量总数"
+        bigint project_id "项目属性库关联项目ID"
+        char del_flag "删除标志"
+    }
+
+    BID_AI_CHAT_SESSION {
+        bigint id PK "★新增★主键ID"
+        bigint project_id FK "★新增★关联项目ID"
+        bigint user_id FK "★新增★所属用户ID"
+        bigint parse_result_id FK "★新增★关联解析文件ID可空"
+        varchar context_mode "★新增★上下文模式file/global"
+        varchar model_code "★新增★模型编码deepseek/glm/kimi"
+        varchar title "★新增★会话标题"
+        int message_count "★新增★消息条数"
+        tinyint is_valid "★新增★是否有效"
+        bigint create_user "★新增★创建人"
+        datetime create_time "★新增★创建时间"
+        bigint update_user "★新增★更新人"
+        datetime update_time "★新增★更新时间"
+        bigint tenant_id "★新增★租户ID"
+    }
+
+    BID_AI_CHAT_MESSAGE {
+        bigint id PK "★新增★主键ID"
+        bigint session_id FK "★新增★所属会话ID"
+        varchar role "★新增★角色user/assistant"
+        longtext content "★新增★消息内容"
+        varchar model_code "★新增★AI回复所用模型"
+        text rag_refs "★新增★知识库引用JSON"
+        int seq_no "★新增★消息序号"
+        tinyint is_valid "★新增★是否有效"
+        datetime create_time "★新增★创建时间"
+    }

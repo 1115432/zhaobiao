@@ -30,6 +30,14 @@ public interface BidRiskAlertMapper
     List<BidRiskAlert> selectBidRiskAlertByProjectId(@Param("projectId") Long projectId);
 
     /**
+     * 按解析结果ID查询风险预警列表
+     *
+     * @param parseResultId 解析结果ID
+     * @return 风险预警列表
+     */
+    List<BidRiskAlert> selectBidRiskAlertByParseResultId(@Param("parseResultId") Long parseResultId);
+
+    /**
      * 按条件查询风险预警列表
      * 支持按风险类型、等级、处理状态筛选
      *
@@ -78,4 +86,12 @@ public interface BidRiskAlertMapper
      * @return 影响行数
      */
     int deleteBidRiskAlertById(@Param("id") Long id);
+
+    /**
+     * 按解析结果ID逻辑删除风险预警
+     *
+     * @param parseResultId 解析结果ID
+     * @return 影响行数
+     */
+    int deleteByParseResultId(@Param("parseResultId") Long parseResultId);
 }

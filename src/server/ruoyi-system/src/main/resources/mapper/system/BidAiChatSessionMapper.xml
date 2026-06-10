@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.BidAiChatSessionMapper">
+
+    <resultMap type="com.ruoyi.system.domain.BidAiChatSession" id="BidAiChatSessionResult">
+        <id     property="id"             column="id"              />
+        <result property="projectId"      column="project_id"      />
+        <result property="userId"         column="user_id"         />
+        <result property="parseResultId"  column="parse_result_id" />
+        <result property="contextMode"    column="context_mode"    />
+        <result property="modelCode"      column="model_code"      />
+        <result property="title"          column="title"           />
+        <result property="messageCount"   column="message_count"   />
+        <result property="isValid"        column="is_valid"        />
+        <result property="createUser"     column="create_user"     />
+        <result property="createTime"     column="create_time"     />
+        <result property="updateUser"     column="update_user"     />
+        <result property="updateTime"     column="update_time"     />
+        <result property="tenantId"       column="tenant_id"       />
+    </resultMap>
+
+    <sql id="selectBidAiChatSessionVo">
+        select id, project_id, user_id, parse_result_id, context_mode, model_code, title,
+               message_count, is_valid, create_user, create_time, update_user, update_time, tenant_id
+        from bid_ai_chat_session
+    </sql>
+
+    <select id="selectBidAiChatSessionById" parameterType="Long" resultMap="BidAiChatSessionResult">
+        <include refid="selectBidAiChatSessionVo"/>
+        where id = #{id} and is_valid = 1
+    </select>
+
+    <select id="selectSessionsByUserAndProject" resultMap="BidAiChatSessionResult">
+        <include refid="selectBidAiChatSessionVo"/>
+        where user_id = #{userId} and project_id = #{projectId} and is_valid = 1
+        <if test="keyword != null and keyword != ''">
+            AND title like concat('%', #{keyword}, '%')
+        </if>
+        order by update_time desc
+    </select>
+
+    <insert id="insertBidAiChatSession" parameterType="com.ruoyi.system.domain.BidAiChatSession">
+        insert into bid_ai_chat_session(
+            id, project_id, user_id, parse_result_id, context_mode, model_code, title,
+            message_count, is_valid, create_user, create_time, tenant_id
+        ) values (
+            #{id}, #{projectId}, #{userId}, #{parseResultId}, #{contextMode}, #{modelCode}, #{title},
+            #{messageCount}, #{isValid}, #{createUser}, sysdate(), #{tenantId}
+        )
+    </insert>
+
+    <update id="updateBidAiChatSession" parameterType="com.ruoyi.system.domain.BidAiChatSession">
+        update bid_ai_chat_session
+        <set>
+            <if test="title != null">title = #{title},</if>
+            <if test="modelCode != null">model_code = #{modelCode},</if>
+            <if test="contextMode != null">context_mode = #{contextMode},</if>
+            <if test="parseResultId != null">parse_result_id = #{parseResultId},</if>
+            <if test="messageCount != null">message_count = #{messageCount},</if>
+            <if test="updateUser != null">update_user = #{updateUser},</if>
+            update_time = sysdate()
+        </set>
+        where id = #{id} and is_valid = 1
+    </update>
+
+    <update id="deleteBidAiChatSessionById">
+        update bid_ai_chat_session
+        set is_valid = 0, update_user = #{updateUser}, update_time = sysdate()
+        where id = #{id}
+    </update>
+
+</mapper>

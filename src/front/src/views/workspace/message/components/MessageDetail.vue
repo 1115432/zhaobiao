@@ -59,14 +59,7 @@ export default {
   data() {
     return {
       typeColorMap,
-      typeLabelMap,
-      /** 操作类型提示映射 */
-      actionMsgMap: {
-        approval: '正在跳转至审批页面...',
-        project:  '正在跳转至项目管理...',
-        collab:   '正在跳转至协同编辑...',
-        view:     '正在打开文件查看器...'
-      }
+      typeLabelMap
     }
   },
   methods: {
@@ -80,10 +73,25 @@ export default {
         .replace(/javascript\s*:/gi, '')
     },
 
-    /** 操作按钮处理 */
+    /** 操作按钮处理：根据消息类型和来源跳转到对应页面 */
     handleAction() {
-      const msg = this.actionMsgMap[this.message.actionType] || '正在处理...'
-      this.$message.info(msg)
+      const actionType = this.message.actionType
+      const sourceId = this.message.sourceId
+      const sourceType = this.message.sourceType
+      const routeMap = {
+        approval: { path: '/approval/detail', queryKey: 'id' },
+        project:  { path: '/project/mine', queryKey: 'projectId' },
+        collab:   { path: '/collab/edit', queryKey: 'docId' },
+        view:     { path: '/project/mine', queryKey: 'projectId' }
+      }
+      const route = routeMap[actionType]
+      if (route && sourceId) {
+        this.$router.push({ path: route.path, query: { [route.queryKey]: sourceId } })
+      } else if (route) {
+        this.$router.push(route.path)
+      } else {
+        this.$message.info('正在处理...')
+      }
     }
   }
 }

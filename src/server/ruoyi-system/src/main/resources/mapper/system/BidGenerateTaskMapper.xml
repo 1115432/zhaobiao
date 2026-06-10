@@ -5,11 +5,13 @@
     <resultMap type="com.ruoyi.system.domain.BidGenerateTask" id="BidGenerateTaskResult">
         <id     property="id"               column="id"                />
         <result property="projectId"        column="project_id"        />
+        <result property="parseResultId"    column="parse_result_id"   />
         <result property="docType"          column="doc_type"          />
         <result property="templateId"       column="template_id"       />
         <result property="generateStatus"   column="generate_status"   />
         <result property="generatedContent" column="generated_content" />
         <result property="fileUrl"          column="file_url"          />
+        <result property="versionNo"        column="version_no"        />
         <result property="reviewStatus"     column="review_status"     />
         <result property="reviewerId"       column="reviewer_id"       />
         <result property="reviewTime"       column="review_time"       />
@@ -23,8 +25,8 @@
     </resultMap>
 
     <sql id="selectBidGenerateTaskVo">
-        select id, project_id, doc_type, template_id, generate_status, generated_content,
-               file_url, review_status, reviewer_id, review_time, review_comment,
+        select id, project_id, parse_result_id, doc_type, template_id, generate_status, generated_content,
+               file_url, version_no, review_status, reviewer_id, review_time, review_comment,
                is_valid, create_user, create_time, update_user, update_time, tenant_id
         from bid_generate_task
     </sql>
@@ -56,22 +58,26 @@
         insert into bid_generate_task(
             <if test="id != null">id,</if>
             <if test="projectId != null">project_id,</if>
+            <if test="parseResultId != null">parse_result_id,</if>
             <if test="docType != null and docType != ''">doc_type,</if>
             <if test="templateId != null">template_id,</if>
             <if test="generateStatus != null and generateStatus != ''">generate_status,</if>
             <if test="generatedContent != null and generatedContent != ''">generated_content,</if>
             <if test="fileUrl != null and fileUrl != ''">file_url,</if>
+            <if test="versionNo != null">version_no,</if>
             <if test="reviewStatus != null and reviewStatus != ''">review_status,</if>
             <if test="createUser != null">create_user,</if>
             create_time
         )values(
             <if test="id != null">#{id},</if>
             <if test="projectId != null">#{projectId},</if>
+            <if test="parseResultId != null">#{parseResultId},</if>
             <if test="docType != null and docType != ''">#{docType},</if>
             <if test="templateId != null">#{templateId},</if>
             <if test="generateStatus != null and generateStatus != ''">#{generateStatus},</if>
             <if test="generatedContent != null and generatedContent != ''">#{generatedContent},</if>
             <if test="fileUrl != null and fileUrl != ''">#{fileUrl},</if>
+            <if test="versionNo != null">#{versionNo},</if>
             <if test="reviewStatus != null and reviewStatus != ''">#{reviewStatus},</if>
             <if test="createUser != null">#{createUser},</if>
             sysdate()
@@ -82,11 +88,13 @@
         update bid_generate_task
         <set>
             <if test="projectId != null">project_id = #{projectId},</if>
+            <if test="parseResultId != null">parse_result_id = #{parseResultId},</if>
             <if test="docType != null">doc_type = #{docType},</if>
             <if test="templateId != null">template_id = #{templateId},</if>
             <if test="generateStatus != null and generateStatus != ''">generate_status = #{generateStatus},</if>
             <if test="generatedContent != null">generated_content = #{generatedContent},</if>
             <if test="fileUrl != null">file_url = #{fileUrl},</if>
+            <if test="versionNo != null">version_no = #{versionNo},</if>
             <if test="reviewStatus != null and reviewStatus != ''">review_status = #{reviewStatus},</if>
             <if test="reviewerId != null">reviewer_id = #{reviewerId},</if>
             <if test="reviewTime != null">review_time = #{reviewTime},</if>

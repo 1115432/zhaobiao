@@ -403,7 +403,8 @@ export default {
 
     /** 跳转AI解析 */
     goToAiParse() {
-      this.$message.info('正在跳转AI智能助手...')
+      this.$emit('close')
+      this.$router.push({ path: '/ai-assistant/parse', query: { projectId: this.project.id } })
     }
   }
 }

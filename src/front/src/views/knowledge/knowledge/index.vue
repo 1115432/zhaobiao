@@ -1,6 +1,6 @@
 <template>
   <!-- 知识库页面：包含历史项目档案、案例库、竞争对手库、行业标准库、素材库五个Tab -->
-  <page-container title="知识库" accent-color="#8a5fc8" body-class="knowledge-body">
+  <page-container title="知识子库" accent-color="#8a5fc8" body-class="knowledge-body">
     <!-- Tab 导航 -->
     <el-tabs v-model="activeTab" class="knowledge-tabs" @tab-click="handleTabClick">
       <el-tab-pane label="历史项目档案" name="archive" />

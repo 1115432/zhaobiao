@@ -281,6 +281,7 @@ public class ApprovalFlowServiceImpl implements IApprovalFlowService
     private void createTodoAndNotify(Long userId, Long sourceId, String title, String taskType)
     {
         BidTodoTask todo = new BidTodoTask();
+        todo.setTaskId(generateId());
         todo.setUserId(userId);
         todo.setTaskType(taskType);
         todo.setTitle(title);
@@ -320,5 +321,13 @@ public class ApprovalFlowServiceImpl implements IApprovalFlowService
         msg.setSourceId(sourceId);
         msg.setSourceType("approval");
         messageService.createMessage(msg);
+    }
+
+    private Long generateId()
+    {
+        long epochBase = 1577836800L;
+        long timePart  = (System.currentTimeMillis() / 1000 - epochBase) << 16;
+        long randPart  = (long) (Math.random() * 65536);
+        return timePart | randPart;
     }
 }

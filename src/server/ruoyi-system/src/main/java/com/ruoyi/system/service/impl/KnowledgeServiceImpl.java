@@ -18,8 +18,10 @@ import com.ruoyi.system.domain.BidProject;
 import com.ruoyi.system.mapper.BidCompetitorBidRecordMapper;
 import com.ruoyi.system.mapper.BidCompetitorMapper;
 import com.ruoyi.system.mapper.BidKnowledgeItemMapper;
+import com.ruoyi.system.domain.vo.SearchResultVO;
 import com.ruoyi.system.mapper.BidProjectMapper;
 import com.ruoyi.system.service.IKnowledgeService;
+import com.ruoyi.system.service.IRagKnowledgeService;
 
 /**
  * 知识库管理服务实现
@@ -41,6 +43,9 @@ public class KnowledgeServiceImpl implements IKnowledgeService
 
     @Autowired
     private BidProjectMapper projectMapper;
+
+    @Autowired
+    private IRagKnowledgeService ragKnowledgeService;
 
     @Override
     public List<BidKnowledgeItem> listKnowledgeItems(BidKnowledgeItem filter, String keyword, Date startTime, Date endTime)
@@ -186,6 +191,21 @@ public class KnowledgeServiceImpl implements IKnowledgeService
             return Collections.emptyList();
         }
         return knowledgeItemMapper.selectTopByKeyword(keyword, itemType, limit);
+    }
+
+    @Override
+    public List<SearchResultVO> semanticSearch(String keyword, Long projectId, int limit)
+    {
+        if (keyword == null || keyword.trim().isEmpty())
+        {
+            return Collections.emptyList();
+        }
+        if (projectId == null)
+        {
+            throw new ServiceException("项目ID不能为空");
+        }
+        int effectiveLimit = limit > 0 ? limit : 20;
+        return ragKnowledgeService.searchByProjectMount(projectId, keyword.trim(), effectiveLimit);
     }
 
     @Override

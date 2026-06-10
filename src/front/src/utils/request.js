@@ -11,13 +11,40 @@ let downloadLoadingInstance
 // 是否显示重新登录
 export let isRelogin = { show: false }
 
+/**
+ * 解析 JSON 时将超长整型 ID 字段保留为字符串，避免雪花 ID 精度丢失
+ * @param {string} data 原始响应文本
+ * @returns {object} 解析后的对象
+ */
+function parseJsonSafely(data) {
+  if (typeof data !== 'string' || !data) {
+    return data
+  }
+  const idFields = ['id', 'projectId', 'kbId', 'fileId', 'mountId', 'parseResultId', 'generateTaskId', 'checkReportId', 'taskId', 'messageId', 'templateId', 'reviewerId', 'handlerId', 'createUser', 'updateUser', 'tenantId', 'sourceId', 'userId', 'flowId', 'data']
+  let fixed = data
+  idFields.forEach(field => {
+    const re = new RegExp('"' + field + '"\\s*:\\s*(\\d{15,})', 'g')
+    fixed = fixed.replace(re, '"' + field + '":"$1"')
+  })
+  return JSON.parse(fixed)
+}
+
 axios.defaults.headers['Content-Type'] = 'application/json;charset=utf-8'
+// 禁用 axios 默认 JSON.parse，避免雪花 ID 在解析阶段被转为 Number 丢精度
+axios.defaults.transformResponse = []
 // 创建axios实例
 const service = axios.create({
   // axios中请求配置有baseURL选项，表示请求URL公共部分
   baseURL: process.env.VUE_APP_BASE_API,
   // 超时
-  timeout: 10000
+  timeout: 10000,
+  transformResponse: [function (data) {
+    try {
+      return parseJsonSafely(data)
+    } catch (e) {
+      return data
+    }
+  }]
 })
 
 // request拦截器
@@ -96,7 +123,9 @@ service.interceptors.response.use(res => {
     }
       return Promise.reject('无效的会话，或者会话已过期，请重新登录。')
     } else if (code === 500) {
-      Message({ message: msg, type: 'error' })
+      if (!res.config.skipErrorHandler) {
+        Message({ message: msg, type: 'error' })
+      }
       return Promise.reject(new Error(msg))
     } else if (code === 601) {
       Message({ message: msg, type: 'warning' })
@@ -118,7 +147,9 @@ service.interceptors.response.use(res => {
     } else if (message.includes("Request failed with status code")) {
       message = "系统接口" + message.slice(-3) + "异常"
     }
-    Message({ message: message, type: 'error', duration: 5 * 1000 })
+    if (!error.config || !error.config.skipErrorHandler) {
+      Message({ message: message, type: 'error', duration: 5 * 1000 })
+    }
     return Promise.reject(error)
   }
 )

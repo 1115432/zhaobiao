@@ -1,0 +1,72 @@
+sequenceDiagram
+    participant U as 投标专员
+    participant FE as Vue解析页
+    participant ACP as AiChatPanel
+    participant API as AiChatController
+    participant ORC as AiChatOrchestratorService
+    participant PRS as IBidParseResultService
+    participant MNT as IProjectMountService
+    participant RAG as IRagKnowledgeService
+    participant LLM as 外部大模型
+    participant DB as MySQL
+
+    Note over U,DB: AI助手问答主流程
+    U->>FE: 进入招标文件解析页
+    FE->>MNT: GET /project/mount/list
+    MNT->>DB: 查询project_knowledge_base_mount
+    DB-->>MNT: 挂载知识库列表
+    MNT-->>FE: MountVO列表
+    FE->>ACP: 展开AI助手面板
+    U->>ACP: 选择模型与上下文模式
+    U->>ACP: 输入问题Ctrl+Enter发送
+    ACP->>API: POST /ai-assistant/chat/send
+    API->>ORC: sendMessage(request)
+    alt 上下文为当前解析文件
+        ORC->>PRS: selectBidParseResultById(parseResultId)
+        PRS->>DB: 查询bid_parse_result
+        DB-->>PRS: BidParseResult
+        alt 文件未解析
+            ORC-->>API: 阻断提示先解析
+            API-->>ACP: AjaxResult错误
+        else 文件已解析
+            ORC->>ORC: 组装解析结果摘要
+        end
+    else 全局对话模式
+        ORC->>ORC: 跳过文件上下文
+    end
+    ORC->>MNT: listMounted(projectId)
+    MNT-->>ORC: 已挂载知识库
+    alt 项目已挂载知识库
+        ORC->>RAG: searchByProjectMount(projectId,query,topK)
+        RAG->>DB: 向量检索Milvus
+        RAG-->>ORC: SearchResultVO片段列表
+    else 未挂载知识库
+        ORC->>ORC: 跳过RAG并记录降级
+    end
+    ORC->>LLM: 流式调用所选模型
+    LLM-->>ORC: SSE流式回复
+    ORC->>DB: 写入bid_ai_chat_message
+    ORC->>DB: 更新bid_ai_chat_session
+    ORC-->>API: 流式响应
+    API-->>ACP: 展示AI回复含模型标识
+    ACP-->>U: 查看回答可继续追问
+
+    Note over U,DB: 历史会话恢复流程
+    U->>ACP: 切换历史Tab
+    ACP->>API: GET /ai-assistant/chat/sessions
+    API->>DB: 按用户项目查询bid_ai_chat_session
+    DB-->>API: 会话列表
+    API-->>ACP: 标题模型条数时间
+    U->>ACP: 点击某条历史记录
+    ACP->>API: GET /ai-assistant/chat/sessions/{id}/messages
+    API->>DB: 查询bid_ai_chat_message
+    DB-->>API: 消息列表
+    API-->>ACP: 恢复全部消息
+    ACP-->>U: 继续追问
+
+    Note over U,DB: 模型切换流程
+    U->>ACP: 对话中切换模型
+    ACP->>ACP: 更新selectedModel
+    U->>ACP: 发送新消息
+    ACP->>API: POST /ai-assistant/chat/send
+    Note right of ORC: 新消息使用新模型<br/>历史消息保留原模型标识

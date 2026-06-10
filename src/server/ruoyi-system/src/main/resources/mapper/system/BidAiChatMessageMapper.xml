@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.BidAiChatMessageMapper">
+
+    <resultMap type="com.ruoyi.system.domain.BidAiChatMessage" id="BidAiChatMessageResult">
+        <id     property="id"         column="id"          />
+        <result property="sessionId"  column="session_id"  />
+        <result property="role"       column="role"        />
+        <result property="content"    column="content"     />
+        <result property="modelCode"  column="model_code"  />
+        <result property="ragRefs"    column="rag_refs"    />
+        <result property="seqNo"      column="seq_no"      />
+        <result property="isValid"    column="is_valid"    />
+        <result property="createTime" column="create_time" />
+    </resultMap>
+
+    <sql id="selectBidAiChatMessageVo">
+        select id, session_id, role, content, model_code, rag_refs, seq_no, is_valid, create_time
+        from bid_ai_chat_message
+    </sql>
+
+    <select id="selectMessagesBySessionId" parameterType="Long" resultMap="BidAiChatMessageResult">
+        <include refid="selectBidAiChatMessageVo"/>
+        where session_id = #{sessionId} and is_valid = 1
+        order by seq_no asc
+    </select>
+
+    <select id="selectRecentMessages" resultMap="BidAiChatMessageResult">
+        select * from (
+            <include refid="selectBidAiChatMessageVo"/>
+            where session_id = #{sessionId} and is_valid = 1
+            order by seq_no desc
+            limit #{limit}
+        ) t order by t.seq_no asc
+    </select>
+
+    <select id="selectMaxSeqNo" parameterType="Long" resultType="Integer">
+        select max(seq_no) from bid_ai_chat_message where session_id = #{sessionId} and is_valid = 1
+    </select>
+
+    <insert id="insertBidAiChatMessage" parameterType="com.ruoyi.system.domain.BidAiChatMessage">
+        insert into bid_ai_chat_message(
+            id, session_id, role, content, model_code, rag_refs, seq_no, is_valid, create_time
+        ) values (
+            #{id}, #{sessionId}, #{role}, #{content}, #{modelCode}, #{ragRefs}, #{seqNo}, #{isValid}, sysdate()
+        )
+    </insert>
+
+    <update id="deleteMessagesBySessionId" parameterType="Long">
+        update bid_ai_chat_message set is_valid = 0 where session_id = #{sessionId}
+    </update>
+
+</mapper>

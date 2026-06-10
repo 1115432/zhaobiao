@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>招标文件解析</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei",sans-serif;font-size:13px;background:#f5f6f8;color:#333;height:100vh;display:flex;flex-direction:column}
+.bc{font-size:12px;color:#888;padding:10px 20px;background:#fff;border-bottom:1px solid #e0e6f0}
+.bc span{color:#1c3a6e}
+.mount-bar{display:flex;align-items:center;gap:10px;padding:10px 20px;background:#f3eeff;border-bottom:1px solid #e0d4f5;font-size:12px;color:#5a3d8a;flex-shrink:0}
+.mount-bar b{color:#8a5fc8}
+.mount-tags{display:flex;gap:6px;flex-wrap:wrap}
+.mtag{background:#fff;border:1px solid #d4c4f0;color:#8a5fc8;padding:2px 10px;border-radius:10px;font-size:11px}
+.page-hd{background:#fff;border-bottom:1px solid #e0e6f0;padding:12px 20px}
+.page-title{font-size:15px;font-weight:bold;color:#1c3a6e;border-left:4px solid #e07b3a;padding-left:10px}
+.body{flex:1;padding:20px;overflow-y:auto}
+.card{background:#fff;border:1px solid #e0e6f0;border-radius:3px;padding:20px}
+</style>
+</head>
+<body>
+<div class="bc">AI 智能助手 <span>›</span> <span>招标文件解析</span></div>
+<div class="mount-bar" id="mountBar">
+  <span>📚 已挂载知识库：</span>
+  <div class="mount-tags" id="mountTags"></div>
+  <button style="background:none;border:none;color:#4a7fc1;cursor:pointer;font-size:12px;margin-left:auto" onclick="navTo('knowledge','kb-mount')">管理挂载 →</button>
+</div>
+<div class="page-hd"><div class="page-title">招标文件解析</div></div>
+<div class="body">
+  <div class="card">
+    <p style="font-size:12px;color:#666;line-height:1.8;margin-bottom:12px">上传招标文件后，AI 将结合<strong>已挂载知识库</strong>进行语义检索（MCP：get_file_by_rag），辅助解析关键条款与风险点。</p>
+    <p style="font-size:12px;color:#888">演示：挂载/卸载知识库后，顶部「已挂载知识库」状态将同步变化。</p>
+  </div>
+</div>
+<script>
+var DEFAULT=['招投标法规知识库','智慧城市项目知识库'];
+function renderMount(){
+  var raw=localStorage.getItem('kb_mounted_libs');
+  var list=raw?JSON.parse(raw):DEFAULT;
+  document.getElementById('mountTags').innerHTML=list.length?list.map(function(n){return'<span class="mtag">'+n+'</span>'}).join(''):'<span style="color:#999">暂无挂载，请前往项目知识挂载</span>';
+}
+function navTo(m,id){try{window.parent.navigateTo(m,id)}catch(e){}}
+renderMount();
+window.addEventListener('storage',renderMount);
+setInterval(renderMount,1500);
+</script>
+</body>
+</html>

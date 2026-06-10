@@ -124,6 +124,17 @@ public class KnowledgeController extends BaseController
     }
 
     /**
+     * 语义检索（RAG向量检索）
+     */
+    @GetMapping("/semantic-search")
+    public AjaxResult semanticSearch(@RequestParam("keyword") String keyword,
+            @RequestParam("projectId") Long projectId,
+            @RequestParam(value = "limit", defaultValue = "20") int limit)
+    {
+        return success(knowledgeService.semanticSearch(keyword, projectId, limit));
+    }
+
+    /**
      * 竞争对手列表
      */
     @GetMapping("/competitors")

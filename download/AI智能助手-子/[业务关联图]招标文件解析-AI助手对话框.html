@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[业务关联图]招标文件解析-AI助手对话框</title>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Microsoft YaHei', 'SimHei', Arial, sans-serif; background: linear-gradient(135deg, #1c3a6e 0%, #4a7fc1 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 1600px; margin: 0 auto; background: white; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); padding: 30px; }
+        .header { text-align: center; margin-bottom: 30px; border-bottom: 3px solid #1c3a6e; padding-bottom: 20px; }
+        .header h1 { color: #333; font-size: 32px; margin-bottom: 10px; }
+        .header p { color: #666; font-size: 16px; }
+        .controls { display: flex; justify-content: center; gap: 15px; margin-bottom: 20px; flex-wrap: wrap; }
+        .btn { padding: 10px 20px; background: #1c3a6e; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; transition: all 0.3s; }
+        .btn:hover { background: #254d91; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(28, 58, 110, 0.4); }
+        .btn.active { background: #e07b3a; }
+        #chart { width: 100%; height: 900px; min-height: 800px; }
+        .legend { margin-top: 20px; padding: 20px; background: #f8f9fa; border-radius: 8px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .legend-item { display: flex; align-items: center; gap: 10px; }
+        .legend-color { width: 20px; height: 20px; border-radius: 4px; }
+        .info-panel { position: fixed; top: 20px; right: 20px; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); max-width: 320px; display: none; z-index: 1000; }
+        .info-panel.show { display: block; }
+        .info-panel h3 { color: #1c3a6e; margin-bottom: 10px; font-size: 18px; }
+        .info-panel p { color: #666; font-size: 14px; line-height: 1.6; margin-bottom: 8px; }
+        .info-panel .close { position: absolute; top: 10px; right: 10px; cursor: pointer; font-size: 20px; color: #999; }
+        .info-panel .close:hover { color: #333; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 id="pageTitle">招标文件解析 — AI助手对话框 业务关联图</h1>
+            <p id="pageDesc">解析上下文 + RAG知识增强 + 多模型 + 历史会话 · 业务领域与实体关系可视化</p>
+        </div>
+        <div class="controls">
+            <button class="btn active" onclick="switchView('all', event)">全部视图</button>
+            <button class="btn" onclick="switchView('domain', event)">业务域视图</button>
+            <button class="btn" onclick="switchView('entity', event)">实体关系视图</button>
+            <button class="btn" onclick="resetZoom()">重置缩放</button>
+        </div>
+        <div id="chart"></div>
+        <div class="legend">
+            <div class="legend-item"><div class="legend-color" style="background: #1c3a6e;"></div><span>业务领域</span></div>
+            <div class="legend-item"><div class="legend-color" style="background: #48bb78;"></div><span>核心实体</span></div>
+            <div class="legend-item"><div class="legend-color" style="background: #ed8936;"></div><span>关联实体</span></div>
+            <div class="legend-item"><div class="legend-color" style="background: #9f7aea;"></div><span>支撑实体</span></div>
+            <div class="legend-item"><div class="legend-color" style="background: #f56565;"></div><span>新增实体/表</span></div>
+        </div>
+    </div>
+    <div class="info-panel" id="infoPanel">
+        <span class="close" onclick="closeInfoPanel()">&times;</span>
+        <h3 id="infoTitle"></h3>
+        <div id="infoContent"></div>
+    </div>
+    <script>
+        const businessDomains = [
+            { id: 'chat_domain', name: 'AI助手对话', desc: '解析页右侧对话面板，支持多模型切换、多轮追问、历史会话管理与停止生成', color: '#1c3a6e', entities: ['AiChatPanel', 'BidAiChatSession', 'BidAiChatMessage', 'AiChatOrchestrator'] },
+            { id: 'context_domain', name: '解析上下文', desc: '关联当前解析文件或全局对话，加载bid_parse_result结构化结果作为问答依据', color: '#e07b3a', entities: ['BidParseResult', 'ParsePage', 'ParseDetailTabs'] },
+            { id: 'rag_domain', name: 'RAG知识增强', desc: '限定项目已挂载知识库检索，回答标注知识来源，无挂载时降级提示', color: '#8a5fc8', entities: ['KbMountBar', 'ProjectKbMount', 'RagKnowledgeBase', 'RagSearch'] },
+            { id: 'model_domain', name: '多模型路由', desc: 'DeepSeek/GLM/Kimi三模型可选，切换仅影响后续新消息，历史保留原模型标识', color: '#27a65a', entities: ['ModelRouter', 'ExternalLLM'] },
+            { id: 'infra_domain', name: '基础设施', desc: '前后端API层、MySQL持久化、Milvus向量检索', color: '#718096', entities: ['AiChatController', 'MySQL', 'Milvus'] }
+        ];
+
+        const entities = [
+            { id: 'AiChatPanel', name: 'AI对话面板', domain: 'chat_domain', type: 'support', desc: '已有Vue组件，UI对齐原型；当前Mock驱动，待对接真实接口', isNew: false },
+            { id: 'BidAiChatSession', name: 'AI对话会话', domain: 'chat_domain', type: 'core', desc: '★新增★ bid_ai_chat_session，记录用户/项目/上下文/模型/标题', isNew: true },
+            { id: 'BidAiChatMessage', name: 'AI对话消息', domain: 'chat_domain', type: 'core', desc: '★新增★ bid_ai_chat_message，记录角色/内容/模型/知识引用', isNew: true },
+            { id: 'AiChatOrchestrator', name: '问答编排服务', domain: 'chat_domain', type: 'relation', desc: '★新增★ 组装解析上下文+RAG片段，调用大模型流式返回答复', isNew: true },
+            { id: 'BidParseResult', name: '标书解析结果', domain: 'context_domain', type: 'core', desc: '已有bid_parse_result，已解析文件作为问答上下文依据', isNew: false },
+            { id: 'ParsePage', name: '招标文件解析页', domain: 'context_domain', type: 'support', desc: '已有Vue页面，三栏布局集成AiChatPanel与KbMountBar', isNew: false },
+            { id: 'ParseDetailTabs', name: '解析详情Tab', domain: 'context_domain', type: 'support', desc: '已有组件，展示结构化信息/风险/评分/历史对比', isNew: false },
+            { id: 'KbMountBar', name: '知识库挂载条', domain: 'rag_domain', type: 'support', desc: '已有组件，展示项目已挂载知识库并与对话面板联动', isNew: false },
+            { id: 'ProjectKbMount', name: '项目知识挂载', domain: 'rag_domain', type: 'relation', desc: '已有project_knowledge_base_mount，限定RAG检索范围', isNew: false },
+            { id: 'RagKnowledgeBase', name: 'RAG知识库', domain: 'rag_domain', type: 'relation', desc: '已有rag_knowledge_base，存储历史项目/案例/行业标准', isNew: false },
+            { id: 'RagSearch', name: 'RAG向量检索', domain: 'rag_domain', type: 'relation', desc: '已有IRagKnowledgeService.searchByProjectMount语义检索Top-K', isNew: false },
+            { id: 'ModelRouter', name: '模型路由', domain: 'model_domain', type: 'relation', desc: '★新增★ 按用户选择路由DeepSeek/GLM/Kimi，记忆用户偏好', isNew: true },
+            { id: 'ExternalLLM', name: '外部大模型API', domain: 'model_domain', type: 'support', desc: 'DeepSeek/GLM/Kimi外部服务，流式生成回答', isNew: false },
+            { id: 'AiChatController', name: 'AI对话API', domain: 'infra_domain', type: 'core', desc: '★新增★ /ai-assistant/chat 会话与消息CRUD及流式发送', isNew: true },
+            { id: 'MySQL', name: 'MySQL数据库', domain: 'infra_domain', type: 'support', desc: '会话表/消息表/解析结果/挂载关系持久化', isNew: false },
+            { id: 'Milvus', name: 'Milvus向量库', domain: 'infra_domain', type: 'support', desc: 'RAG知识片段向量存储与语义检索', isNew: false }
+        ];
+
+        const relations = [
+            { source: 'ParsePage', target: 'AiChatPanel', type: 'has', label: '集成面板' },
+            { source: 'ParsePage', target: 'KbMountBar', type: 'has', label: '展示挂载' },
+            { source: 'ParsePage', target: 'BidParseResult', type: 'has', label: '选中文件' },
+            { source: 'AiChatPanel', target: 'AiChatController', type: 'logs', label: '调用API' },
+            { source: 'AiChatController', target: 'AiChatOrchestrator', type: 'logs', label: '问答编排' },
+            { source: 'AiChatOrchestrator', target: 'BidParseResult', type: 'belongs', label: '加载解析上下文' },
+            { source: 'AiChatOrchestrator', target: 'RagSearch', type: 'belongs', label: '检索知识片段' },
+            { source: 'AiChatOrchestrator', target: 'ModelRouter', type: 'logs', label: '模型路由' },
+            { source: 'ModelRouter', target: 'ExternalLLM', type: 'logs', label: '流式调用' },
+            { source: 'AiChatOrchestrator', target: 'BidAiChatSession', type: 'has', label: '管理会话' },
+            { source: 'BidAiChatSession', target: 'BidAiChatMessage', type: 'has', label: '包含消息' },
+            { source: 'ProjectKbMount', target: 'RagKnowledgeBase', type: 'belongs', label: '挂载关系' },
+            { source: 'KbMountBar', target: 'ProjectKbMount', type: 'logs', label: '查询挂载' },
+            { source: 'RagSearch', target: 'ProjectKbMount', type: 'belongs', label: '限定范围' },
+            { source: 'RagSearch', target: 'Milvus', type: 'logs', label: '向量检索' },
+            { source: 'AiChatController', target: 'MySQL', type: 'logs', label: '读写数据' },
+            { source: 'BidParseResult', target: 'ParseDetailTabs', type: 'has', label: '展示详情' }
+        ];
+
+        let chart;
+        let currentView = 'all';
+
+        function getEntityColor(type, isNew) {
+            if (isNew) return '#f56565';
+            return { 'core': '#48bb78', 'relation': '#ed8936', 'support': '#9f7aea' }[type] || '#999';
+        }
+
+        function getEntitySize(type) {
+            return { 'core': 50, 'relation': 35, 'support': 40 }[type] || 40;
+        }
+
+        function initChart() {
+            chart = echarts.init(document.getElementById('chart'));
+            updateChart('all');
+            chart.on('click', function(params) {
+                if (params.dataType === 'node') showInfoPanel(params.data);
+            });
+            window.addEventListener('resize', function() { chart.resize(); });
+        }
+
+        function updateChart(view) {
+            currentView = view;
+            let nodes = [];
+            let links = [];
+
+            if (view === 'domain') {
+                businessDomains.forEach(function(domain) {
+                    nodes.push({ id: domain.id, name: domain.name, category: 'domain', symbolSize: 80, itemStyle: { color: domain.color }, label: { show: true, fontSize: 14, fontWeight: 'bold' }, desc: domain.desc, type: 'domain' });
+                });
+            } else if (view === 'entity') {
+                entities.forEach(function(entity) {
+                    nodes.push({ id: entity.id, name: entity.name, category: entity.type, symbolSize: getEntitySize(entity.type), itemStyle: { color: getEntityColor(entity.type, entity.isNew) }, label: { show: true, fontSize: 12 }, desc: entity.desc, type: 'entity', domain: entity.domain, isNew: entity.isNew });
+                });
+                relations.forEach(function(rel) {
+                    links.push({ source: rel.source, target: rel.target, label: { show: true, formatter: rel.label, fontSize: 10 }, lineStyle: { color: '#999', width: 1.5 } });
+                });
+            } else {
+                businessDomains.forEach(function(domain) {
+                    nodes.push({ id: domain.id, name: domain.name, category: 'domain', symbolSize: 100, itemStyle: { color: domain.color }, label: { show: true, fontSize: 16, fontWeight: 'bold' }, desc: domain.desc, type: 'domain' });
+                });
+                entities.forEach(function(entity) {
+                    const domain = businessDomains.find(function(d) { return d.id === entity.domain; });
+                    nodes.push({ id: entity.id, name: entity.name, category: entity.type, symbolSize: getEntitySize(entity.type), itemStyle: { color: getEntityColor(entity.type, entity.isNew) }, label: { show: true, fontSize: 11 }, desc: entity.desc, type: 'entity', domain: entity.domain, isNew: entity.isNew });
+                    links.push({ source: entity.domain, target: entity.id, label: { show: false }, lineStyle: { color: domain ? domain.color : '#ccc', width: 1, opacity: 0.3, type: 'dashed' } });
+                });
+                relations.forEach(function(rel) {
+                    links.push({ source: rel.source, target: rel.target, label: { show: true, formatter: rel.label, fontSize: 9 }, lineStyle: { color: '#666', width: 1.5 } });
+                });
+            }
+
+            chart.setOption({
+                title: { text: { 'all': '全部视图 - AI助手对话框业务领域与实体关系', 'domain': '业务域视图', 'entity': '实体关系视图' }[view], left: 'center', top: 10, textStyle: { fontSize: 20, color: '#333' } },
+                tooltip: { trigger: 'item', formatter: function(params) { if (params.dataType === 'node') return '<div style="padding:10px"><strong>' + params.data.name + '</strong><br/>' + (params.data.desc || '') + '</div>'; return params.data.source + ' → ' + params.data.target; } },
+                series: [{ type: 'graph', layout: 'force', data: nodes, links: links, roam: true, focusNodeAdjacency: true, label: { show: true, position: 'right', formatter: '{b}' }, labelLayout: { hideOverlap: true }, lineStyle: { color: 'source', curveness: 0.3 }, emphasis: { focus: 'adjacency', lineStyle: { width: 4 } }, force: { repulsion: 1200, gravity: 0.08, edgeLength: 180, layoutAnimation: true }, categories: [{ name: 'domain' }, { name: 'core' }, { name: 'relation' }, { name: 'support' }] }]
+            }, true);
+        }
+
+        function switchView(view, evt) {
+            updateChart(view);
+            document.querySelectorAll('.btn').forEach(function(btn) { btn.classList.remove('active'); });
+            if (evt && evt.target) evt.target.classList.add('active');
+        }
+
+        function resetZoom() { chart.dispatchAction({ type: 'restore' }); }
+
+        function showInfoPanel(data) {
+            document.getElementById('infoTitle').textContent = data.name;
+            let html = '<p><strong>类型：</strong>' + (data.type === 'domain' ? '业务领域' : '业务实体') + '</p>';
+            if (data.isNew) html += '<p><strong>状态：</strong><span style="color:#f56565">★ 新增模块/表</span></p>';
+            if (data.desc) html += '<p><strong>描述：</strong>' + data.desc + '</p>';
+            if (data.domain) {
+                const domain = businessDomains.find(function(d) { return d.id === data.domain; });
+                if (domain) html += '<p><strong>所属领域：</strong>' + domain.name + '</p>';
+            }
+            document.getElementById('infoContent').innerHTML = html;
+            document.getElementById('infoPanel').classList.add('show');
+        }
+
+        function closeInfoPanel() { document.getElementById('infoPanel').classList.remove('show'); }
+
+        initChart();
+    </script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+classDiagram
+    class AiParsePage {
+        <<Vue>>
+        -fileList Array
+        -activeFile Object
+        -parseResult Object
+        -aiPanelVisible Boolean
+        -currentProjectId String
+        +loadParseList() Promise
+        +handleSelectFile(file) void
+        +handleStartParse() void
+        +toggleAiPanel() void
+    }
+
+    class AiChatPanel {
+        <<Vue>>
+        -selectedModel String
+        -activeTab String
+        -messages Array
+        -fileContext String
+        -inputText String
+        -history Array
+        +handleNewChat() void
+        +handleSend() void
+        +scrollToBottom() void
+        +formatTime() String
+    }
+
+    class KbMountBar {
+        <<Vue>>
+        -mountedLibs Array
+        +refreshMount() Promise
+        +readLocalMounts() Array
+        +goManage() void
+    }
+
+    class AiAssistantApi {
+        <<frontend>>
+        +listParseFiles(query) Promise
+        +getParseResult(id) Promise
+        +executeParse(id) Promise
+        +listProjectKbMounts(projectId) Promise
+        +sendChatMessage(data) Promise
+        +listChatSessions(query) Promise
+        +getChatMessages(sessionId) Promise
+    }
+
+    class AiAssistantController {
+        +listParseResult(Long projectId) TableDataInfo
+        +getParseResult(Long id) AjaxResult
+        +executeParse(Long id) AjaxResult
+    }
+
+    class AiChatController {
+        <<planned>>
+        +listSessions(Long projectId) AjaxResult
+        +createSession(AiChatSessionDTO dto) AjaxResult
+        +renameSession(Long id, String title) AjaxResult
+        +deleteSession(Long id) AjaxResult
+        +listMessages(Long sessionId) AjaxResult
+        +sendMessage(AiChatSendRequest req) SseEmitter
+        +stopGeneration(String taskId) AjaxResult
+    }
+
+    class IAiChatOrchestratorService {
+        <<interface>>
+        <<planned>>
+        +sendMessage(AiChatSendRequest req) SseEmitter
+        +buildContext(Long parseResultId) String
+        +assemblePrompt(String parseCtx, List ragHits) String
+        +stopGeneration(String taskId) void
+    }
+
+    class IBidParseResultService {
+        <<interface>>
+        +selectBidParseResultById(Long id) BidParseResult
+        +selectBidParseResultByProjectId(Long projectId) List
+        +updateBidParseResult(BidParseResult record) int
+    }
+
+    class IProjectMountService {
+        <<interface>>
+        +listMounted(Long projectId) List
+        +mount(Long projectId, Long kbId, Long userId) Long
+        +unmount(Long mountId) void
+    }
+
+    class IRagKnowledgeService {
+        <<interface>>
+        +searchByProjectMount(Long projectId, String query, int limit) List
+        +search(Long kbId, String query, int topK, Double threshold) List
+        +mcpSearch(RagMcpSearchRequest req, Long projectId) RagMcpSearchResponse
+    }
+
+    class EmbeddingService {
+        +embed(String text) List
+        +getDimension() int
+        +isOllamaConfigured() boolean
+    }
+
+    class BidParseResult {
+        -Long id
+        -Long projectId
+        -String fileName
+        -String parseStatus
+        -String projectSummary
+        -String scoringCriteria
+        -String ragContext
+        +getId() Long
+        +getParseStatus() String
+    }
+
+    class BidAiChatSession {
+        <<planned>>
+        -Long id
+        -Long projectId
+        -Long userId
+        -Long parseResultId
+        -String contextMode
+        -String modelCode
+        -String title
+        -Integer messageCount
+        +getId() Long
+        +setTitle(String title) void
+    }
+
+    class BidAiChatMessage {
+        <<planned>>
+        -Long id
+        -Long sessionId
+        -String role
+        -String content
+        -String modelCode
+        -String ragRefs
+        +getId() Long
+        +getContent() String
+    }
+
+    class ProjectMountController {
+        +listMounted(Long projectId) AjaxResult
+        +mount(Map body) AjaxResult
+        +unmount(Long id) AjaxResult
+    }
+
+    class RagKnowledgeController {
+        +search(Long kbId, String query) AjaxResult
+        +mcpSearch(RagMcpSearchRequest body) AjaxResult
+    }
+
+    AiParsePage --> AiChatPanel
+    AiParsePage --> KbMountBar
+    AiParsePage --> AiAssistantApi
+    AiChatPanel --> AiAssistantApi
+    KbMountBar --> AiAssistantApi
+    AiAssistantApi ..> AiAssistantController : HTTP
+    AiAssistantApi ..> AiChatController : HTTP
+    AiAssistantApi ..> ProjectMountController : HTTP
+    AiChatController --> IAiChatOrchestratorService
+    IAiChatOrchestratorService --> IBidParseResultService
+    IAiChatOrchestratorService --> IProjectMountService
+    IAiChatOrchestratorService --> IRagKnowledgeService
+    IBidParseResultService --> BidParseResult
+    IAiChatOrchestratorService ..> BidAiChatSession
+    IAiChatOrchestratorService ..> BidAiChatMessage
+    IRagKnowledgeService --> EmbeddingService
+    RagKnowledgeController --> IRagKnowledgeService
+    ProjectMountController --> IProjectMountService
+    AiAssistantController --> IBidParseResultService

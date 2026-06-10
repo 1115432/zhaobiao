@@ -1,0 +1,142 @@
+erDiagram
+    bid_project ||--o{ project_knowledge_base_mount : "挂载"
+    rag_knowledge_base ||--o{ project_knowledge_base_mount : "被挂载"
+    rag_knowledge_base ||--o{ rag_knowledge_file : "包含"
+    rag_knowledge_base ||--o{ rag_vector_task : "产生"
+    rag_knowledge_file ||--o{ rag_vector_task : "关联"
+    bid_project ||--o{ bid_knowledge_item : "关联"
+    bid_template_category ||--o{ bid_template : "分类"
+    bid_competitor ||--o{ bid_competitor_bid_record : "参标"
+
+    bid_project {
+        bigint project_id PK "项目主键"
+        varchar project_name "项目名称"
+        varchar project_code UK "项目编号"
+        varchar status "项目状态"
+        decimal budget "预算金额万元"
+        bigint project_manager_id "负责人用户ID"
+        datetime create_time "创建时间"
+    }
+
+    bid_knowledge_item {
+        bigint id PK "条目主键"
+        varchar item_type "条目类型ARCHIVE_CASE_STANDARD_MATERIAL"
+        varchar title "条目标题"
+        varchar industry "所属行业"
+        bigint project_id FK "关联项目ID"
+        varchar status "条目状态"
+        varchar highlight "案例亮点说明"
+        varchar file_url "附件URL"
+        varchar file_name "附件文件名"
+        date valid_until "有效期截止日"
+        varchar material_type "素材类型"
+        varchar standard_code "标准编号"
+        varchar standard_version "标准版本"
+        int ref_count "引用次数"
+        bigint source_id "来源项目ID"
+        bigint create_by "创建人ID"
+        datetime create_time "创建时间"
+    }
+
+    bid_template {
+        bigint id PK "模板主键"
+        varchar template_name "模板名称"
+        bigint category_id FK "分类ID"
+        varchar industry "所属行业"
+        varchar template_type "模板类型standard_case"
+        varchar status "启用停用状态"
+        varchar file_url "模板文件URL"
+        varchar description "模板说明"
+        int ref_count "引用次数"
+        datetime create_time "创建时间"
+    }
+
+    bid_template_category {
+        bigint id PK "分类主键"
+        varchar name "分类名称"
+        varchar industry "所属行业"
+        varchar description "分类说明"
+        datetime create_time "创建时间"
+    }
+
+    bid_competitor {
+        bigint id PK "竞争对手主键"
+        varchar name "企业名称"
+        varchar industry "所属行业"
+        text analysis "竞争力分析说明"
+        int bid_count "历史参标次数"
+        int win_count "历史中标次数"
+        datetime update_time "最近更新时间"
+    }
+
+    bid_competitor_bid_record {
+        bigint id PK "记录主键"
+        bigint competitor_id FK "竞争对手ID"
+        bigint project_id FK "项目ID"
+        varchar result "投标结果"
+        datetime bid_time "投标时间"
+    }
+
+    rag_knowledge_base {
+        bigint id PK "主键-新增表"
+        varchar name "知识库名称-新增"
+        varchar description "知识库描述-新增"
+        varchar icon "图标-新增"
+        varchar icon_color "图标颜色-新增"
+        varchar attr "属性global_project_personal-新增"
+        int file_count "文件数-新增"
+        bigint total_size "总大小字节-新增"
+        int vector_count "向量总数-新增"
+        int mount_count "挂载次数-新增"
+        varchar collection_name "Milvus集合名-新增"
+        int embedding_dimension "向量维度-新增"
+        varchar index_type "索引类型-新增"
+        varchar metric_type "距离度量-新增"
+        bigint create_by "创建人-新增"
+        datetime create_time "创建时间-新增"
+    }
+
+    rag_knowledge_file {
+        bigint id PK "主键-新增表"
+        bigint kb_id FK "知识库ID-新增"
+        varchar file_name "文件名-新增"
+        varchar file_type "文件类型-新增"
+        bigint file_size "文件大小-新增"
+        varchar minio_path "MinIO路径-新增"
+        tinyint parse_status "解析状态0待1中2成功3失败-新增"
+        varchar parse_error "解析错误信息-新增"
+        int vector_count "向量数-新增"
+        tinyint vector_status "向量化状态0待1中2成功3失败-新增"
+        varchar vector_error "向量化错误-新增"
+        int chunks "分块数-新增"
+        datetime upload_time "上传时间-新增"
+    }
+
+    rag_capacity {
+        bigint id PK "主键-新增表"
+        varchar owner_type "所有者类型tenant_user-新增"
+        bigint owner_id "所有者ID-新增"
+        bigint total_capacity "总容量字节-新增"
+        bigint used_capacity "已用容量字节-新增"
+        datetime update_time "更新时间-新增"
+    }
+
+    rag_vector_task {
+        bigint id PK "主键-新增表"
+        bigint kb_id FK "知识库ID-新增"
+        bigint file_id FK "文件ID-新增"
+        varchar task_type "任务类型parse_vector-新增"
+        tinyint status "任务状态-新增"
+        varchar error_msg "错误信息-新增"
+        int chunk_count "分块数量-新增"
+        datetime create_time "创建时间-新增"
+        datetime finish_time "完成时间-新增"
+    }
+
+    project_knowledge_base_mount {
+        bigint id PK "主键-新增表"
+        bigint project_id FK "投标项目ID-新增"
+        bigint kb_id FK "知识库ID-新增"
+        bigint mount_user "挂载操作人-新增"
+        datetime mount_time "挂载时间-新增"
+    }

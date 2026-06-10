@@ -18,6 +18,9 @@ public class BidGenerateTask
     /** 关联项目ID */
     private Long projectId;
 
+    /** 关联解析结果ID */
+    private Long parseResultId;
+
     /** 文件类型（technical/business/qualification） */
     private String docType;
 
@@ -32,6 +35,9 @@ public class BidGenerateTask
 
     /** 定稿文件URL */
     private String fileUrl;
+
+    /** 生成版本号 */
+    private Integer versionNo;
 
     /** 审核状态（pending/approved/rejected） */
     private String reviewStatus;
@@ -76,6 +82,9 @@ public class BidGenerateTask
     public Long getProjectId() { return projectId; }
     public void setProjectId(Long projectId) { this.projectId = projectId; }
 
+    public Long getParseResultId() { return parseResultId; }
+    public void setParseResultId(Long parseResultId) { this.parseResultId = parseResultId; }
+
     public String getDocType() { return docType; }
     public void setDocType(String docType) { this.docType = docType; }
 
@@ -90,6 +99,9 @@ public class BidGenerateTask
 
     public String getFileUrl() { return fileUrl; }
     public void setFileUrl(String fileUrl) { this.fileUrl = fileUrl; }
+
+    public Integer getVersionNo() { return versionNo; }
+    public void setVersionNo(Integer versionNo) { this.versionNo = versionNo; }
 
     public String getReviewStatus() { return reviewStatus; }
     public void setReviewStatus(String reviewStatus) { this.reviewStatus = reviewStatus; }

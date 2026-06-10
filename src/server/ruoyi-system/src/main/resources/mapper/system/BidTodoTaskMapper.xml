@@ -28,12 +28,12 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <!-- ============================================================
          insertTask：写入一条待办任务
          ============================================================ -->
-    <insert id="insertTask" parameterType="BidTodoTask" useGeneratedKeys="true" keyProperty="taskId" keyColumn="task_id">
+    <insert id="insertTask" parameterType="BidTodoTask">
         INSERT INTO bid_todo_task (
-            user_id, task_type, title,
+            task_id, user_id, task_type, title,
             source_id, due_time, status, create_time
         ) VALUES (
-            #{userId}, #{taskType}, #{title},
+            #{taskId}, #{userId}, #{taskType}, #{title},
             #{sourceId}, #{dueTime}, 0, NOW()
         )
     </insert>

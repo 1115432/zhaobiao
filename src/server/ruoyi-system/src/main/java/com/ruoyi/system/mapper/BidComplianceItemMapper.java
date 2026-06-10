@@ -83,4 +83,22 @@ public interface BidComplianceItemMapper
      * @return 影响行数
      */
     int deleteBidComplianceItemByProjectId(@Param("projectId") Long projectId);
+
+    /**
+     * 按解析结果ID逻辑删除合规审查项
+     *
+     * @param parseResultId 解析结果ID
+     * @return 影响行数
+     */
+    int deleteByParseResultId(@Param("parseResultId") Long parseResultId);
+
+    /**
+     * 按检查报告ID查询合规项列表
+     */
+    List<BidComplianceItem> selectByCheckReportId(@Param("checkReportId") Long checkReportId);
+
+    /**
+     * 统计指定检查报告下未修复的高危问题数（status=fail）
+     */
+    int countUnfixedHighIssues(@Param("checkReportId") Long checkReportId);
 }

@@ -26,7 +26,16 @@ import com.ruoyi.system.service.IBidCheckReportService;
 import com.ruoyi.system.service.IBidRiskAlertService;
 import com.ruoyi.system.service.IBidDeviationItemService;
 import com.ruoyi.system.service.IBidComplianceItemService;
+import com.ruoyi.system.service.IAiAssistantOrchestratorService;
+import com.ruoyi.system.domain.dto.AiBidDecisionRequest;
+import com.ruoyi.system.domain.dto.AiCheckRequest;
+import com.ruoyi.system.domain.dto.AiGenerateRequest;
+import com.ruoyi.system.domain.dto.AiParseRequest;
 import com.ruoyi.common.utils.uuid.SnowflakeIdUtils;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.util.Map;
 
 /**
  * AI智能助手接口 Controller
@@ -57,6 +66,9 @@ public class AiAssistantController extends BaseController
     @Autowired
     private IBidComplianceItemService complianceItemService;
 
+    @Autowired
+    private IAiAssistantOrchestratorService orchestratorService;
+
     // ============================================================
     // 招标文件解析模块
     // ============================================================
@@ -66,10 +78,12 @@ public class AiAssistantController extends BaseController
      * GET /ai-assistant/parse/list?projectId=xxx
      */
     @GetMapping("/parse/list")
-    public TableDataInfo listParseResult(@RequestParam Long projectId)
+    public TableDataInfo listParseResult(@RequestParam(required = false) Long projectId)
     {
         startPage();
-        List<BidParseResult> list = parseResultService.selectBidParseResultByProjectId(projectId);
+        List<BidParseResult> list = projectId != null
+                ? parseResultService.selectBidParseResultByProjectId(projectId)
+                : parseResultService.selectBidParseResultList(null);
         return getDataTable(list);
     }
 
@@ -95,7 +109,8 @@ public class AiAssistantController extends BaseController
             record.setId(SnowflakeIdUtils.nextId());
         }
         record.setCreateUser(getUserId());
-        return toAjax(parseResultService.insertBidParseResult(record));
+        int rows = parseResultService.insertBidParseResult(record);
+        return rows > 0 ? success((Object) String.valueOf(record.getId())) : error();
     }
 
     /**
@@ -129,6 +144,39 @@ public class AiAssistantController extends BaseController
         return toAjax(parseResultService.deleteBidParseResultById(id));
     }
 
+    /**
+     * 触发 AI 招标文件解析
+     * POST /ai-assistant/parse/{id}/execute
+     */
+    @PostMapping("/parse/{id}/execute")
+    public AjaxResult executeParse(@PathVariable Long id)
+    {
+        AiParseRequest request = new AiParseRequest();
+        request.setParseResultId(id);
+        BidParseResult existing = parseResultService.selectBidParseResultById(id);
+        if (existing != null)
+        {
+            request.setProjectId(existing.getProjectId());
+            request.setFileUrl(existing.getFileUrl());
+        }
+        request.setOperatorId(getUserId());
+        return success(orchestratorService.executeParse(request));
+    }
+
+    /**
+     * 参标决策
+     * PUT /ai-assistant/parse/{id}/decision
+     */
+    @PutMapping("/parse/{id}/decision")
+    public AjaxResult submitBidDecision(@PathVariable Long id, @RequestBody AiBidDecisionRequest body)
+    {
+        body.setParseResultId(id);
+        body.setOperatorId(getUserId());
+        orchestratorService.submitBidDecision(body);
+        String msg = "abandon".equals(body.getDecision()) ? "已放弃参标" : "已决定参标";
+        return success(msg);
+    }
+
     // ============================================================
     // 投标文件生成模块
     // ============================================================
@@ -138,10 +186,12 @@ public class AiAssistantController extends BaseController
      * GET /ai-assistant/generate/list?projectId=xxx
      */
     @GetMapping("/generate/list")
-    public TableDataInfo listGenerateTask(@RequestParam Long projectId)
+    public TableDataInfo listGenerateTask(@RequestParam(required = false) Long projectId)
     {
         startPage();
-        List<BidGenerateTask> list = generateTaskService.selectBidGenerateTaskByProjectId(projectId);
+        List<BidGenerateTask> list = projectId != null
+                ? generateTaskService.selectBidGenerateTaskByProjectId(projectId)
+                : generateTaskService.selectBidGenerateTaskList(null, null);
         return getDataTable(list);
     }
 
@@ -213,6 +263,44 @@ public class AiAssistantController extends BaseController
         return toAjax(generateTaskService.deleteBidGenerateTaskById(id));
     }
 
+    /**
+     * 触发 AI 投标文件生成
+     * POST /ai-assistant/generate/{id}/execute
+     */
+    @PostMapping("/generate/{id}/execute")
+    public AjaxResult executeGenerate(@PathVariable Long id, @RequestBody(required = false) AiGenerateRequest body)
+    {
+        AiGenerateRequest request = body != null ? body : new AiGenerateRequest();
+        request.setGenerateTaskId(id);
+        request.setOperatorId(getUserId());
+        return success(orchestratorService.executeGenerate(request));
+    }
+
+    /**
+     * 按解析结果推荐模板
+     * GET /ai-assistant/generate/recommend?parseResultId=
+     */
+    @GetMapping("/generate/recommend")
+    public AjaxResult recommendTemplate(@RequestParam Long parseResultId)
+    {
+        return success(orchestratorService.recommendTemplate(parseResultId));
+    }
+
+    /**
+     * 偏离表导出
+     * GET /ai-assistant/generate/{id}/deviation/export?format=excel
+     */
+    @GetMapping("/generate/{id}/deviation/export")
+    public void exportDeviation(@PathVariable Long id,
+                                @RequestParam(defaultValue = "excel") String format,
+                                HttpServletResponse response) throws IOException
+    {
+        String content = orchestratorService.exportDeviation(id, format);
+        response.setContentType("text/csv;charset=UTF-8");
+        response.setHeader("Content-Disposition", "attachment;filename=deviation_" + id + ".csv");
+        response.getOutputStream().write(content.getBytes(StandardCharsets.UTF_8));
+    }
+
     // ============================================================
     // 文件智能检查模块
     // ============================================================
@@ -222,10 +310,12 @@ public class AiAssistantController extends BaseController
      * GET /ai-assistant/check/list?projectId=xxx
      */
     @GetMapping("/check/list")
-    public TableDataInfo listCheckReport(@RequestParam Long projectId)
+    public TableDataInfo listCheckReport(@RequestParam(required = false) Long projectId)
     {
         startPage();
-        List<BidCheckReport> list = checkReportService.selectBidCheckReportByProjectId(projectId);
+        List<BidCheckReport> list = projectId != null
+                ? checkReportService.selectBidCheckReportByProjectId(projectId)
+                : checkReportService.selectBidCheckReportList(null);
         return getDataTable(list);
     }
 
@@ -285,6 +375,59 @@ public class AiAssistantController extends BaseController
         return toAjax(checkReportService.deleteBidCheckReportById(id));
     }
 
+    /**
+     * 触发 AI 智能检查
+     * POST /ai-assistant/check/{id}/execute
+     */
+    @PostMapping("/check/{id}/execute")
+    public AjaxResult executeCheck(@PathVariable Long id, @RequestBody(required = false) AiCheckRequest body)
+    {
+        AiCheckRequest request = body != null ? body : new AiCheckRequest();
+        request.setCheckReportId(id);
+        request.setOperatorId(getUserId());
+        return success(orchestratorService.executeCheck(request));
+    }
+
+    /**
+     * 导出检查报告
+     * GET /ai-assistant/check/{id}/export?format=pdf
+     */
+    @GetMapping("/check/{id}/export")
+    public void exportCheckReport(@PathVariable Long id,
+                                  @RequestParam(defaultValue = "pdf") String format,
+                                  HttpServletResponse response) throws IOException
+    {
+        String content = orchestratorService.exportCheckReport(id, format);
+        response.setContentType("text/plain;charset=UTF-8");
+        response.setHeader("Content-Disposition", "attachment;filename=check_report_" + id + ".txt");
+        response.getOutputStream().write(content.getBytes(StandardCharsets.UTF_8));
+    }
+
+    /**
+     * 提交检查报告至协同审批
+     * POST /ai-assistant/check/{id}/submit-approval
+     */
+    @PostMapping("/check/{id}/submit-approval")
+    public AjaxResult submitCheckApproval(@PathVariable Long id)
+    {
+        Map<String, Object> result = orchestratorService.submitCheckApproval(
+                id, getUserId(), getUsername());
+        return success(result);
+    }
+
+    /**
+     * 标记检查问题为已修复
+     * PUT /ai-assistant/check/{id}/ack-issue
+     */
+    @PutMapping("/check/{id}/ack-issue")
+    public AjaxResult ackCheckIssue(@PathVariable Long id, @RequestBody Map<String, String> body)
+    {
+        String itemName = body.get("itemName");
+        String severity = body.get("severity");
+        orchestratorService.ackCheckIssue(id, itemName, severity, getUserId());
+        return success();
+    }
+
     // ============================================================
     // 偏离表模块
     // ============================================================
@@ -294,7 +437,7 @@ public class AiAssistantController extends BaseController
      * GET /ai-assistant/deviation/list?projectId=xxx&deviationType=xxx
      */
     @GetMapping("/deviation/list")
-    public TableDataInfo listDeviationItem(@RequestParam Long projectId,
+    public TableDataInfo listDeviationItem(@RequestParam(required = false) Long projectId,
                                             @RequestParam(required = false) String deviationType)
     {
         startPage();
@@ -374,7 +517,7 @@ public class AiAssistantController extends BaseController
      * GET /ai-assistant/compliance/list?projectId=xxx&category=xxx&status=xxx
      */
     @GetMapping("/compliance/list")
-    public TableDataInfo listComplianceItem(@RequestParam Long projectId,
+    public TableDataInfo listComplianceItem(@RequestParam(required = false) Long projectId,
                                              @RequestParam(required = false) String category,
                                              @RequestParam(required = false) String status)
     {
@@ -455,10 +598,23 @@ public class AiAssistantController extends BaseController
      * GET /ai-assistant/risk/list?projectId=xxx
      */
     @GetMapping("/risk/list")
-    public TableDataInfo listRiskAlert(@RequestParam Long projectId)
+    public TableDataInfo listRiskAlert(@RequestParam(required = false) Long projectId,
+                                      @RequestParam(required = false) Long parseResultId)
     {
         startPage();
-        List<BidRiskAlert> list = riskAlertService.selectBidRiskAlertByProjectId(projectId);
+        List<BidRiskAlert> list;
+        if (parseResultId != null)
+        {
+            list = riskAlertService.selectBidRiskAlertByParseResultId(parseResultId);
+        }
+        else if (projectId != null)
+        {
+            list = riskAlertService.selectBidRiskAlertByProjectId(projectId);
+        }
+        else
+        {
+            list = riskAlertService.selectBidRiskAlertList(null, null, null);
+        }
         return getDataTable(list);
     }
 

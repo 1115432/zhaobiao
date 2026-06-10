@@ -66,4 +66,22 @@ public class BidComplianceItemServiceImpl implements IBidComplianceItemService
     {
         return bidComplianceItemMapper.deleteBidComplianceItemByProjectId(projectId);
     }
+
+    @Override
+    public int deleteByParseResultId(Long parseResultId)
+    {
+        return bidComplianceItemMapper.deleteByParseResultId(parseResultId);
+    }
+
+    @Override
+    public List<BidComplianceItem> selectByCheckReportId(Long checkReportId)
+    {
+        return bidComplianceItemMapper.selectByCheckReportId(checkReportId);
+    }
+
+    @Override
+    public int countUnfixedHighIssues(Long checkReportId)
+    {
+        return bidComplianceItemMapper.countUnfixedHighIssues(checkReportId);
+    }
 }

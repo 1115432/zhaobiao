@@ -16,6 +16,9 @@
         <result property="commercialTerms" column="commercial_terms" />
         <result property="scheduleReq"     column="schedule_req"     />
         <result property="rawAiResponse"   column="raw_ai_response"  />
+        <result property="bidDecision"     column="bid_decision"     />
+        <result property="abandonReason"   column="abandon_reason"   />
+        <result property="ragContext"      column="rag_context"      />
         <result property="isValid"         column="is_valid"         />
         <result property="createUser"      column="create_user"      />
         <result property="createTime"      column="create_time"      />
@@ -28,8 +31,8 @@
     <sql id="selectBidParseResultVo">
         select id, project_id, file_url, file_name, parse_status, project_summary,
                qualification_req, scoring_criteria, technical_params, commercial_terms,
-               schedule_req, raw_ai_response, is_valid, create_user, create_time,
-               update_user, update_time, tenant_id
+               schedule_req, raw_ai_response, bid_decision, abandon_reason, rag_context,
+               is_valid, create_user, create_time, update_user, update_time, tenant_id
         from bid_parse_result
     </sql>
 
@@ -71,6 +74,9 @@
             <if test="commercialTerms != null and commercialTerms != ''">commercial_terms,</if>
             <if test="scheduleReq != null and scheduleReq != ''">schedule_req,</if>
             <if test="rawAiResponse != null and rawAiResponse != ''">raw_ai_response,</if>
+            <if test="bidDecision != null and bidDecision != ''">bid_decision,</if>
+            <if test="abandonReason != null and abandonReason != ''">abandon_reason,</if>
+            <if test="ragContext != null and ragContext != ''">rag_context,</if>
             <if test="createUser != null">create_user,</if>
             create_time
         )values(
@@ -86,6 +92,9 @@
             <if test="commercialTerms != null and commercialTerms != ''">#{commercialTerms},</if>
             <if test="scheduleReq != null and scheduleReq != ''">#{scheduleReq},</if>
             <if test="rawAiResponse != null and rawAiResponse != ''">#{rawAiResponse},</if>
+            <if test="bidDecision != null and bidDecision != ''">#{bidDecision},</if>
+            <if test="abandonReason != null and abandonReason != ''">#{abandonReason},</if>
+            <if test="ragContext != null and ragContext != ''">#{ragContext},</if>
             <if test="createUser != null">#{createUser},</if>
             sysdate()
         )
@@ -106,6 +115,9 @@
             <if test="commercialTerms != null">commercial_terms = #{commercialTerms},</if>
             <if test="scheduleReq != null">schedule_req = #{scheduleReq},</if>
             <if test="rawAiResponse != null">raw_ai_response = #{rawAiResponse},</if>
+            <if test="bidDecision != null">bid_decision = #{bidDecision},</if>
+            <if test="abandonReason != null">abandon_reason = #{abandonReason},</if>
+            <if test="ragContext != null">rag_context = #{ragContext},</if>
             <if test="updateUser != null">update_user = #{updateUser},</if>
             update_time = sysdate()
         </set>

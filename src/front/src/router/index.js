@@ -129,16 +129,23 @@ export const constantRoutes = [
   {
     path: '/knowledge',
     component: Layout,
-    redirect: '/knowledge/knowledge',
+    redirect: '/knowledge/rag',
     meta: { title: '知识库与成本管理', icon: 'education' },
     alwaysShow: true,
     children: [
+      {
+        path: 'rag',
+        component: () => import('@/views/knowledge/rag/index'),
+        name: 'RagKnowledgeBase',
+        permissions: ['knowledge:rag:view'],
+        meta: { title: 'RAG知识库', icon: 'coin' }
+      },
       {
         path: 'knowledge',
         component: () => import('@/views/knowledge/knowledge/index'),
         name: 'KnowledgeBase',
         permissions: ['knowledge:base:view'],
-        meta: { title: '知识库', icon: 'reading' }
+        meta: { title: '知识子库', icon: 'reading' }
       },
       {
         path: 'template',
@@ -153,6 +160,13 @@ export const constantRoutes = [
         name: 'CostAnalysis',
         permissions: ['knowledge:cost:view'],
         meta: { title: '成本分析', icon: 'data-analysis' }
+      },
+      {
+        path: 'mount',
+        component: () => import('@/views/knowledge/mount/index'),
+        name: 'ProjectKbMount',
+        permissions: ['knowledge:mount:view'],
+        meta: { title: '项目知识挂载', icon: 'link' }
       }
     ]
   },

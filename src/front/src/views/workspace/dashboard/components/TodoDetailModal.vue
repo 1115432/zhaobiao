@@ -68,9 +68,16 @@ export default {
       this.$emit('update:visible', false)
     },
 
-    /** 前往处理（模拟跳转） */
+    /** 前往处理（根据待办类型跳转对应页面） */
     handleProcess() {
-      this.$message.info('正在跳转至处理页面...')
+      const routeMap = {
+        approval: '/collaboration/approval',
+        edit: '/collaboration/edit',
+        check: '/ai-assistant/check',
+        submit: '/project/mine'
+      }
+      const target = routeMap[this.todo.type] || '/workspace/message'
+      this.$router.push(target)
       this.handleClose()
     }
   }

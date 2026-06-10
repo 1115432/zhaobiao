@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>项目知识挂载</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei","SimHei",sans-serif;font-size:13px;background:#f5f6f8;color:#333;height:100vh;overflow:hidden;display:flex;flex-direction:column}
+.bc{font-size:12px;color:#888;padding:8px 20px;background:#fff;border-bottom:1px solid #f0f2f8;flex-shrink:0}
+.bc span{color:#8a5fc8}
+.btn{display:inline-flex;align-items:center;padding:5px 14px;font-size:12px;border-radius:2px;cursor:pointer;border:1px solid;background:none;font-family:inherit}
+.btn-primary{background:#8a5fc8;color:#fff;border-color:#8a5fc8}
+.btn-default{background:#fff;color:#555;border-color:#ccc}
+.lnk{background:none;border:none;color:#4a7fc1;cursor:pointer;padding:0;font-size:12px}
+.dlnk{background:none;border:none;color:#e05050;cursor:pointer;padding:0;font-size:12px}
+.page-hd{background:#fff;border-bottom:1px solid #e0e6f0;padding:12px 20px}
+.page-title{font-size:15px;font-weight:bold;color:#1c3a6e;border-left:4px solid #8a5fc8;padding-left:10px}
+.body{flex:1;overflow-y:auto;padding:16px 20px}
+.info-bar{padding:10px 14px;background:#e8f0fd;border:1px solid #c5d9f5;border-radius:3px;font-size:12px;color:#1c3a6e;margin-bottom:14px}
+.section-title{font-size:13px;font-weight:bold;color:#1c3a6e;margin:16px 0 10px;border-left:3px solid #8a5fc8;padding-left:8px}
+.card{background:#fff;border:1px solid #e0e6f0;border-radius:3px;overflow:hidden;margin-bottom:14px}
+table{width:100%;border-collapse:collapse}
+thead th{background:#f5f7fc;font-size:12px;font-weight:600;color:#555;padding:9px 12px;text-align:left;border-bottom:1px solid #e0e6f0}
+tbody td{padding:9px 12px;font-size:12px;border-bottom:1px solid #f0f2f8}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px}
+.bi{background:#e8f0fd;color:#4a7fc1}.bp{background:#f3eeff;color:#8a5fc8}.bg{background:#f0f0f0;color:#888}
+.proj-select{margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.fs{border:1px solid #d9d9d9;border-radius:2px;padding:5px 10px;font-size:12px}
+#toast{display:none;position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:rgba(30,30,30,.88);color:#fff;padding:8px 22px;border-radius:4px;z-index:9999}
+</style>
+</head>
+<body>
+<div class="bc">知识库与成本管理 <span>›</span> <span>项目知识挂载</span></div>
+<div class="page-hd"><div class="page-title">项目知识挂载</div></div>
+<div class="body">
+  <div class="proj-select">
+    <span style="font-size:12px;color:#666">当前项目：</span>
+    <select class="fs" id="proj-select" style="width:320px" onchange="syncProj(this.value)">
+      <option value="SZ-2025-0312">深圳市政府信息化采购项目（SZ-2025-0312）</option>
+      <option value="HZ-2025-0628">杭州智慧城市平台建设项目（HZ-2025-0628）</option>
+    </select>
+    <button class="btn btn-default" style="padding:3px 10px;font-size:11px" onclick="navTo('ai','ai-parse')">查看 AI 助手挂载状态 →</button>
+  </div>
+  <div class="info-bar">挂载后，项目 AI 对话将自动通过语义检索引用已挂载知识库内容（MCP：get_file_by_rag）。当前已挂载 <b id="mount-count">2</b> 个知识库。</div>
+
+  <div class="section-title">已挂载知识库</div>
+  <div class="card">
+    <table id="mounted-table">
+      <thead><tr><th>知识库名称</th><th>属性</th><th>文件数</th><th>向量数</th><th>挂载时间</th><th>操作</th></tr></thead>
+      <tbody id="mounted-body">
+        <tr data-name="招投标法规知识库"><td>招投标法规知识库</td><td><span class="badge bi">全局</span></td><td>28</td><td>1,240</td><td>2026-05-20 10:30</td><td><button class="dlnk" onclick="unmount(this)">解除挂载</button></td></tr>
+        <tr data-name="智慧城市项目知识库"><td>智慧城市项目知识库</td><td><span class="badge bp">项目</span></td><td>15</td><td>680</td><td>2026-05-28 14:15</td><td><button class="dlnk" onclick="unmount(this)">解除挂载</button></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-title">可挂载知识库（全局 + 个人）</div>
+  <div class="card">
+    <table>
+      <thead><tr><th>知识库名称</th><th>属性</th><th>文件数</th><th>向量数</th><th>操作</th></tr></thead>
+      <tbody id="avail-body">
+        <tr data-name="行业标准规范库"><td>行业标准规范库</td><td><span class="badge bi">全局</span></td><td>42</td><td>1,860</td><td><button class="btn btn-primary" style="padding:3px 10px" onclick="mount(this)">挂载</button></td></tr>
+        <tr data-name="个人投标笔记库"><td>个人投标笔记库</td><td><span class="badge bg">个人</span></td><td>6</td><td>210</td><td><button class="btn btn-primary" style="padding:3px 10px" onclick="mount(this)">挂载</button></td></tr>
+        <tr data-name="医疗行业投标知识库"><td>医疗行业投标知识库</td><td><span class="badge bp">项目</span></td><td>18</td><td>520</td><td><button class="btn btn-primary" style="padding:3px 10px" onclick="mount(this)">挂载</button></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div id="toast"></div>
+<script>
+var PROJ_KEY='kb_current_project';
+function syncProj(v){localStorage.setItem(PROJ_KEY,v)}
+function saveMounted(){
+  var names=[];
+  document.querySelectorAll('#mounted-body tr').forEach(function(tr){names.push(tr.getAttribute('data-name'))});
+  localStorage.setItem('kb_mounted_libs',JSON.stringify(names));
+  document.getElementById('mount-count').textContent=names.length;
+}
+function unmount(btn){
+  var tr=btn.closest('tr');
+  var name=tr.getAttribute('data-name');
+  tr.remove();
+  saveMounted();
+  showToast('已解除「'+name+'」挂载，AI 助手状态已同步');
+}
+function mount(btn){
+  var tr=btn.closest('tr');
+  var name=tr.getAttribute('data-name');
+  var attr=tr.cells[1].innerHTML;
+  var files=tr.cells[2].textContent;
+  var vecs=tr.cells[3].textContent;
+  var html='<tr data-name="'+name+'"><td>'+name+'</td><td>'+attr+'</td><td>'+files+'</td><td>'+vecs+'</td><td>'+new Date().toLocaleString()+'</td><td><button class="dlnk" onclick="unmount(this)">解除挂载</button></td></tr>';
+  document.getElementById('mounted-body').insertAdjacentHTML('beforeend',html);
+  tr.remove();
+  saveMounted();
+  showToast('「'+name+'」挂载成功，AI 助手将自动检索该知识库');
+}
+function navTo(m,id){try{window.parent.navigateTo(m,id)}catch(e){}}
+function showToast(msg){var t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2500)}
+(function(){
+  var saved=localStorage.getItem(PROJ_KEY);
+  if(saved){var s=document.getElementById('proj-select');for(var i=0;i<s.options.length;i++){if(s.options[i].value===saved){s.selectedIndex=i;break}}}
+  saveMounted();
+})();
+</script>
+</body>
+</html>

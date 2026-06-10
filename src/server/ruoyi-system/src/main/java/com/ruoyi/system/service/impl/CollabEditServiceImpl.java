@@ -271,6 +271,7 @@ public class CollabEditServiceImpl implements ICollabEditService
 
         // 第三步：为指派人创建待办任务
         BidTodoTask todoTask = new BidTodoTask();
+        todoTask.setTaskId(generateId());
         todoTask.setUserId(task.getAssigneeId());
         todoTask.setTaskType("edit");
         todoTask.setTitle(task.getTitle());
@@ -320,5 +321,13 @@ public class CollabEditServiceImpl implements ICollabEditService
         // TODO: 对接y-websocket服务端获取在线成员
         // 当前为简化实现，返回空列表
         return new ArrayList<>();
+    }
+
+    private Long generateId()
+    {
+        long epochBase = 1577836800L;
+        long timePart  = (System.currentTimeMillis() / 1000 - epochBase) << 16;
+        long randPart  = (long) (Math.random() * 65536);
+        return timePart | randPart;
     }
 }

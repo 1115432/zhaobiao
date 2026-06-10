@@ -1,0 +1,250 @@
+classDiagram
+    direction TB
+
+    class KnowledgeController {
+        -IKnowledgeService knowledgeService
+        +listKnowledgeItems(filter, keyword, startDate, endDate) AjaxResult
+        +getKnowledgeItem(id) AjaxResult
+        +createKnowledgeItem(item) AjaxResult
+        +updateKnowledgeItem(id, item) AjaxResult
+        +deleteKnowledgeItem(id) AjaxResult
+        +referenceKnowledgeItem(id, request) AjaxResult
+        +searchKnowledge(keyword, itemType, limit) AjaxResult
+        +listCompetitors(keyword, industry) AjaxResult
+        +getCompetitor(id) AjaxResult
+        +createCompetitor(competitor) AjaxResult
+        +updateCompetitor(id, competitor) AjaxResult
+        +deleteCompetitor(id) AjaxResult
+        +createCompetitorRecord(competitorId, record) AjaxResult
+        +listCompetitorRecords(competitorId) AjaxResult
+    }
+
+    class IKnowledgeService {
+        <<interface>>
+        +listKnowledgeItems(filter, keyword, startTime, endTime) List~BidKnowledgeItem~
+        +getKnowledgeItem(id) BidKnowledgeItem
+        +createKnowledgeItem(item) Long
+        +updateKnowledgeItem(id, item) void
+        +deleteKnowledgeItem(id) void
+        +referenceKnowledgeItem(id, projectId, scene) int
+        +createArchiveSnapshot(projectId, operatorId) Long
+        +searchKnowledge(keyword, itemType, limit) List~BidKnowledgeItem~
+        +listCompetitors(keyword, industry) List~BidCompetitor~
+        +getCompetitor(id) BidCompetitor
+        +createCompetitor(competitor) Long
+        +updateCompetitor(id, competitor) void
+        +deleteCompetitor(id) void
+        +createCompetitorRecord(competitorId, record) Long
+        +listCompetitorRecords(competitorId) List~BidCompetitorBidRecord~
+    }
+
+    class KnowledgeServiceImpl {
+        -BidKnowledgeItemMapper itemMapper
+        -BidCompetitorMapper competitorMapper
+        +listKnowledgeItems(filter, keyword, startTime, endTime) List~BidKnowledgeItem~
+        +getKnowledgeItem(id) BidKnowledgeItem
+        +createKnowledgeItem(item) Long
+        +updateKnowledgeItem(id, item) void
+        +deleteKnowledgeItem(id) void
+        +referenceKnowledgeItem(id, projectId, scene) int
+        +searchKnowledge(keyword, itemType, limit) List~BidKnowledgeItem~
+        +listCompetitors(keyword, industry) List~BidCompetitor~
+        +getCompetitor(id) BidCompetitor
+        +createCompetitor(competitor) Long
+        +updateCompetitor(id, competitor) void
+        +deleteCompetitor(id) void
+        +createCompetitorRecord(competitorId, record) Long
+        +listCompetitorRecords(competitorId) List~BidCompetitorBidRecord~
+    }
+
+    class RagKnowledgeController {
+        <<新增>>
+        -IRagKnowledgeService ragKnowledgeService
+        +listKnowledgeBases(filter) AjaxResult
+        +createKnowledgeBase(dto) AjaxResult
+        +updateKnowledgeBase(id, dto) AjaxResult
+        +deleteKnowledgeBase(id) AjaxResult
+        +getCapacity() AjaxResult
+        +uploadFile(kbId, file) AjaxResult
+        +listFiles(kbId, filter) AjaxResult
+        +deleteFile(fileId) AjaxResult
+        +reparseFile(fileId) AjaxResult
+        +semanticSearch(kbId, keyword) AjaxResult
+    }
+
+    class ProjectMountController {
+        <<新增>>
+        -IProjectMountService projectMountService
+        +listMounted(projectId) AjaxResult
+        +listAvailable(projectId) AjaxResult
+        +mount(projectId, kbId) AjaxResult
+        +unmount(projectId, kbId) AjaxResult
+    }
+
+    class IRagKnowledgeService {
+        <<interface>>
+        <<新增>>
+        +createKnowledgeBase(dto) RagKnowledgeBase
+        +updateKnowledgeBase(id, dto) void
+        +deleteKnowledgeBase(id) void
+        +listKnowledgeBases(filter) List~RagKnowledgeBase~
+        +uploadFile(kbId, file) Long
+        +deleteFile(fileId) void
+        +reparseFile(fileId) void
+        +semanticSearch(kbId, keyword, topK) List~SearchResultVO~
+        +searchByProjectMount(projectId, keyword, topK) List~SearchResultVO~
+        +getCapacity(ownerType, ownerId) RagCapacity
+    }
+
+    class RagKnowledgeServiceImpl {
+        <<新增>>
+        -RagKnowledgeBaseMapper kbMapper
+        -RagKnowledgeFileMapper fileMapper
+        -RagCapacityMapper capacityMapper
+        -IVectorTaskService vectorTaskService
+        -MilvusClient milvusClient
+        -MinioService minioService
+        +createKnowledgeBase(dto) RagKnowledgeBase
+        +uploadFile(kbId, file) Long
+        +semanticSearch(kbId, keyword, topK) List~SearchResultVO~
+        +searchByProjectMount(projectId, keyword, topK) List~SearchResultVO~
+        +deleteKnowledgeBase(id) void
+    }
+
+    class IVectorTaskService {
+        <<interface>>
+        <<新增>>
+        +submitParseTask(fileId) Long
+        +executeParseTask(taskId) void
+        +retryParseTask(fileId) void
+    }
+
+    class VectorTaskServiceImpl {
+        <<新增>>
+        -RagVectorTaskMapper taskMapper
+        -EmbeddingService embeddingService
+        +submitParseTask(fileId) Long
+        +executeParseTask(taskId) void
+        +retryParseTask(fileId) void
+    }
+
+    class IProjectMountService {
+        <<interface>>
+        <<新增>>
+        +listMounted(projectId) List~MountVO~
+        +listAvailable(projectId) List~RagKnowledgeBase~
+        +mount(projectId, kbId, userId) void
+        +unmount(projectId, kbId) void
+    }
+
+    class BidKnowledgeItem {
+        -Long id
+        -String itemType
+        -String title
+        -String industry
+        -Long projectId
+        -String status
+        -String highlight
+        -String fileUrl
+        -Integer refCount
+    }
+
+    class RagKnowledgeBase {
+        <<新增>>
+        -Long id
+        -String name
+        -String description
+        -String attr
+        -String collectionName
+        -Integer fileCount
+        -Long totalSize
+        -Integer vectorCount
+        -Integer mountCount
+    }
+
+    class RagKnowledgeFile {
+        <<新增>>
+        -Long id
+        -Long kbId
+        -String fileName
+        -String fileType
+        -Long fileSize
+        -String minioPath
+        -Integer parseStatus
+        -Integer vectorStatus
+        -Integer vectorCount
+    }
+
+    class ProjectKnowledgeBaseMount {
+        <<新增>>
+        -Long id
+        -Long projectId
+        -Long kbId
+        -Long mountUser
+        -Date mountTime
+    }
+
+    class RagCapacity {
+        <<新增>>
+        -Long id
+        -String ownerType
+        -Long ownerId
+        -Long totalCapacity
+        -Long usedCapacity
+    }
+
+    class RagVectorTask {
+        <<新增>>
+        -Long id
+        -Long kbId
+        -Long fileId
+        -String taskType
+        -Integer status
+        -String errorMsg
+        -Integer chunkCount
+    }
+
+    class SearchResultVO {
+        <<新增>>
+        -String title
+        -String snippet
+        -String sourceFileName
+        -Double score
+        -Long fileId
+    }
+
+    class knowledgeApi {
+        <<前端>>
+        +listKnowledgeItems(params) Promise
+        +searchKnowledge(params) Promise
+        +createKnowledgeItem(data) Promise
+    }
+
+    class ragApi {
+        <<前端新增>>
+        +listKnowledgeBases(params) Promise
+        +createKnowledgeBase(data) Promise
+        +uploadRagFile(kbId, file) Promise
+        +semanticSearch(params) Promise
+        +listMounted(projectId) Promise
+        +mountKnowledgeBase(data) Promise
+        +unmountKnowledgeBase(data) Promise
+    }
+
+    KnowledgeController --> IKnowledgeService
+    KnowledgeServiceImpl ..|> IKnowledgeService
+    RagKnowledgeController --> IRagKnowledgeService
+    ProjectMountController --> IProjectMountService
+    RagKnowledgeServiceImpl ..|> IRagKnowledgeService
+    RagKnowledgeServiceImpl --> IVectorTaskService
+    RagKnowledgeServiceImpl --> RagKnowledgeBase
+    RagKnowledgeServiceImpl --> RagKnowledgeFile
+    RagKnowledgeServiceImpl --> RagCapacity
+    VectorTaskServiceImpl ..|> IVectorTaskService
+    VectorTaskServiceImpl --> RagVectorTask
+    RagKnowledgeServiceImpl --> ProjectKnowledgeBaseMount
+    IRagKnowledgeService --> SearchResultVO
+    KnowledgeServiceImpl --> BidKnowledgeItem
+    knowledgeApi ..> KnowledgeController
+    ragApi ..> RagKnowledgeController
+    ragApi ..> ProjectMountController

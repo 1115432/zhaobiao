@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>消息与待办</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei",sans-serif;font-size:13px;background:#f5f6f8;color:#333;padding:16px 20px}
+.bc{font-size:12px;color:#888;margin-bottom:10px}.bc span{color:#1c3a6e}
+.page-title{font-size:15px;font-weight:bold;color:#1c3a6e;border-left:4px solid #4a7fc1;padding-left:10px;margin-bottom:14px}
+.card{background:#fff;border:1px solid #e0e6f0;border-radius:3px}
+.msg{padding:14px 16px;border-bottom:1px solid #f0f2f8;display:flex;gap:12px;align-items:flex-start}
+.msg:last-child{border-bottom:none}
+.msg.warn{background:#fffbf0}
+.msg-icon{font-size:18px;flex-shrink:0}
+.msg-title{font-size:13px;font-weight:bold;color:#1c3a6e;margin-bottom:4px}
+.msg-body{font-size:12px;color:#666;line-height:1.6}
+.msg-time{font-size:11px;color:#aaa;margin-top:4px}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;background:#fff8e6;color:#d97706}
+.lnk{background:none;border:none;color:#4a7fc1;cursor:pointer;font-size:12px;padding:0}
+</style>
+</head>
+<body>
+<div class="bc">工作台 <span>›</span> <span>消息与待办</span></div>
+<div class="page-title">消息与待办</div>
+<div class="card">
+  <div class="msg warn" id="mat-warn">
+    <div class="msg-icon">⚠</div>
+    <div>
+      <div class="msg-title">素材到期预警 <span class="badge">待处理</span></div>
+      <div class="msg-body">「国家信息系统集成资质证书」将于 <b>2025-12-31</b> 到期，请及时续期更新，避免影响投标资质匹配。</div>
+      <div class="msg-time">2026-06-06 09:00 · 来源：素材库定时扫描</div>
+      <div style="margin-top:6px"><button class="lnk" onclick="navTo('knowledge','kb-sub')">前往素材库处理 →</button></div>
+    </div>
+  </div>
+  <div class="msg">
+    <div class="msg-icon">📋</div>
+    <div>
+      <div class="msg-title">项目归档完成</div>
+      <div class="msg-body">深圳市政府信息化采购项目已归档，历史档案与成本库已自动沉淀。</div>
+      <div class="msg-time">2025-12-15 16:30</div>
+    </div>
+  </div>
+</div>
+<script>
+function navTo(m,id){try{window.parent.navigateTo(m,id)}catch(e){}}
+</script>
+</body>
+</html>
