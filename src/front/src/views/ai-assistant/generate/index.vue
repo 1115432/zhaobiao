@@ -186,7 +186,7 @@
 
           :generate-task-id="currentGenerateTaskId"
 
-          @view-deviation="$router.push('/ai-assistant/deviation')"
+          @view-deviation="goDeviationPage"
 
           @export-deviation="handleExportDeviation"
 
@@ -755,6 +755,28 @@ export default {
       }
 
       this.$router.push('/ai-assistant/check?generateTaskId=' + this.currentGenerateTaskId)
+
+    },
+
+    /**
+
+     * 跳转至偏离表页面，携带当前项目的projectId，使偏离表页面自动选择并生成
+
+     */
+
+    goDeviationPage() {
+
+      const projectId = this.effectiveProjectId
+
+      if (projectId) {
+
+        this.$router.push('/ai-assistant/deviation?projectId=' + projectId)
+
+      } else {
+
+        this.$router.push('/ai-assistant/deviation')
+
+      }
 
     }
 

@@ -4,7 +4,7 @@
     <label class="toolbar-label">项目：</label>
     <el-select v-model="currentProject" size="small" class="toolbar-select" @change="onProjectChange">
       <!-- 项目列表（BidCollabDocument字段：id/docTitle） -->
-      <el-option v-for="p in projects" :key="p.id" :label="p.docTitle" :value="p.id" />
+      <el-option v-for="p in projects" :key="p.projectId" :label="p.projectName" :value="p.projectId" />
     </el-select>
     <label class="toolbar-label">文件：</label>
     <el-select v-model="currentFile" size="small" class="toolbar-select" @change="onFileChange">
@@ -51,10 +51,10 @@ export default {
     files: { type: Array, default: () => [] },
     /** 在线成员列表（后端返回List<String>） */
     members: { type: Array, default: () => [] },
-    /** 当前选中项目ID */
-    projectId: { type: String, default: '' },
+    /** 当前选中项目ID（支持Number和String类型，后端返回的projectId为Number） */
+    projectId: { type: [String, Number], default: '' },
     /** 当前选中文档docName */
-    fileId: { type: String, default: '' }
+    fileId: { type: [String, Number], default: '' }
   },
   data() {
     return {
@@ -77,8 +77,18 @@ export default {
     },
     /** 项目切换事件 */
     onProjectChange(val) { this.$emit('project-change', val) },
-    /** 文件切换事件（val为docName） */
-    onFileChange(val) { this.$emit('file-change', val) }
+    /** 文件切换事件（val为docName）
+     * 修复：如果父组件取消了切换，需要恢复下拉框的值
+     */
+    onFileChange(val) { this.$emit('file-change', val) },
+    /** 恢复文件选择框到当前值（父组件取消切换时调用） */
+    resetFileSelect() {
+      this.currentFile = this.fileId
+    },
+    /** 恢复项目选择框到当前值（父组件取消切换时调用） */
+    resetProjectSelect() {
+      this.currentProject = this.projectId
+    }
   }
 }
 </script>

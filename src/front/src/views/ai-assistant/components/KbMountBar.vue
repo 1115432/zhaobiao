@@ -82,7 +82,7 @@ export default {
 
     window.addEventListener('storage', this.refreshMount)
 
-    this.pollTimer = setInterval(this.refreshMount, 5000)
+    this.pollTimer = setInterval(this.refreshMount, 30000)
 
   },
 

@@ -4,6 +4,7 @@ import java.util.List;
 import com.ruoyi.system.domain.BidCollabComment;
 import com.ruoyi.system.domain.BidCollabDocument;
 import com.ruoyi.system.domain.BidCollabTask;
+import com.ruoyi.system.domain.BidProject;
 
 /**
  * 协同编辑服务接口
@@ -22,6 +23,14 @@ public interface ICollabEditService
      * @return 文档实体
      */
     BidCollabDocument createDocument(BidCollabDocument document);
+
+    /**
+     * 获取项目列表（用于协同编辑项目选择下拉框）
+     * 从bid_project表查询所有项目
+     *
+     * @return 项目列表
+     */
+    List<BidProject> listProjects();
 
     /**
      * 获取项目下文件列表
@@ -108,6 +117,15 @@ public interface ICollabEditService
      * @return 是否成功
      */
     boolean updateTaskStatus(Long taskId, Integer status);
+
+    /**
+     * 获取文档最新内容
+     * 从版本记录中获取最新版本的contentText，用于加载文档时回显内容
+     *
+     * @param docName 文档唯一标识
+     * @return 最新版本的内容文本，无版本记录则返回空字符串
+     */
+    String getLatestContent(String docName);
 
     /**
      * 获取在线成员列表

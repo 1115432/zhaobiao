@@ -9,6 +9,7 @@ import com.ruoyi.common.core.domain.AjaxResult;
 import com.ruoyi.system.domain.BidCollabComment;
 import com.ruoyi.system.domain.BidCollabDocument;
 import com.ruoyi.system.domain.BidCollabTask;
+import com.ruoyi.system.domain.BidProject;
 import com.ruoyi.system.service.ICollabEditService;
 
 /**
@@ -25,12 +26,12 @@ public class CollabEditController extends BaseController
     @Autowired
     private ICollabEditService collabEditService;
 
-    /** 获取项目列表（用于协同编辑项目选择） */
+    /** 获取项目列表（用于协同编辑项目选择，从bid_project表查询） */
     @PreAuthorize("@ss.hasPermi('collaboration:edit:list')")
     @GetMapping("/project/list")
     public AjaxResult listProjects()
     {
-        List<BidCollabDocument> list = collabEditService.listDocuments(null);
+        List<BidProject> list = collabEditService.listProjects();
         return success(list);
     }
 
@@ -111,5 +112,14 @@ public class CollabEditController extends BaseController
                 document.getDocName(), document.getContentText(), defaultSnapshot,
                 getUserId(), getUsername());
         return success(result);
+    }
+
+    /** 获取文档最新内容（从版本记录中获取最新版本的contentText） */
+    @PreAuthorize("@ss.hasPermi('collaboration:edit:list')")
+    @GetMapping("/document/content/{docName}")
+    public AjaxResult getDocumentContent(@PathVariable String docName)
+    {
+        String content = collabEditService.getLatestContent(docName);
+        return AjaxResult.success("操作成功", content);
     }
 }

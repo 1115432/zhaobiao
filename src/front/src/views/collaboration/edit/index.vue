@@ -3,6 +3,7 @@
     <!-- 顶部工具栏 -->
     <!-- 工具栏：传入项目列表、文件列表、在线成员 -->
     <collab-toolbar
+      ref="toolbar"
       :projects="projectList"
       :files="fileList"
       :members="onlineMembers"
@@ -181,7 +182,7 @@ import TaskItem from '@/components/collaboration/TaskItem'
 import {
   listProjects, listFiles, listOnlineMembers,
   listComments, addComment, resolveComment,
-  listTasks, addTask, saveDocument,
+  listTasks, addTask, saveDocument, getDocumentContent,
   createApproval, listFlowTemplates
 } from '@/api/collaboration'
 
@@ -217,6 +218,10 @@ export default {
       currentDocName: '',       // 当前选中文档docName
       /* 编辑器内容 */
       docContent: '',
+      /* 上次保存的内容（用于判断是否有未保存修改） */
+      lastSavedContent: '',
+      /* 是否有未保存的修改 */
+      hasUnsavedChanges: false,
       /* 面板Tab配置 */
       panelTabs: [
         { key: 'comment', label: '评论批注' },
@@ -240,10 +245,31 @@ export default {
     }
   },
   computed: {
-    /** 文档字数估算（去除HTML标签后按0.8系数估算中文词数） */
+    /** 文档字数统计（去除HTML标签后统计纯文本字符数） */
     wordCount() {
-      const text = this.docContent.replace(/<[^>]+>/g, '')
-      return Math.round(text.length * 0.8)
+      const text = this.docContent.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim()
+      if (text.length === 0) return 0
+      // 中文按字数统计，英文/数字按空格分词统计
+      let count = 0
+      let inWord = false
+      for (let i = 0; i < text.length; i++) {
+        const code = text.charCodeAt(i)
+        // 中文字符范围
+        if (code >= 0x4E00 && code <= 0x9FFF) {
+          count++
+          inWord = false
+        } else if (code === 32 || code === 10 || code === 13) {
+          // 空格/换行
+          inWord = false
+        } else {
+          // 英文/数字/标点等，连续算一个词
+          if (!inWord) {
+            count++
+            inWord = true
+          }
+        }
+      }
+      return count
     },
     /** 当前文档标题（用于审批弹窗显示） */
     currentDocTitle() {
@@ -260,41 +286,71 @@ export default {
     this.loadFlowTemplates()
   },
   methods: {
-    /** 加载项目列表（调用listProjects接口） */
+    /** 加载项目列表（调用listProjects接口，返回BidProject列表）
+     * 修复：初始时不带projectId请求文件列表，避免undefined类型不匹配
+     */
     loadProjects() {
       listProjects().then(res => {
         this.projectList = res.data || []
         // 默认选中第一个项目并加载其文件
         if (this.projectList.length > 0) {
-          this.currentProjectId = this.projectList[0].id
-          this.loadFiles(this.currentProjectId)
+          this.currentProjectId = this.projectList[0].projectId
+          // 确保projectId不为undefined再加载文件
+          if (this.currentProjectId !== undefined && this.currentProjectId !== null && this.currentProjectId !== '') {
+            this.loadFiles(this.currentProjectId)
+          }
         }
       })
     },
-    /** 加载项目下文件列表（调用listFiles接口，参数为projectId） */
+    /** 加载项目下文件列表（调用listFiles接口，参数为projectId）
+     * 修复：校验projectId有效性，防止undefined传入后端导致类型不匹配错误
+     * 修复：加载文件后先获取文档内容再设置docName，确保编辑器初始化时能使用initialContent
+     */
     loadFiles(projectId) {
+      // 防止undefined/空字符串传入后端，后端要求Long类型
+      if (!projectId && projectId !== 0) {
+        this.fileList = []
+        return
+      }
       listFiles(projectId).then(res => {
         this.fileList = res.data || []
         // 默认选中第一个文件并加载其协同数据
         if (this.fileList.length > 0) {
-          this.currentDocName = this.fileList[0].docName
-          this.loadCollabData(this.currentDocName)
-        } else if (this.projectList.length > 0) {
-          // 回退：文件列表为空时，用项目列表中的第一个文档作为当前文档
-          this.fileList = this.projectList
-          this.currentDocName = this.projectList[0].docName
-          this.loadCollabData(this.currentDocName)
+          const firstDoc = this.fileList[0]
+          // 先获取文档内容，再设置docName触发编辑器初始化
+          getDocumentContent(firstDoc.docName).then(contentRes => {
+            const content = contentRes.data || ''
+            this.docContent = content
+            this.lastSavedContent = content
+            this.hasUnsavedChanges = false
+            // 内容就绪后再设置docName
+            this.currentDocName = firstDoc.docName
+            this.loadCollabDataOnly(firstDoc.docName)
+          })
         }
       })
     },
-    /** 加载文档协同数据（批注、任务、在线成员） */
+    /** 加载文档协同数据（批注、任务、在线成员、文档内容）
+     * 修复：同时从后端加载最新文档内容，确保保存后重新打开能回显
+     */
     loadCollabData(docName) {
       this.loading = true
-      // 并行加载批注、任务、在线成员
+      // 并行加载批注、任务、在线成员、文档内容
       Promise.all([
         listComments(docName).then(res => { this.commentList = res.data || [] }),
         listTasks(docName).then(res => { this.taskList = res.data || [] }),
-        listOnlineMembers(docName).then(res => { this.onlineMembers = res.data || [] })
+        listOnlineMembers(docName).then(res => { this.onlineMembers = res.data || [] }),
+        getDocumentContent(docName).then(res => {
+          const content = res.data || ''
+          if (content) {
+            this.docContent = content
+            this.lastSavedContent = content
+          } else {
+            this.docContent = ''
+            this.lastSavedContent = ''
+          }
+          this.hasUnsavedChanges = false
+        })
       ]).finally(() => { this.loading = false })
     },
     /** 加载审批流程模板（调用listFlowTemplates接口） */
@@ -308,19 +364,98 @@ export default {
         }
       })
     },
-    /** 项目切换（重新加载文件列表） */
+    /** 项目切换（重新加载文件列表）
+     * 修复：检查是否有未保存的修改，有则弹窗确认
+     */
     onProjectChange(id) {
+      if (this.hasUnsavedChanges) {
+        this.$msgbox('当前文档有未保存的修改，是否保存？', '提示', {
+          confirmButtonText: '保存',
+          cancelButtonText: '取消',
+          distinguishCancelAndClose: true,
+          type: 'warning',
+          showClose: true
+        }).then(() => {
+          // 保存后切换
+          this.saveDoc()
+          this.doSwitchProject(id)
+        }).catch((action) => {
+          if (action === 'cancel') {
+            // 取消切换，恢复下拉框
+            this.$refs.toolbar && this.$refs.toolbar.resetProjectSelect()
+          } else if (action === 'close') {
+            // 不保存，直接切换
+            this.doSwitchProject(id)
+          }
+        })
+      } else {
+        this.doSwitchProject(id)
+      }
+    },
+    /** 执行项目切换 */
+    doSwitchProject(id) {
       this.currentProjectId = id
       this.fileList = []
+      this.hasUnsavedChanges = false
+      this.lastSavedContent = ''
+      this.docContent = ''
       this.loadFiles(id)
     },
-    /** 文件切换（CollabToolbar emit的val为docName，按docName查找文件并加载协同数据） */
+    /** 文件切换（CollabToolbar emit的val为docName，按docName查找文件并加载协同数据）
+     * 修复：检查是否有未保存的修改，有则弹窗确认
+     */
     onFileChange(docName) {
+      if (docName === this.currentDocName) return
+      if (this.hasUnsavedChanges) {
+        this.$msgbox('当前文档有未保存的修改，是否保存？', '提示', {
+          confirmButtonText: '保存',
+          cancelButtonText: '取消',
+          distinguishCancelAndClose: true,
+          type: 'warning',
+          showClose: true
+        }).then(() => {
+          // 保存后切换
+          this.saveDoc()
+          this.doSwitchFile(docName)
+        }).catch((action) => {
+          if (action === 'cancel') {
+            // 取消切换，恢复下拉框
+            this.$refs.toolbar && this.$refs.toolbar.resetFileSelect()
+          } else if (action === 'close') {
+            // 不保存，直接切换
+            this.doSwitchFile(docName)
+          }
+        })
+      } else {
+        this.doSwitchFile(docName)
+      }
+    },
+    /** 执行文件切换
+     * 修复：先加载文档内容，再设置currentDocName触发编辑器初始化，确保内容能正确回显
+     */
+    doSwitchFile(docName) {
       const file = this.fileList.find(f => f.docName === docName)
       if (file) {
-        this.currentDocName = file.docName
-        this.loadCollabData(file.docName)
+        this.hasUnsavedChanges = false
+        // 先加载最新文档内容，然后再设置currentDocName触发编辑器重建
+        getDocumentContent(docName).then(res => {
+          const content = res.data || ''
+          this.docContent = content
+          this.lastSavedContent = content
+          // 内容就绪后再设置docName，触发编辑器初始化并使用initialContent
+          this.currentDocName = file.docName
+          this.loadCollabDataOnly(docName)
+        })
       }
+    },
+    /** 仅加载协同数据（批注、任务、在线成员），不含文档内容 */
+    loadCollabDataOnly(docName) {
+      this.loading = true
+      Promise.all([
+        listComments(docName).then(res => { this.commentList = res.data || [] }),
+        listTasks(docName).then(res => { this.taskList = res.data || [] }),
+        listOnlineMembers(docName).then(res => { this.onlineMembers = res.data || [] })
+      ]).finally(() => { this.loading = false })
     },
     /** 协同编辑器连接状态变化 */
     onConnectionChange(status) {
@@ -331,26 +466,55 @@ export default {
         }
       }
     },
-    /** 协同编辑器内容变化 */
+    /** 协同编辑器内容变化
+     * 修复：在初始化阶段忽略空内容覆盖
+     */
     onContentChange(html) {
+      // 忽略Quill默认的空内容覆盖（<p><br></p>是Quill空编辑器的默认HTML）
+      if (this.lastSavedContent && (html === '<p><br></p>' || html === '<p></p>' || html === '')) {
+        // 如果已经有保存过的内容，忽略空内容覆盖
+        return
+      }
       this.docContent = html
+      // 检测是否有未保存的修改
+      if (this.lastSavedContent && html !== this.lastSavedContent) {
+        this.hasUnsavedChanges = true
+      }
     },
-    /** 协同编辑器就绪 */
+    /** 协同编辑器就绪
+     * 修复：编辑器初始化后显式加载文档内容，确保保存的内容能正确回显
+     */
     onEditorReady() {
       this.$message.success('协同编辑器已连接')
+      // 编辑器就绪后，延迟设置文档内容，确保QuillBinding完全初始化
+      setTimeout(() => {
+        if (this.docContent && this.$refs.collabEditor) {
+          const currentContent = this.$refs.collabEditor.getHTML()
+          // 仅当编辑器内容与docContent不一致时才设置
+          if (currentContent !== this.docContent && this.docContent !== '<p><br></p>') {
+            this.$refs.collabEditor.setContent(this.docContent)
+          }
+        }
+      }, 200)
     },
-    /** 保存文档（调用saveDocument接口，后端自动创建版本快照） */
+    /** 保存文档（调用saveDocument接口，后端自动创建版本快照）
+     * 修复：传递HTML内容而非纯文本，确保内容能正确持久化和回显
+     */
     saveDoc() {
       if (!this.currentDocName) {
         this.$message.warning('请先选择文档')
         return
       }
-      // 获取协同编辑器当前内容
+      // 获取协同编辑器当前HTML内容
+      const contentHtml = this.$refs.collabEditor ? this.$refs.collabEditor.getHTML() : ''
       const contentText = this.$refs.collabEditor ? this.$refs.collabEditor.getText() : ''
-      saveDocument({ docName: this.currentDocName, contentText: contentText }).then(() => {
+      saveDocument({ docName: this.currentDocName, contentText: contentHtml || contentText }).then(() => {
         this.saveTimeText = '刚刚'
+        this.lastSavedContent = contentHtml
+        this.hasUnsavedChanges = false
         this.$message.success('文档已保存')
-        setTimeout(() => { this.saveTimeText = '刚刚' }, 2000)
+        // 刷新文件列表以更新版本号显示
+        this.loadFiles(this.currentProjectId)
       })
     },
     /** 跳转版本管理页面 */
@@ -374,11 +538,13 @@ export default {
         docName: this.currentDocName,
         content: this.newComment
       }).then(res => {
+        // BUG修复：使用Vuex中实际登录用户昵称代替硬编码的“当前用户”
+        const currentUserNickName = this.$store.getters.nickName || this.$store.getters.name || '当前用户'
         // 将新批注添加到列表头部
         this.commentList.unshift({
           id: res.data,
           docName: this.currentDocName,
-          userName: '当前用户',
+          userName: currentUserNickName,
           content: this.newComment,
           status: 0,
           createTime: new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' })

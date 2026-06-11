@@ -13,6 +13,7 @@ import com.ruoyi.system.domain.BidCollabDocument;
 import com.ruoyi.system.domain.BidCollabDocumentSnapshot;
 import com.ruoyi.system.domain.BidCollabTask;
 import com.ruoyi.system.domain.BidDocVersion;
+import com.ruoyi.system.domain.BidProject;
 import com.ruoyi.system.domain.BidTodoTask;
 import com.ruoyi.system.domain.BidUserMessage;
 import com.ruoyi.system.mapper.BidCollabCommentMapper;
@@ -20,6 +21,7 @@ import com.ruoyi.system.mapper.BidCollabDocumentMapper;
 import com.ruoyi.system.mapper.BidCollabDocumentSnapshotMapper;
 import com.ruoyi.system.mapper.BidCollabTaskMapper;
 import com.ruoyi.system.mapper.BidDocVersionMapper;
+import com.ruoyi.system.mapper.BidProjectMapper;
 import com.ruoyi.system.mapper.BidTodoTaskMapper;
 import com.ruoyi.system.service.IBidMessageService;
 import com.ruoyi.system.service.ICollabEditService;
@@ -55,6 +57,9 @@ public class CollabEditServiceImpl implements ICollabEditService
     private BidTodoTaskMapper todoTaskMapper;
 
     @Autowired
+    private BidProjectMapper projectMapper;
+
+    @Autowired
     private IBidMessageService messageService;
 
     /**
@@ -80,6 +85,18 @@ public class CollabEditServiceImpl implements ICollabEditService
         documentMapper.insertDocument(document);
         log.info("[协同编辑] 创建文档: docName={}, title={}", document.getDocName(), document.getDocTitle());
         return document;
+    }
+
+    /**
+     * 获取项目列表（用于协同编辑项目选择下拉框）
+     * 从bid_project表查询所有项目
+     *
+     * @return 项目列表
+     */
+    @Override
+    public List<BidProject> listProjects()
+    {
+        return projectMapper.selectBoardListByStatus(null);
     }
 
     /**
@@ -305,6 +322,25 @@ public class CollabEditServiceImpl implements ICollabEditService
     public boolean updateTaskStatus(Long taskId, Integer status)
     {
         return taskMapper.updateStatus(taskId, status) > 0;
+    }
+
+    /**
+     * 获取文档最新内容
+     * 从版本记录中获取最新版本的contentText，用于加载文档时回显内容
+     *
+     * @param docName 文档唯一标识
+     * @return 最新版本的内容文本，无版本记录则返回空字符串
+     */
+    @Override
+    public String getLatestContent(String docName)
+    {
+        List<BidDocVersion> versions = versionMapper.selectByDocName(docName);
+        if (versions != null && !versions.isEmpty())
+        {
+            // selectByDocName已按version_no DESC排序，取第一条即为最新
+            return versions.get(0).getContentText() != null ? versions.get(0).getContentText() : "";
+        }
+        return "";
     }
 
     /**

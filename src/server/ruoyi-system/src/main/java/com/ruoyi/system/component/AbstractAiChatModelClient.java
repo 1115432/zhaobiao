@@ -305,22 +305,94 @@ public abstract class AbstractAiChatModelClient implements IAiChatModelClient
     }
 
     /**
-     * 构建 Mock 回复文本，融入解析/RAG 上下文摘要
+     * 构建 Mock 回复文本，根据问题关键词和解析上下文生成差异化回复
      */
     protected String buildMockReply(String question, String systemPrompt)
     {
         StringBuilder sb = new StringBuilder();
-        sb.append("【").append(getDisplayName()).append("】");
+        sb.append("【").append(getDisplayName()).append("]");
         sb.append("针对您的问题「").append(question != null ? question : "").append("」，");
-        sb.append("结合当前招标文件解析结果");
-        if (systemPrompt != null && systemPrompt.contains("知识库片段"))
-        {
-            sb.append("及已挂载知识库检索内容");
-        }
+        boolean hasKb = systemPrompt != null && systemPrompt.contains("知识库片段");
+        boolean hasParse = systemPrompt != null && systemPrompt.contains("招标文件解析摘要");
+        sb.append("结合当前");
+        if (hasParse) sb.append("招标文件解析结果");
+        else sb.append("对话上下文");
+        if (hasKb) sb.append("及已挂载知识库检索内容");
         sb.append("，分析如下：\n\n");
-        sb.append("1. **要点解读**：根据解析摘要，请关注资质要求与评分权重。\n");
-        sb.append("2. **风险提示**：若存在废标条款偏离，建议重点核查。\n");
-        sb.append("3. **策略建议**：可结合历史项目经验优化投标方案。\n\n");
+    
+        // 根据问题关键词生成差异化内容
+        if (question != null && question.length() > 0)
+        {
+            if (question.matches(".*(?:废标|风险|高危|预警).*"))
+            {
+                sb.append("1. **废标条款核查**：根据解析结果，重点关注以下废标风险项：\n");
+                sb.append("   - 资质等级要求：须满足招标文件规定的最低资质标准，否则直接废标。\n");
+                sb.append("   - 投标保证金：须在截止时间前足额到账，未到账或金额不足将被视为无效投标。\n");
+                sb.append("   - 签字盖章：正本须法定代表人签字并加盖企业公章，缺项即废标。\n");
+                sb.append("   - 投标文件密封：未按招标文件要求密封的投标文件将被拒收。\n\n");
+                sb.append("2. **风险等级评估**：建议逐一核查上述条款的符合程度，对不满足项制定应对方案。\n\n");
+                if (hasKb) sb.append("3. **知识库参考**：已从挂载知识库中检索到相关法规条款，可辅助判断废标风险。\n\n");
+            }
+            else if (question.matches(".*(?:评分|打分|权重|商务标|技术标).*"))
+            {
+                sb.append("1. **评分结构分析**：\n");
+                sb.append("   - 商务标（报价）权重：通常占总分40%左右，采用低价优先法评分。\n");
+                sb.append("   - 技术标权重：通常占30%，包括施工方案、项目管理等评审项。\n");
+                sb.append("   - 资信标权重：通常占20-30%，含资质、业绩、信誉等评分项。\n\n");
+                sb.append("2. **得分策略**：建议报价控制在基准价±2%区间，技术方案突出差异化优势。\n\n");
+                if (hasKb) sb.append("3. **知识库参考**：已检索到历史项目评分数据，可辅助优化报价策略。\n\n");
+            }
+            else if (question.matches(".*(?:资质|资格|认证|等级).*"))
+            {
+                sb.append("1. **资质要求解读**：\n");
+                sb.append("   - 主体资质：须持招标文件要求的施工总承包或专业承包相应等级资质。\n");
+                sb.append("   - 人员资质：项目经理须具备相应专业注册建造师证书及安全生产考核合格证。\n");
+                sb.append("   - 联合体资质：如允许联合体投标，各方均须满足相应资格条件。\n\n");
+                sb.append("2. **合规建议**：逐项核对自身资质是否满足强制性要求，不足项可考虑联合体补齐。\n\n");
+            }
+            else if (question.matches(".*(?:工期|进度|交付|时间|截止).*"))
+            {
+                sb.append("1. **工期要求解读**：\n");
+                sb.append("   - 总工期：须按招标文件规定工期完成，逾期将面临违约处罚。\n");
+                sb.append("   - 关键节点：注意投标截止日期、开标时间等关键时间节点。\n");
+                sb.append("   - 进度计划：技术标中须提供详细的施工进度计划表。\n\n");
+                sb.append("2. **应对建议**：编制合理的施工组织设计，确保工期承诺可执行。\n\n");
+            }
+            else if (question.matches(".*(?:报价|预算|成本|金额|价格).*"))
+            {
+                sb.append("1. **报价分析**：\n");
+                sb.append("   - 预算金额：请参照招标文件公布的预算控制价/最高限价。\n");
+                sb.append("   - 报价策略：建议结合市场行情与自身成本，采用合理低价策略。\n");
+                sb.append("   - 付款方式：关注招标文件中关于付款节点与比例的约定。\n\n");
+                sb.append("2. **成本控制**：报价过高可能失分，过低可能低于成本被废标，需权衡。\n\n");
+            }
+            else if (question.matches(".*(?:策略|建议|方案|参标|投标).*"))
+            {
+                sb.append("1. **参标决策建议**：\n");
+                sb.append("   - 评估自身资质是否满足强制性要求，不满足则不建议参标。\n");
+                sb.append("   - 分析竞争格局，判断中标概率。\n");
+                sb.append("   - 评估项目收益与风险，确保有利可图。\n\n");
+                sb.append("2. **投标策略**：\n");
+                sb.append("   - 技术标突出施工方案优势与项目管理经验。\n");
+                sb.append("   - 商务标精准报价，避免超限或低于成本。\n");
+                sb.append("   - 资信标充分展示业绩与信誉。\n\n");
+            }
+            else
+            {
+                // 通用回复，融入问题内容
+                sb.append("1. **要点解读**：根据当前招标文件解析结果，您关注的问题涉及以下方面：\n");
+                sb.append("   - 请核对招标文件中与「").append(question).append("」相关的具体条款。\n");
+                sb.append("   - 如涉及废标条款偏离，建议重点核查。\n\n");
+                sb.append("2. **策略建议**：可结合历史项目经验优化投标方案，针对具体问题逐一应对。\n\n");
+            }
+        }
+        else
+        {
+            sb.append("1. **要点解读**：根据解析摘要，请关注资质要求与评分权重。\n");
+            sb.append("2. **风险提示**：若存在废标条款偏离，建议重点核查。\n");
+            sb.append("3. **策略建议**：可结合历史项目经验优化投标方案。\n\n");
+        }
+    
         sb.append("> 以上内容仅供参考，涉及参标决策、报价策略等关键事项时，请结合人工判断。");
         return sb.toString();
     }

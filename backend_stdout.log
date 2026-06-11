@@ -1,0 +1,454 @@
+Application Version: 3.9.2
+Spring Boot Version: 4.0.3
+////////////////////////////////////////////////////////////////////
+//                          _ooOoo_                               //
+//                         o8888888o                              //
+//                         88" . "88                              //
+//                         (| ^_^ |)                              //
+//                         O\  =  /O                              //
+//                      ____/`---'\____                           //
+//                    .'  \\|     |//  `.                         //
+//                   /  \\|||  :  |||//  \                        //
+//                  /  _||||| -:- |||||-  \                       //
+//                  |   | \\\  -  /// |   |                       //
+//                  | \_|  ''\---/''  |   |                       //
+//                  \  .-\__  `-`  ___/-. /                       //
+//                ___`. .'  /--.--\  `. . ___                     //
+//              ."" '<  `.___\_<|>_/___.'  >'"".                  //
+//            | | :  `- \`.;`\ _ /`;.`/ - ` : | |                 //
+//            \  \ `-.   \_ __\ /__ _/   .-` /  /                 //
+//      ========`-.____`-.___\_____/___.-`____.-'========         //
+//                           `=---='                              //
+//      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^        //
+//             ·ð×æ±£ÓÓ       ÓÀ²»å´»ú      ÓÀÎÞBUG               //
+////////////////////////////////////////////////////////////////////
+14:45:12.080 [background-preinit] INFO  o.h.v.i.util.Version - [<clinit>,18] - HV000001: Hibernate Validator 9.0.1.Final
+14:45:12.147 [main] INFO  c.r.RuoYiApplication - [logStarting,54] - Starting RuoYiApplication using Java 21.0.11 with PID 13292 (D:\Code\æ‹›æŠ•æ ‡ç®¡ç†å¹³å°\src\server\ruoyi-admin\target\ruoyi-admin.jar started by Lenovo in D:\Code\æ‹›æŠ•æ ‡ç®¡ç†å¹³å°\src\server)
+14:45:12.147 [main] DEBUG c.r.RuoYiApplication - [logStarting,55] - Running with Spring Boot v4.0.3, Spring v7.0.5
+14:45:12.148 [main] INFO  c.r.RuoYiApplication - [logStartupProfileInfo,658] - The following 1 profile is active: "druid"
+14:45:15.096 [main] INFO  o.a.c.h.Http11NioProtocol - [log,168] - Initializing ProtocolHandler ["http-nio-8081"]
+14:45:15.109 [main] INFO  o.a.c.c.StandardService - [log,168] - Starting service [Tomcat]
+14:45:15.110 [main] INFO  o.a.c.c.StandardEngine - [log,168] - Starting Servlet engine: [Apache Tomcat/11.0.18]
+14:45:16.303 [main] DEBUG c.r.f.s.f.JwtAuthenticationTokenFilter - [init,236] - Filter 'jwtAuthenticationTokenFilter' configured for use
+14:45:17.571 [main] INFO  c.a.d.p.DruidDataSource - [init,865] - {dataSource-1} inited
+14:45:19.166 [main] DEBUG c.r.s.m.S.selectConfigList - [debug,135] - ==>  Preparing: select config_id, config_name, config_key, config_value, config_type, create_by, create_time, update_by, update_time, remark from sys_config
+14:45:19.402 [main] DEBUG c.r.s.m.S.selectConfigList - [debug,135] - ==> Parameters: 
+14:45:19.433 [main] DEBUG c.r.s.m.S.selectConfigList - [debug,135] - <==      Total: 10
+14:45:20.051 [main] INFO  c.r.s.c.MilvusClient - [init,54] - [MilvusClient] init: milvusHost='182.150.117.139' (len=15), milvusPort=19530, milvusEnabled=true, baseUrl='http://182.150.117.139:19530'
+14:45:20.690 [main] DEBUG c.r.s.m.S.selectDictDataList - [debug,135] - ==>  Preparing: select dict_code, dict_sort, dict_label, dict_value, dict_type, css_class, list_class, is_default, status, create_by, create_time, remark from sys_dict_data WHERE status = ? order by dict_sort asc
+14:45:20.727 [main] DEBUG c.r.s.m.S.selectDictDataList - [debug,135] - ==> Parameters: 0(String)
+14:45:20.736 [main] DEBUG c.r.s.m.S.selectDictDataList - [debug,135] - <==      Total: 29
+14:45:22.190 [main] INFO  o.q.c.SchedulerSignalerImpl - [<init>,62] - Initialized Scheduler Signaller of type: class org.quartz.core.SchedulerSignalerImpl
+14:45:22.202 [main] INFO  o.q.c.QuartzScheduler - [<init>,224] - Quartz Scheduler v2.5.2 created.
+14:45:22.204 [main] INFO  o.q.s.RAMJobStore - [initialize,152] - RAMJobStore initialized.
+14:45:22.204 [main] INFO  o.q.c.QuartzScheduler - [initialize,289] - Scheduler meta-data: Quartz Scheduler (v2.5.2) 'quartzScheduler' with instanceId 'NON_CLUSTERED'
+  Scheduler class: 'org.quartz.core.QuartzScheduler' - running locally.
+  NOT STARTED.
+  Currently in standby mode.
+  Number of jobs executed: 0
+  Using thread pool 'org.quartz.simpl.SimpleThreadPool' - with 10 threads.
+  Using job-store 'org.quartz.simpl.RAMJobStore' - which does not support persistence. and is not clustered.
+
+14:45:22.207 [main] INFO  o.q.c.QuartzScheduler - [setJobFactory,2250] - JobFactory set to: org.springframework.scheduling.quartz.SpringBeanJobFactory@71e740c6
+14:45:22.225 [main] DEBUG c.r.q.m.S.selectJobAll - [debug,135] - ==>  Preparing: select job_id, job_name, job_group, invoke_target, cron_expression, misfire_policy, concurrent, status, create_by, create_time, update_by, update_time, remark from sys_job
+14:45:22.227 [main] DEBUG c.r.q.m.S.selectJobAll - [debug,135] - ==> Parameters: 
+14:45:22.232 [main] DEBUG c.r.q.m.S.selectJobAll - [debug,135] - <==      Total: 5
+14:45:23.930 [main] INFO  o.a.c.h.Http11NioProtocol - [log,168] - Starting ProtocolHandler ["http-nio-8081"]
+14:45:23.975 [main] INFO  o.q.c.QuartzScheduler - [start,541] - Scheduler quartzScheduler_$_NON_CLUSTERED started.
+14:45:23.983 [main] INFO  c.r.RuoYiApplication - [logStarted,60] - Started RuoYiApplication in 12.246 seconds (process running for 13.031)
+14:45:23.985 [main] WARN  o.s.c.e.SpringDocAppInitializer - [init,83] - SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+(????)??  ÈôÒÀÆô¶¯³É¹¦   ?(??`?)?  
+ .-------.       ____     __        
+ |  _ _   \      \   \   /  /    
+ | ( ' )  |       \  _. /  '       
+ |(_ o _) /        _( )_ .'         
+ | (_,_).' __  ___(_ o _)'          
+ |  |\ \  |  ||   |(_,_)'         
+ |  | \ `'   /|   `-'  /           
+ |  |  \    /  \      /           
+ ''-'   `'-'    `-..-'              
+14:45:53.677 [http-nio-8081-exec-1] INFO  o.a.c.c.C.[.[.[/] - [log,168] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+14:45:55.055 [http-nio-8081-exec-1] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - ==>  Preparing: SELECT project_id, project_name, project_code, owner_org, status, progress, deadline, budget, project_type, project_manager_id, remark, priority, description, bid_amount, dept_id, create_time FROM bid_project WHERE project_id = ?
+14:45:55.065 [http-nio-8081-exec-1] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - ==> Parameters: 13313151609047(Long)
+14:45:55.083 [http-nio-8081-exec-1] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - <==      Total: 1
+14:45:55.087 [http-nio-8081-exec-1] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - ==>  Preparing: SELECT CAST(m.id AS CHAR) AS mount_id, CAST(m.kb_id AS CHAR) AS kb_id, kb.name AS kb_name, kb.attr AS kb_attr, kb.icon, kb.icon_color, kb.file_count, kb.vector_count, m.mount_time FROM project_knowledge_base_mount m JOIN rag_knowledge_base kb ON kb.id = m.kb_id AND kb.del_flag = '0' WHERE m.project_id = ? AND m.del_flag = '0' ORDER BY m.mount_time DESC
+14:45:55.107 [http-nio-8081-exec-1] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - ==> Parameters: 13313151609047(Long)
+14:45:55.118 [http-nio-8081-exec-1] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - <==      Total: 1
+14:46:15.412 [http-nio-8081-exec-3] DEBUG c.r.s.m.S.selectMenuTreeAll - [debug,135] - ==>  Preparing: select distinct m.menu_id, m.parent_id, m.menu_name, m.path, m.component, m.`query`, m.route_name, m.visible, m.status, ifnull(m.perms,'') as perms, m.is_frame, m.is_cache, m.menu_type, m.icon, m.order_num, m.create_time from sys_menu m where m.menu_type in ('M', 'C') and m.status = 0 order by m.parent_id, m.order_num
+14:46:15.415 [http-nio-8081-exec-3] DEBUG c.r.s.m.S.selectMenuTreeAll - [debug,135] - ==> Parameters: 
+14:46:15.432 [http-nio-8081-exec-3] DEBUG c.r.s.m.S.selectMenuTreeAll - [debug,135] - <==      Total: 56
+14:46:15.599 [http-nio-8081-exec-4] DEBUG c.r.s.m.B.selectBoardListByStatus - [debug,135] - ==>  Preparing: SELECT project_id, project_name, project_code, owner_org, status, progress, deadline, budget, project_type, project_manager_id, remark, priority, description, bid_amount, dept_id, create_time FROM bid_project ORDER BY create_time DESC
+14:46:15.601 [http-nio-8081-exec-4] DEBUG c.r.s.m.B.selectBoardListByStatus - [debug,135] - ==> Parameters: 
+14:46:15.610 [http-nio-8081-exec-4] DEBUG c.r.s.m.B.selectBoardListByStatus - [debug,135] - <==      Total: 26
+14:46:15.853 [http-nio-8081-exec-5] DEBUG c.r.s.m.B.selectAll - [debug,135] - ==>  Preparing: SELECT id, template_name, template_code, description, status, create_by, create_time, update_by, update_time FROM bid_approval_flow_template WHERE status = 0 ORDER BY create_time DESC
+14:46:15.864 [http-nio-8081-exec-5] DEBUG c.r.s.m.B.selectAll - [debug,135] - ==> Parameters: 
+14:46:15.867 [http-nio-8081-exec-5] DEBUG c.r.s.m.B.selectAll - [debug,135] - <==      Total: 1
+14:46:15.868 [http-nio-8081-exec-5] DEBUG c.r.s.m.B.selectByTemplateId - [debug,135] - ==>  Preparing: SELECT n.id, n.template_id, n.node_order, n.node_name, n.approver_type, n.approver_id, n.timeout_hours, n.create_time, u.nick_name AS approver_name FROM bid_approval_node_template n LEFT JOIN sys_user u ON n.approver_type = 'user' AND n.approver_id = u.user_id WHERE n.template_id = ? ORDER BY n.node_order ASC
+14:46:15.870 [http-nio-8081-exec-5] DEBUG c.r.s.m.B.selectByTemplateId - [debug,135] - ==> Parameters: 1(Long)
+14:46:15.874 [http-nio-8081-exec-5] DEBUG c.r.s.m.B.selectByTemplateId - [debug,135] - <==      Total: 3
+14:46:15.903 [http-nio-8081-exec-6] DEBUG c.r.s.m.S.selectNoticeListWithReadStatus - [debug,135] - ==>  Preparing: select n.notice_id as noticeId, n.notice_title as noticeTitle, n.notice_type as noticeType, n.status, n.create_by as createBy, n.create_time as createTime, case when r.notice_id is not null then true else false end as isRead from sys_notice n left join sys_notice_read r on r.notice_id = n.notice_id and r.user_id = ? where n.status = '0' order by n.notice_id desc limit ?
+14:46:15.906 [http-nio-8081-exec-8] DEBUG c.r.s.m.B.selectByProjectId - [debug,135] - ==>  Preparing: SELECT d.id, d.doc_name, d.doc_title, d.doc_type, d.project_id, d.current_version, d.created_by, d.create_time, d.updated_by, d.update_time, d.del_flag, p.project_name FROM bid_collab_document d LEFT JOIN bid_project p ON d.project_id = p.project_id WHERE d.project_id = ? AND d.del_flag = '0' ORDER BY d.update_time DESC
+14:46:15.907 [http-nio-8081-exec-8] DEBUG c.r.s.m.B.selectByProjectId - [debug,135] - ==> Parameters: 99990000000001(Long)
+14:46:15.909 [http-nio-8081-exec-8] DEBUG c.r.s.m.B.selectByProjectId - [debug,135] - <==      Total: 0
+14:46:15.910 [http-nio-8081-exec-6] DEBUG c.r.s.m.S.selectNoticeListWithReadStatus - [debug,135] - ==> Parameters: 1(Long), 5(Integer)
+14:46:15.915 [http-nio-8081-exec-6] DEBUG c.r.s.m.S.selectNoticeListWithReadStatus - [debug,135] - <==      Total: 3
+14:46:22.990 [http-nio-8081-exec-10] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - ==>  Preparing: SELECT project_id, project_name, project_code, owner_org, status, progress, deadline, budget, project_type, project_manager_id, remark, priority, description, bid_amount, dept_id, create_time FROM bid_project WHERE project_id = ?
+14:46:23.003 [http-nio-8081-exec-10] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - ==> Parameters: 13313151609047(Long)
+14:46:23.004 [http-nio-8081-exec-10] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - <==      Total: 1
+14:46:23.005 [http-nio-8081-exec-10] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - ==>  Preparing: SELECT CAST(m.id AS CHAR) AS mount_id, CAST(m.kb_id AS CHAR) AS kb_id, kb.name AS kb_name, kb.attr AS kb_attr, kb.icon, kb.icon_color, kb.file_count, kb.vector_count, m.mount_time FROM project_knowledge_base_mount m JOIN rag_knowledge_base kb ON kb.id = m.kb_id AND kb.del_flag = '0' WHERE m.project_id = ? AND m.del_flag = '0' ORDER BY m.mount_time DESC
+14:46:23.006 [http-nio-8081-exec-10] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - ==> Parameters: 13313151609047(Long)
+14:46:23.007 [http-nio-8081-exec-10] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - <==      Total: 1
+14:46:38.285 [http-nio-8081-exec-11] DEBUG c.r.s.m.B.selectByProjectId - [debug,135] - ==>  Preparing: SELECT d.id, d.doc_name, d.doc_title, d.doc_type, d.project_id, d.current_version, d.created_by, d.create_time, d.updated_by, d.update_time, d.del_flag, p.project_name FROM bid_collab_document d LEFT JOIN bid_project p ON d.project_id = p.project_id WHERE d.project_id = ? AND d.del_flag = '0' ORDER BY d.update_time DESC
+14:46:38.286 [http-nio-8081-exec-11] DEBUG c.r.s.m.B.selectByProjectId - [debug,135] - ==> Parameters: 13262852364850(Long)
+14:46:38.290 [http-nio-8081-exec-11] DEBUG c.r.s.m.B.selectByProjectId - [debug,135] - <==      Total: 3
+14:46:38.622 [http-nio-8081-exec-9] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - ==>  Preparing: SELECT id, doc_name, version_no, version_label, snapshot_id, content_text, file_size, operator_id, operator_name, remark, create_time FROM bid_doc_version WHERE doc_name = ? ORDER BY version_no DESC
+14:46:38.622 [http-nio-8081-exec-9] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - ==> Parameters: chengdu-traffic-zizhi(String)
+14:46:38.625 [http-nio-8081-exec-9] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - <==      Total: 9
+14:46:38.867 [http-nio-8081-exec-7] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - ==>  Preparing: SELECT id, doc_name, user_id, user_name, content, status, anchor_index, anchor_length, parent_id, create_time, update_time, del_flag FROM bid_collab_comment WHERE doc_name = ? AND del_flag = '0' ORDER BY create_time ASC
+14:46:38.867 [http-nio-8081-exec-7] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - ==> Parameters: chengdu-traffic-zizhi(String)
+14:46:38.870 [http-nio-8081-exec-7] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - <==      Total: 0
+14:46:38.962 [http-nio-8081-exec-12] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - ==>  Preparing: SELECT id, doc_name, title, assignee_id, assignee_name, creator_id, description, deadline, status, create_time, update_time, del_flag FROM bid_collab_task WHERE doc_name = ? AND del_flag = '0' ORDER BY CASE WHEN deadline IS NOT NULL AND deadline < NOW() THEN 0 ELSE 1 END ASC, deadline ASC
+14:46:38.964 [http-nio-8081-exec-12] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - ==> Parameters: chengdu-traffic-zizhi(String)
+14:46:38.965 [http-nio-8081-exec-12] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - <==      Total: 0
+14:46:52.680 [http-nio-8081-exec-14] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - ==>  Preparing: SELECT project_id, project_name, project_code, owner_org, status, progress, deadline, budget, project_type, project_manager_id, remark, priority, description, bid_amount, dept_id, create_time FROM bid_project WHERE project_id = ?
+14:46:52.692 [http-nio-8081-exec-14] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - ==> Parameters: 13313151609047(Long)
+14:46:52.694 [http-nio-8081-exec-14] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - <==      Total: 1
+14:46:52.694 [http-nio-8081-exec-14] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - ==>  Preparing: SELECT CAST(m.id AS CHAR) AS mount_id, CAST(m.kb_id AS CHAR) AS kb_id, kb.name AS kb_name, kb.attr AS kb_attr, kb.icon, kb.icon_color, kb.file_count, kb.vector_count, m.mount_time FROM project_knowledge_base_mount m JOIN rag_knowledge_base kb ON kb.id = m.kb_id AND kb.del_flag = '0' WHERE m.project_id = ? AND m.del_flag = '0' ORDER BY m.mount_time DESC
+14:46:52.696 [http-nio-8081-exec-14] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - ==> Parameters: 13313151609047(Long)
+14:46:52.697 [http-nio-8081-exec-14] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - <==      Total: 1
+14:47:26.506 [http-nio-8081-exec-15] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - ==>  Preparing: SELECT project_id, project_name, project_code, owner_org, status, progress, deadline, budget, project_type, project_manager_id, remark, priority, description, bid_amount, dept_id, create_time FROM bid_project WHERE project_id = ?
+14:47:26.507 [http-nio-8081-exec-15] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - ==> Parameters: 13313151609047(Long)
+14:47:26.511 [http-nio-8081-exec-15] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - <==      Total: 1
+14:47:26.511 [http-nio-8081-exec-15] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - ==>  Preparing: SELECT CAST(m.id AS CHAR) AS mount_id, CAST(m.kb_id AS CHAR) AS kb_id, kb.name AS kb_name, kb.attr AS kb_attr, kb.icon, kb.icon_color, kb.file_count, kb.vector_count, m.mount_time FROM project_knowledge_base_mount m JOIN rag_knowledge_base kb ON kb.id = m.kb_id AND kb.del_flag = '0' WHERE m.project_id = ? AND m.del_flag = '0' ORDER BY m.mount_time DESC
+14:47:26.513 [http-nio-8081-exec-15] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - ==> Parameters: 13313151609047(Long)
+14:47:26.517 [http-nio-8081-exec-15] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - <==      Total: 1
+14:47:30.680 [http-nio-8081-exec-17] DEBUG c.r.s.m.S.selectMenuTreeAll - [debug,135] - ==>  Preparing: select distinct m.menu_id, m.parent_id, m.menu_name, m.path, m.component, m.`query`, m.route_name, m.visible, m.status, ifnull(m.perms,'') as perms, m.is_frame, m.is_cache, m.menu_type, m.icon, m.order_num, m.create_time from sys_menu m where m.menu_type in ('M', 'C') and m.status = 0 order by m.parent_id, m.order_num
+14:47:30.693 [http-nio-8081-exec-17] DEBUG c.r.s.m.S.selectMenuTreeAll - [debug,135] - ==> Parameters: 
+14:47:30.735 [http-nio-8081-exec-17] DEBUG c.r.s.m.S.selectMenuTreeAll - [debug,135] - <==      Total: 56
+14:47:31.726 [http-nio-8081-exec-18] DEBUG c.r.s.m.B.selectBoardListByStatus - [debug,135] - ==>  Preparing: SELECT project_id, project_name, project_code, owner_org, status, progress, deadline, budget, project_type, project_manager_id, remark, priority, description, bid_amount, dept_id, create_time FROM bid_project ORDER BY create_time DESC
+14:47:31.726 [http-nio-8081-exec-19] DEBUG c.r.s.m.B.selectAll - [debug,135] - ==>  Preparing: SELECT id, template_name, template_code, description, status, create_by, create_time, update_by, update_time FROM bid_approval_flow_template WHERE status = 0 ORDER BY create_time DESC
+14:47:31.729 [http-nio-8081-exec-18] DEBUG c.r.s.m.B.selectBoardListByStatus - [debug,135] - ==> Parameters: 
+14:47:31.732 [http-nio-8081-exec-19] DEBUG c.r.s.m.B.selectAll - [debug,135] - ==> Parameters: 
+14:47:31.738 [http-nio-8081-exec-19] DEBUG c.r.s.m.B.selectAll - [debug,135] - <==      Total: 1
+14:47:31.741 [http-nio-8081-exec-19] DEBUG c.r.s.m.B.selectByTemplateId - [debug,135] - ==>  Preparing: SELECT n.id, n.template_id, n.node_order, n.node_name, n.approver_type, n.approver_id, n.timeout_hours, n.create_time, u.nick_name AS approver_name FROM bid_approval_node_template n LEFT JOIN sys_user u ON n.approver_type = 'user' AND n.approver_id = u.user_id WHERE n.template_id = ? ORDER BY n.node_order ASC
+14:47:31.746 [http-nio-8081-exec-19] DEBUG c.r.s.m.B.selectByTemplateId - [debug,135] - ==> Parameters: 1(Long)
+14:47:31.747 [http-nio-8081-exec-18] DEBUG c.r.s.m.B.selectBoardListByStatus - [debug,135] - <==      Total: 26
+14:47:31.758 [http-nio-8081-exec-19] DEBUG c.r.s.m.B.selectByTemplateId - [debug,135] - <==      Total: 3
+14:47:31.787 [http-nio-8081-exec-21] DEBUG c.r.s.m.S.selectNoticeListWithReadStatus - [debug,135] - ==>  Preparing: select n.notice_id as noticeId, n.notice_title as noticeTitle, n.notice_type as noticeType, n.status, n.create_by as createBy, n.create_time as createTime, case when r.notice_id is not null then true else false end as isRead from sys_notice n left join sys_notice_read r on r.notice_id = n.notice_id and r.user_id = ? where n.status = '0' order by n.notice_id desc limit ?
+14:47:31.792 [http-nio-8081-exec-21] DEBUG c.r.s.m.S.selectNoticeListWithReadStatus - [debug,135] - ==> Parameters: 1(Long), 5(Integer)
+14:47:31.799 [http-nio-8081-exec-21] DEBUG c.r.s.m.S.selectNoticeListWithReadStatus - [debug,135] - <==      Total: 3
+14:47:32.137 [http-nio-8081-exec-20] DEBUG c.r.s.m.B.selectByProjectId - [debug,135] - ==>  Preparing: SELECT d.id, d.doc_name, d.doc_title, d.doc_type, d.project_id, d.current_version, d.created_by, d.create_time, d.updated_by, d.update_time, d.del_flag, p.project_name FROM bid_collab_document d LEFT JOIN bid_project p ON d.project_id = p.project_id WHERE d.project_id = ? AND d.del_flag = '0' ORDER BY d.update_time DESC
+14:47:32.153 [http-nio-8081-exec-20] DEBUG c.r.s.m.B.selectByProjectId - [debug,135] - ==> Parameters: 99990000000001(Long)
+14:47:32.162 [http-nio-8081-exec-20] DEBUG c.r.s.m.B.selectByProjectId - [debug,135] - <==      Total: 0
+14:47:53.008 [http-nio-8081-exec-22] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - ==>  Preparing: SELECT project_id, project_name, project_code, owner_org, status, progress, deadline, budget, project_type, project_manager_id, remark, priority, description, bid_amount, dept_id, create_time FROM bid_project WHERE project_id = ?
+14:47:53.010 [http-nio-8081-exec-22] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - ==> Parameters: 13313151609047(Long)
+14:47:53.016 [http-nio-8081-exec-22] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - <==      Total: 1
+14:47:53.019 [http-nio-8081-exec-22] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - ==>  Preparing: SELECT CAST(m.id AS CHAR) AS mount_id, CAST(m.kb_id AS CHAR) AS kb_id, kb.name AS kb_name, kb.attr AS kb_attr, kb.icon, kb.icon_color, kb.file_count, kb.vector_count, m.mount_time FROM project_knowledge_base_mount m JOIN rag_knowledge_base kb ON kb.id = m.kb_id AND kb.del_flag = '0' WHERE m.project_id = ? AND m.del_flag = '0' ORDER BY m.mount_time DESC
+14:47:53.026 [http-nio-8081-exec-22] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - ==> Parameters: 13313151609047(Long)
+14:47:53.033 [http-nio-8081-exec-22] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - <==      Total: 1
+14:47:59.553 [http-nio-8081-exec-23] DEBUG c.r.s.m.B.selectByProjectId - [debug,135] - ==>  Preparing: SELECT d.id, d.doc_name, d.doc_title, d.doc_type, d.project_id, d.current_version, d.created_by, d.create_time, d.updated_by, d.update_time, d.del_flag, p.project_name FROM bid_collab_document d LEFT JOIN bid_project p ON d.project_id = p.project_id WHERE d.project_id = ? AND d.del_flag = '0' ORDER BY d.update_time DESC
+14:47:59.556 [http-nio-8081-exec-23] DEBUG c.r.s.m.B.selectByProjectId - [debug,135] - ==> Parameters: 13262852364850(Long)
+14:47:59.560 [http-nio-8081-exec-23] DEBUG c.r.s.m.B.selectByProjectId - [debug,135] - <==      Total: 3
+14:47:59.932 [http-nio-8081-exec-24] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - ==>  Preparing: SELECT id, doc_name, version_no, version_label, snapshot_id, content_text, file_size, operator_id, operator_name, remark, create_time FROM bid_doc_version WHERE doc_name = ? ORDER BY version_no DESC
+14:47:59.933 [http-nio-8081-exec-24] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - ==> Parameters: chengdu-traffic-zizhi(String)
+14:47:59.940 [http-nio-8081-exec-24] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - <==      Total: 9
+14:48:00.184 [http-nio-8081-exec-25] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - ==>  Preparing: SELECT id, doc_name, user_id, user_name, content, status, anchor_index, anchor_length, parent_id, create_time, update_time, del_flag FROM bid_collab_comment WHERE doc_name = ? AND del_flag = '0' ORDER BY create_time ASC
+14:48:00.187 [http-nio-8081-exec-25] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - ==> Parameters: chengdu-traffic-zizhi(String)
+14:48:00.192 [http-nio-8081-exec-25] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - <==      Total: 0
+14:48:00.367 [http-nio-8081-exec-26] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - ==>  Preparing: SELECT id, doc_name, title, assignee_id, assignee_name, creator_id, description, deadline, status, create_time, update_time, del_flag FROM bid_collab_task WHERE doc_name = ? AND del_flag = '0' ORDER BY CASE WHEN deadline IS NOT NULL AND deadline < NOW() THEN 0 ELSE 1 END ASC, deadline ASC
+14:48:00.370 [http-nio-8081-exec-26] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - ==> Parameters: chengdu-traffic-zizhi(String)
+14:48:00.378 [http-nio-8081-exec-26] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - <==      Total: 0
+14:48:23.478 [http-nio-8081-exec-28] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - ==>  Preparing: SELECT project_id, project_name, project_code, owner_org, status, progress, deadline, budget, project_type, project_manager_id, remark, priority, description, bid_amount, dept_id, create_time FROM bid_project WHERE project_id = ?
+14:48:23.490 [http-nio-8081-exec-28] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - ==> Parameters: 13313151609047(Long)
+14:48:23.494 [http-nio-8081-exec-28] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - <==      Total: 1
+14:48:23.495 [http-nio-8081-exec-28] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - ==>  Preparing: SELECT CAST(m.id AS CHAR) AS mount_id, CAST(m.kb_id AS CHAR) AS kb_id, kb.name AS kb_name, kb.attr AS kb_attr, kb.icon, kb.icon_color, kb.file_count, kb.vector_count, m.mount_time FROM project_knowledge_base_mount m JOIN rag_knowledge_base kb ON kb.id = m.kb_id AND kb.del_flag = '0' WHERE m.project_id = ? AND m.del_flag = '0' ORDER BY m.mount_time DESC
+14:48:23.499 [http-nio-8081-exec-28] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - ==> Parameters: 13313151609047(Long)
+14:48:23.502 [http-nio-8081-exec-28] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - <==      Total: 1
+14:48:52.990 [http-nio-8081-exec-29] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - ==>  Preparing: SELECT project_id, project_name, project_code, owner_org, status, progress, deadline, budget, project_type, project_manager_id, remark, priority, description, bid_amount, dept_id, create_time FROM bid_project WHERE project_id = ?
+14:48:52.992 [http-nio-8081-exec-29] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - ==> Parameters: 13313151609047(Long)
+14:48:52.994 [http-nio-8081-exec-29] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - <==      Total: 1
+14:48:52.994 [http-nio-8081-exec-29] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - ==>  Preparing: SELECT CAST(m.id AS CHAR) AS mount_id, CAST(m.kb_id AS CHAR) AS kb_id, kb.name AS kb_name, kb.attr AS kb_attr, kb.icon, kb.icon_color, kb.file_count, kb.vector_count, m.mount_time FROM project_knowledge_base_mount m JOIN rag_knowledge_base kb ON kb.id = m.kb_id AND kb.del_flag = '0' WHERE m.project_id = ? AND m.del_flag = '0' ORDER BY m.mount_time DESC
+14:48:52.996 [http-nio-8081-exec-29] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - ==> Parameters: 13313151609047(Long)
+14:48:52.997 [http-nio-8081-exec-29] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - <==      Total: 1
+14:49:25.138 [http-nio-8081-exec-30] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - ==>  Preparing: SELECT project_id, project_name, project_code, owner_org, status, progress, deadline, budget, project_type, project_manager_id, remark, priority, description, bid_amount, dept_id, create_time FROM bid_project WHERE project_id = ?
+14:49:25.142 [http-nio-8081-exec-30] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - ==> Parameters: 13313151609047(Long)
+14:49:25.146 [http-nio-8081-exec-30] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - <==      Total: 1
+14:49:25.147 [http-nio-8081-exec-30] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - ==>  Preparing: SELECT CAST(m.id AS CHAR) AS mount_id, CAST(m.kb_id AS CHAR) AS kb_id, kb.name AS kb_name, kb.attr AS kb_attr, kb.icon, kb.icon_color, kb.file_count, kb.vector_count, m.mount_time FROM project_knowledge_base_mount m JOIN rag_knowledge_base kb ON kb.id = m.kb_id AND kb.del_flag = '0' WHERE m.project_id = ? AND m.del_flag = '0' ORDER BY m.mount_time DESC
+14:49:25.151 [http-nio-8081-exec-30] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - ==> Parameters: 13313151609047(Long)
+14:49:25.158 [http-nio-8081-exec-30] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - <==      Total: 1
+14:49:26.595 [http-nio-8081-exec-39] DEBUG c.r.s.m.S.selectMenuTreeAll - [debug,135] - ==>  Preparing: select distinct m.menu_id, m.parent_id, m.menu_name, m.path, m.component, m.`query`, m.route_name, m.visible, m.status, ifnull(m.perms,'') as perms, m.is_frame, m.is_cache, m.menu_type, m.icon, m.order_num, m.create_time from sys_menu m where m.menu_type in ('M', 'C') and m.status = 0 order by m.parent_id, m.order_num
+14:49:26.601 [http-nio-8081-exec-39] DEBUG c.r.s.m.S.selectMenuTreeAll - [debug,135] - ==> Parameters: 
+14:49:26.611 [http-nio-8081-exec-39] DEBUG c.r.s.m.S.selectMenuTreeAll - [debug,135] - <==      Total: 56
+14:49:26.921 [http-nio-8081-exec-33] DEBUG c.r.s.m.B.selectBoardListByStatus - [debug,135] - ==>  Preparing: SELECT project_id, project_name, project_code, owner_org, status, progress, deadline, budget, project_type, project_manager_id, remark, priority, description, bid_amount, dept_id, create_time FROM bid_project ORDER BY create_time DESC
+14:49:26.922 [http-nio-8081-exec-33] DEBUG c.r.s.m.B.selectBoardListByStatus - [debug,135] - ==> Parameters: 
+14:49:26.927 [http-nio-8081-exec-33] DEBUG c.r.s.m.B.selectBoardListByStatus - [debug,135] - <==      Total: 26
+14:49:26.999 [http-nio-8081-exec-34] DEBUG c.r.s.m.B.selectAll - [debug,135] - ==>  Preparing: SELECT id, template_name, template_code, description, status, create_by, create_time, update_by, update_time FROM bid_approval_flow_template WHERE status = 0 ORDER BY create_time DESC
+14:49:27.001 [http-nio-8081-exec-34] DEBUG c.r.s.m.B.selectAll - [debug,135] - ==> Parameters: 
+14:49:27.004 [http-nio-8081-exec-34] DEBUG c.r.s.m.B.selectAll - [debug,135] - <==      Total: 1
+14:49:27.005 [http-nio-8081-exec-34] DEBUG c.r.s.m.B.selectByTemplateId - [debug,135] - ==>  Preparing: SELECT n.id, n.template_id, n.node_order, n.node_name, n.approver_type, n.approver_id, n.timeout_hours, n.create_time, u.nick_name AS approver_name FROM bid_approval_node_template n LEFT JOIN sys_user u ON n.approver_type = 'user' AND n.approver_id = u.user_id WHERE n.template_id = ? ORDER BY n.node_order ASC
+14:49:27.006 [http-nio-8081-exec-34] DEBUG c.r.s.m.B.selectByTemplateId - [debug,135] - ==> Parameters: 1(Long)
+14:49:27.008 [http-nio-8081-exec-34] DEBUG c.r.s.m.B.selectByTemplateId - [debug,135] - <==      Total: 3
+14:49:27.018 [http-nio-8081-exec-35] DEBUG c.r.s.m.S.selectNoticeListWithReadStatus - [debug,135] - ==>  Preparing: select n.notice_id as noticeId, n.notice_title as noticeTitle, n.notice_type as noticeType, n.status, n.create_by as createBy, n.create_time as createTime, case when r.notice_id is not null then true else false end as isRead from sys_notice n left join sys_notice_read r on r.notice_id = n.notice_id and r.user_id = ? where n.status = '0' order by n.notice_id desc limit ?
+14:49:27.018 [http-nio-8081-exec-41] DEBUG c.r.s.m.B.selectByProjectId - [debug,135] - ==>  Preparing: SELECT d.id, d.doc_name, d.doc_title, d.doc_type, d.project_id, d.current_version, d.created_by, d.create_time, d.updated_by, d.update_time, d.del_flag, p.project_name FROM bid_collab_document d LEFT JOIN bid_project p ON d.project_id = p.project_id WHERE d.project_id = ? AND d.del_flag = '0' ORDER BY d.update_time DESC
+14:49:27.021 [http-nio-8081-exec-35] DEBUG c.r.s.m.S.selectNoticeListWithReadStatus - [debug,135] - ==> Parameters: 1(Long), 5(Integer)
+14:49:27.022 [http-nio-8081-exec-41] DEBUG c.r.s.m.B.selectByProjectId - [debug,135] - ==> Parameters: 99990000000001(Long)
+14:49:27.024 [http-nio-8081-exec-35] DEBUG c.r.s.m.S.selectNoticeListWithReadStatus - [debug,135] - <==      Total: 3
+14:49:27.024 [http-nio-8081-exec-41] DEBUG c.r.s.m.B.selectByProjectId - [debug,135] - <==      Total: 0
+14:49:39.360 [http-nio-8081-exec-40] DEBUG c.r.s.m.S.selectDeptList - [debug,135] - ==>  Preparing: select d.dept_id, d.parent_id, d.ancestors, d.dept_name, d.order_num, d.leader, d.phone, d.email, d.status, d.del_flag, d.create_by, d.create_time from sys_dept d where d.del_flag = '0' order by d.parent_id, d.order_num
+14:49:39.365 [http-nio-8081-exec-40] DEBUG c.r.s.m.S.selectDeptList - [debug,135] - ==> Parameters: 
+14:49:39.374 [http-nio-8081-exec-40] DEBUG c.r.s.m.S.selectDeptList - [debug,135] - <==      Total: 10
+14:49:39.551 [http-nio-8081-exec-32] DEBUG c.r.s.m.S.selectUserList_COUNT - [debug,135] - ==>  Preparing: SELECT count(0) FROM sys_user u LEFT JOIN sys_dept d ON u.dept_id = d.dept_id WHERE u.del_flag = '0'
+14:49:39.554 [http-nio-8081-exec-32] DEBUG c.r.s.m.S.selectUserList_COUNT - [debug,135] - ==> Parameters: 
+14:49:39.557 [http-nio-8081-exec-32] DEBUG c.r.s.m.S.selectUserList_COUNT - [debug,135] - <==      Total: 1
+14:49:39.568 [http-nio-8081-exec-32] DEBUG c.r.s.m.S.selectUserList - [debug,135] - ==>  Preparing: select u.user_id, u.dept_id, u.nick_name, u.user_name, u.email, u.avatar, u.phonenumber, u.sex, u.status, u.del_flag, u.login_ip, u.login_date, u.create_by, u.create_time, u.remark, d.dept_name, d.leader from sys_user u left join sys_dept d on u.dept_id = d.dept_id where u.del_flag = '0' LIMIT ?
+14:49:39.572 [http-nio-8081-exec-32] DEBUG c.r.s.m.S.selectUserList - [debug,135] - ==> Parameters: 10(Integer)
+14:49:39.578 [http-nio-8081-exec-32] DEBUG c.r.s.m.S.selectUserList - [debug,135] - <==      Total: 2
+14:49:45.864 [http-nio-8081-exec-44] DEBUG c.r.s.m.S.selectMenuList - [debug,135] - ==>  Preparing: select menu_id, menu_name, parent_id, order_num, path, component, `query`, route_name, is_frame, is_cache, menu_type, visible, status, ifnull(perms,'') as perms, icon, create_time from sys_menu order by parent_id, order_num
+14:49:45.869 [http-nio-8081-exec-44] DEBUG c.r.s.m.S.selectMenuList - [debug,135] - ==> Parameters: 
+14:49:45.915 [http-nio-8081-exec-44] DEBUG c.r.s.m.S.selectMenuList - [debug,135] - <==      Total: 124
+14:49:46.490 [http-nio-8081-exec-45] DEBUG c.r.s.m.S.selectDeptList - [debug,135] - ==>  Preparing: select d.dept_id, d.parent_id, d.ancestors, d.dept_name, d.order_num, d.leader, d.phone, d.email, d.status, d.del_flag, d.create_by, d.create_time from sys_dept d where d.del_flag = '0' order by d.parent_id, d.order_num
+14:49:46.499 [http-nio-8081-exec-45] DEBUG c.r.s.m.S.selectDeptList - [debug,135] - ==> Parameters: 
+14:49:46.505 [http-nio-8081-exec-45] DEBUG c.r.s.m.S.selectDeptList - [debug,135] - <==      Total: 10
+14:49:48.636 [http-nio-8081-exec-46] DEBUG c.r.s.m.S.selectPostList_COUNT - [debug,135] - ==>  Preparing: SELECT count(0) FROM sys_post
+14:49:48.642 [http-nio-8081-exec-46] DEBUG c.r.s.m.S.selectPostList_COUNT - [debug,135] - ==> Parameters: 
+14:49:48.686 [http-nio-8081-exec-46] DEBUG c.r.s.m.S.selectPostList_COUNT - [debug,135] - <==      Total: 1
+14:49:48.690 [http-nio-8081-exec-46] DEBUG c.r.s.m.S.selectPostList - [debug,135] - ==>  Preparing: select post_id, post_code, post_name, post_sort, status, create_by, create_time, remark from sys_post LIMIT ?
+14:49:48.691 [http-nio-8081-exec-46] DEBUG c.r.s.m.S.selectPostList - [debug,135] - ==> Parameters: 10(Integer)
+14:49:48.696 [http-nio-8081-exec-46] DEBUG c.r.s.m.S.selectPostList - [debug,135] - <==      Total: 4
+14:49:50.365 [http-nio-8081-exec-47] DEBUG c.r.s.m.S.selectDictTypeList_COUNT - [debug,135] - ==>  Preparing: SELECT count(0) FROM sys_dict_type
+14:49:50.368 [http-nio-8081-exec-47] DEBUG c.r.s.m.S.selectDictTypeList_COUNT - [debug,135] - ==> Parameters: 
+14:49:50.372 [http-nio-8081-exec-47] DEBUG c.r.s.m.S.selectDictTypeList_COUNT - [debug,135] - <==      Total: 1
+14:49:50.376 [http-nio-8081-exec-47] DEBUG c.r.s.m.S.selectDictTypeList - [debug,135] - ==>  Preparing: select dict_id, dict_name, dict_type, status, create_by, create_time, remark from sys_dict_type LIMIT ?
+14:49:50.377 [http-nio-8081-exec-47] DEBUG c.r.s.m.S.selectDictTypeList - [debug,135] - ==> Parameters: 10(Integer)
+14:49:50.382 [http-nio-8081-exec-47] DEBUG c.r.s.m.S.selectDictTypeList - [debug,135] - <==      Total: 10
+14:49:52.174 [http-nio-8081-exec-49] DEBUG c.r.s.m.S.selectConfigList_COUNT - [debug,135] - ==>  Preparing: SELECT count(0) FROM sys_config
+14:49:52.188 [http-nio-8081-exec-49] DEBUG c.r.s.m.S.selectConfigList_COUNT - [debug,135] - ==> Parameters: 
+14:49:52.198 [http-nio-8081-exec-49] DEBUG c.r.s.m.S.selectConfigList_COUNT - [debug,135] - <==      Total: 1
+14:49:52.200 [http-nio-8081-exec-49] DEBUG c.r.s.m.S.selectConfigList - [debug,135] - ==>  Preparing: select config_id, config_name, config_key, config_value, config_type, create_by, create_time, update_by, update_time, remark from sys_config LIMIT ?
+14:49:52.202 [http-nio-8081-exec-49] DEBUG c.r.s.m.S.selectConfigList - [debug,135] - ==> Parameters: 10(Integer)
+14:49:52.214 [http-nio-8081-exec-49] DEBUG c.r.s.m.S.selectConfigList - [debug,135] - <==      Total: 10
+14:49:53.008 [http-nio-8081-exec-50] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - ==>  Preparing: SELECT project_id, project_name, project_code, owner_org, status, progress, deadline, budget, project_type, project_manager_id, remark, priority, description, bid_amount, dept_id, create_time FROM bid_project WHERE project_id = ?
+14:49:53.012 [http-nio-8081-exec-50] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - ==> Parameters: 13313151609047(Long)
+14:49:53.016 [http-nio-8081-exec-50] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - <==      Total: 1
+14:49:53.019 [http-nio-8081-exec-50] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - ==>  Preparing: SELECT CAST(m.id AS CHAR) AS mount_id, CAST(m.kb_id AS CHAR) AS kb_id, kb.name AS kb_name, kb.attr AS kb_attr, kb.icon, kb.icon_color, kb.file_count, kb.vector_count, m.mount_time FROM project_knowledge_base_mount m JOIN rag_knowledge_base kb ON kb.id = m.kb_id AND kb.del_flag = '0' WHERE m.project_id = ? AND m.del_flag = '0' ORDER BY m.mount_time DESC
+14:49:53.026 [http-nio-8081-exec-50] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - ==> Parameters: 13313151609047(Long)
+14:49:53.030 [http-nio-8081-exec-50] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - <==      Total: 1
+14:50:01.130 [http-nio-8081-exec-53] DEBUG c.r.s.m.S.selectNoticeList_COUNT - [debug,135] - ==>  Preparing: SELECT count(0) FROM sys_notice
+14:50:01.144 [http-nio-8081-exec-53] DEBUG c.r.s.m.S.selectNoticeList_COUNT - [debug,135] - ==> Parameters: 
+14:50:01.151 [http-nio-8081-exec-53] DEBUG c.r.s.m.S.selectNoticeList_COUNT - [debug,135] - <==      Total: 1
+14:50:01.154 [http-nio-8081-exec-53] DEBUG c.r.s.m.S.selectNoticeList - [debug,135] - ==>  Preparing: select notice_id, notice_title, notice_type, cast(notice_content as char) as notice_content, status, create_by, create_time, update_by, update_time, remark from sys_notice order by notice_id desc LIMIT ?
+14:50:01.158 [http-nio-8081-exec-53] DEBUG c.r.s.m.S.selectNoticeList - [debug,135] - ==> Parameters: 10(Integer)
+14:50:01.164 [http-nio-8081-exec-53] DEBUG c.r.s.m.S.selectNoticeList - [debug,135] - <==      Total: 3
+14:50:04.175 [http-nio-8081-exec-54] DEBUG c.r.s.m.B.selectByProjectId - [debug,135] - ==>  Preparing: SELECT d.id, d.doc_name, d.doc_title, d.doc_type, d.project_id, d.current_version, d.created_by, d.create_time, d.updated_by, d.update_time, d.del_flag, p.project_name FROM bid_collab_document d LEFT JOIN bid_project p ON d.project_id = p.project_id WHERE d.project_id = ? AND d.del_flag = '0' ORDER BY d.update_time DESC
+14:50:04.192 [http-nio-8081-exec-54] DEBUG c.r.s.m.B.selectByProjectId - [debug,135] - ==> Parameters: 13262852364850(Long)
+14:50:04.199 [http-nio-8081-exec-54] DEBUG c.r.s.m.B.selectByProjectId - [debug,135] - <==      Total: 3
+14:50:04.558 [http-nio-8081-exec-55] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - ==>  Preparing: SELECT id, doc_name, version_no, version_label, snapshot_id, content_text, file_size, operator_id, operator_name, remark, create_time FROM bid_doc_version WHERE doc_name = ? ORDER BY version_no DESC
+14:50:04.561 [http-nio-8081-exec-55] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - ==> Parameters: chengdu-traffic-zizhi(String)
+14:50:04.565 [http-nio-8081-exec-55] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - <==      Total: 9
+14:50:04.799 [http-nio-8081-exec-56] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - ==>  Preparing: SELECT id, doc_name, user_id, user_name, content, status, anchor_index, anchor_length, parent_id, create_time, update_time, del_flag FROM bid_collab_comment WHERE doc_name = ? AND del_flag = '0' ORDER BY create_time ASC
+14:50:04.804 [http-nio-8081-exec-56] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - ==> Parameters: chengdu-traffic-zizhi(String)
+14:50:04.806 [http-nio-8081-exec-56] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - <==      Total: 0
+14:50:04.978 [http-nio-8081-exec-57] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - ==>  Preparing: SELECT id, doc_name, title, assignee_id, assignee_name, creator_id, description, deadline, status, create_time, update_time, del_flag FROM bid_collab_task WHERE doc_name = ? AND del_flag = '0' ORDER BY CASE WHEN deadline IS NOT NULL AND deadline < NOW() THEN 0 ELSE 1 END ASC, deadline ASC
+14:50:04.983 [http-nio-8081-exec-57] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - ==> Parameters: chengdu-traffic-zizhi(String)
+14:50:04.989 [http-nio-8081-exec-57] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - <==      Total: 0
+14:50:18.759 [http-nio-8081-exec-59] DEBUG c.r.s.m.S.selectRoleList_COUNT - [debug,135] - ==>  Preparing: SELECT count(0) FROM (SELECT DISTINCT r.role_id, r.role_name, r.role_key, r.role_sort, r.data_scope, r.menu_check_strictly, r.dept_check_strictly, r.status, r.del_flag, r.create_time, r.remark FROM sys_role r LEFT JOIN sys_user_role ur ON ur.role_id = r.role_id LEFT JOIN sys_user u ON u.user_id = ur.user_id LEFT JOIN sys_dept d ON u.dept_id = d.dept_id WHERE r.del_flag = '0') table_count
+14:50:18.769 [http-nio-8081-exec-59] DEBUG c.r.s.m.S.selectRoleList_COUNT - [debug,135] - ==> Parameters: 
+14:50:18.781 [http-nio-8081-exec-59] DEBUG c.r.s.m.S.selectRoleList_COUNT - [debug,135] - <==      Total: 1
+14:50:18.785 [http-nio-8081-exec-59] DEBUG c.r.s.m.S.selectRoleList - [debug,135] - ==>  Preparing: select distinct r.role_id, r.role_name, r.role_key, r.role_sort, r.data_scope, r.menu_check_strictly, r.dept_check_strictly, r.status, r.del_flag, r.create_time, r.remark from sys_role r left join sys_user_role ur on ur.role_id = r.role_id left join sys_user u on u.user_id = ur.user_id left join sys_dept d on u.dept_id = d.dept_id where r.del_flag = '0' order by r.role_sort LIMIT ?
+14:50:18.789 [http-nio-8081-exec-59] DEBUG c.r.s.m.S.selectRoleList - [debug,135] - ==> Parameters: 10(Integer)
+14:50:18.799 [http-nio-8081-exec-59] DEBUG c.r.s.m.S.selectRoleList - [debug,135] - <==      Total: 2
+14:50:22.687 [http-nio-8081-exec-60] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - ==>  Preparing: SELECT project_id, project_name, project_code, owner_org, status, progress, deadline, budget, project_type, project_manager_id, remark, priority, description, bid_amount, dept_id, create_time FROM bid_project WHERE project_id = ?
+14:50:22.690 [http-nio-8081-exec-60] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - ==> Parameters: 13313151609047(Long)
+14:50:22.692 [http-nio-8081-exec-60] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - <==      Total: 1
+14:50:22.692 [http-nio-8081-exec-60] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - ==>  Preparing: SELECT CAST(m.id AS CHAR) AS mount_id, CAST(m.kb_id AS CHAR) AS kb_id, kb.name AS kb_name, kb.attr AS kb_attr, kb.icon, kb.icon_color, kb.file_count, kb.vector_count, m.mount_time FROM project_knowledge_base_mount m JOIN rag_knowledge_base kb ON kb.id = m.kb_id AND kb.del_flag = '0' WHERE m.project_id = ? AND m.del_flag = '0' ORDER BY m.mount_time DESC
+14:50:22.694 [http-nio-8081-exec-60] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - ==> Parameters: 13313151609047(Long)
+14:50:22.697 [http-nio-8081-exec-60] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - <==      Total: 1
+14:50:23.827 [http-nio-8081-exec-61] DEBUG c.r.s.m.S.selectUserList_COUNT - [debug,135] - ==>  Preparing: SELECT count(0) FROM sys_user u LEFT JOIN sys_dept d ON u.dept_id = d.dept_id WHERE u.del_flag = '0' AND (u.dept_id = ? OR u.dept_id IN (SELECT t.dept_id FROM sys_dept t WHERE find_in_set(?, ancestors)))
+14:50:23.835 [http-nio-8081-exec-61] DEBUG c.r.s.m.S.selectUserList_COUNT - [debug,135] - ==> Parameters: 103(Long), 103(Long)
+14:50:23.842 [http-nio-8081-exec-61] DEBUG c.r.s.m.S.selectUserList_COUNT - [debug,135] - <==      Total: 1
+14:50:23.844 [http-nio-8081-exec-61] DEBUG c.r.s.m.S.selectUserList - [debug,135] - ==>  Preparing: select u.user_id, u.dept_id, u.nick_name, u.user_name, u.email, u.avatar, u.phonenumber, u.sex, u.status, u.del_flag, u.login_ip, u.login_date, u.create_by, u.create_time, u.remark, d.dept_name, d.leader from sys_user u left join sys_dept d on u.dept_id = d.dept_id where u.del_flag = '0' AND (u.dept_id = ? OR u.dept_id IN ( SELECT t.dept_id FROM sys_dept t WHERE find_in_set(?, ancestors) )) LIMIT ?
+14:50:23.848 [http-nio-8081-exec-61] DEBUG c.r.s.m.S.selectUserList - [debug,135] - ==> Parameters: 103(Long), 103(Long), 10(Integer)
+14:50:23.854 [http-nio-8081-exec-61] DEBUG c.r.s.m.S.selectUserList - [debug,135] - <==      Total: 1
+14:50:24.779 [http-nio-8081-exec-62] DEBUG c.r.s.m.S.selectUserList_COUNT - [debug,135] - ==>  Preparing: SELECT count(0) FROM sys_user u LEFT JOIN sys_dept d ON u.dept_id = d.dept_id WHERE u.del_flag = '0' AND (u.dept_id = ? OR u.dept_id IN (SELECT t.dept_id FROM sys_dept t WHERE find_in_set(?, ancestors)))
+14:50:24.787 [http-nio-8081-exec-62] DEBUG c.r.s.m.S.selectUserList_COUNT - [debug,135] - ==> Parameters: 104(Long), 104(Long)
+14:50:24.792 [http-nio-8081-exec-62] DEBUG c.r.s.m.S.selectUserList_COUNT - [debug,135] - <==      Total: 1
+14:50:25.026 [http-nio-8081-exec-63] DEBUG c.r.s.m.S.selectUserList_COUNT - [debug,135] - ==>  Preparing: SELECT count(0) FROM sys_user u LEFT JOIN sys_dept d ON u.dept_id = d.dept_id WHERE u.del_flag = '0' AND (u.dept_id = ? OR u.dept_id IN (SELECT t.dept_id FROM sys_dept t WHERE find_in_set(?, ancestors)))
+14:50:25.030 [http-nio-8081-exec-63] DEBUG c.r.s.m.S.selectUserList_COUNT - [debug,135] - ==> Parameters: 105(Long), 105(Long)
+14:50:25.038 [http-nio-8081-exec-63] DEBUG c.r.s.m.S.selectUserList_COUNT - [debug,135] - <==      Total: 1
+14:50:25.041 [http-nio-8081-exec-63] DEBUG c.r.s.m.S.selectUserList - [debug,135] - ==>  Preparing: select u.user_id, u.dept_id, u.nick_name, u.user_name, u.email, u.avatar, u.phonenumber, u.sex, u.status, u.del_flag, u.login_ip, u.login_date, u.create_by, u.create_time, u.remark, d.dept_name, d.leader from sys_user u left join sys_dept d on u.dept_id = d.dept_id where u.del_flag = '0' AND (u.dept_id = ? OR u.dept_id IN ( SELECT t.dept_id FROM sys_dept t WHERE find_in_set(?, ancestors) )) LIMIT ?
+14:50:25.044 [http-nio-8081-exec-63] DEBUG c.r.s.m.S.selectUserList - [debug,135] - ==> Parameters: 105(Long), 105(Long), 10(Integer)
+14:50:25.051 [http-nio-8081-exec-63] DEBUG c.r.s.m.S.selectUserList - [debug,135] - <==      Total: 1
+14:50:25.270 [http-nio-8081-exec-64] DEBUG c.r.s.m.S.selectUserList_COUNT - [debug,135] - ==>  Preparing: SELECT count(0) FROM sys_user u LEFT JOIN sys_dept d ON u.dept_id = d.dept_id WHERE u.del_flag = '0' AND (u.dept_id = ? OR u.dept_id IN (SELECT t.dept_id FROM sys_dept t WHERE find_in_set(?, ancestors)))
+14:50:25.276 [http-nio-8081-exec-64] DEBUG c.r.s.m.S.selectUserList_COUNT - [debug,135] - ==> Parameters: 106(Long), 106(Long)
+14:50:25.279 [http-nio-8081-exec-64] DEBUG c.r.s.m.S.selectUserList_COUNT - [debug,135] - <==      Total: 1
+14:50:26.315 [http-nio-8081-exec-65] DEBUG c.r.s.m.S.selectUserList_COUNT - [debug,135] - ==>  Preparing: SELECT count(0) FROM sys_user u LEFT JOIN sys_dept d ON u.dept_id = d.dept_id WHERE u.del_flag = '0' AND (u.dept_id = ? OR u.dept_id IN (SELECT t.dept_id FROM sys_dept t WHERE find_in_set(?, ancestors)))
+14:50:26.317 [http-nio-8081-exec-65] DEBUG c.r.s.m.S.selectUserList_COUNT - [debug,135] - ==> Parameters: 100(Long), 100(Long)
+14:50:26.322 [http-nio-8081-exec-65] DEBUG c.r.s.m.S.selectUserList_COUNT - [debug,135] - <==      Total: 1
+14:50:26.326 [http-nio-8081-exec-65] DEBUG c.r.s.m.S.selectUserList - [debug,135] - ==>  Preparing: select u.user_id, u.dept_id, u.nick_name, u.user_name, u.email, u.avatar, u.phonenumber, u.sex, u.status, u.del_flag, u.login_ip, u.login_date, u.create_by, u.create_time, u.remark, d.dept_name, d.leader from sys_user u left join sys_dept d on u.dept_id = d.dept_id where u.del_flag = '0' AND (u.dept_id = ? OR u.dept_id IN ( SELECT t.dept_id FROM sys_dept t WHERE find_in_set(?, ancestors) )) LIMIT ?
+14:50:26.327 [http-nio-8081-exec-65] DEBUG c.r.s.m.S.selectUserList - [debug,135] - ==> Parameters: 100(Long), 100(Long), 10(Integer)
+14:50:26.332 [http-nio-8081-exec-65] DEBUG c.r.s.m.S.selectUserList - [debug,135] - <==      Total: 2
+14:50:53.004 [http-nio-8081-exec-67] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - ==>  Preparing: SELECT project_id, project_name, project_code, owner_org, status, progress, deadline, budget, project_type, project_manager_id, remark, priority, description, bid_amount, dept_id, create_time FROM bid_project WHERE project_id = ?
+14:50:53.007 [http-nio-8081-exec-67] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - ==> Parameters: 13313151609047(Long)
+14:50:53.011 [http-nio-8081-exec-67] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - <==      Total: 1
+14:50:53.011 [http-nio-8081-exec-67] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - ==>  Preparing: SELECT CAST(m.id AS CHAR) AS mount_id, CAST(m.kb_id AS CHAR) AS kb_id, kb.name AS kb_name, kb.attr AS kb_attr, kb.icon, kb.icon_color, kb.file_count, kb.vector_count, m.mount_time FROM project_knowledge_base_mount m JOIN rag_knowledge_base kb ON kb.id = m.kb_id AND kb.del_flag = '0' WHERE m.project_id = ? AND m.del_flag = '0' ORDER BY m.mount_time DESC
+14:50:53.013 [http-nio-8081-exec-67] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - ==> Parameters: 13313151609047(Long)
+14:50:53.015 [http-nio-8081-exec-67] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - <==      Total: 1
+14:51:23.011 [http-nio-8081-exec-79] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - ==>  Preparing: SELECT project_id, project_name, project_code, owner_org, status, progress, deadline, budget, project_type, project_manager_id, remark, priority, description, bid_amount, dept_id, create_time FROM bid_project WHERE project_id = ?
+14:51:23.015 [http-nio-8081-exec-79] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - ==> Parameters: 13313151609047(Long)
+14:51:23.021 [http-nio-8081-exec-79] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - <==      Total: 1
+14:51:23.024 [http-nio-8081-exec-79] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - ==>  Preparing: SELECT CAST(m.id AS CHAR) AS mount_id, CAST(m.kb_id AS CHAR) AS kb_id, kb.name AS kb_name, kb.attr AS kb_attr, kb.icon, kb.icon_color, kb.file_count, kb.vector_count, m.mount_time FROM project_knowledge_base_mount m JOIN rag_knowledge_base kb ON kb.id = m.kb_id AND kb.del_flag = '0' WHERE m.project_id = ? AND m.del_flag = '0' ORDER BY m.mount_time DESC
+14:51:23.026 [http-nio-8081-exec-79] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - ==> Parameters: 13313151609047(Long)
+14:51:23.029 [http-nio-8081-exec-79] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - <==      Total: 1
+14:51:52.696 [http-nio-8081-exec-68] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - ==>  Preparing: SELECT project_id, project_name, project_code, owner_org, status, progress, deadline, budget, project_type, project_manager_id, remark, priority, description, bid_amount, dept_id, create_time FROM bid_project WHERE project_id = ?
+14:51:52.697 [http-nio-8081-exec-68] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - ==> Parameters: 13313151609047(Long)
+14:51:52.699 [http-nio-8081-exec-68] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - <==      Total: 1
+14:51:52.700 [http-nio-8081-exec-68] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - ==>  Preparing: SELECT CAST(m.id AS CHAR) AS mount_id, CAST(m.kb_id AS CHAR) AS kb_id, kb.name AS kb_name, kb.attr AS kb_attr, kb.icon, kb.icon_color, kb.file_count, kb.vector_count, m.mount_time FROM project_knowledge_base_mount m JOIN rag_knowledge_base kb ON kb.id = m.kb_id AND kb.del_flag = '0' WHERE m.project_id = ? AND m.del_flag = '0' ORDER BY m.mount_time DESC
+14:51:52.701 [http-nio-8081-exec-68] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - ==> Parameters: 13313151609047(Long)
+14:51:52.704 [http-nio-8081-exec-68] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - <==      Total: 1
+14:52:00.338 [http-nio-8081-exec-86] DEBUG c.r.s.m.S.selectMenuTreeAll - [debug,135] - ==>  Preparing: select distinct m.menu_id, m.parent_id, m.menu_name, m.path, m.component, m.`query`, m.route_name, m.visible, m.status, ifnull(m.perms,'') as perms, m.is_frame, m.is_cache, m.menu_type, m.icon, m.order_num, m.create_time from sys_menu m where m.menu_type in ('M', 'C') and m.status = 0 order by m.parent_id, m.order_num
+14:52:00.338 [http-nio-8081-exec-86] DEBUG c.r.s.m.S.selectMenuTreeAll - [debug,135] - ==> Parameters: 
+14:52:00.344 [http-nio-8081-exec-86] DEBUG c.r.s.m.S.selectMenuTreeAll - [debug,135] - <==      Total: 56
+14:52:00.705 [http-nio-8081-exec-71] DEBUG c.r.s.m.B.selectBoardListByStatus - [debug,135] - ==>  Preparing: SELECT project_id, project_name, project_code, owner_org, status, progress, deadline, budget, project_type, project_manager_id, remark, priority, description, bid_amount, dept_id, create_time FROM bid_project ORDER BY create_time DESC
+14:52:00.709 [http-nio-8081-exec-71] DEBUG c.r.s.m.B.selectBoardListByStatus - [debug,135] - ==> Parameters: 
+14:52:00.713 [http-nio-8081-exec-71] DEBUG c.r.s.m.B.selectBoardListByStatus - [debug,135] - <==      Total: 26
+14:52:00.871 [http-nio-8081-exec-72] DEBUG c.r.s.m.B.selectAll - [debug,135] - ==>  Preparing: SELECT id, template_name, template_code, description, status, create_by, create_time, update_by, update_time FROM bid_approval_flow_template WHERE status = 0 ORDER BY create_time DESC
+14:52:00.874 [http-nio-8081-exec-72] DEBUG c.r.s.m.B.selectAll - [debug,135] - ==> Parameters: 
+14:52:00.876 [http-nio-8081-exec-72] DEBUG c.r.s.m.B.selectAll - [debug,135] - <==      Total: 1
+14:52:00.877 [http-nio-8081-exec-72] DEBUG c.r.s.m.B.selectByTemplateId - [debug,135] - ==>  Preparing: SELECT n.id, n.template_id, n.node_order, n.node_name, n.approver_type, n.approver_id, n.timeout_hours, n.create_time, u.nick_name AS approver_name FROM bid_approval_node_template n LEFT JOIN sys_user u ON n.approver_type = 'user' AND n.approver_id = u.user_id WHERE n.template_id = ? ORDER BY n.node_order ASC
+14:52:00.878 [http-nio-8081-exec-72] DEBUG c.r.s.m.B.selectByTemplateId - [debug,135] - ==> Parameters: 1(Long)
+14:52:00.879 [http-nio-8081-exec-72] DEBUG c.r.s.m.B.selectByTemplateId - [debug,135] - <==      Total: 3
+14:52:00.918 [http-nio-8081-exec-73] DEBUG c.r.s.m.S.selectNoticeListWithReadStatus - [debug,135] - ==>  Preparing: select n.notice_id as noticeId, n.notice_title as noticeTitle, n.notice_type as noticeType, n.status, n.create_by as createBy, n.create_time as createTime, case when r.notice_id is not null then true else false end as isRead from sys_notice n left join sys_notice_read r on r.notice_id = n.notice_id and r.user_id = ? where n.status = '0' order by n.notice_id desc limit ?
+14:52:00.919 [http-nio-8081-exec-74] DEBUG c.r.s.m.B.selectByProjectId - [debug,135] - ==>  Preparing: SELECT d.id, d.doc_name, d.doc_title, d.doc_type, d.project_id, d.current_version, d.created_by, d.create_time, d.updated_by, d.update_time, d.del_flag, p.project_name FROM bid_collab_document d LEFT JOIN bid_project p ON d.project_id = p.project_id WHERE d.project_id = ? AND d.del_flag = '0' ORDER BY d.update_time DESC
+14:52:00.920 [http-nio-8081-exec-74] DEBUG c.r.s.m.B.selectByProjectId - [debug,135] - ==> Parameters: 99990000000001(Long)
+14:52:00.920 [http-nio-8081-exec-73] DEBUG c.r.s.m.S.selectNoticeListWithReadStatus - [debug,135] - ==> Parameters: 1(Long), 5(Integer)
+14:52:00.922 [http-nio-8081-exec-74] DEBUG c.r.s.m.B.selectByProjectId - [debug,135] - <==      Total: 0
+14:52:00.922 [http-nio-8081-exec-73] DEBUG c.r.s.m.S.selectNoticeListWithReadStatus - [debug,135] - <==      Total: 3
+14:52:19.183 [http-nio-8081-exec-75] DEBUG c.r.s.m.B.selectByProjectId - [debug,135] - ==>  Preparing: SELECT d.id, d.doc_name, d.doc_title, d.doc_type, d.project_id, d.current_version, d.created_by, d.create_time, d.updated_by, d.update_time, d.del_flag, p.project_name FROM bid_collab_document d LEFT JOIN bid_project p ON d.project_id = p.project_id WHERE d.project_id = ? AND d.del_flag = '0' ORDER BY d.update_time DESC
+14:52:19.185 [http-nio-8081-exec-75] DEBUG c.r.s.m.B.selectByProjectId - [debug,135] - ==> Parameters: 13262852364850(Long)
+14:52:19.186 [http-nio-8081-exec-75] DEBUG c.r.s.m.B.selectByProjectId - [debug,135] - <==      Total: 3
+14:52:19.205 [http-nio-8081-exec-76] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - ==>  Preparing: SELECT id, doc_name, version_no, version_label, snapshot_id, content_text, file_size, operator_id, operator_name, remark, create_time FROM bid_doc_version WHERE doc_name = ? ORDER BY version_no DESC
+14:52:19.206 [http-nio-8081-exec-76] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - ==> Parameters: chengdu-traffic-zizhi(String)
+14:52:19.207 [http-nio-8081-exec-76] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - <==      Total: 9
+14:52:19.594 [http-nio-8081-exec-90] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - ==>  Preparing: SELECT id, doc_name, user_id, user_name, content, status, anchor_index, anchor_length, parent_id, create_time, update_time, del_flag FROM bid_collab_comment WHERE doc_name = ? AND del_flag = '0' ORDER BY create_time ASC
+14:52:19.594 [http-nio-8081-exec-78] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - ==>  Preparing: SELECT id, doc_name, title, assignee_id, assignee_name, creator_id, description, deadline, status, create_time, update_time, del_flag FROM bid_collab_task WHERE doc_name = ? AND del_flag = '0' ORDER BY CASE WHEN deadline IS NOT NULL AND deadline < NOW() THEN 0 ELSE 1 END ASC, deadline ASC
+14:52:19.605 [http-nio-8081-exec-90] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - ==> Parameters: chengdu-traffic-zizhi(String)
+14:52:19.605 [http-nio-8081-exec-78] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - ==> Parameters: chengdu-traffic-zizhi(String)
+14:52:19.606 [http-nio-8081-exec-78] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - <==      Total: 0
+14:52:19.607 [http-nio-8081-exec-90] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - <==      Total: 0
+14:52:22.694 [http-nio-8081-exec-80] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - ==>  Preparing: SELECT project_id, project_name, project_code, owner_org, status, progress, deadline, budget, project_type, project_manager_id, remark, priority, description, bid_amount, dept_id, create_time FROM bid_project WHERE project_id = ?
+14:52:22.705 [http-nio-8081-exec-80] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - ==> Parameters: 13313151609047(Long)
+14:52:22.706 [http-nio-8081-exec-80] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - <==      Total: 1
+14:52:22.708 [http-nio-8081-exec-80] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - ==>  Preparing: SELECT CAST(m.id AS CHAR) AS mount_id, CAST(m.kb_id AS CHAR) AS kb_id, kb.name AS kb_name, kb.attr AS kb_attr, kb.icon, kb.icon_color, kb.file_count, kb.vector_count, m.mount_time FROM project_knowledge_base_mount m JOIN rag_knowledge_base kb ON kb.id = m.kb_id AND kb.del_flag = '0' WHERE m.project_id = ? AND m.del_flag = '0' ORDER BY m.mount_time DESC
+14:52:22.709 [http-nio-8081-exec-80] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - ==> Parameters: 13313151609047(Long)
+14:52:22.710 [http-nio-8081-exec-80] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - <==      Total: 1
+14:52:53.007 [http-nio-8081-exec-81] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - ==>  Preparing: SELECT project_id, project_name, project_code, owner_org, status, progress, deadline, budget, project_type, project_manager_id, remark, priority, description, bid_amount, dept_id, create_time FROM bid_project WHERE project_id = ?
+14:52:53.008 [http-nio-8081-exec-81] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - ==> Parameters: 13313151609047(Long)
+14:52:53.010 [http-nio-8081-exec-81] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - <==      Total: 1
+14:52:53.011 [http-nio-8081-exec-81] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - ==>  Preparing: SELECT CAST(m.id AS CHAR) AS mount_id, CAST(m.kb_id AS CHAR) AS kb_id, kb.name AS kb_name, kb.attr AS kb_attr, kb.icon, kb.icon_color, kb.file_count, kb.vector_count, m.mount_time FROM project_knowledge_base_mount m JOIN rag_knowledge_base kb ON kb.id = m.kb_id AND kb.del_flag = '0' WHERE m.project_id = ? AND m.del_flag = '0' ORDER BY m.mount_time DESC
+14:52:53.011 [http-nio-8081-exec-81] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - ==> Parameters: 13313151609047(Long)
+14:52:53.013 [http-nio-8081-exec-81] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - <==      Total: 1
+14:53:22.452 [http-nio-8081-exec-82] DEBUG c.r.s.m.B.selectByProjectId - [debug,135] - ==>  Preparing: SELECT d.id, d.doc_name, d.doc_title, d.doc_type, d.project_id, d.current_version, d.created_by, d.create_time, d.updated_by, d.update_time, d.del_flag, p.project_name FROM bid_collab_document d LEFT JOIN bid_project p ON d.project_id = p.project_id WHERE d.project_id = ? AND d.del_flag = '0' ORDER BY d.update_time DESC
+14:53:22.456 [http-nio-8081-exec-82] DEBUG c.r.s.m.B.selectByProjectId - [debug,135] - ==> Parameters: 13262852364850(Long)
+14:53:22.460 [http-nio-8081-exec-82] DEBUG c.r.s.m.B.selectByProjectId - [debug,135] - <==      Total: 3
+14:53:22.684 [http-nio-8081-exec-83] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - ==>  Preparing: SELECT id, doc_name, version_no, version_label, snapshot_id, content_text, file_size, operator_id, operator_name, remark, create_time FROM bid_doc_version WHERE doc_name = ? ORDER BY version_no DESC
+14:53:22.689 [http-nio-8081-exec-83] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - ==> Parameters: chengdu-traffic-zizhi(String)
+14:53:22.691 [http-nio-8081-exec-83] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - <==      Total: 9
+14:53:22.818 [http-nio-8081-exec-84] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - ==>  Preparing: SELECT id, doc_name, user_id, user_name, content, status, anchor_index, anchor_length, parent_id, create_time, update_time, del_flag FROM bid_collab_comment WHERE doc_name = ? AND del_flag = '0' ORDER BY create_time ASC
+14:53:22.823 [http-nio-8081-exec-84] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - ==> Parameters: chengdu-traffic-zizhi(String)
+14:53:22.825 [http-nio-8081-exec-84] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - <==      Total: 0
+14:53:23.004 [http-nio-8081-exec-85] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - ==>  Preparing: SELECT project_id, project_name, project_code, owner_org, status, progress, deadline, budget, project_type, project_manager_id, remark, priority, description, bid_amount, dept_id, create_time FROM bid_project WHERE project_id = ?
+14:53:23.008 [http-nio-8081-exec-85] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - ==> Parameters: 13313151609047(Long)
+14:53:23.011 [http-nio-8081-exec-85] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - <==      Total: 1
+14:53:23.012 [http-nio-8081-exec-85] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - ==>  Preparing: SELECT CAST(m.id AS CHAR) AS mount_id, CAST(m.kb_id AS CHAR) AS kb_id, kb.name AS kb_name, kb.attr AS kb_attr, kb.icon, kb.icon_color, kb.file_count, kb.vector_count, m.mount_time FROM project_knowledge_base_mount m JOIN rag_knowledge_base kb ON kb.id = m.kb_id AND kb.del_flag = '0' WHERE m.project_id = ? AND m.del_flag = '0' ORDER BY m.mount_time DESC
+14:53:23.014 [http-nio-8081-exec-85] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - ==> Parameters: 13313151609047(Long)
+14:53:23.017 [http-nio-8081-exec-85] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - <==      Total: 1
+14:53:23.054 [http-nio-8081-exec-70] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - ==>  Preparing: SELECT id, doc_name, title, assignee_id, assignee_name, creator_id, description, deadline, status, create_time, update_time, del_flag FROM bid_collab_task WHERE doc_name = ? AND del_flag = '0' ORDER BY CASE WHEN deadline IS NOT NULL AND deadline < NOW() THEN 0 ELSE 1 END ASC, deadline ASC
+14:53:23.060 [http-nio-8081-exec-70] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - ==> Parameters: chengdu-traffic-zizhi(String)
+14:53:23.065 [http-nio-8081-exec-70] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - <==      Total: 0
+14:53:30.716 [http-nio-8081-exec-100] DEBUG c.r.s.m.S.selectDeptList - [debug,135] - ==>  Preparing: select d.dept_id, d.parent_id, d.ancestors, d.dept_name, d.order_num, d.leader, d.phone, d.email, d.status, d.del_flag, d.create_by, d.create_time from sys_dept d where d.del_flag = '0' order by d.parent_id, d.order_num
+14:53:30.717 [http-nio-8081-exec-100] DEBUG c.r.s.m.S.selectDeptList - [debug,135] - ==> Parameters: 
+14:53:30.719 [http-nio-8081-exec-77] DEBUG c.r.s.m.S.selectUserList_COUNT - [debug,135] - ==>  Preparing: SELECT count(0) FROM sys_user u LEFT JOIN sys_dept d ON u.dept_id = d.dept_id WHERE u.del_flag = '0'
+14:53:30.720 [http-nio-8081-exec-77] DEBUG c.r.s.m.S.selectUserList_COUNT - [debug,135] - ==> Parameters: 
+14:53:30.720 [http-nio-8081-exec-100] DEBUG c.r.s.m.S.selectDeptList - [debug,135] - <==      Total: 10
+14:53:30.726 [http-nio-8081-exec-77] DEBUG c.r.s.m.S.selectUserList_COUNT - [debug,135] - <==      Total: 1
+14:53:30.728 [http-nio-8081-exec-77] DEBUG c.r.s.m.S.selectUserList - [debug,135] - ==>  Preparing: select u.user_id, u.dept_id, u.nick_name, u.user_name, u.email, u.avatar, u.phonenumber, u.sex, u.status, u.del_flag, u.login_ip, u.login_date, u.create_by, u.create_time, u.remark, d.dept_name, d.leader from sys_user u left join sys_dept d on u.dept_id = d.dept_id where u.del_flag = '0' LIMIT ?
+14:53:30.729 [http-nio-8081-exec-77] DEBUG c.r.s.m.S.selectUserList - [debug,135] - ==> Parameters: 10(Integer)
+14:53:30.735 [http-nio-8081-exec-77] DEBUG c.r.s.m.S.selectUserList - [debug,135] - <==      Total: 2
+14:53:31.577 [http-nio-8081-exec-94] DEBUG c.r.s.m.S.selectRoleList_COUNT - [debug,135] - ==>  Preparing: SELECT count(0) FROM (SELECT DISTINCT r.role_id, r.role_name, r.role_key, r.role_sort, r.data_scope, r.menu_check_strictly, r.dept_check_strictly, r.status, r.del_flag, r.create_time, r.remark FROM sys_role r LEFT JOIN sys_user_role ur ON ur.role_id = r.role_id LEFT JOIN sys_user u ON u.user_id = ur.user_id LEFT JOIN sys_dept d ON u.dept_id = d.dept_id WHERE r.del_flag = '0') table_count
+14:53:31.592 [http-nio-8081-exec-94] DEBUG c.r.s.m.S.selectRoleList_COUNT - [debug,135] - ==> Parameters: 
+14:53:31.605 [http-nio-8081-exec-94] DEBUG c.r.s.m.S.selectRoleList_COUNT - [debug,135] - <==      Total: 1
+14:53:31.610 [http-nio-8081-exec-94] DEBUG c.r.s.m.S.selectRoleList - [debug,135] - ==>  Preparing: select distinct r.role_id, r.role_name, r.role_key, r.role_sort, r.data_scope, r.menu_check_strictly, r.dept_check_strictly, r.status, r.del_flag, r.create_time, r.remark from sys_role r left join sys_user_role ur on ur.role_id = r.role_id left join sys_user u on u.user_id = ur.user_id left join sys_dept d on u.dept_id = d.dept_id where r.del_flag = '0' order by r.role_sort LIMIT ?
+14:53:31.616 [http-nio-8081-exec-94] DEBUG c.r.s.m.S.selectRoleList - [debug,135] - ==> Parameters: 10(Integer)
+14:53:31.625 [http-nio-8081-exec-94] DEBUG c.r.s.m.S.selectRoleList - [debug,135] - <==      Total: 2
+14:53:52.708 [http-nio-8081-exec-95] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - ==>  Preparing: SELECT project_id, project_name, project_code, owner_org, status, progress, deadline, budget, project_type, project_manager_id, remark, priority, description, bid_amount, dept_id, create_time FROM bid_project WHERE project_id = ?
+14:53:52.715 [http-nio-8081-exec-95] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - ==> Parameters: 13313151609047(Long)
+14:53:52.718 [http-nio-8081-exec-95] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - <==      Total: 1
+14:53:52.720 [http-nio-8081-exec-95] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - ==>  Preparing: SELECT CAST(m.id AS CHAR) AS mount_id, CAST(m.kb_id AS CHAR) AS kb_id, kb.name AS kb_name, kb.attr AS kb_attr, kb.icon, kb.icon_color, kb.file_count, kb.vector_count, m.mount_time FROM project_knowledge_base_mount m JOIN rag_knowledge_base kb ON kb.id = m.kb_id AND kb.del_flag = '0' WHERE m.project_id = ? AND m.del_flag = '0' ORDER BY m.mount_time DESC
+14:53:52.724 [http-nio-8081-exec-95] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - ==> Parameters: 13313151609047(Long)
+14:53:52.728 [http-nio-8081-exec-95] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - <==      Total: 1
+14:54:02.736 [http-nio-8081-exec-98] DEBUG c.r.s.m.S.selectNoticeList_COUNT - [debug,135] - ==>  Preparing: SELECT count(0) FROM sys_notice
+14:54:02.747 [http-nio-8081-exec-98] DEBUG c.r.s.m.S.selectNoticeList_COUNT - [debug,135] - ==> Parameters: 
+14:54:02.772 [http-nio-8081-exec-98] DEBUG c.r.s.m.S.selectNoticeList_COUNT - [debug,135] - <==      Total: 1
+14:54:02.775 [http-nio-8081-exec-98] DEBUG c.r.s.m.S.selectNoticeList - [debug,135] - ==>  Preparing: select notice_id, notice_title, notice_type, cast(notice_content as char) as notice_content, status, create_by, create_time, update_by, update_time, remark from sys_notice order by notice_id desc LIMIT ?
+14:54:02.777 [http-nio-8081-exec-98] DEBUG c.r.s.m.S.selectNoticeList - [debug,135] - ==> Parameters: 10(Integer)
+14:54:02.779 [http-nio-8081-exec-98] DEBUG c.r.s.m.S.selectNoticeList - [debug,135] - <==      Total: 3
+14:54:06.118 [http-nio-8081-exec-99] DEBUG c.r.s.m.S.selectDictTypeList_COUNT - [debug,135] - ==>  Preparing: SELECT count(0) FROM sys_dict_type
+14:54:06.129 [http-nio-8081-exec-99] DEBUG c.r.s.m.S.selectDictTypeList_COUNT - [debug,135] - ==> Parameters: 
+14:54:06.134 [http-nio-8081-exec-99] DEBUG c.r.s.m.S.selectDictTypeList_COUNT - [debug,135] - <==      Total: 1
+14:54:06.134 [http-nio-8081-exec-99] DEBUG c.r.s.m.S.selectDictTypeList - [debug,135] - ==>  Preparing: select dict_id, dict_name, dict_type, status, create_by, create_time, remark from sys_dict_type LIMIT ?
+14:54:06.136 [http-nio-8081-exec-99] DEBUG c.r.s.m.S.selectDictTypeList - [debug,135] - ==> Parameters: 10(Integer)
+14:54:06.137 [http-nio-8081-exec-99] DEBUG c.r.s.m.S.selectDictTypeList - [debug,135] - <==      Total: 10
+14:54:09.029 [http-nio-8081-exec-91] DEBUG c.r.s.m.S.selectPostList_COUNT - [debug,135] - ==>  Preparing: SELECT count(0) FROM sys_post
+14:54:09.033 [http-nio-8081-exec-91] DEBUG c.r.s.m.S.selectPostList_COUNT - [debug,135] - ==> Parameters: 
+14:54:09.038 [http-nio-8081-exec-91] DEBUG c.r.s.m.S.selectPostList_COUNT - [debug,135] - <==      Total: 1
+14:54:09.040 [http-nio-8081-exec-91] DEBUG c.r.s.m.S.selectPostList - [debug,135] - ==>  Preparing: select post_id, post_code, post_name, post_sort, status, create_by, create_time, remark from sys_post LIMIT ?
+14:54:09.041 [http-nio-8081-exec-91] DEBUG c.r.s.m.S.selectPostList - [debug,135] - ==> Parameters: 10(Integer)
+14:54:09.045 [http-nio-8081-exec-91] DEBUG c.r.s.m.S.selectPostList - [debug,135] - <==      Total: 4
+14:54:23.005 [http-nio-8081-exec-1] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - ==>  Preparing: SELECT project_id, project_name, project_code, owner_org, status, progress, deadline, budget, project_type, project_manager_id, remark, priority, description, bid_amount, dept_id, create_time FROM bid_project WHERE project_id = ?
+14:54:23.008 [http-nio-8081-exec-1] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - ==> Parameters: 13313151609047(Long)
+14:54:23.010 [http-nio-8081-exec-1] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - <==      Total: 1
+14:54:23.012 [http-nio-8081-exec-1] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - ==>  Preparing: SELECT CAST(m.id AS CHAR) AS mount_id, CAST(m.kb_id AS CHAR) AS kb_id, kb.name AS kb_name, kb.attr AS kb_attr, kb.icon, kb.icon_color, kb.file_count, kb.vector_count, m.mount_time FROM project_knowledge_base_mount m JOIN rag_knowledge_base kb ON kb.id = m.kb_id AND kb.del_flag = '0' WHERE m.project_id = ? AND m.del_flag = '0' ORDER BY m.mount_time DESC
+14:54:23.015 [http-nio-8081-exec-1] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - ==> Parameters: 13313151609047(Long)
+14:54:23.019 [http-nio-8081-exec-1] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - <==      Total: 1
+14:54:52.996 [http-nio-8081-exec-2] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - ==>  Preparing: SELECT project_id, project_name, project_code, owner_org, status, progress, deadline, budget, project_type, project_manager_id, remark, priority, description, bid_amount, dept_id, create_time FROM bid_project WHERE project_id = ?
+14:54:53.008 [http-nio-8081-exec-2] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - ==> Parameters: 13313151609047(Long)
+14:54:53.010 [http-nio-8081-exec-2] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - <==      Total: 1
+14:54:53.013 [http-nio-8081-exec-2] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - ==>  Preparing: SELECT CAST(m.id AS CHAR) AS mount_id, CAST(m.kb_id AS CHAR) AS kb_id, kb.name AS kb_name, kb.attr AS kb_attr, kb.icon, kb.icon_color, kb.file_count, kb.vector_count, m.mount_time FROM project_knowledge_base_mount m JOIN rag_knowledge_base kb ON kb.id = m.kb_id AND kb.del_flag = '0' WHERE m.project_id = ? AND m.del_flag = '0' ORDER BY m.mount_time DESC
+14:54:53.014 [http-nio-8081-exec-2] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - ==> Parameters: 13313151609047(Long)
+14:54:53.021 [http-nio-8081-exec-2] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - <==      Total: 1
+14:55:13.113 [http-nio-8081-exec-3] DEBUG c.r.s.m.B.selectByProjectId - [debug,135] - ==>  Preparing: SELECT d.id, d.doc_name, d.doc_title, d.doc_type, d.project_id, d.current_version, d.created_by, d.create_time, d.updated_by, d.update_time, d.del_flag, p.project_name FROM bid_collab_document d LEFT JOIN bid_project p ON d.project_id = p.project_id WHERE d.project_id = ? AND d.del_flag = '0' ORDER BY d.update_time DESC
+14:55:13.116 [http-nio-8081-exec-3] DEBUG c.r.s.m.B.selectByProjectId - [debug,135] - ==> Parameters: 13262852364850(Long)
+14:55:13.119 [http-nio-8081-exec-3] DEBUG c.r.s.m.B.selectByProjectId - [debug,135] - <==      Total: 3
+14:55:13.377 [http-nio-8081-exec-4] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - ==>  Preparing: SELECT id, doc_name, version_no, version_label, snapshot_id, content_text, file_size, operator_id, operator_name, remark, create_time FROM bid_doc_version WHERE doc_name = ? ORDER BY version_no DESC
+14:55:13.387 [http-nio-8081-exec-4] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - ==> Parameters: chengdu-traffic-zizhi(String)
+14:55:13.393 [http-nio-8081-exec-4] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - <==      Total: 9
+14:55:13.463 [http-nio-8081-exec-5] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - ==>  Preparing: SELECT id, doc_name, user_id, user_name, content, status, anchor_index, anchor_length, parent_id, create_time, update_time, del_flag FROM bid_collab_comment WHERE doc_name = ? AND del_flag = '0' ORDER BY create_time ASC
+14:55:13.465 [http-nio-8081-exec-5] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - ==> Parameters: chengdu-traffic-zizhi(String)
+14:55:13.467 [http-nio-8081-exec-5] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - <==      Total: 0
+14:55:13.723 [http-nio-8081-exec-8] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - ==>  Preparing: SELECT id, doc_name, title, assignee_id, assignee_name, creator_id, description, deadline, status, create_time, update_time, del_flag FROM bid_collab_task WHERE doc_name = ? AND del_flag = '0' ORDER BY CASE WHEN deadline IS NOT NULL AND deadline < NOW() THEN 0 ELSE 1 END ASC, deadline ASC
+14:55:13.724 [http-nio-8081-exec-8] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - ==> Parameters: chengdu-traffic-zizhi(String)
+14:55:13.728 [http-nio-8081-exec-8] DEBUG c.r.s.m.B.selectByDocName - [debug,135] - <==      Total: 0
+14:55:23.001 [http-nio-8081-exec-10] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - ==>  Preparing: SELECT project_id, project_name, project_code, owner_org, status, progress, deadline, budget, project_type, project_manager_id, remark, priority, description, bid_amount, dept_id, create_time FROM bid_project WHERE project_id = ?
+14:55:23.013 [http-nio-8081-exec-10] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - ==> Parameters: 13313151609047(Long)
+14:55:23.014 [http-nio-8081-exec-10] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - <==      Total: 1
+14:55:23.017 [http-nio-8081-exec-10] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - ==>  Preparing: SELECT CAST(m.id AS CHAR) AS mount_id, CAST(m.kb_id AS CHAR) AS kb_id, kb.name AS kb_name, kb.attr AS kb_attr, kb.icon, kb.icon_color, kb.file_count, kb.vector_count, m.mount_time FROM project_knowledge_base_mount m JOIN rag_knowledge_base kb ON kb.id = m.kb_id AND kb.del_flag = '0' WHERE m.project_id = ? AND m.del_flag = '0' ORDER BY m.mount_time DESC
+14:55:23.018 [http-nio-8081-exec-10] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - ==> Parameters: 13313151609047(Long)
+14:55:23.021 [http-nio-8081-exec-10] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - <==      Total: 1
+14:55:52.687 [http-nio-8081-exec-11] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - ==>  Preparing: SELECT project_id, project_name, project_code, owner_org, status, progress, deadline, budget, project_type, project_manager_id, remark, priority, description, bid_amount, dept_id, create_time FROM bid_project WHERE project_id = ?
+14:55:52.689 [http-nio-8081-exec-11] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - ==> Parameters: 13313151609047(Long)
+14:55:52.691 [http-nio-8081-exec-11] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - <==      Total: 1
+14:55:52.692 [http-nio-8081-exec-11] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - ==>  Preparing: SELECT CAST(m.id AS CHAR) AS mount_id, CAST(m.kb_id AS CHAR) AS kb_id, kb.name AS kb_name, kb.attr AS kb_attr, kb.icon, kb.icon_color, kb.file_count, kb.vector_count, m.mount_time FROM project_knowledge_base_mount m JOIN rag_knowledge_base kb ON kb.id = m.kb_id AND kb.del_flag = '0' WHERE m.project_id = ? AND m.del_flag = '0' ORDER BY m.mount_time DESC
+14:55:52.694 [http-nio-8081-exec-11] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - ==> Parameters: 13313151609047(Long)
+14:55:52.695 [http-nio-8081-exec-11] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - <==      Total: 1
+14:56:22.999 [http-nio-8081-exec-9] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - ==>  Preparing: SELECT project_id, project_name, project_code, owner_org, status, progress, deadline, budget, project_type, project_manager_id, remark, priority, description, bid_amount, dept_id, create_time FROM bid_project WHERE project_id = ?
+14:56:23.003 [http-nio-8081-exec-9] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - ==> Parameters: 13313151609047(Long)
+14:56:23.006 [http-nio-8081-exec-9] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - <==      Total: 1
+14:56:23.009 [http-nio-8081-exec-9] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - ==>  Preparing: SELECT CAST(m.id AS CHAR) AS mount_id, CAST(m.kb_id AS CHAR) AS kb_id, kb.name AS kb_name, kb.attr AS kb_attr, kb.icon, kb.icon_color, kb.file_count, kb.vector_count, m.mount_time FROM project_knowledge_base_mount m JOIN rag_knowledge_base kb ON kb.id = m.kb_id AND kb.del_flag = '0' WHERE m.project_id = ? AND m.del_flag = '0' ORDER BY m.mount_time DESC
+14:56:23.011 [http-nio-8081-exec-9] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - ==> Parameters: 13313151609047(Long)
+14:56:23.013 [http-nio-8081-exec-9] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - <==      Total: 1
+14:56:52.694 [http-nio-8081-exec-7] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - ==>  Preparing: SELECT project_id, project_name, project_code, owner_org, status, progress, deadline, budget, project_type, project_manager_id, remark, priority, description, bid_amount, dept_id, create_time FROM bid_project WHERE project_id = ?
+14:56:52.696 [http-nio-8081-exec-7] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - ==> Parameters: 13313151609047(Long)
+14:56:52.700 [http-nio-8081-exec-7] DEBUG c.r.s.m.B.selectBidProjectById - [debug,135] - <==      Total: 1
+14:56:52.701 [http-nio-8081-exec-7] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - ==>  Preparing: SELECT CAST(m.id AS CHAR) AS mount_id, CAST(m.kb_id AS CHAR) AS kb_id, kb.name AS kb_name, kb.attr AS kb_attr, kb.icon, kb.icon_color, kb.file_count, kb.vector_count, m.mount_time FROM project_knowledge_base_mount m JOIN rag_knowledge_base kb ON kb.id = m.kb_id AND kb.del_flag = '0' WHERE m.project_id = ? AND m.del_flag = '0' ORDER BY m.mount_time DESC
+14:56:52.703 [http-nio-8081-exec-7] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - ==> Parameters: 13313151609047(Long)
+14:56:52.705 [http-nio-8081-exec-7] DEBUG c.r.s.m.P.selectMountedByProjectId - [debug,135] - <==      Total: 1

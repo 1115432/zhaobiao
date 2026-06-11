@@ -47,9 +47,14 @@ export function addTask(data) {
   return request({ url: '/collaboration/task', method: 'post', data: data })
 }
 
-/** 保存文档（触发版本快照，入参：docName，后端自动递增版本号并创建版本记录） */
+/** 保存文档（触发版本快照，入参：docName/contentText，后端自动递增版本号并创建版本记录） */
 export function saveDocument(data) {
   return request({ url: '/collaboration/document/save', method: 'post', data: data })
+}
+
+/** 获取文档最新内容（从版本记录中获取最新版本的contentText） */
+export function getDocumentContent(docName) {
+  return request({ url: '/collaboration/document/content/' + docName, method: 'get' })
 }
 
 // ========== 版本管理接口（DocVersionController） ==========

@@ -18,6 +18,7 @@ import com.ruoyi.common.utils.uuid.SnowflakeIdUtils;
 import com.ruoyi.system.domain.BidApprovalFlow;
 import com.ruoyi.system.domain.BidApprovalFlowTemplate;
 import com.ruoyi.system.domain.BidCheckReport;
+import com.ruoyi.system.domain.BidProject;
 import com.ruoyi.system.domain.BidComplianceItem;
 import com.ruoyi.system.domain.BidDeviationItem;
 import com.ruoyi.system.domain.BidDocVersion;
@@ -303,6 +304,7 @@ public class AiAssistantOrchestratorServiceImpl implements IAiAssistantOrchestra
 
     /**
      * 参标决策：放弃则更新项目为已放弃，决定参标则记录决策
+     * 若解析记录未关联项目(projectId为null)，则自动创建项目并回写
      */
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -314,6 +316,13 @@ public class AiAssistantOrchestratorServiceImpl implements IAiAssistantOrchestra
             throw new ServiceException("请先完成招标文件解析");
         }
 
+        // 若解析记录未关联项目，自动创建项目并回写projectId
+        Long projectId = record.getProjectId();
+        if (projectId == null)
+        {
+            projectId = ensureProjectForParseResult(record, request.getOperatorId());
+        }
+
         BidParseResult update = new BidParseResult();
         update.setId(record.getId());
         update.setBidDecision(request.getDecision());
@@ -323,19 +332,45 @@ public class AiAssistantOrchestratorServiceImpl implements IAiAssistantOrchestra
 
         if (DECISION_ABANDON.equals(request.getDecision()))
         {
-            projectService.changeProjectStatus(record.getProjectId(), "已放弃",
+            projectService.changeProjectStatus(projectId, "已放弃",
                     StringUtils.isNotEmpty(request.getReason()) ? request.getReason() : "用户放弃参标",
                     request.getOperatorId());
         }
         else if (DECISION_BID.equals(request.getDecision()))
         {
             update.setBidDecision(DECISION_BID);
-            log.info("[Orchestrator] 决定参标 projectId={}", record.getProjectId());
+            log.info("[Orchestrator] 决定参标 projectId={}", projectId);
         }
         else
         {
             throw new ServiceException("无效的决策类型，仅支持 bid/abandon");
         }
+    }
+
+    /**
+     * 确保解析记录关联了项目：若projectId为null则自动创建项目并回写
+     */
+    private Long ensureProjectForParseResult(BidParseResult record, Long operatorId)
+    {
+        BidProject project = new BidProject();
+        String fileName = record.getFileName() != null ? record.getFileName() : "未命名项目";
+        // 去掉文件扩展名作为项目名称
+        String projectName = fileName.replaceAll("\\.[^.]+$", "");
+        project.setProjectName(projectName);
+        project.setProjectManagerId(operatorId);
+        project.setPriority("中");
+        project.setProjectType("信息化");
+        Long projectId = projectService.createProject(project);
+
+        // 回写projectId到解析记录
+        BidParseResult updateProj = new BidParseResult();
+        updateProj.setId(record.getId());
+        updateProj.setProjectId(projectId);
+        updateProj.setUpdateUser(operatorId);
+        parseResultService.updateBidParseResult(updateProj);
+
+        log.info("[Orchestrator] 自动创建项目并关联解析记录, projectId={}, parseResultId={}", projectId, record.getId());
+        return projectId;
     }
 
     /**

@@ -2,12 +2,11 @@
   <!-- 偏离表自动生成页面：偏离项列表 + 操作 -->
   <div class="app-container ai-deviation">
     <page-header title="偏离表自动生成">
-      <el-select v-model="selectedProject" size="small" placeholder="选择项目" style="width:300px;margin-right:8px">
-        <el-option label="某市政道路改造工程（一期）" value="1" />
-        <el-option label="智慧园区综合管理系统采购" value="2" />
+      <el-select v-model="selectedProject" size="small" placeholder="选择项目" style="width:300px;margin-right:8px" @change="handleProjectChange">
+        <el-option v-for="proj in projectList" :key="proj.id" :label="proj.name" :value="proj.id" />
       </el-select>
-      <el-button type="warning" size="small" @click="handleGenerate">AI 生成偏离表</el-button>
-      <el-button size="small" @click="handleExport">导出偏离表</el-button>
+      <el-button type="warning" size="small" :loading="generating" :disabled="!selectedProject" @click="handleGenerate">AI 生成偏离表</el-button>
+      <el-button size="small" :disabled="!deviationData" @click="handleExport">导出偏离表</el-button>
     </page-header>
 
     <template v-if="deviationData">
@@ -82,15 +81,15 @@
 import PageHeader from '../components/PageHeader'
 import StatCard from '../components/StatCard'
 import DeviationTag from '../components/DeviationTag'
-import { getDeviationTable, addDeviationItem, updateDeviationItem } from '@/api/ai-assistant'
+import { getDeviationTable, addDeviationItem, updateDeviationItem, listParseFiles } from '@/api/ai-assistant'
 
 /**
  * 偏离表自动生成页面
  * 对接后端 /ai-assistant/deviation 接口
  * 字段映射：BidDeviationItem → 前端展示
  * - deviationType: 完全响应/正偏离/负偏离/未响应
- * - requirementText → requirement, responseText → response
- * - deviationContent为JSON字符串需解析为items数组
+ * - requirement / response → 前端展示
+ * - 后端返回TableDataInfo { rows, total }，需从rows中提取数据
  */
 export default {
   name: 'AiDeviation',
@@ -99,8 +98,12 @@ export default {
     return {
       /** 选中的项目ID */
       selectedProject: '',
+      /** 项目列表（从数据库加载） */
+      projectList: [],
       /** 偏离表数据（从后端解析） */
       deviationData: null,
+      /** 生成中状态 */
+      generating: false,
       /** 编辑弹窗 */
       showEditDialog: false,
       /** 编辑表单 */
@@ -108,7 +111,17 @@ export default {
       /** 编辑索引 */
       editIndex: -1,
       /** 编辑的偏离项ID */
-      editItemId: null
+      editItemId: null,
+      /** 自动加载的项目ID（从路由参数获取） */
+      autoProjectId: ''
+    }
+  },
+  created() {
+    this.loadProjects()
+    // 检测URL中projectId参数，有值则自动选择项目并生成偏离表
+    const projectId = this.$route.query.projectId
+    if (projectId) {
+      this.autoProjectId = String(projectId)
     }
   },
   computed: {
@@ -131,45 +144,105 @@ export default {
   },
   methods: {
     /**
-     * 安全解析JSON字符串
-     * @param {String} jsonStr JSON字符串
-     * @returns {Object|String} 解析后的对象或原字符串
+     * 加载已解析项目列表（从bid_parse_result表获取已解析的项目）
      */
-    tryParseJson(jsonStr) {
-      if (!jsonStr) return ''
+    async loadProjects() {
       try {
-        return JSON.parse(jsonStr)
+        const res = await listParseFiles({ pageNum: 1, pageSize: 100 })
+        const rows = (res.rows || []).filter(item => item.parseStatus === 'parsed')
+        /** 按projectId去重，避免重复key */
+        const seen = new Set()
+        this.projectList = []
+        rows.forEach(item => {
+          const pid = String(item.projectId || item.id)
+          if (!seen.has(pid)) {
+            seen.add(pid)
+            this.projectList.push({
+              id: pid,
+              name: item.fileName || item.projectSummary || '未命名项目'
+            })
+          }
+        })
+        // 自动选择项目并生成偏离表（从generate页面跳转过来的场景）
+        if (this.autoProjectId) {
+          // 检查autoProjectId是否在projectList中
+          const matchProj = this.projectList.find(p => p.id === this.autoProjectId)
+          if (matchProj) {
+            this.selectedProject = this.autoProjectId
+            // 自动触发生成偏离表
+            this.handleGenerate()
+          } else {
+            // autoProjectId不在列表中，可能需要用parseResultId匹配
+            // 尝试从rows中查找对应的projectId
+            const matchRow = rows.find(r => String(r.projectId) === this.autoProjectId)
+            if (matchRow) {
+              this.selectedProject = this.autoProjectId
+              this.handleGenerate()
+            } else {
+              this.$message.warning('未找到指定项目，请手动选择')
+            }
+          }
+        }
       } catch (e) {
-        return jsonStr
+        this.projectList = []
       }
     },
     /**
+     * 项目切换时清空偏离表数据
+     */
+    handleProjectChange() {
+      this.deviationData = null
+    },
+    /**
+     * 偏离类型映射：后端英文 → 前端中文
+     */
+    mapDeviationType(type) {
+      const map = {
+        'positive': '正偏离',
+        'negative': '负偏离',
+        'neutral': '完全响应',
+        '完全响应': '完全响应',
+        '正偏离': '正偏离',
+        '负偏离': '负偏离',
+        '未响应': '未响应'
+      }
+      return map[type] || type || '完全响应'
+    },
+    /**
      * 生成偏离表
-     * 调用 GET /ai-assistant/deviation/{projectId}
-     * 后端返回AjaxResult { data: BidDeviationItem }
-     * deviationContent为JSON字符串需解析为items数组
+     * 调用 GET /ai-assistant/deviation/list?projectId=xxx
+     * 后端返回TableDataInfo { rows: BidDeviationItem[], total }
      */
     async handleGenerate() {
-      if (!this.selectedProject) this.selectedProject = '1'
-      const res = await getDeviationTable(this.selectedProject)
-      const data = res.data
-      if (data) {
-        /** 解析deviationContent JSON字符串 */
-        let items = []
-        if (data.deviationContent) {
-          const parsed = this.tryParseJson(data.deviationContent)
-          items = Array.isArray(parsed) ? parsed : (parsed.items || [])
+      if (!this.selectedProject) {
+        this.$message.warning('请先选择项目')
+        return
+      }
+      this.generating = true
+      try {
+        const res = await getDeviationTable({ projectId: this.selectedProject })
+        const rows = res.rows || []
+        if (rows.length === 0) {
+          this.$message.info('该项目暂无偏离表数据')
+          this.deviationData = null
+          return
         }
         /** 映射后端字段到前端展示 */
         this.deviationData = {
-          ...data,
-          items: items.map(item => ({
+          items: rows.map(item => ({
             id: item.id,
-            requirement: item.requirementText || item.requirement || '',
-            response: item.responseText || item.response || '',
-            deviation: item.deviationType || item.deviation || '完全响应'
+            requirement: item.requirement || '',
+            response: item.response || '',
+            deviation: this.mapDeviationType(item.deviationType),
+            sourceChapter: item.sourceChapter || ''
           }))
         }
+        this.$message.success('偏离表加载成功')
+      } catch (e) {
+        this.$message.error('加载偏离表失败：' + (e.msg || e.message || '未知错误'))
+        this.deviationData = null
+      } finally {
+        this.generating = false
       }
     },
     /** 偏离样式类 */
@@ -201,8 +274,8 @@ export default {
           try {
             await updateDeviationItem({
               id: this.editItemId,
-              requirementText: this.editForm.requirement,
-              responseText: this.editForm.response,
+              requirement: this.editForm.requirement,
+              response: this.editForm.response,
               deviationType: this.editForm.deviation
             })
           } catch (e) {
@@ -219,24 +292,22 @@ export default {
     },
     /**
      * 保存偏离表
-     * 将编辑后的items序列化回deviationContent并提交
+     * 逐项调用 PUT /ai-assistant/deviation 更新偏离项
      */
     async handleSave() {
       if (!this.deviationData) return
       try {
-        const content = JSON.stringify({
-          items: this.deviationData.items.map(item => ({
+        /** 逐项更新有ID的偏离项 */
+        const updatePromises = this.deviationData.items
+          .filter(item => item.id)
+          .map(item => updateDeviationItem({
             id: item.id,
-            requirementText: item.requirement,
-            responseText: item.response,
-            deviationType: item.deviation
-          }))
-        })
-        await updateDeviationItem({
-          id: this.deviationData.id,
-          projectId: this.selectedProject,
-          deviationContent: content
-        })
+            requirement: item.requirement,
+            response: item.response,
+            deviationType: item.deviation,
+            sourceChapter: item.sourceChapter
+          }).catch(() => {}))
+        await Promise.all(updatePromises)
         this.$message.success('偏离表已保存')
       } catch (e) {
         this.$message.error('保存失败：' + (e.msg || e.message || '未知错误'))
