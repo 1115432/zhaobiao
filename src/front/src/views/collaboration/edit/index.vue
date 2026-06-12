@@ -305,6 +305,7 @@ export default {
     /** 加载项目下文件列表（调用listFiles接口，参数为projectId）
      * 修复：校验projectId有效性，防止undefined传入后端导致类型不匹配错误
      * 修复：加载文件后先获取文档内容再设置docName，确保编辑器初始化时能使用initialContent
+     * 修复：纯文本内容需转换为HTML格式以适配Quill编辑器
      */
     loadFiles(projectId) {
       // 防止undefined/空字符串传入后端，后端要求Long类型
@@ -319,7 +320,7 @@ export default {
           const firstDoc = this.fileList[0]
           // 先获取文档内容，再设置docName触发编辑器初始化
           getDocumentContent(firstDoc.docName).then(contentRes => {
-            const content = contentRes.data || ''
+            const content = this.ensureHtmlFormat(contentRes.data || '')
             this.docContent = content
             this.lastSavedContent = content
             this.hasUnsavedChanges = false
@@ -332,6 +333,7 @@ export default {
     },
     /** 加载文档协同数据（批注、任务、在线成员、文档内容）
      * 修复：同时从后端加载最新文档内容，确保保存后重新打开能回显
+     * 修复：纯文本内容需转换为HTML格式以适配Quill编辑器
      */
     loadCollabData(docName) {
       this.loading = true
@@ -341,7 +343,7 @@ export default {
         listTasks(docName).then(res => { this.taskList = res.data || [] }),
         listOnlineMembers(docName).then(res => { this.onlineMembers = res.data || [] }),
         getDocumentContent(docName).then(res => {
-          const content = res.data || ''
+          const content = this.ensureHtmlFormat(res.data || '')
           if (content) {
             this.docContent = content
             this.lastSavedContent = content
@@ -369,23 +371,24 @@ export default {
      */
     onProjectChange(id) {
       if (this.hasUnsavedChanges) {
-        this.$msgbox('当前文档有未保存的修改，是否保存？', '提示', {
+        this.$confirm('当前文档有未保存的修改，是否保存后再切换？', '提示', {
           confirmButtonText: '保存',
-          cancelButtonText: '取消',
+          cancelButtonText: '不保存',
           distinguishCancelAndClose: true,
-          type: 'warning',
-          showClose: true
+          type: 'warning'
         }).then(() => {
-          // 保存后切换
-          this.saveDoc()
-          this.doSwitchProject(id)
+          // 保存后切换（等待保存完成再切换）
+          this.saveDoc().then(() => {
+            this.doSwitchProject(id)
+          })
         }).catch((action) => {
           if (action === 'cancel') {
-            // 取消切换，恢复下拉框
-            this.$refs.toolbar && this.$refs.toolbar.resetProjectSelect()
-          } else if (action === 'close') {
             // 不保存，直接切换
             this.doSwitchProject(id)
+          }
+          // action === 'close' 表示点击了关闭按钮，取消切换，恢复下拉框
+          if (action === 'close') {
+            this.$refs.toolbar && this.$refs.toolbar.resetProjectSelect()
           }
         })
       } else {
@@ -407,23 +410,24 @@ export default {
     onFileChange(docName) {
       if (docName === this.currentDocName) return
       if (this.hasUnsavedChanges) {
-        this.$msgbox('当前文档有未保存的修改，是否保存？', '提示', {
+        this.$confirm('当前文档有未保存的修改，是否保存后再切换？', '提示', {
           confirmButtonText: '保存',
-          cancelButtonText: '取消',
+          cancelButtonText: '不保存',
           distinguishCancelAndClose: true,
-          type: 'warning',
-          showClose: true
+          type: 'warning'
         }).then(() => {
-          // 保存后切换
-          this.saveDoc()
-          this.doSwitchFile(docName)
+          // 保存后切换（等待保存完成再切换）
+          this.saveDoc().then(() => {
+            this.doSwitchFile(docName)
+          })
         }).catch((action) => {
           if (action === 'cancel') {
-            // 取消切换，恢复下拉框
-            this.$refs.toolbar && this.$refs.toolbar.resetFileSelect()
-          } else if (action === 'close') {
             // 不保存，直接切换
             this.doSwitchFile(docName)
+          }
+          // action === 'close' 表示点击了关闭按钮，取消切换，恢复下拉框
+          if (action === 'close') {
+            this.$refs.toolbar && this.$refs.toolbar.resetFileSelect()
           }
         })
       } else {
@@ -439,7 +443,7 @@ export default {
         this.hasUnsavedChanges = false
         // 先加载最新文档内容，然后再设置currentDocName触发编辑器重建
         getDocumentContent(docName).then(res => {
-          const content = res.data || ''
+          const content = this.ensureHtmlFormat(res.data || '')
           this.docContent = content
           this.lastSavedContent = content
           // 内容就绪后再设置docName，触发编辑器初始化并使用initialContent
@@ -468,11 +472,16 @@ export default {
     },
     /** 协同编辑器内容变化
      * 修复：在初始化阶段忽略空内容覆盖
+     * 修复：Yjs同步可能用服务器旧状态覆盖数据库内容，需忽略明显劣化的内容
      */
     onContentChange(html) {
       // 忽略Quill默认的空内容覆盖（<p><br></p>是Quill空编辑器的默认HTML）
       if (this.lastSavedContent && (html === '<p><br></p>' || html === '<p></p>' || html === '')) {
         // 如果已经有保存过的内容，忽略空内容覆盖
+        return
+      }
+      // 如果数据库有内容但Yjs同步来的内容明显更少，忽略（防止回滚后Yjs旧状态覆盖数据库内容）
+      if (this.lastSavedContent && this.lastSavedContent.length > 50 && html.length < 10) {
         return
       }
       this.docContent = html
@@ -483,19 +492,25 @@ export default {
     },
     /** 协同编辑器就绪
      * 修复：编辑器初始化后显式加载文档内容，确保保存的内容能正确回显
+     * 修复：Yjs连接后可能用服务器状态覆盖编辑器内容，需要多次强制同步数据库内容
      */
     onEditorReady() {
       this.$message.success('协同编辑器已连接')
       // 编辑器就绪后，延迟设置文档内容，确保QuillBinding完全初始化
-      setTimeout(() => {
+      // 使用多阶段延迟确保Yjs同步完成后强制覆盖内容
+      const forceSetContent = () => {
         if (this.docContent && this.$refs.collabEditor) {
           const currentContent = this.$refs.collabEditor.getHTML()
-          // 仅当编辑器内容与docContent不一致时才设置
+          // 仅当编辑器内容与docContent不一致时才设置（排除Quill空编辑器默认HTML）
           if (currentContent !== this.docContent && this.docContent !== '<p><br></p>') {
             this.$refs.collabEditor.setContent(this.docContent)
           }
         }
-      }, 200)
+      }
+      // 首次尝试200ms（QuillBinding初始化）
+      setTimeout(forceSetContent, 200)
+      // 二次尝试1000ms（Yjs WebSocket同步可能在此后覆盖内容）
+      setTimeout(forceSetContent, 1000)
     },
     /** 保存文档（调用saveDocument接口，后端自动创建版本快照）
      * 修复：传递HTML内容而非纯文本，确保内容能正确持久化和回显
@@ -503,18 +518,18 @@ export default {
     saveDoc() {
       if (!this.currentDocName) {
         this.$message.warning('请先选择文档')
-        return
+        return Promise.reject('未选择文档')
       }
       // 获取协同编辑器当前HTML内容
       const contentHtml = this.$refs.collabEditor ? this.$refs.collabEditor.getHTML() : ''
       const contentText = this.$refs.collabEditor ? this.$refs.collabEditor.getText() : ''
-      saveDocument({ docName: this.currentDocName, contentText: contentHtml || contentText }).then(() => {
+      return saveDocument({ docName: this.currentDocName, contentText: contentHtml || contentText }).then(() => {
         this.saveTimeText = '刚刚'
         this.lastSavedContent = contentHtml
         this.hasUnsavedChanges = false
         this.$message.success('文档已保存')
-        // 刷新文件列表以更新版本号显示
-        this.loadFiles(this.currentProjectId)
+        // 轻量级刷新文件列表以更新版本号显示
+        listFiles(this.currentProjectId).then(res => { this.fileList = res.data || [] })
       })
     },
     /** 跳转版本管理页面 */
@@ -618,6 +633,26 @@ export default {
         this.approvalDialogVisible = false
         this.$message.success('审批已提交')
       })
+    },
+    /** 确保内容为HTML格式（适配Quill编辑器）
+     * 修复：ensureHtmlFormat方法未定义导致内容为undefined，协同编辑页面不显示内容
+     * 纯文本内容用<p>标签包裹换行，已有HTML标签的内容直接返回
+     */
+    ensureHtmlFormat(content) {
+      if (!content) return ''
+      // 去除首尾空白
+      content = String(content).trim()
+      if (!content) return ''
+      // 如果已经是HTML格式（包含常见HTML标签），直接返回
+      if (/<[a-zA-Z][\s\S]*?>/i.test(content)) {
+        return content
+      }
+      // 纯文本内容：将换行符转换为<p>标签
+      const lines = content.split('\n')
+      return lines.map(line => {
+        const text = line.trim()
+        return text ? '<p>' + text + '</p>' : '<p><br></p>'
+      }).join('')
     }
   }
 }

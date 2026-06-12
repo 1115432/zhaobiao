@@ -182,10 +182,16 @@ public class DocVersionServiceImpl implements IDocVersionService
             }
         }
 
-        // 第四步：递增版本号，创建新版本记录
-        int newVersion = document.getCurrentVersion() + 1;
+        // 第四步：计算新版本号（使用MAX版本号+1确保单调递增，避免重复版本号）
+        Integer maxVersionNo = versionMapper.selectMaxVersionNo(docName);
+        int newVersion = (maxVersionNo != null ? maxVersionNo : 0) + 1;
 
         // 保存新快照（回滚的快照数据）
+        // 当snapshotData为null时提供默认空字节数组，避免NOT NULL约束违反
+        if (snapshotData == null)
+        {
+            snapshotData = new byte[0];
+        }
         BidCollabDocumentSnapshot newSnapshot = new BidCollabDocumentSnapshot();
         newSnapshot.setDocName(docName);
         newSnapshot.setSnapshotData(snapshotData);
@@ -204,7 +210,7 @@ public class DocVersionServiceImpl implements IDocVersionService
         rollbackVersion.setRemark("回滚至版本V" + targetVersion.getVersionNo());
         versionMapper.insertVersion(rollbackVersion);
 
-        // 第五步：更新文档当前版本号
+        // 第五步：更新文档当前版本号（确保current_version与最新版本号同步）
         documentMapper.updateVersion(docName, newVersion, operatorName);
 
         log.info("[版本管理] 回滚文档: docName={}, from V{} to V{}",

@@ -59,4 +59,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         WHERE id = #{id}
     </update>
 
+    <!-- 获取指定文档的最大版本号 -->
+    <select id="selectMaxVersionNo" resultType="java.lang.Integer">
+        SELECT MAX(version_no)
+        FROM bid_doc_version
+        WHERE doc_name = #{docName}
+    </select>
+
 </mapper>

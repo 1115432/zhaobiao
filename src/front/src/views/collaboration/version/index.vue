@@ -3,9 +3,9 @@
     <!-- 顶部工具栏 -->
     <div class="toolbar">
       <label>项目：</label>
-      <!-- 项目选择（BidCollabDocument字段：id/docTitle） -->
+      <!-- 项目选择（BidProject字段：projectId/projectName） -->
       <el-select v-model="currentProject" size="small" style="width:200px" @change="onProjectChange">
-        <el-option v-for="p in projectList" :key="p.id" :label="p.docTitle" :value="String(p.id)" />
+        <el-option v-for="p in projectList" :key="p.projectId" :label="p.projectName" :value="String(p.projectId)" />
       </el-select>
       <label>文件：</label>
       <!-- 文件选择（BidCollabDocument字段：id/docTitle/docName） -->
@@ -13,10 +13,13 @@
         <el-option v-for="f in fileList" :key="f.id" :label="f.docTitle" :value="f.docName" />
       </el-select>
       <div class="t-div"></div>
-      <el-button v-if="checkedVers.length === 2" type="primary" size="mini" @click="startCompare">比较版本</el-button>
-      <span v-if="checkedVers.length > 0" class="cmp-hint">已选 <b>{{ checkedVers.length }}</b> 个版本，请选择2个进行对比</span>
-      <el-button v-if="checkedVers.length > 0" size="mini" @click="cancelCompare">退出对比</el-button>
-      <el-button size="mini" style="margin-left:auto" @click="goEdit">进入协同编辑</el-button>
+      <el-button v-if="!compareMode" size="mini" style="margin-left:auto" @click="enterCompareMode">版本对比</el-button>
+      <template v-if="compareMode">
+        <el-button v-if="checkedVers.length === 2" type="primary" size="mini" @click="startCompare">比较版本</el-button>
+        <span v-if="checkedVers.length > 0" class="cmp-hint">已选 <b>{{ checkedVers.length }}</b> 个版本，请选择2个进行对比</span>
+        <el-button size="mini" @click="cancelCompare">退出对比</el-button>
+      </template>
+      <el-button v-if="!compareMode" size="mini" style="margin-left:8px" @click="goEdit">进入协同编辑</el-button>
     </div>
 
     <div class="main-body">
@@ -201,7 +204,7 @@ export default {
         this.projectList = res.data || []
         // 默认选中第一个项目
         if (this.projectList.length > 0) {
-          this.currentProject = String(this.projectList[0].id)
+          this.currentProject = String(this.projectList[0].projectId)
           this.loadFiles(this.currentProject)
         }
       })
@@ -230,8 +233,11 @@ export default {
         }
       })
     },
-    /** 加载版本历史列表（调用listVersions接口，参数为docName） */
+    /** 加载版本历史列表（调用listVersions接口，参数为docName）
+     * 修复：加载版本列表时先清空当前版本数据，避免切换文件后残留旧数据
+     */
     loadVersionList(docName) {
+      this.currentVersionData = null
       listVersions(docName).then(res => {
         this.versionList = res.data || []
         // 默认选中最新版本（第一条）
@@ -241,16 +247,27 @@ export default {
         }
       })
     },
-    /** 加载版本详情（调用getVersion接口） */
+    /** 加载版本详情（调用getVersion接口）
+     * 修复：添加错误处理，防止API失败时页面无响应
+     */
     loadVersionDetail(id) {
       getVersion(id).then(res => {
-        this.currentVersionData = res.data || {}
+        if (res.data) {
+          this.currentVersionData = res.data
+        } else {
+          this.currentVersionData = {}
+        }
+      }).catch(() => {
+        this.currentVersionData = {}
       })
     },
-    /** 选择版本（非对比模式下切换选中版本） */
+    /** 选择版本（非对比模式下切换选中版本）
+     * 修复：切换版本时先清空currentVersionData再加载，避免旧数据残留
+     */
     selectVer(verId) {
       if (this.compareMode) return
       this.selectedVer = verId
+      this.currentVersionData = null
       this.loadVersionDetail(verId)
     },
     /** 勾选变更（对比模式下，最多选2个版本） */
@@ -269,6 +286,12 @@ export default {
         this.compareMode = true
       })
     },
+    /** 进入版本对比模式（修复：对比模式入口不可达的BUG，添加显式入口按钮） */
+    enterCompareMode() {
+      this.compareMode = true
+      this.checkedVers = []
+      this.compareResult = {}
+    },
     /** 退出对比模式 */
     cancelCompare() {
       this.compareMode = false
@@ -282,16 +305,22 @@ export default {
       this.rollbackVerId = ver.id
       this.rollbackDialogVisible = true
     },
-    /** 执行回滚（调用rollbackVersion接口，后端创建新版本记录标记为回滚操作） */
+    /** 执行回滚（调用rollbackVersion接口，后端创建新版本记录标记为回滚操作）
+     * 修复：回滚后同步更新协同编辑页面使用的文档状态
+     * 修复：添加错误处理，确保回滚失败时也能关闭弹窗
+     */
     doRollback() {
       rollbackVersion({
         docName: this.currentFile,
         versionId: this.rollbackVerId
-      }).then(() => {
+      }).then(res => {
         this.rollbackDialogVisible = false
         this.$message.success('已回滚至 ' + this.rollbackTarget)
         // 重新加载版本列表
         this.loadVersionList(this.currentFile)
+      }).catch(() => {
+        this.rollbackDialogVisible = false
+        this.$message.error('回滚操作失败')
       })
     },
     /** 添加标签（打开标签弹窗） */

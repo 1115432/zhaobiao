@@ -1,0 +1,13 @@
+{
+  "name": "mcp-ai-chat-api",
+  "version": "1.0.0",
+  "description": "MCP服务器 - AI对话系统业务API封装，通过后端REST API操作业务数据",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1"
+  }
+}

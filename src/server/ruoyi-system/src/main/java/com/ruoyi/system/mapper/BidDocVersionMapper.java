@@ -48,4 +48,13 @@ public interface BidDocVersionMapper
     int updateLabel(@Param("id") Long id,
                     @Param("versionLabel") String versionLabel,
                     @Param("remark") String remark);
+
+    /**
+     * 获取指定文档的最大版本号
+     * 用于确保新版本号始终递增，避免版本号重复
+     *
+     * @param docName 文档唯一标识
+     * @return 最大版本号，无版本记录则返回null
+     */
+    Integer selectMaxVersionNo(@Param("docName") String docName);
 }

@@ -149,8 +149,9 @@ public class CollabEditServiceImpl implements ICollabEditService
             documentMapper.insertDocument(document);
         }
 
-        // 第二步：递增版本号
-        int newVersion = document.getCurrentVersion() + 1;
+        // 第二步：计算新版本号（使用MAX版本号+1确保单调递增，避免重复版本号）
+        Integer maxVersionNo = versionMapper.selectMaxVersionNo(docName);
+        int newVersion = (maxVersionNo != null ? maxVersionNo : 0) + 1;
 
         // 第三步：保存文档快照
         BidCollabDocumentSnapshot snapshot = new BidCollabDocumentSnapshot();

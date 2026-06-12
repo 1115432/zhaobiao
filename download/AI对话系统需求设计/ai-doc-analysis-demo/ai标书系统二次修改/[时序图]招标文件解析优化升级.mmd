@@ -1,0 +1,95 @@
+sequenceDiagram
+    autonumber
+    actor 用户
+    participant 前端 as 前端(Vue3)
+    participant 控制器 as OutputController
+    participant 服务 as DatabaseServiceImpl
+    participant AI as DeepSeekService
+    participant 项目DAO as BidProjectDao
+    participant 包DAO as BidPackageDao
+    participant 基础DAO as BidBasicInfoDao
+    participant 条款DAO as BidEssentialClauseDao
+    participant 商务DAO as BidBizRequirementDao
+    participant 评分DAO as BidScoreRuleDao
+    participant DB as MySQL数据库
+
+    rect rgb(240, 248, 255)
+    Note over 用户,DB: 首次解析入库流程
+    用户->>前端: 上传招标文件并对话解析
+    前端->>控制器: POST /api/extract-business
+    控制器->>服务: extractAndSaveBusiness(request)
+    服务->>项目DAO: selectAll()查询已有项目
+    项目DAO->>DB: SELECT id,project_name FROM bid_project
+    DB-->>项目DAO: 返回项目列表
+    项目DAO-->>服务: List<BidProject>
+    服务->>服务: 构建结构化提取Prompt(按4表输出JSON)
+    服务->>AI: chat(messages, null, null, null, null)
+    AI-->>服务: 返回4类JSON(basicInfo/essentialClauses/bizRequirements/scoreRules)
+    服务->>服务: parseAiJson()解析AI返回
+    alt 匹配到已有项目
+        服务->>项目DAO: update(bidProject)
+        项目DAO->>DB: UPDATE bid_project SET ...
+    else 新项目
+        服务->>项目DAO: insert(bidProject)
+        项目DAO->>DB: INSERT INTO bid_project
+        DB-->>项目DAO: 返回自增ID
+    end
+    服务->>基础DAO: insert(basicInfo)
+    基础DAO->>DB: INSERT INTO bid_basic_info
+    服务->>条款DAO: batchInsert(essentialClauses)
+    条款DAO->>DB: INSERT INTO bid_essential_clause
+    服务->>商务DAO: batchInsert(bizRequirements)
+    商务DAO->>DB: INSERT INTO bid_biz_requirement
+    服务->>评分DAO: batchInsert(scoreRules)
+    评分DAO->>DB: INSERT INTO bid_score_rule
+    服务-->>控制器: ExtractBusinessResponse(projectId, packageCount)
+    控制器-->>前端: ApiResponse<ExtractBusinessResponse>
+    前端-->>用户: 显示提取入库成功
+    end
+
+    rect rgb(255, 248, 240)
+    Note over 用户,DB: 追加提问合并流程
+    用户->>前端: 追加提问补充提取
+    前端->>控制器: POST /api/extract-business(含历史messages)
+    控制器->>服务: extractAndSaveBusiness(request)
+    服务->>AI: chat(含追加提问)
+    AI-->>服务: 返回新增4类JSON
+    服务->>服务: 合并逻辑：不覆盖已有数据，新内容补充到对应表
+    服务->>基础DAO: update(basicInfo)补充新字段
+    基础DAO->>DB: UPDATE bid_basic_info
+    服务->>条款DAO: batchInsert(新增条款)
+    条款DAO->>DB: INSERT INTO bid_essential_clause
+    服务->>商务DAO: batchInsert(新增商务要求)
+    商务DAO->>DB: INSERT INTO bid_biz_requirement
+    服务->>评分DAO: batchInsert(新增评分项)
+    评分DAO->>DB: INSERT INTO bid_score_rule
+    服务-->>控制器: ExtractBusinessResponse
+    控制器-->>前端: ApiResponse
+    前端-->>用户: 显示补充入库成功
+    end
+
+    rect rgb(240, 255, 240)
+    Note over 用户,DB: 项目详情查看流程
+    用户->>前端: 点击"已入库项目"
+    前端->>控制器: GET /api/projects?page=1&size=10
+    控制器->>服务: getProjectList(page, size)
+    服务->>项目DAO: selectPage(offset, size)
+    项目DAO->>DB: SELECT FROM bid_project LIMIT OFFSET
+    DB-->>项目DAO: 项目列表
+    服务->>基础DAO: selectByProjectId(projectId)
+    基础DAO->>DB: SELECT FROM bid_basic_info WHERE project_id=?
+    DB-->>基础DAO: 基础信息
+    服务->>条款DAO: selectByProjectId(projectId)
+    条款DAO->>DB: SELECT FROM bid_essential_clause WHERE project_id=?
+    DB-->>条款DAO: 条款列表
+    服务->>商务DAO: selectByProjectId(projectId)
+    商务DAO->>DB: SELECT FROM bid_biz_requirement WHERE project_id=?
+    DB-->>商务DAO: 商务要求列表
+    服务->>评分DAO: selectByProjectId(projectId)
+    评分DAO->>DB: SELECT FROM bid_score_rule WHERE project_id=?
+    DB-->>评分DAO: 评分规则列表
+    服务-->>控制器: Map(含4表数据)
+    控制器-->>前端: ApiResponse
+    前端->>前端: 4-Tab渲染详情(基础信息/实质性条款/商务资质/评分细则)
+    前端-->>用户: 分类展示解析结果
+    end
