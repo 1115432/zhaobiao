@@ -1,0 +1,77 @@
+{
+  "entry": {
+    "no": "5",
+    "stage": "第一阶段计划和确定项目",
+    "fileNumber": "/",
+    "content": "技术需求",
+    "note": "",
+    "categories": [
+      "车规品全新开发"
+    ]
+  },
+  "sheetName": "技术需求",
+  "sheetData": {
+    "data": [
+      [
+        {
+          "value": "技术需求"
+        },
+        {
+          "value": null
+        },
+        {
+          "value": null
+        },
+        {
+          "value": null
+        }
+      ],
+      [
+        {
+          "value": "该标准页原始 HTML 未包含 sheetData，当前使用占位模板。"
+        },
+        {
+          "value": null
+        },
+        {
+          "value": null
+        },
+        {
+          "value": null
+        }
+      ],
+      [
+        {
+          "value": "表单编号/版本："
+        },
+        {
+          "value": "ZL-CX-06B-04-1/01"
+        },
+        {
+          "value": "保存年限："
+        },
+        {
+          "value": "16年"
+        }
+      ]
+    ],
+    "merged_cells": [
+      {
+        "range": "A1:D1",
+        "start_row": 0,
+        "start_col": 1,
+        "end_row": 0,
+        "end_col": 4
+      },
+      {
+        "range": "A2:D2",
+        "start_row": 1,
+        "start_col": 1,
+        "end_row": 1,
+        "end_col": 4
+      }
+    ],
+    "max_row": 3,
+    "max_col": 4
+  }
+}

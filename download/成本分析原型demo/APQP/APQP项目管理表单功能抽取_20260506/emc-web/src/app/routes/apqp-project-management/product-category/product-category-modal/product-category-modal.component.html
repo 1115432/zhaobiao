@@ -1,0 +1,33 @@
+<div style="padding: 20px;">
+  <nz-form
+    [formGroup]="form"
+    nzLayout="horizontal"
+  >
+    <nz-form-item>
+      <nz-form-label nzRequired nzFor="categoryName" [nzSpan]="5">产品分类名称</nz-form-label>
+      <nz-form-control [nzSpan]="19" [nzErrorTip]="getCategoryNameErrorTip()">
+        <input nz-input placeholder="请输入" formControlName="categoryName" id="categoryName" maxlength="30" style="width: 100%;" />
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label [nzSpan]="5">其下项目分类</nz-form-label>
+      <nz-form-control [nzSpan]="19">
+        <nz-select
+          formControlName="projectCategoryIds"
+          nzMode="multiple"
+          nzPlaceHolder="请选择项目分类"
+          nzAllowClear
+          nzShowSearch
+          style="width: 100%;"
+        >
+          <nz-option
+            *ngFor="let option of projectCategoryOptions"
+            [nzValue]="option.id"
+            [nzLabel]="option.categoryName"
+          ></nz-option>
+        </nz-select>
+      </nz-form-control>
+    </nz-form-item>
+  </nz-form>
+</div>

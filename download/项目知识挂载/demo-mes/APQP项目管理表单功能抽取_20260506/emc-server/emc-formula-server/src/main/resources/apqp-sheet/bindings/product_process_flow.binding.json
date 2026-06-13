@@ -1,0 +1,26 @@
+{
+  "pageKey": "product_process_flow",
+  "bindings": [
+    {
+      "field": "productName",
+      "type": "text",
+      "target": "E1"
+    },
+    {
+      "field": "productModel",
+      "type": "text",
+      "target": "E1"
+    },
+    {
+      "field": "compileDate",
+      "type": "date",
+      "target": "E1",
+      "format": "yyyy-MM-dd"
+    },
+    {
+      "field": "footer.fileCodeVersion",
+      "type": "text",
+      "target": "E2"
+    }
+  ]
+}

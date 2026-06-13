@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.matai.formula.dao.HazardousSubstanceHistoryMapper">
+
+    <resultMap id="HistoryVoResultMap" type="com.matai.formula.pojo.vo.HazardousSubstanceHistoryVo">
+        <result column="id" property="id" jdbcType="BIGINT"/>
+        <result column="file_name" property="fileName" jdbcType="VARCHAR"/>
+        <result column="version" property="version" jdbcType="VARCHAR"/>
+        <result column="status" property="status" jdbcType="VARCHAR"/>
+        <result column="update_time" property="updateTime" jdbcType="TIMESTAMP"/>
+        <result column="updater_name" property="updaterName" jdbcType="VARCHAR"/>
+        <result column="description" property="description" jdbcType="VARCHAR"/>
+        <result column="file_size" property="fileSize" jdbcType="BIGINT"/>
+        <result column="file_uuid" property="fileUuid" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <select id="selectHistoryByCustomerId" resultMap="HistoryVoResultMap">
+        SELECT
+            id,
+            file_name,
+            'history' AS status,
+            update_time,
+            updater_name,
+            description,
+            file_size,
+            file_uuid
+        FROM apqp_hazardous_substance_history
+        WHERE deleted = 0
+          AND customer_id = #{customerId}
+        ORDER BY update_time DESC
+    </select>
+
+    <select id="selectHistoryBySubstanceId" resultMap="HistoryVoResultMap">
+        SELECT
+            id,
+            file_name,
+            'history' AS status,
+            update_time,
+            updater_name,
+            description,
+            file_size,
+            file_uuid
+        FROM apqp_hazardous_substance_history
+        WHERE deleted = 0
+          AND substance_id = #{substanceId}
+        ORDER BY update_time DESC
+    </select>
+
+    <select id="selectMaxVersionByCustomerId" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM apqp_hazardous_substance_history
+        WHERE deleted = 0
+          AND customer_id = #{customerId}
+    </select>
+
+    <update id="logicDeleteByCustomerIds">
+        UPDATE apqp_hazardous_substance_history
+        SET deleted = 1,
+            update_by = #{updateBy},
+            update_time = CURRENT_TIMESTAMP
+        WHERE customer_id IN
+        <foreach collection="customerIds" item="customerId" open="(" separator="," close=")">
+            #{customerId}
+        </foreach>
+        AND deleted = 0
+    </update>
+
+</mapper>

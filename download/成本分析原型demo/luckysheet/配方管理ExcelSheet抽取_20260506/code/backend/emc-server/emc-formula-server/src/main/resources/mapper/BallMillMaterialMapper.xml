@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.matai.formula.dao.BallMillMaterialMapper">
+
+    <!-- 球磨料数据检索 -->
+    <select id="searchBallMillMaterials" resultType="com.matai.formula.pojo.vo.BallMillMaterialSearchVo">
+        SELECT DISTINCT
+            bmm.id AS id,
+            bmm.material_code AS ballMillMaterialCode,
+            bmm.json AS json,
+            bmm.total_production AS totalProduction,
+            bmm.first_production_time AS firstProductionTime
+        FROM emc_ball_mill_material bmm
+        LEFT JOIN emc_ball_mill_material_relation bmmr ON bmm.id = bmmr.ball_mill_material_id
+        WHERE bmm.deleted = 0
+        <if test="query.ballMillMaterialCode != null and query.ballMillMaterialCode != ''">
+            AND bmm.material_code LIKE CONCAT('%', #{query.ballMillMaterialCode}, '%')
+        </if>
+        <if test="query.batchNo != null and query.batchNo != ''">
+            AND bmmr.batch_no LIKE CONCAT('%', #{query.batchNo}, '%')
+        </if>
+        <if test="query.formulaId != null">
+            AND bmmr.formula_id = #{query.formulaId}
+        </if>
+        GROUP BY bmm.id, bmm.material_code, bmm.json, bmm.total_production, bmm.first_production_time
+        ORDER BY bmm.first_production_time DESC
+    </select>
+
+    <!-- 根据球磨料ID查询配方名列表 -->
+    <select id="getFormulaNamesByBallMillMaterialId" resultType="java.lang.String">
+        SELECT DISTINCT f.formula_name
+        FROM emc_ball_mill_material_relation bmmr
+        JOIN emc_formula f ON bmmr.formula_id = f.id AND f.deleted = 0
+        WHERE bmmr.ball_mill_material_id = #{ballMillMaterialId}
+        AND f.formula_name IS NOT NULL
+        ORDER BY f.formula_name
+    </select>
+
+    <!-- 根据球磨料ID查询批号列表 -->
+    <select id="getBatchNosByBallMillMaterialId" resultType="java.lang.String">
+        SELECT DISTINCT bmmr.batch_no
+        FROM emc_ball_mill_material_relation bmmr
+        WHERE bmmr.ball_mill_material_id = #{ballMillMaterialId}
+        AND bmmr.batch_no IS NOT NULL
+        ORDER BY bmmr.batch_no
+    </select>
+
+</mapper>

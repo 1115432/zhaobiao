@@ -1,0 +1,10 @@
+{
+  "pageKey": "mass_production_review",
+  "bindings": [
+    {
+      "field": "conclusion",
+      "type": "text",
+      "target": "A6"
+    }
+  ]
+}

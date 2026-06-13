@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI文档分析系统 - 原型</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/font/lucide.min.css">
+<style>
+:root {
+  --bg: #f4f7fb;
+  --panel: #fff;
+  --line: #e2e8f0;
+  --text: #0f172a;
+  --muted: #64748b;
+  --blue: #2563eb;
+  --blue-light: #eff6ff;
+  --blue-border: #bfdbfe;
+  --green: #059669;
+  --green-light: #ecfdf5;
+  --green-border: #bbf7d0;
+  --danger: #dc2626;
+  --violet: #7c3aed;
+  --amber: #d97706;
+  --amber-light: #fffbeb;
+  --amber-border: #fde68a;
+  --radius: 14px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  height: 100%;
+  font-family: "Microsoft YaHei", "PingFang SC", -apple-system, sans-serif;
+  background: linear-gradient(180deg, #eef4ff, var(--bg) 35%);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.6;
+}
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; border: none; }
+
+/* ── 整体布局 ── */
+.app {
+  height: 100%;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+/* ── 通用面板 ── */
+.panel {
+  background: var(--panel);
+  border: 1px solid #dde5ef;
+  border-radius: 18px;
+  box-shadow: 0 14px 32px rgba(15,23,42,.08);
+  overflow: hidden;
+}
+
+/* ── 文件上传区 ── */
+.upload-section {
+  transition: all .3s ease;
+}
+.upload-section.collapsed {
+  max-height: 56px;
+  overflow: hidden;
+}
+.upload-header {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+.upload-header h2 {
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.upload-header h2 .icon-upload {
+  width: 32px; height: 32px;
+  background: var(--blue-light);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--blue);
+  font-size: 16px;
+}
+.upload-toggle {
+  padding: 6px 14px;
+  border-radius: 10px;
+  background: #f1f5f9;
+  color: var(--muted);
+  font-size: 12px;
+  display: none;
+}
+.upload-section.collapsed .upload-toggle { display: inline-block; }
+.upload-section.collapsed .upload-body { display: none; }
+.upload-body {
+  padding: 24px 20px;
+}
+.drop-zone {
+  border: 2px dashed var(--line);
+  border-radius: var(--radius);
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--muted);
+  transition: all .2s;
+  background: #fafbfd;
+  cursor: pointer;
+}
+.drop-zone:hover, .drop-zone.dragover {
+  border-color: var(--blue);
+  background: var(--blue-light);
+  color: var(--blue);
+}
+.drop-zone .icon-big {
+  font-size: 36px;
+  margin-bottom: 12px;
+  color: var(--blue);
+  opacity: .6;
+}
+.drop-zone p { margin: 6px 0; font-size: 13px; }
+.drop-zone .hint { font-size: 12px; color: #94a3b8; }
+.file-info {
+  margin-top: 14px;
+  padding: 12px 16px;
+  background: var(--green-light);
+  border: 1px solid var(--green-border);
+  border-radius: 12px;
+  display: none;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+.file-info.show { display: flex; }
+.file-info .fname { font-weight: 600; color: var(--green); flex: 1; }
+.file-info .fsize { color: var(--muted); font-size: 12px; }
+.file-info .remove-btn {
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: var(--danger);
+  font-size: 12px;
+}
+
+/* ── 对话区 ── */
+.chat-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.chat-header {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.chat-header h2 {
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.chat-actions { display: flex; gap: 8px; }
+.btn {
+  padding: 8px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all .15s;
+}
+.btn-primary { background: var(--blue); color: #fff; }
+.btn-primary:hover { background: #1d4ed8; }
+.btn-secondary { background: var(--blue-light); color: var(--blue); }
+.btn-secondary:hover { background: #dbeafe; }
+.btn-success { background: var(--green-light); color: var(--green); border: 1px solid var(--green-border); }
+.btn-success:hover { background: #d1fae5; }
+.btn-danger { background: #fef2f2; color: var(--danger); }
+.btn-danger:hover { background: #fee2e2; }
+.btn-amber { background: var(--amber-light); color: var(--amber); border: 1px solid var(--amber-border); }
+.btn-amber:hover { background: #fef3c7; }
+
+/* 状态栏 */
+.status-bar {
+  padding: 8px 20px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+}
+.status-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 6px;
+  background: #e2e8f0;
+  transition: background .3s;
+}
+.status-dot.ready { background: var(--green); }
+.status-dot.busy { background: var(--blue); animation: pulse .8s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+/* 消息列表 */
+.msg-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.msg {
+  display: flex;
+  gap: 12px;
+  animation: fadeUp .25s ease;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.msg.user { flex-direction: row-reverse; }
+.msg-avatar {
+  width: 36px; height: 36px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 13px;
+  flex-shrink: 0;
+}
+.msg.user .msg-avatar { background: #dbeafe; color: var(--blue); }
+.msg.assistant .msg-avatar { background: #d1fae5; color: var(--green); }
+.msg.system .msg-avatar { background: #fef3c7; color: var(--amber); }
+.msg-body { max-width: 75%; display: flex; flex-direction: column; gap: 4px; }
+.msg-meta { font-size: 11px; color: var(--muted); display: flex; gap: 8px; }
+.msg.user .msg-meta { justify-content: flex-end; }
+.msg-bubble {
+  padding: 12px 16px;
+  border-radius: 16px;
+  line-height: 1.7;
+  font-size: 14px;
+  background: #f8fafc;
+  border: 1px solid var(--line);
+}
+.msg.user .msg-bubble {
+  background: var(--blue-light);
+  border-color: var(--blue-border);
+}
+.msg.assistant .msg-bubble {
+  background: var(--green-light);
+  border-color: var(--green-border);
+}
+.msg.system .msg-bubble {
+  background: var(--amber-light);
+  border-color: var(--amber-border);
+  font-size: 13px;
+}
+.msg-bubble h4 { margin: 8px 0 4px; font-size: 14px; }
+.msg-bubble ul, .msg-bubble ol { padding-left: 20px; margin: 6px 0; }
+.msg-bubble li { margin: 3px 0; }
+.msg-bubble table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0;
+  font-size: 13px;
+}
+.msg-bubble table th,
+.msg-bubble table td {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  text-align: left;
+}
+.msg-bubble table th { background: #f1f5f9; font-weight: 600; }
+.msg-bubble code {
+  background: #f1f5f9;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-family: Consolas, monospace;
+}
+.msg-bubble .tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  margin: 2px 4px 2px 0;
+}
+.tag-blue { background: #dbeafe; color: #1e40af; }
+.tag-green { background: #d1fae5; color: #065f46; }
+.tag-amber { background: #fef3c7; color: #92400e; }
+.tag-violet { background: #ede9fe; color: #5b21b6; }
+
+/* 欢迎提示 */
+.welcome {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--muted);
+}
+.welcome .icon-welcome {
+  font-size: 48px;
+  color: var(--blue);
+  opacity: .3;
+  margin-bottom: 16px;
+}
+.welcome h3 { color: var(--text); margin-bottom: 8px; }
+
+/* 输入区 */
+.composer {
+  padding: 14px 20px;
+  border-top: 1px solid var(--line);
+}
+.composer-box {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+.composer-input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  outline: none;
+  resize: none;
+  min-height: 44px;
+  max-height: 120px;
+  line-height: 1.6;
+  font-size: 14px;
+  background: #fff;
+}
+.composer-input:focus {
+  border-color: #8bb2ff;
+  box-shadow: 0 0 0 3px rgba(37,99,235,.1);
+}
+.composer-hint {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+/* 操作栏 */
+.action-bar {
+  padding: 10px 20px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fafbfd;
+}
+.action-bar .left { display: flex; gap: 8px; align-items: center; }
+.action-bar .right { display: flex; gap: 8px; }
+.result-count {
+  font-size: 12px;
+  color: var(--muted);
+  padding: 4px 10px;
+  background: #f1f5f9;
+  border-radius: 8px;
+}
+
+/* toast */
+.toastbox { position: fixed; bottom: 20px; right: 20px; display: grid; gap: 8px; z-index: 9999; }
+.toast { padding: 10px 16px; border-radius: 12px; font-size: 13px; animation: fadeUp .2s; }
+.toast.ok { background: #dcfce7; color: #166534; }
+.toast.err { background: #fee2e2; color: #991b1b; }
+.toast.warn { background: #fef3c7; color: #92400e; }
+
+/* loading */
+.typing-indicator { display: flex; gap: 4px; padding: 4px 0; }
+.typing-indicator span {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--blue);
+  animation: typing 1.2s infinite;
+}
+.typing-indicator span:nth-child(2) { animation-delay: .2s; }
+.typing-indicator span:nth-child(3) { animation-delay: .4s; }
+@keyframes typing {
+  0%,60%,100% { opacity: .3; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-4px); }
+}
+
+.hidden { display: none !important; }
+
+/* ── 数据库结果弹窗 ── */
+.modal-mask {
+  position: fixed; inset: 0;
+  background: rgba(15,23,42,.4);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 1000;
+  animation: fadeUp .2s;
+}
+.modal {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 20px 60px rgba(15,23,42,.2);
+  width: 560px;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.modal-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.modal-header h3 { font-size: 15px; }
+.modal-body {
+  padding: 20px;
+  overflow-y: auto;
+  flex: 1;
+}
+.modal-footer {
+  padding: 14px 20px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.db-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.db-table th, .db-table td {
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  text-align: left;
+}
+.db-table th {
+  background: #f1f5f9;
+  font-weight: 600;
+  font-size: 12px;
+  color: #475569;
+}
+.db-table tr:hover td { background: #fafbfe; }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- ════ 文件上传区 ════ -->
+  <section id="uploadSection" class="panel upload-section">
+    <div class="upload-header">
+      <h2>
+        <span class="icon-upload">📄</span>
+        文件上传
+      </h2>
+      <button id="toggleUpload" class="upload-toggle" onclick="toggleUpload()">展开上传</button>
+    </div>
+    <div class="upload-body">
+      <div id="dropZone" class="drop-zone">
+        <div class="icon-big">📁</div>
+        <p><strong>拖拽 Word 文件到这里，或点击选择文件</strong></p>
+        <p class="hint">支持 .docx 格式，文件上传后将自动开始 AI 分析</p>
+        <input type="file" id="fileInput" accept=".docx" style="display:none">
+      </div>
+      <div id="fileInfo" class="file-info">
+        <span>📎</span>
+        <span id="fileName" class="fname"></span>
+        <span id="fileSize" class="fsize"></span>
+        <button class="remove-btn" onclick="removeFile()">移除</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ 对话区 ════ -->
+  <section id="chatSection" class="panel chat-section">
+    <div class="chat-header">
+      <h2>💬 AI 文档分析对话</h2>
+      <div class="chat-actions">
+        <button class="btn btn-secondary" onclick="exportChat()">导出记录</button>
+        <button class="btn btn-danger" onclick="clearChat()">清空对话</button>
+      </div>
+    </div>
+    <div class="status-bar">
+      <div>
+        <span id="statusDot" class="status-dot ready"></span>
+        <span id="statusText">就绪 — 请上传 Word 文件开始分析</span>
+      </div>
+      <div id="statusMeta">DeepSeek AI</div>
+    </div>
+
+    <!-- 消息列表 -->
+    <div id="msgList" class="msg-list">
+      <div class="welcome">
+        <div class="icon-welcome">🔍</div>
+        <h3>AI 文档分析系统</h3>
+        <p>上传 Word 文件后，AI 将自动分析文档内容并提取关键信息。<br>您可以针对分析结果继续提问，进行多轮对话。</p>
+      </div>
+    </div>
+
+    <!-- 操作栏 -->
+    <div id="actionBar" class="action-bar hidden">
+      <div class="left">
+        <span class="result-count" id="resultCount">已提取 0 条信息</span>
+      </div>
+      <div class="right">
+        <button class="btn btn-amber" onclick="showDbPreview()">📊 预览数据</button>
+        <button class="btn btn-success" onclick="outputToDb()">💾 输出到数据库</button>
+      </div>
+    </div>
+
+    <!-- 输入区 -->
+    <div class="composer">
+      <div class="composer-box">
+        <textarea id="chatInput" class="composer-input" placeholder="输入问题，Enter 发送，Shift+Enter 换行" rows="1"></textarea>
+        <button id="sendBtn" class="btn btn-primary" onclick="sendMsg()">发送</button>
+      </div>
+      <div class="composer-hint">AI 分析结果支持多轮追问，可要求调整提取范围或格式</div>
+    </div>
+  </section>
+</div>
+
+<!-- 数据库预览弹窗 -->
+<div id="dbModal" class="modal-mask hidden">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>📊 数据预览 — 即将写入数据库</h3>
+      <button class="btn btn-secondary" onclick="closeModal()">&times; 关闭</button>
+    </div>
+    <div class="modal-body" id="dbModalBody"></div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal()">取消</button>
+      <button class="btn btn-success" onclick="confirmDb()">确认写入</button>
+    </div>
+  </div>
+</div>
+
+<div id="toasts" class="toastbox"></div>
+
+<script>
+/* ══════════════════════════════════════════════════
+   Mock 数据 & 状态
+   ══════════════════════════════════════════════════ */
+const MOCK_ANALYSIS = {
+  summary: '本文档为《2026年度智慧园区项目技术方案》，共 42 页，涵盖项目背景、系统架构、功能模块、实施计划和预算清单等内容。',
+  keyInfo: [
+    { id: 1, category: '项目名称', value: '智慧园区综合管理平台', confidence: '高' },
+    { id: 2, category: '甲方单位', value: '武汉高新技术开发区管委会', confidence: '高' },
+    { id: 3, category: '项目预算', value: '￥1,280,000.00', confidence: '高' },
+    { id: 4, category: '项目周期', value: '2026年6月 — 2026年12月', confidence: '高' },
+    { id: 5, category: '技术架构', value: '微服务 + Vue3 + Spring Cloud', confidence: '高' },
+    { id: 6, category: '数据库', value: 'MySQL 8.0 + Redis 7.x', confidence: '中' },
+    { id: 7, category: '部署方式', value: 'Kubernetes 集群部署', confidence: '高' },
+    { id: 8, category: '核心模块', value: '设备管理、能耗监控、访客管理、停车场管理', confidence: '高' },
+    { id: 9, category: '接口协议', value: 'RESTful API + WebSocket', confidence: '中' },
+    { id: 10, category: '安全要求', value: '等保二级，支持国密算法', confidence: '高' },
+    { id: 11, category: '项目经理', value: '张明', confidence: '中' },
+    { id: 12, category: '验收标准', value: '功能测试通过率≥98%，性能达标', confidence: '高' },
+  ],
+};
+
+let messages = [];
+let fileUploaded = false;
+let analysisData = null;
+
+/* ══════════════════════════════════════════════════
+   工具函数
+   ══════════════════════════════════════════════════ */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+const now = () => new Date().toLocaleString('zh-CN', { hour12: false });
+
+function toast(msg, type = 'ok') {
+  const el = document.createElement('div');
+  el.className = 'toast ' + type;
+  el.textContent = msg;
+  $('#toasts').appendChild(el);
+  setTimeout(() => el.remove(), 3200);
+}
+
+function scrollToBottom() {
+  requestAnimationFrame(() => {
+    const list = $('#msgList');
+    list.scrollTop = list.scrollHeight;
+  });
+}
+
+/* ══════════════════════════════════════════════════
+   文件上传
+   ══════════════════════════════════════════════════ */
+const dropZone = $('#dropZone');
+const fileInput = $('#fileInput');
+
+dropZone.addEventListener('click', () => fileInput.click());
+dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('dragover'); });
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+dropZone.addEventListener('drop', e => {
+  e.preventDefault();
+  dropZone.classList.remove('dragover');
+  const files = e.dataTransfer.files;
+  if (files.length) handleFile(files[0]);
+});
+fileInput.addEventListener('change', () => {
+  if (fileInput.files.length) handleFile(fileInput.files[0]);
+});
+
+function handleFile(file) {
+  if (!file.name.endsWith('.docx')) {
+    toast('请上传 .docx 格式的 Word 文件', 'warn');
+    return;
+  }
+  $('#fileName').textContent = file.name;
+  $('#fileSize').textContent = (file.size / 1024).toFixed(1) + ' KB';
+  $('#fileInfo').classList.add('show');
+  fileUploaded = true;
+
+  // 收起上传区，开始分析
+  setTimeout(() => {
+    $('#uploadSection').classList.add('collapsed');
+    startAnalysis(file.name);
+  }, 600);
+}
+
+function removeFile() {
+  fileInput.value = '';
+  $('#fileInfo').classList.remove('show');
+  fileUploaded = false;
+}
+
+function toggleUpload() {
+  $('#uploadSection').classList.toggle('collapsed');
+}
+
+/* ══════════════════════════════════════════════════
+   AI 分析流程（模拟）
+   ══════════════════════════════════════════════════ */
+function startAnalysis(fileName) {
+  // 系统消息
+  addMessage('system', `📎 已接收文件：<strong>${esc(fileName)}</strong>，正在读取文档内容...`);
+  setStatus('busy', '正在分析文档...');
+
+  // 模拟读取
+  setTimeout(() => {
+    addMessage('system', '✅ 文档读取完成，共识别 42 页，开始 AI 智能分析...');
+  }, 1000);
+
+  // 模拟AI分析返回
+  setTimeout(() => {
+    analysisData = MOCK_ANALYSIS;
+    const html = buildAnalysisHtml(analysisData);
+    addMessage('assistant', html);
+    setStatus('ready', '分析完成 — 可继续提问或输出到数据库');
+    $('#actionBar').classList.remove('hidden');
+    $('#resultCount').textContent = `已提取 ${analysisData.keyInfo.length} 条信息`;
+  }, 2800);
+}
+
+function buildAnalysisHtml(data) {
+  let html = `<h4>📋 文档分析结果</h4>`;
+  html += `<p>${esc(data.summary)}</p>`;
+  html += `<h4>🔑 提取的关键信息</h4>`;
+  html += `<table><thead><tr><th>序号</th><th>类别</th><th>提取内容</th><th>置信度</th></tr></thead><tbody>`;
+  data.keyInfo.forEach(item => {
+    const tagClass = item.confidence === '高' ? 'tag-green' : item.confidence === '中' ? 'tag-amber' : 'tag-blue';
+    html += `<tr><td>${item.id}</td><td>${esc(item.category)}</td><td>${esc(item.value)}</td><td><span class="tag ${tagClass}">${esc(item.confidence)}</span></td></tr>`;
+  });
+  html += `</tbody></table>`;
+  html += `<p style="margin-top:10px;color:var(--muted);font-size:13px">💡 如需调整提取范围或追问细节，请在下方输入框继续提问。</p>`;
+  return html;
+}
+
+/* ══════════════════════════════════════════════════
+   消息渲染
+   ══════════════════════════════════════════════════ */
+function addMessage(role, content) {
+  messages.push({ role, content, time: now() });
+  renderMessages();
+  scrollToBottom();
+}
+
+function renderMessages() {
+  const list = $('#msgList');
+  list.innerHTML = messages.map(m => {
+    const avatarMap = { user: '你', assistant: 'AI', system: '📌' };
+    const labelMap = { user: '你', assistant: 'AI 助手', system: '系统' };
+    return `<div class="msg ${m.role}">
+      <div class="msg-avatar">${avatarMap[m.role] || '?'}</div>
+      <div class="msg-body">
+        <div class="msg-meta"><span>${labelMap[m.role]}</span><span>${esc(m.time)}</span></div>
+        <div class="msg-bubble">${m.role === 'user' ? esc(m.content) : m.content}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ══════════════════════════════════════════════════
+   对话交互（模拟）
+   ══════════════════════════════════════════════════ */
+const MOCK_REPLIES = [
+  '根据文档分析，<strong>项目预算</strong>为 ￥1,280,000.00，包含硬件采购费（约40%）、软件开发费（约35%）、实施部署费（约15%）和运维培训费（约10%）。具体明细见文档第38页的预算清单。',
+  '文档中提到的<strong>核心模块</strong>包括：<ul><li><strong>设备管理</strong>：IoT设备接入、状态监控、告警管理</li><li><strong>能耗监控</strong>：电力、水务、燃气实时监控与分析</li><li><strong>访客管理</strong>：预约、审批、人脸识别通行</li><li><strong>停车场管理</strong>：车牌识别、车位引导、费用结算</li></ul>',
+  '关于<strong>技术架构</strong>：后端采用 Spring Cloud 微服务架构，前端使用 Vue3 + TypeScript。数据库选用 MySQL 8.0 主从集群 + Redis 7.x 缓存层。消息中间件使用 RocketMQ。部署环境为 Kubernetes 集群，支持水平扩展。',
+  '根据文档记录，<strong>项目实施计划</strong>分为5个阶段：<ol><li>需求确认与设计（6月）</li><li>核心功能开发（7-8月）</li><li>集成测试与优化（9-10月）</li><li>试运行与培训（11月）</li><li>正式验收（12月）</li></ol>',
+  '文档中关于<strong>安全要求</strong>的描述：系统需满足等保二级要求，支持国密SM2/SM3/SM4算法。用户认证采用OAuth2.0 + JWT，接口传输全部使用HTTPS加密。数据库敏感字段需进行AES加密存储。',
+];
+let replyIdx = 0;
+
+function sendMsg() {
+  const input = $('#chatInput');
+  const text = input.value.trim();
+  if (!text) return;
+
+  addMessage('user', text);
+  input.value = '';
+  setStatus('busy', 'AI 思考中...');
+
+  // 模拟打字指示器
+  const typingId = showTyping();
+
+  setTimeout(() => {
+    removeTyping(typingId);
+    const reply = MOCK_REPLIES[replyIdx % MOCK_REPLIES.length];
+    replyIdx++;
+    addMessage('assistant', reply);
+    setStatus('ready', '分析完成 — 可继续提问');
+  }, 1200 + Math.random() * 800);
+}
+
+function showTyping() {
+  const id = 'typing-' + Date.now();
+  const list = $('#msgList');
+  const div = document.createElement('div');
+  div.id = id;
+  div.className = 'msg assistant';
+  div.innerHTML = `
+    <div class="msg-avatar">AI</div>
+    <div class="msg-body">
+      <div class="msg-meta"><span>AI 助手</span><span>正在输入...</span></div>
+      <div class="msg-bubble"><div class="typing-indicator"><span></span><span></span><span></span></div></div>
+    </div>`;
+  list.appendChild(div);
+  scrollToBottom();
+  return id;
+}
+
+function removeTyping(id) {
+  const el = document.getElementById(id);
+  if (el) el.remove();
+}
+
+/* ══════════════════════════════════════════════════
+   状态控制
+   ══════════════════════════════════════════════════ */
+function setStatus(state, text) {
+  const dot = $('#statusDot');
+  const st = $('#statusText');
+  dot.className = 'status-dot ' + state;
+  st.textContent = text;
+}
+
+/* ══════════════════════════════════════════════════
+   数据库输出
+   ══════════════════════════════════════════════════ */
+function showDbPreview() {
+  if (!analysisData) { toast('暂无分析数据', 'warn'); return; }
+  const body = $('#dbModalBody');
+  let html = `<p style="margin-bottom:12px;color:var(--muted);font-size:13px">以下数据将写入数据库表 <code>doc_analysis_result</code>：</p>`;
+  html += `<table class="db-table"><thead><tr><th>ID</th><th>类别</th><th>提取内容</th><th>置信度</th></tr></thead><tbody>`;
+  analysisData.keyInfo.forEach(item => {
+    html += `<tr><td>${item.id}</td><td>${esc(item.category)}</td><td>${esc(item.value)}</td><td>${esc(item.confidence)}</td></tr>`;
+  });
+  html += `</tbody></table>`;
+  body.innerHTML = html;
+  $('#dbModal').classList.remove('hidden');
+}
+
+function closeModal() {
+  $('#dbModal').classList.add('hidden');
+}
+
+function confirmDb() {
+  closeModal();
+  setStatus('busy', '正在写入数据库...');
+  setTimeout(() => {
+    toast('✅ 成功写入 ' + analysisData.keyInfo.length + ' 条记录到数据库');
+    setStatus('ready', '数据已成功入库');
+    addMessage('system', `✅ 已成功将 <strong>${analysisData.keyInfo.length}</strong> 条分析结果写入数据库表 <code>doc_analysis_result</code>。`);
+  }, 1500);
+}
+
+function outputToDb() {
+  showDbPreview();
+}
+
+/* ══════════════════════════════════════════════════
+   其他操作
+   ══════════════════════════════════════════════════ */
+function exportChat() {
+  if (!messages.length) { toast('暂无对话记录', 'warn'); return; }
+  const text = messages.map(m => `[${m.time}] ${m.role === 'user' ? '用户' : m.role === 'assistant' ? 'AI' : '系统'}: ${m.content.replace(/<[^>]*>/g, '')}`).join('\n\n');
+  const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'AI分析对话记录_' + new Date().toISOString().slice(0, 10) + '.txt';
+  a.click();
+  toast('对话记录已导出');
+}
+
+function clearChat() {
+  if (!confirm('确定清空当前对话吗？')) return;
+  messages = [];
+  analysisData = null;
+  fileUploaded = false;
+  $('#msgList').innerHTML = `<div class="welcome">
+    <div class="icon-welcome">🔍</div>
+    <h3>AI 文档分析系统</h3>
+    <p>上传 Word 文件后，AI 将自动分析文档内容并提取关键信息。<br>您可以针对分析结果继续提问，进行多轮对话。</p>
+  </div>`;
+  $('#actionBar').classList.add('hidden');
+  $('#uploadSection').classList.remove('collapsed');
+  $('#fileInfo').classList.remove('show');
+  setStatus('ready', '就绪 — 请上传 Word 文件开始分析');
+  toast('对话已清空');
+}
+
+/* ══════════════════════════════════════════════════
+   键盘事件
+   ══════════════════════════════════════════════════ */
+$('#chatInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendMsg();
+  }
+});
+</script>
+</body>
+</html>

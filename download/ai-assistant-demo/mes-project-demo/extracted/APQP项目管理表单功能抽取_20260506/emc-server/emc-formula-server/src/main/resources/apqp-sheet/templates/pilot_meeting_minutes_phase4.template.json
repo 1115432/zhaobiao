@@ -1,0 +1,1023 @@
+{
+  "entry": {
+    "no": "79",
+    "stage": "第四阶段产品和过程的确认",
+    "fileNumber": "ZL-CX-06B-65",
+    "content": "会议纪要  (试生产)",
+    "note": "",
+    "categories": [
+      "车规品全新开发",
+      "车规的配方变更/工规品的开发-引用基础DFMEA",
+      "配方变更（原料种类不变，比例）引用家族DFMEA",
+      "工艺变更（工序和参数）引用家族PFMEA"
+    ]
+  },
+  "sheetName": "会议纪要  (试生产)",
+  "sheetData": {
+    "data": [
+      [
+        {
+          "value": "会议纪要",
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 18,
+            "bold": true,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": null,
+            "right": null,
+            "top": null,
+            "bottom": null
+          },
+          "number_format": "General"
+        },
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": null,
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": null,
+            "right": null,
+            "top": null,
+            "bottom": null
+          },
+          "number_format": "General"
+        }
+      ],
+      [
+        {
+          "value": "题  目",
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrapText": true,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": "试生产设计评审会议",
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrapText": true,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        }
+      ],
+      [
+        {
+          "value": "时  间",
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrapText": true,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": "=放大评审记录!F5",
+          "formula": null,
+          "fill": {
+            "fgColor": "FFFF0000",
+            "bgColor": "Values must be of type <class 'str'>",
+            "patternType": "solid"
+          },
+          "font": {
+            "name": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrapText": true,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        }
+      ],
+      [
+        {
+          "value": "地  点",
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrapText": true,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": "202会议室",
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrapText": true,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        }
+      ],
+      [
+        {
+          "value": "参加人员",
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrapText": true,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": "侍二增、李云芝、易健、谭伟、段杨杨、刘红杰、范丹丹、刘昌波",
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrapText": true,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        }
+      ],
+      [
+        {
+          "value": "会",
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrapText": true,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": "1．PFMEA",
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": "justify",
+            "vertical": "center",
+            "wrapText": true,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        }
+      ],
+      [
+        {
+          "value": "议",
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrapText": true,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": "2.过程流程图",
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": "justify",
+            "vertical": "center",
+            "wrapText": true,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        }
+      ],
+      [
+        {
+          "value": "资",
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrapText": true,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": "3.控制计划",
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": "justify",
+            "vertical": "center",
+            "wrapText": true,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        }
+      ],
+      [
+        {
+          "value": "料",
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrapText": true,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": "4.  产品检验报告",
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": "justify",
+            "vertical": "center",
+            "wrapText": true,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        }
+      ],
+      [
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": "center",
+            "wrapText": true,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": "justify",
+            "vertical": "center",
+            "wrapText": true,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        }
+      ],
+      [
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": "center",
+            "wrapText": true,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "Times New Roman",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": "justify",
+            "vertical": "center",
+            "wrapText": true,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        }
+      ],
+      [
+        {
+          "value": "会仪内容",
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrapText": true,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": "在评审会上大家对低应力封装用环氧塑封料 试生产工作进行了总结，对项目组的工作成果给予了充分的肯定。《PFMEA》中分析了对顾客端可能出现过程失效原因的分析，也做出相应的探测失效手段以及预防失效方法。控制计划识别对特殊特性的要求，满足正常生产控制。《产品检验报告》中符合顾客要求提出的质量目标，包括1、凝胶化时间为，，S，流动长度，，cm，满足顾客封装要求；2、吸水率、粘结力、a1、a2达到顾客可靠性技术指标要求。3、Br、Sb符合要求，阻燃性1/8达FV0级，满足ROSH\\REACH及UL安全的要求。大家认为放大试验样品满足对顾客的基本要求。放大试验样品能够满足对封装电容器封装用环氧塑封料 的工艺要求，可以送样给顾客端的考核，考核过后批量生产。",
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": "left",
+            "vertical": "top",
+            "wrapText": true,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        }
+      ],
+      [
+        {
+          "value": "会议结论",
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrapText": true,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": "用于低应力封装用环氧塑封料的设计合理，试生产样品性能满足顾客要求，具有批量生产制造的可行性，可转入下一阶段。",
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": "justify",
+            "vertical": "center",
+            "wrapText": true,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        }
+      ],
+      [
+        {
+          "value": "编制：范丹丹",
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": "justify",
+            "vertical": "center",
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": null,
+            "right": null,
+            "top": null,
+            "bottom": null
+          },
+          "number_format": "General"
+        },
+        {
+          "value": "=B4",
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": "left",
+            "vertical": "center",
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": null,
+            "right": null,
+            "top": null,
+            "bottom": null
+          },
+          "number_format": "yyyy\"年\"m\"月\"d\"日\";@"
+        }
+      ],
+      [
+        {
+          "value": "审核：谭伟",
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": "left",
+            "vertical": "center",
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": null,
+            "right": null,
+            "top": null,
+            "bottom": null
+          },
+          "number_format": "General"
+        },
+        {
+          "value": "=B15",
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": "left",
+            "vertical": "center",
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": null,
+            "right": null,
+            "top": null,
+            "bottom": null
+          },
+          "number_format": "yyyy\"年\"m\"月\"d\"日\";@"
+        }
+      ],
+      [
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": null,
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": null,
+            "right": null,
+            "top": null,
+            "bottom": null
+          },
+          "number_format": "General"
+        },
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": null,
+            "right": null,
+            "top": null,
+            "bottom": null
+          },
+          "number_format": "General"
+        }
+      ]
+    ],
+    "merged_cells": [
+      {
+        "range": "A2:B2",
+        "start_row": 1,
+        "start_col": 1,
+        "end_row": 1,
+        "end_col": 2
+      }
+    ],
+    "max_row": 16,
+    "max_col": 2
+  }
+}

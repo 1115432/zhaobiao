@@ -1,0 +1,21 @@
+{
+  "pageKey": "production_readiness",
+  "bindings": [
+    {
+      "field": "conclusion",
+      "type": "text",
+      "target": "B12"
+    },
+    {
+      "field": "approver.name",
+      "type": "text",
+      "target": "F45:G45"
+    },
+    {
+      "field": "approver.date",
+      "type": "date",
+      "target": "H45",
+      "format": "yyyy-MM-dd"
+    }
+  ]
+}

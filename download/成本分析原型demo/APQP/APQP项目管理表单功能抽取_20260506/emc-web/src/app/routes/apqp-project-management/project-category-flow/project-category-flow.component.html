@@ -1,0 +1,254 @@
+<div class="page-container">
+  <!-- 左侧：项目分类 -->
+  <div class="left-panel">
+    <div class="panel-header">
+      <span class="panel-title">项目分类</span>
+      <a class="add-link" (click)="openCreateProjectModal()" role="button" aria-label="新建项目分类" tabindex="0">+新建</a>
+    </div>
+    <div class="project-list" [hidden]="loading">
+      <div
+        *ngFor="let project of projectCategories; let i = index; trackBy: trackByProjectId"
+        class="project-card"
+        [class.active]="i === activeProjectIndex"
+        (click)="selectProject(i)"
+        role="button"
+        [attr.aria-label]="'选择项目分类: ' + project.categoryName"
+        tabindex="0"
+      >
+        <div class="card-row1">
+          <span class="card-name">{{ project.categoryName }}</span>
+          <div class="more-btn" (click)="toggleMenu(i, $event)" role="button" aria-label="更多操作" tabindex="0">
+            <span class="more-icon"></span>
+          </div>
+        </div>
+        <!-- 更多菜单 -->
+        <div class="more-menu" *ngIf="openMenuIndex === i" role="menu">
+          <div class="menu-item" (click)="toggleProjectStatus(i); $event.stopPropagation()" role="menuitem" tabindex="0">
+            {{ project.enabled ? '停用' : '启用' }}
+          </div>
+          <div class="menu-item" (click)="openEditProjectModal(i); $event.stopPropagation()" role="menuitem" tabindex="0">编辑</div>
+          <div
+            class="menu-item"
+            [class.disabled]="!canDeleteProjectCategory(project)"
+            (click)="deleteProject(i); $event.stopPropagation()"
+            role="menuitem"
+            tabindex="0"
+          >删除</div>
+        </div>
+        <div class="card-meta">
+          <span class="status-tag" [class.enabled]="project.enabled">
+            {{ project.enabled ? '已启用' : '未启用' }}
+          </span>
+          <span class="template-count">表单模板 {{ getTemplateCount(project) }} 个</span>
+        </div>
+      </div>
+      <nz-empty *ngIf="projectCategories.length === 0" nzNotFoundContent="暂无项目分类"></nz-empty>
+    </div>
+    <div class="loading-container" [hidden]="!loading">
+      <nz-spin nzSimple></nz-spin>
+    </div>
+  </div>
+
+  <!-- 右侧：流程配置 -->
+  <div class="right-panel">
+    <div class="panel-header">
+      <span class="panel-title">流程配置</span>
+      <button nz-button nzType="primary" nzSize="small" (click)="updateConfig()" aria-label="更新流程配置">更新配置</button>
+    </div>
+    <div class="toolbar">
+      <button nz-button nzType="primary" nzSize="small" (click)="openCreateStageModal()" [disabled]="!activeProject" aria-label="添加新的流程阶段">添加新阶段</button>
+    </div>
+    <div class="stage-list" [hidden]="stageLoading">
+      <div class="stage-item" *ngFor="let stage of activeStages; let si = index; trackBy: trackByStageId">
+        <div class="stage-header">
+          <span class="stage-title">{{ stage.stageName }}</span>
+          <div class="stage-actions">
+            <button nz-button nzType="primary" nzSize="small" (click)="openTemplateModal(si)">添加表单模板</button>
+            <button nz-button nzType="primary" nzSize="small" (click)="openEditStageModal(si)">编辑阶段</button>
+            <button nz-button nzType="primary" nzSize="small" nzDanger (click)="deleteStage(si)">删除阶段</button>
+          </div>
+        </div>
+        <nz-table
+          #stageTable
+          [nzData]="stage.forms"
+          [nzShowPagination]="false"
+          [nzFrontPagination]="false"
+          nzBordered
+          nzSize="small"
+        >
+          <thead>
+            <tr>
+              <th nzWidth="72px" class="text-center">序号</th>
+              <th class="text-center">表单名称</th>
+              <th nzWidth="170px" class="text-center">表格编号</th>
+              <th nzWidth="90px" class="text-center">版本</th>
+              <th nzWidth="210px" class="text-center">操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of stageTable.data; let ii = index; trackBy: trackByTemplateId">
+              <td class="text-center">{{ item.sequenceNumber }}</td>
+              <td class="text-center">
+                <a class="link" (click)="previewTemplate(item)">{{ item.formName }}</a>
+              </td>
+              <td class="text-center">{{ item.fileCode }}</td>
+              <td class="text-center">{{ item.tplVersion }}</td>
+              <td class="text-center">
+                <div class="op-links">
+                  <a (click)="previewTemplate(item)">预览</a>
+                  <a (click)="removeTemplate(si, ii)">移除</a>
+                  <a (click)="moveTemplateUp(si, ii)" [class.disabled]="ii === 0">上移</a>
+                  <a (click)="moveTemplateDown(si, ii)" [class.disabled]="ii === stage.forms.length - 1">下移</a>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </nz-table>
+      </div>
+      <nz-empty *ngIf="activeStages.length === 0" nzNotFoundContent="暂无流程阶段"></nz-empty>
+    </div>
+    <div class="loading-container" [hidden]="!stageLoading">
+      <nz-spin nzSimple></nz-spin>
+    </div>
+  </div>
+</div>
+
+<!-- 项目分类弹窗 -->
+<nz-modal
+  [nzVisible]="projectModalVisible"
+  [nzTitle]="projectModalTitle"
+  [nzWidth]="520"
+  (nzOnCancel)="closeProjectModal()"
+  (nzOnOk)="saveProject()"
+  [nzMaskClosable]="true"
+  [nzKeyboard]="true"
+  [nzNoAnimation]="true"
+>
+  <ng-container *nzModalContent>
+    <div class="dialog-row">
+      <label class="dialog-label"><span class="required">*</span>项目分类名称:</label>
+      <input
+        nz-input
+        [(ngModel)]="projectForm.categoryName"
+        (ngModelChange)="onProjectNameChange()"
+        placeholder="请输入"
+        maxlength="30"
+        class="dialog-input"
+      />
+    </div>
+    <div class="dialog-error" *ngIf="projectFormError">{{ projectFormError }}</div>
+  </ng-container>
+</nz-modal>
+
+<!-- 阶段弹窗 -->
+<nz-modal
+  [(nzVisible)]="stageModalVisible"
+  [nzTitle]="stageModalTitle"
+  [nzWidth]="520"
+  (nzOnCancel)="stageModalVisible = false"
+  (nzOnOk)="saveStage()"
+  [nzMaskClosable]="true"
+  [nzKeyboard]="true"
+>
+  <ng-container *nzModalContent>
+    <div class="dialog-row">
+      <label class="dialog-label"><span class="required">*</span>流程阶段名称:</label>
+      <input
+        nz-input
+        [(ngModel)]="stageForm.stageName"
+        (ngModelChange)="onStageNameChange()"
+        placeholder="请输入"
+        maxlength="30"
+        class="dialog-input"
+      />
+    </div>
+    <div class="dialog-error" *ngIf="stageFormError">{{ stageFormError }}</div>
+  </ng-container>
+</nz-modal>
+
+<!-- 添加表单模板弹窗 -->
+<nz-modal
+  [(nzVisible)]="templateModalVisible"
+  nzTitle="添加表单模板"
+  [nzWidth]="920"
+  (nzOnCancel)="templateModalVisible = false"
+  (nzOnOk)="confirmAddTemplates()"
+  [nzMaskClosable]="true"
+  [nzKeyboard]="true"
+  nzClassName="template-modal"
+>
+  <ng-container *nzModalContent>
+    <div class="modal-body">
+      <!-- 左侧分组 -->
+      <div class="modal-left">
+        <div
+          class="filter-item"
+          [class.active]="selectedFilter === '全部'"
+          (click)="selectFilter('全部')"
+        >
+          <span>全部</span>
+          <span class="count">({{ getGroupCount('全部') }})</span>
+        </div>
+        <div
+          *ngFor="let group of templateGroups; trackBy: trackByFilterGroup"
+          class="filter-item"
+          [class.active]="selectedFilter === group"
+          (click)="selectFilter(group)"
+          role="button"
+          [attr.aria-label]="'筛选: ' + group"
+          tabindex="0"
+        >
+          <span>{{ group }}</span>
+          <span class="count">({{ getGroupCount(group) }})</span>
+        </div>
+      </div>
+      <!-- 右侧列表 -->
+      <div class="modal-right">
+        <div class="modal-tools">
+          <span class="filter-title">{{ selectedFilter }}</span>
+          <nz-input-group [nzPrefix]="prefixIcon" class="search-box">
+            <input nz-input [(ngModel)]="searchKeyword" placeholder="请输入名称检索" />
+          </nz-input-group>
+          <ng-template #prefixIcon>
+            <i nz-icon nzType="search"></i>
+          </ng-template>
+        </div>
+        <div class="tpl-table-wrapper">
+          <nz-table
+            #tplTable
+            [nzData]="filteredTemplates"
+            [nzShowPagination]="false"
+            [nzFrontPagination]="false"
+            nzBordered
+            nzSize="small"
+          >
+            <thead>
+              <tr>
+                <th nzWidth="50px" class="text-center">
+                  <label nz-checkbox [ngModel]="isAllSelected" (ngModelChange)="toggleSelectAll()"></label>
+                </th>
+                <th class="text-center">表单名称</th>
+                <th nzWidth="140px" class="text-center">表格编号</th>
+                <th nzWidth="60px" class="text-center">版本</th>
+                <th nzWidth="130px" class="text-center">最新更新时间</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let tpl of tplTable.data; trackBy: trackByTemplateId" (click)="toggleTemplateSelection(tpl)" role="row">
+                <td class="text-center">
+                  <label nz-checkbox [ngModel]="selectedTemplates.has(tpl.id)" (ngModelChange)="toggleTemplateSelection(tpl)" (click)="$event.stopPropagation()"></label>
+                </td>
+                <td class="text-center">
+                  <a class="link">{{ tpl.formName }}</a>
+                </td>
+                <td class="text-center">{{ tpl.fileCode }}</td>
+                <td class="text-center">{{ tpl.tplVersion }}</td>
+                <td class="text-center">{{ tpl.updateTime }}</td>
+              </tr>
+            </tbody>
+          </nz-table>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</nz-modal>

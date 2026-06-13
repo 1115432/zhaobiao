@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.matai.formula.dao.DelayRecordMapper">
+
+    <!-- 根据业务类型和业务ID查询延期记录列表 -->
+    <select id="listByBiz" resultType="com.matai.formula.pojo.entity.DelayRecord">
+        SELECT
+            id,
+            biz_type AS bizType,
+            biz_id AS bizId,
+            plan_end_date AS planEndDate,
+            delay_reason AS delayReason,
+            approve_status AS approveStatus,
+            applicant_id AS applicantId,
+            applicant_name AS applicantName,
+            approver_id AS approverId,
+            approver_name AS approverName,
+            approve_time AS approveTime,
+            create_time AS createTime,
+            update_time AS updateTime,
+            create_by AS createBy,
+            update_by AS updateBy,
+            deleted
+        FROM apqp_delay_record
+        WHERE deleted = 0
+          AND biz_type = #{bizType}
+          AND biz_id = #{bizId}
+        ORDER BY create_time DESC
+    </select>
+
+</mapper>

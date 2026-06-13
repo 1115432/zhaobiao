@@ -1,0 +1,39 @@
+# 配方生产下单 (`emc_formula_order.json`)
+存储生产单的完整工艺参数、原料清单及设备配置。
+
+- **核心字段**：
+  - `totalProduction` (Double): 总生产量 (kg)
+  - `maxBagWeight` / `maxPackageWeight` (Double): 配料时每袋最大重量 (kg)，API返回字段名可能为 `maxPackageWeight`，前端需兼容两个字段名
+  - `cleaningRequirement` (Integer/String): 清机要求，API实际返回数字枚举存储在 `productionLineConfig.cleaningLevel` 中（0=无需清机, 1=全面清机, 2=简单清机, 3=局部清机），前端需映射为中文
+  - `referenceBatchNo` (String): 参考批号
+  - `processUsage` (String): 本工艺用途描述
+  - `followUpTest` (Boolean): 是否随工测试
+  - `needScheduling` (Boolean): 球磨相关工序是否「需要执行」（与待分解 `ProcessTaskImpl` 球磨分支一致；有球磨原料时常为 true，无为 false）
+  - `needHighMixExecution` (Boolean): 是否生成高搅称重与高搅主工序；缺省/旧单未写按 `true`
+  - `needExtrusionExecution` (Boolean): 是否生成挤出工序；缺省/旧单未写按 `true`
+  - `ballMillRequiredWeight` (Double): 球磨配置需求重量
+  - `ballMillTotalWeight` (Double): 球磨生产总重量
+  - `highMixMaterials` (List): 高搅原料清单
+    - `materialCode`: 原料编码
+    - `materialName`: 原料名称
+    - `type`: 原料类型 (如 "主料", "辅料")
+    - `bh`: B/H 标识
+    - `requiredWeight`: 需求重量
+    - `weighingAccuracy`: 称量精度
+    - `bagNumber`: 袋号
+  - `ballMillMaterials` (List): 球磨原料清单 (结构同高搅原料)
+  - `highMixBagStatistics` / `bagStatistics` (List): 高搅袋统计，API实际返回字段名为 `bagStatistics`（统一存储高搅和球磨的袋数据），需通过原料的 `bag` 字段匹配分组
+    - `bag`: 袋号标识
+    - `count` / `materialCount`: 包含原料数量
+    - `totalWeight`: 总重量
+  - `ballMillBagStatistics` (List): 球磨袋统计，API可能不单独返回此字段，需从 `bagStatistics` 中按球磨原料的 `bag` 字段筛选，或根据 `ballMillHeader.requiredWeight` 和 `maxBagWeight` 动态计算
+  - `ballMillConfig` (Object): 球磨配置 (重量、时间、转速；可选 `equipmentId` 指定球磨设备主键、`equipmentCode` 设备编码便于展示；未传或为空表示不指定机台)
+  - `highMixConfig` (Object): 高搅配置 (重量、加料方式、时间；可选 `equipmentId`、`equipmentCode` 同上)，其中 `additionMethod` 为英文枚举（together=同时添加, sequential=依次添加, batch=分批添加, funnel=漏斗添加, atomization=雾化添加, spray=喷雾添加），前端需映射为中文
+  - `disperserConfig` (Object): 分散机配置 (破碎压力、进料压力、进料速度、通风频率)
+  - `postMixConfig` (Object): 后混配置 (时间、转速)
+  - `magneticSeparationConfig` (Object): 磁选配置 (时间)
+  - `couplingAgentConfig` (Object): 偶联剂配置 (添加方式、压力、误差、额外添加量、滴加时间)，其中 `method` 为英文枚举（同 `highMixConfig.additionMethod`），前端需映射为中文
+  - `extrusionConfig` (Object): 挤出配置 (各区温度、芯轴、喂料、转速、压片厚度、筛网、胶化时间、流动长度、出料温度、裁切重量、螺纹元件)
+  - `centrifugalConfig` (Object): 离心配置 (预热电流、启动电流、转速、震动频率、冷却温度)
+  - **可选工序**：`disperserConfig`、`postMixConfig`、`magneticSeparationTime`（下单 JSON 常见为与配置对象同级的磁选时间字段；若接口为嵌套结构以实际为准）、`centrifugeConfig`（离心键名以实现为准，可与 `centrifugalConfig` 文档示例对照）可缺省；用户在工艺参数设置中仅勾选「需要执行」的工序才写入，未勾选的不进入本单、不下发生产指令
+  - `orderData` (Map): 前端自定义扩展数据

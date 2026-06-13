@@ -1,0 +1,27 @@
+{
+  "pageKey": "design_verification_record",
+  "bindings": [
+    {
+      "field": "verifier.name",
+      "type": "text",
+      "target": "B1:F1"
+    },
+    {
+      "field": "verifier.date",
+      "type": "date",
+      "target": "G1",
+      "format": "yyyy-MM-dd"
+    },
+    {
+      "field": "reviewer.name",
+      "type": "text",
+      "target": "E13:F13"
+    },
+    {
+      "field": "reviewer.date",
+      "type": "date",
+      "target": "G13",
+      "format": "yyyy-MM-dd"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+erDiagram
+    rag_knowledge_base ||--o{ rag_knowledge_file : "包含文件"
+    rag_knowledge_base ||--o{ rag_vector_task : "关联任务"
+    rag_knowledge_base ||--o{ rag_project_kb_mount : "被挂载"
+    rag_project ||--o{ rag_project_kb_mount : "挂载知识库"
+    rag_capacity_config ||--o| rag_knowledge_base : "容量管控"
+
+    rag_knowledge_base {
+        bigint id PK "知识库ID雪花算法"
+        varchar name "知识库名称"
+        varchar description "描述"
+        varchar icon "图标标识"
+        varchar icon_color "图标颜色"
+        int file_count "文件数"
+        bigint total_size "已用容量字节"
+        int vector_count "向量数"
+        varchar attr "属性global/project/personal"
+        varchar collection_name "Milvus集合名"
+        int embedding_dimension "向量维度"
+        varchar index_type "索引类型"
+        varchar metric_type "距离度量类型"
+        int mount_count "挂载次数"
+        bigint create_user "创建人"
+        datetime create_time "创建时间"
+        bigint update_user "更新人"
+        datetime update_time "更新时间"
+        bigint tenant_id "租户ID"
+        tinyint is_valid "是否有效"
+    }
+
+    rag_knowledge_file {
+        bigint id PK "文件ID雪花算法"
+        bigint kb_id FK "关联知识库ID"
+        varchar file_name "文件名"
+        varchar file_type "文件类型MD/TXT/DOC等"
+        bigint file_size "文件大小字节"
+        varchar minio_path "MinIO存储路径"
+        tinyint parse_status "解析状态1解析中2完成3失败"
+        varchar parse_error "解析错误信息"
+        int vector_count "向量数"
+        tinyint vector_status "向量化状态1处理中2完成3失败"
+        varchar vector_error "向量化错误信息"
+        bigint create_user "上传人"
+        datetime create_time "上传时间"
+        bigint tenant_id "租户ID"
+        tinyint is_valid "是否有效"
+    }
+
+    rag_capacity_config {
+        bigint id PK "配置ID雪花算法"
+        varchar owner_type "归属类型tenant/user"
+        bigint owner_id "归属ID租户ID或用户ID"
+        bigint total_capacity "总容量字节"
+        bigint used_capacity "已用容量字节"
+        bigint create_user "创建人"
+        datetime create_time "创建时间"
+        bigint update_user "更新人"
+        datetime update_time "更新时间"
+    }
+
+    rag_vector_task {
+        bigint id PK "任务ID雪花算法"
+        bigint kb_id FK "关联知识库ID"
+        bigint file_id FK "关联文件ID"
+        tinyint task_type "任务类型1解析并向量化2重新解析"
+        tinyint status "状态1待处理2处理中3完成4失败"
+        varchar error_message "错误信息"
+        datetime create_time "创建时间"
+        datetime update_time "更新时间"
+    }
+
+    rag_project_kb_mount {
+        bigint id PK "挂载ID雪花算法"
+        bigint project_id FK "关联项目ID"
+        bigint kb_id FK "关联知识库ID"
+        bigint create_user "操作人"
+        datetime create_time "挂载时间"
+        tinyint is_valid "是否有效"
+    }
+
+    rag_project {
+        bigint project_id PK "项目主键"
+        varchar project_name "项目名称"
+        varchar project_code UK "项目编号"
+    }

@@ -1,0 +1,91 @@
+sequenceDiagram
+    actor User as 投标专员
+    participant FE as 前端页面
+    participant API as API网关/Controller
+    participant Svc as 业务Service
+    participant DAO as 数据访问DAO
+    participant AI as AI模型服务
+    participant KB as 知识库/模板库
+
+    rect rgb(240,245,252)
+        Note over User,KB: 招标文件解析时序
+        User->>FE: 上传招标文件
+        FE->>API: POST /api/doc-parse/upload
+        API->>Svc: DocParseService.uploadAndParse()
+        Svc->>DAO: 保存文件记录→bid_doc_parse_result
+        Svc->>AI: 调用AI解析(文件内容+提示词)
+        AI-->>Svc: 返回结构化解析数据
+        Svc->>DAO: 批量写入→bid_doc_parse_item
+        Svc->>KB: 检索历史相似项目(bid_knowledge_item)
+        KB-->>Svc: 返回匹配结果
+        Svc-->>API: 返回解析结果ID
+        API-->>FE: 返回解析结果
+        FE-->>User: 展示结构化信息+风险预警
+        User->>FE: 确认/修正解析条目
+        FE->>API: PUT /api/doc-parse/item/update
+        API->>Svc: DocParseItemService.updateItem()
+        Svc->>DAO: 更新→bid_doc_parse_item
+        Svc-->>API: 返回更新结果
+        API-->>FE: 返回成功
+    end
+
+    rect rgb(255,248,243)
+        Note over User,KB: 投标文件生成时序
+        User->>FE: 选择项目+模板→创建生成任务
+        FE->>API: POST /api/doc-generate/task/create
+        API->>Svc: DocGenerateService.createTask()
+        Svc->>DAO: 写入→bid_doc_generate_task
+        Svc->>KB: 加载解析结果(bid_doc_parse_item)
+        KB-->>Svc: 返回解析条目列表
+        Svc->>KB: 推荐知识库资料(bid_knowledge_item)
+        KB-->>Svc: 返回推荐资料列表
+        Svc->>KB: 加载模板结构(bid_template)
+        KB-->>Svc: 返回模板章节定义
+        Svc-->>API: 返回任务ID+推荐资料
+        API-->>FE: 返回任务信息
+        FE-->>User: 展示推荐资料→用户采纳/排除
+        User->>FE: 确认采纳资料→触发逐章生成
+        FE->>API: POST /api/doc-generate/section/generate/{id}
+        API->>Svc: DocGenerateSectionService.generateSection()
+        Svc->>AI: 调用AI生成(解析结果+知识库+模板占位)
+        AI-->>Svc: 返回章节内容
+        Svc->>DAO: 写入→bid_doc_generate_section
+        Svc-->>API: 返回章节内容
+        API-->>FE: 返回章节内容(流式)
+        FE-->>User: 展示AI生成内容→用户编辑确认
+        User->>FE: 确认所有章节→合并文档
+        FE->>API: POST /api/doc-generate/merge/{taskId}
+        API->>Svc: DocGenerateService.mergeSections()
+        Svc->>DAO: 合并章节内容
+        Svc->>DAO: 创建版本→bid_doc_version
+        Svc-->>API: 返回文档版本
+        API-->>FE: 返回合并结果
+        FE-->>User: 展示完整投标文件草稿
+    end
+
+    rect rgb(240,250,244)
+        Note over User,KB: 文件智能检查时序
+        User->>FE: 上传待检查投标文件
+        FE->>API: POST /api/doc-check/upload
+        API->>Svc: DocCheckService.uploadAndCheck()
+        Svc->>DAO: 写入→bid_doc_check_report
+        Svc->>AI: 调用AI五维检查(文件内容+解析基准)
+        AI-->>Svc: 返回检查结果
+        Svc->>DAO: 批量写入→bid_doc_check_item
+        Svc-->>API: 返回检查报告ID
+        API-->>FE: 返回检查报告
+        FE-->>User: 展示检查报告+问题标注
+        User->>FE: 按建议修复→标记已修复
+        FE->>API: PUT /api/doc-check/item/fix/{id}
+        API->>Svc: DocCheckItemService.fixItem()
+        Svc->>DAO: 更新→bid_doc_check_item.is_fixed=1
+        Svc-->>API: 返回修复结果
+        API-->>FE: 返回成功
+        User->>FE: 确认无误→提交审批
+        FE->>API: POST /api/approval/submit
+        API->>Svc: 复用BidApprovalFlowService
+        Svc->>DAO: 创建审批流程→bid_approval_flow
+        Svc-->>API: 返回审批ID
+        API-->>FE: 返回提交成功
+        FE-->>User: 提示已提交审批
+    end

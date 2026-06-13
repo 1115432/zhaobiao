@@ -1,0 +1,283 @@
+classDiagram
+    class OutputController {
+        -DatabaseService databaseService
+        +outputToDb(OutputDbRequest) ApiResponse~Map~String,Object~~
+        +saveChat(SaveChatRequest) ApiResponse~Map~String,Object~~
+        +extractBusiness(ExtractBusinessRequest) ApiResponse~ExtractBusinessResponse~
+        +getProjects(int page, int size) ApiResponse~Map~String,Object~~
+    }
+
+    class DatabaseService {
+        <<interface>>
+        +saveAnalysisResults(OutputDbRequest) int
+        +saveChatHistory(SaveChatRequest) int
+        +extractAndSaveBusiness(ExtractBusinessRequest) ExtractBusinessResponse
+        +getProjectList(int page, int size) Map~String,Object~
+    }
+
+    class DatabaseServiceImpl {
+        -DocInfoDao docInfoDao
+        -DocAnalysisResultDao docAnalysisResultDao
+        -ChatHistoryDao chatHistoryDao
+        -BidProjectDao bidProjectDao
+        -BidPackageDao bidPackageDao
+        -BidBasicInfoDao bidBasicInfoDao
+        -BidEssentialClauseDao bidEssentialClauseDao
+        -BidBizRequirementDao bidBizRequirementDao
+        -BidScoreRuleDao bidScoreRuleDao
+        -DeepSeekService deepSeekService
+        -ObjectMapper objectMapper
+        -BUSINESS_EXTRACT_PROMPT String
+        +saveAnalysisResults(OutputDbRequest) int
+        +saveChatHistory(SaveChatRequest) int
+        +extractAndSaveBusiness(ExtractBusinessRequest) ExtractBusinessResponse
+        +getProjectList(int page, int size) Map~String,Object~
+        -parseAiJson(String) JsonNode
+        -extractJsonFromCodeBlock(String) String
+        -getTextOrNull(JsonNode, String) String
+        -parseExtData(String) Object
+    }
+
+    class DeepSeekService {
+        <<interface>>
+        +chat(List~Map~String,String~~, String, String, Double, Integer) String
+        +chatRaw(List~Map~String,String~~, String, String, Double, Integer) String
+    }
+
+    class BidProjectDao {
+        <<interface>>
+        +insert(BidProject) int
+        +update(BidProject) int
+        +selectById(Long) BidProject
+        +selectAll() List~BidProject~
+        +selectPage(int offset, int size) List~BidProject~
+        +countAll() int
+    }
+
+    class BidProjectDaoImpl {
+        -JdbcTemplate jdbcTemplate
+        -RowMapper~BidProject~ rowMapper
+        +insert(BidProject) int
+        +update(BidProject) int
+        +selectById(Long) BidProject
+        +selectAll() List~BidProject~
+        +selectPage(int offset, int size) List~BidProject~
+        +countAll() int
+    }
+
+    class BidPackageDao {
+        <<interface>>
+        +insert(BidPackage) int
+        +deleteByProjectId(Long) int
+        +selectByProjectId(Long) List~BidPackage~
+    }
+
+    class BidPackageDaoImpl {
+        -JdbcTemplate jdbcTemplate
+        -RowMapper~BidPackage~ rowMapper
+        +insert(BidPackage) int
+        +deleteByProjectId(Long) int
+        +selectByProjectId(Long) List~BidPackage~
+    }
+
+    class BidBasicInfoDao {
+        <<interface>>
+        +insert(BidBasicInfo) int
+        +update(BidBasicInfo) int
+        +selectByProjectId(Long) BidBasicInfo
+    }
+
+    class BidEssentialClauseDao {
+        <<interface>>
+        +batchInsert(List~BidEssentialClause~) int
+        +selectByProjectId(Long) List~BidEssentialClause~
+    }
+
+    class BidBizRequirementDao {
+        <<interface>>
+        +batchInsert(List~BidBizRequirement~) int
+        +selectByProjectId(Long) List~BidBizRequirement~
+    }
+
+    class BidScoreRuleDao {
+        <<interface>>
+        +batchInsert(List~BidScoreRule~) int
+        +selectByProjectId(Long) List~BidScoreRule~
+    }
+
+    class BidProject {
+        -Long id
+        -Long docId
+        -String projectName
+        -String budget
+        -String purchaser
+        -String agent
+        -String deadline
+        -String deposit
+        -String qualification
+        -String servicePeriod
+        -String evalMethod
+        -String extData
+        -LocalDateTime createdAt
+        +getId() Long
+        +setId(Long) void
+        +getDocId() Long
+        +setDocId(Long) void
+        +getProjectName() String
+        +setProjectName(String) void
+        +getBudget() String
+        +setBudget(String) void
+        +getPurchaser() String
+        +setPurchaser(String) void
+        +getAgent() String
+        +setAgent(String) void
+        +getDeadline() String
+        +setDeadline(String) void
+        +getDeposit() String
+        +setDeposit(String) void
+        +getQualification() String
+        +setQualification(String) void
+        +getServicePeriod() String
+        +setServicePeriod(String) void
+        +getEvalMethod() String
+        +setEvalMethod(String) void
+        +getExtData() String
+        +setExtData(String) void
+        +getCreatedAt() LocalDateTime
+        +setCreatedAt(LocalDateTime) void
+    }
+
+    class BidPackage {
+        -Long id
+        -Long projectId
+        -String packageName
+        -String packageBudget
+        -String serviceContent
+        -String extData
+        -LocalDateTime createdAt
+        +getId() Long
+        +setId(Long) void
+        +getProjectId() Long
+        +setProjectId(Long) void
+        +getPackageName() String
+        +setPackageName(String) void
+        +getPackageBudget() String
+        +setPackageBudget(String) void
+        +getServiceContent() String
+        +setServiceContent(String) void
+        +getExtData() String
+        +setExtData(String) void
+        +getCreatedAt() LocalDateTime
+        +setCreatedAt(LocalDateTime) void
+    }
+
+    class BidBasicInfo {
+        -Long id
+        -Long projectId
+        -String projectName
+        -String purchaser
+        -String agent
+        -String signupTime
+        -String openTime
+        -String budget
+        -String period
+        -String payMethod
+        -String projectScope
+        -String sourceProjectName
+        -String sourceBudget
+        -String sourcePayMethod
+        -LocalDateTime createdAt
+    }
+
+    class BidEssentialClause {
+        -Long id
+        -Long projectId
+        -String clauseNo
+        -String clauseType
+        -String clauseContent
+        -String requireContent
+        -String sourceChapter
+        -String sourcePage
+        -String originText
+        -LocalDateTime createdAt
+    }
+
+    class BidBizRequirement {
+        -Long id
+        -Long projectId
+        -String reqNo
+        -String reqCategory
+        -String reqContent
+        -String levelDesc
+        -String relScoreNo
+        -String sourceChapter
+        -String sourcePage
+        -String originText
+        -LocalDateTime createdAt
+    }
+
+    class BidScoreRule {
+        -Long id
+        -Long projectId
+        -String scoreNo
+        -String scoreFactor
+        -String scoreContent
+        -Integer scoreValue
+        -String relBizNo
+        -String relPersonNo
+        -String relPerfNo
+        -String sourceChapter
+        -String sourcePage
+        -String originText
+        -LocalDateTime createdAt
+    }
+
+    class ExtractBusinessRequest {
+        -Long docId
+        -List~Map~String,String~~ messages
+        +getDocId() Long
+        +setDocId(Long) void
+        +getMessages() List~Map~String,String~~
+        +setMessages(List~Map~String,String~~) void
+    }
+
+    class ExtractBusinessResponse {
+        -Long projectId
+        -Integer packageCount
+        +getProjectId() Long
+        +setProjectId(Long) void
+        +getPackageCount() Integer
+        +setPackageCount(Integer) void
+    }
+
+    class ProjectListVue {
+        -Ref~boolean~ modalVisible
+        -Ref~Array~ projects
+        -Ref~number~ page
+        -Ref~number~ size
+        -Ref~number~ totalPages
+        -Ref~boolean~ loading
+        -Ref~number~ expandedId
+        -Reactive~Set~ expandedPkgIds
+        +loadProjects() Promise~void~
+        +openModal() void
+        +closeModal() void
+        +toggleExpand(Long) void
+        +togglePkgExt(Long) void
+        +hasKeys(Object) boolean
+        +handlePageChange(Object) void
+    }
+
+    OutputController --> DatabaseService : 依赖
+    DatabaseServiceImpl ..|> DatabaseService : 实现
+    DatabaseServiceImpl --> BidProjectDao : 依赖
+    DatabaseServiceImpl --> BidPackageDao : 依赖
+    DatabaseServiceImpl --> BidBasicInfoDao : 依赖
+    DatabaseServiceImpl --> BidEssentialClauseDao : 依赖
+    DatabaseServiceImpl --> BidBizRequirementDao : 依赖
+    DatabaseServiceImpl --> BidScoreRuleDao : 依赖
+    DatabaseServiceImpl --> DeepSeekService : 依赖
+    BidProjectDaoImpl ..|> BidProjectDao : 实现
+    BidPackageDaoImpl ..|> BidPackageDao : 实现
+    BidProjectDaoImpl --> BidProject : 操作
+    BidPackageDaoImpl --> BidPackage : 操作

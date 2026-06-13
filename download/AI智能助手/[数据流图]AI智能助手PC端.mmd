@@ -1,0 +1,52 @@
+flowchart LR
+    subgraph input [数据输入源]
+        A1[招标文件\nPDF/DOCX]
+        A2[投标文件草稿\nPDF/DOCX]
+        A3[企业信息库\n资质/业绩/人员]
+        A4[历史项目知识库\nbid_knowledge_item]
+        A5[模板库\nbid_template]
+        A6[AI模型服务\nDeepSeek/GLM/Kimi]
+    end
+
+    subgraph parse [招标文件解析]
+        B1[文件上传与存储] --> B2[AI结构化提取]
+        B2 --> B3[五大维度解析\n资质要求/评分标准/技术参数/商务条款/项目概况]
+        B3 --> B4[解析结果\nbid_doc_parse_result]
+        B4 --> B5[解析条目\nbid_doc_parse_item]
+    end
+
+    subgraph generate [投标文件生成]
+        C1[加载解析结果] --> C2[知识库推荐匹配]
+        C2 --> C3[模板结构加载]
+        C3 --> C4[AI逐章生成\n技术方案/商务响应/资质填充/偏离表]
+        C4 --> C5[章节内容\nbid_doc_generate_section]
+        C5 --> C6[用户编辑确认]
+        C6 --> C7[合并文档+版本快照\nbid_doc_version]
+    end
+
+    subgraph check [文件智能检查]
+        D1[AI五维检查\n资质响应/评分覆盖/格式规范/内容一致/遗漏检测]
+        D1 --> D2[检查报告\nbid_doc_check_report]
+        D2 --> D3[检查条目\nbid_doc_check_item]
+        D3 --> D4{是否通过}
+        D4 -- 未通过 --> D5[修复建议反馈]
+        D5 --> C6
+        D4 -- 通过 --> D6[提交审批\nbid_approval_flow]
+    end
+
+    A1 --> B1
+    A4 --> B2
+    A6 --> B2
+    A6 --> C4
+    A6 --> D1
+
+    B5 --> C1
+    A3 --> C4
+    A4 --> C2
+    A5 --> C3
+
+    C7 --> D1
+    A2 --> D1
+    B5 --> D1
+
+    D6 --> E1[协同与审批模块]

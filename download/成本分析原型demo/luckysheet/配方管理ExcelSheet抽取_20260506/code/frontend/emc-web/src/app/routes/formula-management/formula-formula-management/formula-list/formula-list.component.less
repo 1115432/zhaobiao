@@ -1,0 +1,2697 @@
+        // ========== 变量定义 ==========
+        @primary-color: #338fe5;
+        @primary-hover: #64aaec;
+        @primary-active: #2d7fc9;
+        @header-bg: #87CEEB;
+        @header-border: #70C4E8;
+        @border-color: #e8e8e8;
+        @border-light: #d9d9d9;
+        @bg-light: #f5f5f5;
+        @bg-lighter: #fafafa;
+        @text-color: #303030;
+        @text-secondary: #666;
+        @text-muted: #999;
+        @danger-color: #ff4d4f;
+        @success-color: #52c41a;
+        @warning-color: #faad14;
+
+        // 列宽变量
+        @col-row-number-width: 60px;
+        @col-material-width: 100px;
+        @col-material-name-width: 200px;
+        @col-equivalent-width: 100px;
+        @col-price-width: 100px;
+        @col-version-width: 100px;
+
+        // ========== Mixin 定义 ==========
+        .sticky-column(@left, @width, @bg: @bg-lighter) {
+            position: sticky;
+            left: @left;
+            z-index: 10;
+            width: @width !important;
+            min-width: @width !important;
+            max-width: @width !important;
+            background: @bg;
+        }
+
+        .modal-overlay() {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            
+            &.show {
+                display: flex;
+            }
+        }
+
+        /* 布局容器 */
+        .mat-layout-shadow {
+            background: #fff;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            padding: 0 20px 20px 20px;
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 80px); /* 减去body的padding */
+            overflow: hidden;
+        }
+
+        /* 左右分栏布局 */
+        .main-content-layout {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+            margin-top: 16px;
+        }
+
+        /* 左侧树形结构容器 */
+        .tree-sidebar {
+            width: 250px;
+            background: #fff;
+            border-right: 1px solid #e8e8e8;
+            overflow-y: auto;
+            overflow-x: auto;
+            padding: 12px 0;
+        }
+
+        /* 树形节点样式 */
+        .tree-node {
+            padding: 8px 12px;
+            cursor: pointer;
+            user-select: none;
+            transition: background-color 0.2s;
+            position: relative;
+            line-height: 20px; /* 设置行高，与搜索输入框高度32px对齐（32px - 上下padding 8px*2 = 16px，但考虑到文字大小，使用20px更合适） */
+            min-height: 32px; /* 设置最小高度，与搜索输入框高度一致 */
+            display: flex;
+            align-items: center; /* 垂直居中对齐 */
+            justify-content: space-between; /* 确保添加按钮在节点右侧显示 */
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .tree-node:hover {
+            background-color: #f5f5f5;
+        }
+
+        .tree-node.active {
+            background-color: #e6f7ff;
+            color: #338fe5;
+            font-weight: 500;
+        }
+
+        .tree-node.search-highlight {
+            background-color: #fffbe6;
+            border-left: 3px solid #faad14;
+            animation: searchHighlight 0.5s ease-in-out;
+        }
+
+        @keyframes searchHighlight {
+            0% {
+                background-color: #fffbe6;
+            }
+            50% {
+                background-color: #ffe58f;
+            }
+            100% {
+                background-color: #fffbe6;
+            }
+        }
+
+        .tree-node-content {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex: 1; /* 占据父容器的全部可用空间 */
+            min-width: 0; /* 允许内容收缩 */
+            overflow: visible; /* 允许内容溢出以显示滚动条 */
+        }
+
+        .tree-node-icon {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            text-align: center;
+            line-height: 16px;
+            font-size: 12px;
+            color: #666;
+            margin-right: 4px;
+            vertical-align: middle;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .tree-node-icon.expanded::before {
+            content: '▼';
+            display: inline-block;
+        }
+
+        .tree-node-icon.collapsed::before {
+            content: '▶';
+            display: inline-block;
+        }
+
+        .tree-node-icon.leaf {
+            width: 0;
+            margin: 0;
+            padding: 0;
+        }
+
+        .tree-node-icon.leaf::before {
+            content: '';
+            display: none;
+        }
+
+        /* 锁定图标样式 */
+        .tree-node-lock-icon {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            margin-right: 4px;
+            color: #faad14;
+            font-size: 12px;
+            flex-shrink: 0;
+            line-height: 14px;
+        }
+
+        .tree-node-lock-icon::before {
+            content: '🔒';
+        }
+
+        .tree-node-text {
+            flex: 1;
+            overflow: visible;
+            text-overflow: clip;
+            white-space: nowrap;
+            min-width: 0;
+        }
+
+        /* 树节点复选框 */
+        .tree-node-checkbox {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+            margin-right: 8px;
+            flex-shrink: 0;
+            margin-left: 0;
+        }
+
+        .tree-node-checkbox:checked {
+            accent-color: #338fe5;
+        }
+
+        /* 确保复选框在节点左侧正确显示 */
+        .tree-node-formula {
+            display: flex;
+            align-items: center;
+        }
+
+        .tree-node-formula .tree-node-checkbox {
+            order: -1;
+        }
+
+        .tree-node.selected {
+            background-color: #e6f7ff;
+        }
+
+        .tree-node.selected .tree-node-text {
+            color: #338fe5;
+            font-weight: 500;
+        }
+
+        /* 树节点文本编辑输入框 */
+        .tree-node-edit-input {
+            flex: 1;
+            padding: 2px 6px;
+            border: 1px solid #338fe5;
+            border-radius: 3px;
+            font-size: 14px;
+            outline: none;
+            background: #fff;
+            color: #303030;
+            min-width: 0;
+            box-shadow: 0 0 0 2px rgba(51, 143, 229, 0.2);
+        }
+
+        .tree-node-edit-input:focus {
+            border-color: #338fe5;
+            box-shadow: 0 0 0 2px rgba(51, 143, 229, 0.3);
+        }
+
+        /* 树节点添加按钮 */
+        .tree-node-add-btn {
+            display: none; /* 默认隐藏 */
+            align-items: center;
+            justify-content: center;
+            width: 18px;
+            height: 18px;
+            border: 1px solid #ff4d4f;
+            border-radius: 2px;
+            background: #ff4d4f;
+            color: #fff;
+            font-size: 14px;
+            font-weight: bold;
+            line-height: 1;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex-shrink: 0;
+            margin-right: 8px;
+            padding: 0;
+            outline: none;
+            box-shadow: 0 1px 2px rgba(255, 77, 79, 0.3);
+        }
+
+        /* 选中的节点，加号持续显示 */
+        .tree-node.active .tree-node-add-btn {
+            display: flex;
+        }
+
+        /* 鼠标悬停时显示加号 */
+        .tree-node:hover .tree-node-add-btn {
+            display: flex;
+        }
+
+        .tree-node-add-btn:hover {
+            background: #ff7875;
+            border-color: #ff7875;
+            transform: scale(1.05);
+            box-shadow: 0 2px 4px rgba(255, 77, 79, 0.4);
+        }
+
+        .tree-node-add-btn:active {
+            transform: scale(0.95);
+            box-shadow: 0 1px 2px rgba(255, 77, 79, 0.3);
+        }
+
+        .tree-node-add-btn:focus {
+            outline: 2px solid rgba(255, 77, 79, 0.3);
+            outline-offset: 2px;
+        }
+
+        /* 添加配方版本按钮样式（红色光晕效果） */
+        .tree-node-add-version-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            background: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            flex-shrink: 0;
+            margin-left: 8px;
+            position: relative;
+            box-shadow: 0 0 8px rgba(255, 0, 0, 0.3);
+            transition: all 0.2s;
+
+            &:hover {
+                box-shadow: 0 0 12px rgba(255, 0, 0, 0.5);
+                transform: scale(1.1);
+            }
+
+            &:active {
+                transform: scale(0.95);
+            }
+
+            &:focus {
+                outline: none;
+            }
+
+            .add-btn-icon {
+                color: #ff0000;
+                font-size: 16px;
+                font-weight: bold;
+                line-height: 1;
+            }
+        }
+
+        /* 树节点编辑状态 */
+        .tree-node.editing {
+            background-color: #fff7e6;
+            border: 1px dashed #faad14;
+        }
+
+        /* 新创建的节点标记 */
+        .tree-node-formula._isNew {
+            background-color: #f6ffed;
+        }
+
+        /* 树节点缩进 */
+        .tree-node[data-level="0"] {
+            padding-left: 12px;
+        }
+
+        .tree-node[data-level="1"] {
+            padding-left: 32px;
+        }
+
+        .tree-node[data-level="2"] {
+            padding-left: 52px;
+        }
+
+        .tree-node[data-level="3"] {
+            padding-left: 72px;
+        }
+
+        .tree-node[data-level="4"] {
+            padding-left: 92px;
+        }
+
+        .tree-node[data-level="5"] {
+            padding-left: 112px;
+        }
+
+        /* 树节点容器 */
+        .tree-node-container {
+            width: 100%;
+            display: block;
+        }
+
+        /* 树节点包装器 - 用于包裹父节点和子节点容器 */
+        .tree-node-wrapper {
+            width: 100%;
+            display: block;
+        }
+
+        /* 用户节点样式 */
+        .tree-node-user {
+            font-weight: 500;
+            background-color: #fafafa;
+        }
+
+        .tree-node-user:hover {
+            background-color: #f0f0f0;
+        }
+
+        /* 配方节点样式 */
+        .tree-node-formula {
+            font-weight: normal;
+        }
+
+        /* 版本节点样式 */
+        .tree-node-version {
+            font-weight: normal;
+            color: #666;
+        }
+
+        /* 子节点容器 */
+        .tree-node-children {
+            width: 100%;
+            display: block;
+        }
+
+        .tree-node-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* 右侧内容展示区 */
+        .content-area {
+            flex: 1;
+            background: #fff;
+            padding: 0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .content-area.empty {
+            color: #999;
+            font-size: 16px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Luckysheet 容器样式 */
+        #luckysheet {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+        }
+
+        .mat-layout-title {
+            color: #303030;
+            padding: 12px 20px;
+            border-bottom: 1px solid #e8e8e8;
+            font-weight: bold;
+            font-size: 16px;
+            line-height: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0; /* 防止标题区域被压缩 */
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .title-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .title-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .title-search-form {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .title-search-label {
+            white-space: nowrap;
+            color: #303030;
+            font-size: 13px;
+            font-weight: normal;
+            line-height: 28px;
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 1200px) {
+            .mat-layout-title {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .title-left {
+                width: 100%;
+            }
+
+            .title-right {
+                width: 100%;
+                justify-content: flex-end;
+            }
+
+            .title-search-form {
+                flex-wrap: wrap;
+            }
+        }
+
+        .search-form {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: flex-end;
+            margin: 0;
+            padding: 0;
+        }
+
+        .form-col {
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .form-col:first-child {
+            margin-left: 0;
+            padding-left: 0;
+        }
+
+        .form-col-right {
+            margin-left: auto;
+        }
+
+        .form-label {
+            min-width: 80px;
+            text-align: right;
+            color: #303030;
+            font-size: 15px;
+            line-height: 32px;
+            white-space: nowrap;
+        }
+
+        .form-input,
+        .form-select {
+            padding: 4px 11px;
+            height: 32px;
+            border: 1px solid #d9d9d9;
+            border-radius: 4px;
+            font-size: 15px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        /* 标题栏内的输入框样式 */
+        .mat-layout-title .form-input {
+            height: 28px;
+            padding: 4px 8px;
+            font-size: 13px;
+        }
+
+        .form-input:focus,
+        .form-select:focus {
+            border-color: #338fe5;
+            box-shadow: 0 0 0 2px rgba(51, 143, 229, 0.2);
+        }
+
+
+        .date-separator {
+            color: #999;
+            margin: 0 4px;
+            font-size: 15px;
+        }
+
+        /* 按钮样式 */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px 20px;
+            height: 36px;
+            min-width: 80px;
+            line-height: 1;
+            border: 1px solid #d9d9d9;
+            border-radius: 6px;
+            background: #fff;
+            color: #303030;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            outline: none;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .btn:hover:not(:disabled) {
+            color: #338fe5;
+            border-color: #338fe5;
+            box-shadow: 0 2px 8px rgba(51, 143, 229, 0.2);
+            transform: translateY(-1px);
+        }
+
+        .btn:active:not(:disabled) {
+            transform: translateY(0);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary {
+            background: #338fe5;
+            color: #fff;
+            border-color: #338fe5;
+            box-shadow: 0 2px 6px rgba(51, 143, 229, 0.3);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: #64aaec;
+            border-color: #64aaec;
+            box-shadow: 0 4px 12px rgba(51, 143, 229, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary:active:not(:disabled) {
+            background: #2d7fc9;
+            transform: translateY(0);
+            box-shadow: 0 2px 4px rgba(51, 143, 229, 0.3);
+        }
+
+        .btn-sm {
+            height: 28px;
+            padding: 6px 12px;
+            font-size: 13px;
+            min-width: 70px;
+        }
+
+        /* 标题栏专用按钮样式 */
+        .mat-layout-title .btn-sm {
+            height: 28px;
+            padding: 5px 12px;
+            font-size: 13px;
+            min-width: 65px;
+            line-height: 18px;
+        }
+
+        .mat-layout-title .btn {
+            height: 28px;
+            padding: 5px 12px;
+            font-size: 13px;
+            min-width: 60px;
+            line-height: 18px;
+        }
+
+        /* 按钮图标 */
+        .btn-icon {
+            font-size: 17px;
+            line-height: 1;
+        }
+
+        .btn-icon::before {
+            display: inline-block;
+        }
+
+        /* 标题栏内的按钮图标 */
+        .mat-layout-title .btn-icon {
+            font-size: 14px;
+            line-height: 18px;
+        }
+
+        /* 操作按钮区域 */
+        .action-section {
+            flex-shrink: 0; /* 防止操作区域被压缩 */
+            margin: 16px 0;
+            padding: 0;
+            margin-left: 0;
+            padding-left: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* 配方列表区域 */
+        .formula-list-section {
+            margin-top: 16px;
+            margin-left: 0;
+            padding-left: 0;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .table-wrapper {
+            overflow-y: auto;
+            overflow-x: visible;
+            flex: 1;
+            min-height: 0;
+        }
+
+        /* 配方型号项 */
+        .formula-model-item {
+            margin-bottom: 16px;
+            margin-left: 0;
+            padding-left: 0;
+            border: 1px solid #e8e8e8;
+            border-radius: 4px;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            max-height: calc(100vh - 200px); /* 自适应屏幕高度，减去顶部固定区域 */
+        }
+
+        /* 展开的配方项，占满可用空间 */
+        .formula-model-item.expanded {
+            flex: 1;
+            min-height: 0; /* 允许flex子元素缩小 */
+        }
+
+        /* 配方型号标题行 */
+        .formula-model-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px 12px 0;
+            background: #f5f5f5;
+            border-bottom: 1px solid #e8e8e8;
+            cursor: pointer;
+            user-select: none;
+            transition: background-color 0.2s;
+            position: relative; /* 为创建时间的绝对定位提供参考 */
+        }
+
+        .formula-model-header-left:hover {
+            background: #e8e8e8;
+        }
+
+        .formula-model-header:hover .formula-model-header-left {
+            background: #e8e8e8;
+        }
+
+        .formula-model-header.expanded {
+            background: #e6f7e6;
+        }
+
+        /* 配方型号标题行左侧内容 */
+        .formula-model-header-left {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            transition: background-color 0.2s;
+        }
+
+        /* 配方型号标题行右侧按钮区域 */
+        .formula-model-header-right {
+            display: flex;
+            align-items: center;
+            margin-left: auto;
+        }
+
+        /* 配方版本按钮（在header中） */
+        .formula-header-add-version-btn {
+            display: none;
+            padding: 6px 12px;
+            height: 28px;
+            background: #338fe5;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            white-space: nowrap;
+            transition: all 0.2s;
+            margin-right: 8px;
+        }
+
+        .formula-model-header.expanded .formula-header-add-version-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .formula-header-add-version-btn:hover {
+            background: #64aaec;
+        }
+
+        .formula-header-add-version-btn:active {
+            background: #2d7fc9;
+        }
+
+        /* 树形图标 */
+        .tree-icon {
+            width: 16px;
+            height: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 8px;
+            font-size: 12px;
+            color: #666;
+            transition: transform 0.2s;
+        }
+
+        .tree-icon.expanded {
+            transform: rotate(90deg);
+        }
+
+        .tree-icon.collapsed::before {
+            content: '▶';
+        }
+
+        .tree-icon.expanded::before {
+            content: '▼';
+        }
+
+        .formula-model-name {
+            font-weight: bold;
+            font-size: 14px;
+            color: #303030;
+            margin-right: 16px;
+        }
+
+        /* 配方创建时间显示 */
+        .formula-create-time {
+            position: absolute;
+            left: 300px; /* 与当量列对齐：材料型号(100px) + 材料名称(200px) = 300px */
+            font-size: 14px;
+            color: #303030;
+            white-space: nowrap;
+        }
+
+        /* 材料表格容器 */
+        .materials-container {
+            display: none;
+            flex: 1;
+            min-height: 0; /* 允许flex子元素缩小 */
+            overflow: hidden; /* 外层容器不滚动 */
+            flex-direction: column;
+        }
+
+        .formula-model-item.expanded .materials-container {
+            display: flex;
+            flex-direction: row; /* 横向布局：左侧树形结构 + 右侧内容区域 */
+        }
+
+        /* 左侧配方版本树形结构区域 */
+        .version-tree-container {
+            width: 200px;
+            flex-shrink: 0;
+            background: #fff;
+            border-right: 1px solid #e8e8e8;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* 标题样式 - 与右侧表格表头保持一致 */
+        .version-tree-title {
+            padding: 8px 12px;
+            background: #87CEEB; /* 与表格表头相同的浅蓝色 */
+            border-bottom: 1px solid #70C4E8;
+            font-weight: bold;
+            font-size: 12px;
+            color: #fff; /* 白色文字，与表头一致 */
+            text-align: center;
+            position: relative; /* 添加相对定位以便按钮定位 */
+            overflow: visible; /* 确保下拉菜单可以显示 */
+        }
+
+        .version-tree-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0;
+        }
+
+        .version-tree-node {
+            padding: 8px 12px;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.2s;
+            font-size: 12px;
+            color: #303030;
+            border-bottom: 1px solid #e8e8e8; /* 添加边框分隔，与表格一致 */
+            display: flex;
+            align-items: center;
+            min-height: 32px; /* 与表格单元格高度对齐 */
+        }
+
+        .version-tree-node:hover {
+            background: #f0f8ff; /* 与表格hover效果一致 */
+        }
+
+        /* 激活状态 - 与右侧高亮版本列保持一致 */
+        .version-tree-node.active {
+            background: #87CEEB !important; /* 浅蓝色背景，与表格头部一致 */
+            color: #303030;
+            font-weight: bold;
+            border-left: 3px solid #70C4E8; /* 蓝色左边框，与表格头部边框一致 */
+            box-shadow: inset 0 0 4px rgba(135, 206, 235, 0.3); /* 内部阴影效果 */
+        }
+
+        .version-tree-node.main-version {
+            font-weight: bold;
+            padding-left: 12px;
+        }
+
+        /* 没有子版本的主版本，调整左边距以对齐 */
+        .version-tree-node.main-version.no-children {
+            padding-left: 12px;
+        }
+
+        .version-tree-node.sub-version {
+            padding-left: 28px;
+            color: #666;
+            font-size: 12px;
+        }
+
+        /* 展开/折叠图标 - 改进样式 */
+        .version-tree-node.main-version::before {
+            content: '▼';
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 16px;
+            height: 16px;
+            margin-right: 6px;
+            font-size: 10px;
+            color: #fff;
+            background: #87CEEB;
+            border-radius: 2px;
+            transition: transform 0.2s;
+        }
+
+        /* 没有子版本的主版本不显示图标 */
+        .version-tree-node.main-version.no-children::before {
+            display: none;
+        }
+
+        .version-tree-node.main-version.collapsed::before {
+            content: '▶';
+            transform: rotate(0deg);
+        }
+
+        .version-tree-node.main-version:not(.collapsed)::before {
+            transform: rotate(0deg);
+        }
+
+        /* 右侧内容区域 */
+        .materials-content-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        /* 表格滚动区域 */
+        .materials-container .material-table-scroll-area {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: auto;
+            min-height: 0; /* 允许flex子元素缩小 */
+        }
+
+        /* 单个材料表格 */
+        .material-table-wrapper {
+            margin-bottom: 16px;
+            overflow-x: auto;
+            overflow-y: visible;
+            flex-shrink: 0; /* 防止表格被压缩 */
+        }
+
+        .material-table-wrapper:last-child {
+            margin-bottom: 0;
+        }
+
+        .material-table-title {
+            padding: 8px 12px;
+            background: #f9f9f9;
+            border: 1px solid #e8e8e8;
+            border-bottom: none;
+            font-weight: bold;
+            font-size: 13px;
+            color: #303030;
+        }
+
+        .material-table {
+            width: 100%;
+            min-width: 560px; /* 至少包含材料区的560px */
+            border-collapse: separate;
+            border-spacing: 0;
+            table-layout: fixed; /* 固定表格布局，使列宽严格按照CSS设置 */
+            font-size: 12px;
+            border: 1px solid #e8e8e8;
+            position: relative; /* 确保定位上下文正确 */
+        }
+
+        .material-table thead {
+            position: relative;
+            overflow: visible; /* 确保下拉菜单可以显示 */
+        }
+
+        /* 表头样式 - 统一使用浅蓝色 */
+        .material-table thead th {
+            background: #87CEEB;
+            color: #fff;
+            padding: 8px 12px;
+            text-align: center;
+            border: 1px solid #70C4E8;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        /* 材料区表头使用sticky定位 */
+        .material-table thead th.row-number,
+        .material-table thead th.material-col,
+        .material-table thead th.material-name-col,
+        .material-table thead th.equivalent-col,
+        .material-table thead th.price-col {
+            position: sticky;
+            z-index: 20;
+        }
+
+        .material-table thead th.row-number {
+            left: 0;
+            width: 60px !important;
+            min-width: 60px !important;
+            max-width: 60px !important;
+        }
+
+        .material-table thead th.material-col {
+            left: 60px;
+            width: 100px !important;
+            min-width: 100px !important;
+            max-width: 100px !important;
+        }
+
+        .material-table thead th.material-name-col {
+            left: 160px;
+            width: 200px !important;
+            min-width: 200px !important;
+            max-width: 200px !important;
+        }
+
+        .material-table thead th.equivalent-col {
+            left: 360px;
+            width: 100px !important;
+            min-width: 100px !important;
+            max-width: 100px !important;
+        }
+
+        .material-table thead th.price-col {
+            left: 460px;
+            width: 100px !important;
+            min-width: 100px !important;
+            max-width: 100px !important;
+        }
+
+        /* 第一行表头 - 浅蓝色 */
+        .material-table thead th.header-row-1 {
+            background: #87CEEB;
+            color: #fff;
+        }
+
+        /* 第二行表头 - 浅蓝色 */
+        .material-table thead th.header-row-2 {
+            background: #87CEEB;
+            color: #fff;
+        }
+
+        /* 数据行样式 */
+        .material-table tbody tr {
+            border-bottom: 1px solid #e8e8e8;
+        }
+
+        .material-table tbody td {
+            padding: 6px 8px;
+            border-right: 1px solid #e8e8e8;
+            text-align: center;
+        }
+
+        /* ========== 材料区样式开始 ========== */
+        /* 材料区包含：材料型号、材料名称、当量、价格，总宽度固定为500px */
+        /* 材料区使用sticky定位，固定在左侧，不随横向滚动移动 */
+
+        /* 行号列 */
+        .row-number {
+            background: #f5f5f5;
+            text-align: center;
+            font-weight: bold;
+            width: 60px;
+            min-width: 60px;
+            max-width: 60px;
+            position: sticky;
+            left: 0;
+            z-index: 10;
+        }
+
+        /* 表体中的行号列也需要背景色 */
+        .material-table tbody td.row-number {
+            background: #f5f5f5;
+            width: 60px !important;
+            min-width: 60px !important;
+            max-width: 60px !important;
+        }
+
+        /* 材料型号列 */
+        .material-col {
+            text-align: left;
+            padding-left: 12px;
+            width: 100px;
+            min-width: 100px;
+            max-width: 100px;
+            position: sticky;
+            left: 60px;
+            z-index: 10;
+            background: #fafafa;
+        }
+
+        /* 表体中的材料型号列背景色 */
+        .material-table tbody td.material-col {
+            background: #fafafa;
+            width: 100px !important;
+            min-width: 100px !important;
+            max-width: 100px !important;
+        }
+
+        /* 材料型号下拉选择器 */
+        .material-autocomplete {
+            position: relative;
+            width: 100%;
+            overflow: visible; /* 确保下拉菜单和内容不被裁剪 */
+            box-sizing: border-box;
+            min-width: 0; /* 允许收缩 */
+        }
+
+        .material-autocomplete-input {
+            width: 100%;
+            padding: 4px 30px 4px 4px; /* 增加右侧padding，确保下拉箭头不遮挡文本 */
+            border: 1px solid transparent;
+            border-radius: 2px;
+            outline: none;
+            text-align: left !important; /* 确保左对齐 */
+            background: transparent;
+            font-size: 12px;
+            font-family: inherit;
+            color: #303030;
+            box-sizing: border-box;
+            overflow: hidden; /* 改为hidden，配合text-overflow使用 */
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            direction: ltr; /* 确保从左到右显示 */
+        }
+
+        .material-autocomplete-input:focus {
+            border-color: #338fe5;
+            background: #fff;
+            box-shadow: 0 0 0 2px rgba(51, 143, 229, 0.1);
+        }
+
+        .material-autocomplete-dropdown {
+            position: fixed; /* 使用fixed定位避免被表格遮挡 */
+            max-height: 200px;
+            overflow-y: auto;
+            background: #fff;
+            border: 1px solid #d9d9d9;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 10000; /* 提高z-index确保显示在最上层 */
+            display: none;
+            min-width: 100px; /* 设置最小宽度 */
+        }
+
+        .material-autocomplete-dropdown.show {
+            display: block;
+        }
+
+        .material-autocomplete-option {
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 12px;
+            color: #303030;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .material-autocomplete-option:hover,
+        .material-autocomplete-option.highlighted {
+            background: #f0f8ff;
+            color: #338fe5;
+        }
+
+        .material-autocomplete-option:last-child {
+            border-bottom: none;
+        }
+
+        .material-autocomplete-arrow {
+            position: absolute;
+            right: 4px; /* 调整位置，确保不遮挡文本 */
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+            color: #999;
+            font-size: 12px;
+            z-index: 1; /* 确保箭头在文本上方 */
+        }
+
+        /* 材料名称列 */
+        .material-name-col {
+            text-align: left;
+            padding-left: 12px;
+            width: 200px;
+            min-width: 200px;
+            max-width: 200px;
+            position: sticky;
+            left: 160px;
+            z-index: 10;
+            background: #fafafa;
+        }
+
+        /* 表体中的材料名称列背景色 */
+        .material-table tbody td.material-name-col {
+            background: #fafafa;
+            width: 200px !important;
+            min-width: 200px !important;
+            max-width: 200px !important;
+        }
+
+        /* 当量列 */
+        .equivalent-col {
+            text-align: center;
+            width: 100px;
+            min-width: 100px;
+            max-width: 100px;
+            background: #f9f9f9;
+            position: sticky;
+            left: 360px;
+            z-index: 10;
+        }
+
+        /* 表体中的当量列也需要背景色 */
+        .material-table tbody td.equivalent-col {
+            background: #f9f9f9;
+            width: 100px !important;
+            min-width: 100px !important;
+            max-width: 100px !important;
+        }
+
+        /* 价格列 */
+        .price-col {
+            text-align: center;
+            width: 100px;
+            min-width: 100px;
+            max-width: 100px;
+            position: sticky;
+            left: 460px;
+            z-index: 10;
+            background: #fafafa;
+        }
+
+        /* 表体中的价格列背景色 */
+        .material-table tbody td.price-col {
+            background: #fafafa;
+            width: 100px !important;
+            min-width: 100px !important;
+            max-width: 100px !important;
+        }
+        /* ========== 材料区样式结束 ========== */
+
+        /* ========== 对比表格固定列样式开始 ========== */
+        /* 对比表格表头固定列使用sticky定位 */
+        .compare-material-table thead th.column-row-number,
+        .compare-material-table thead th.column-material-model,
+        .compare-material-table thead th.column-material-name,
+        .compare-material-table thead th.column-equivalent,
+        .compare-material-table thead th.column-price {
+            position: sticky;
+            z-index: 20;
+        }
+
+        .compare-material-table thead th.column-row-number {
+            left: 0;
+            width: 60px !important;
+            min-width: 60px !important;
+            max-width: 60px !important;
+        }
+
+        .compare-material-table thead th.column-material-model {
+            left: 60px;
+            width: 100px !important;
+            min-width: 100px !important;
+            max-width: 100px !important;
+        }
+
+        .compare-material-table thead th.column-material-name {
+            left: 160px;
+            width: 200px !important;
+            min-width: 200px !important;
+            max-width: 200px !important;
+        }
+
+        .compare-material-table thead th.column-equivalent {
+            left: 360px;
+            width: 100px !important;
+            min-width: 100px !important;
+            max-width: 100px !important;
+        }
+
+        .compare-material-table thead th.column-price {
+            left: 460px;
+            width: 100px !important;
+            min-width: 100px !important;
+            max-width: 100px !important;
+        }
+
+        /* 对比表格表体固定列使用sticky定位 */
+        .compare-material-table tbody td.column-row-number {
+            position: sticky;
+            left: 0;
+            z-index: 10;
+            width: 60px !important;
+            min-width: 60px !important;
+            max-width: 60px !important;
+        }
+
+        .compare-material-table tbody td.column-material-model {
+            position: sticky;
+            left: 60px;
+            z-index: 10;
+            width: 100px !important;
+            min-width: 100px !important;
+            max-width: 100px !important;
+        }
+
+        .compare-material-table tbody td.column-material-name {
+            position: sticky;
+            left: 160px;
+            z-index: 10;
+            width: 200px !important;
+            min-width: 200px !important;
+            max-width: 200px !important;
+        }
+
+        .compare-material-table tbody td.column-equivalent {
+            position: sticky;
+            left: 360px;
+            z-index: 10;
+            width: 100px !important;
+            min-width: 100px !important;
+            max-width: 100px !important;
+        }
+
+        .compare-material-table tbody td.column-price {
+            position: sticky;
+            left: 460px;
+            z-index: 10;
+            width: 100px !important;
+            min-width: 100px !important;
+            max-width: 100px !important;
+        }
+        /* ========== 对比表格固定列样式结束 ========== */
+
+        /* ========== 双容器布局样式开始 ========== */
+        .dual-table-container {
+            display: flex;
+            width: 100%;
+            border: 1px solid #e8e8e8;
+            background: #fff;
+        }
+
+        .fixed-columns-container {
+            min-width: 160px;
+            max-width: 560px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: width 0.3s ease, border-right 0.3s ease;
+        }
+
+        .version-columns-container {
+            flex: 1;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .left-table-scroll-wrapper,
+        .right-table-scroll-wrapper {
+            overflow-y: auto;
+            overflow-x: auto;
+            flex: 1;
+        }
+
+        .left-table-scroll-wrapper {
+            overflow-x: hidden;
+        }
+
+        /* 左侧表格样式 */
+        .compare-material-table-left {
+            width: 560px;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: #fff;
+            table-layout: fixed;
+        }
+
+        .compare-material-table-left thead {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .compare-material-table-left thead tr {
+            height: 40px;
+        }
+
+        .compare-material-table-left thead th {
+            background: #87CEEB !important;
+            color: #fff !important;
+            position: sticky;
+            top: 0;
+            overflow: visible !important;
+            height: 40px;
+            line-height: 24px;
+            vertical-align: middle;
+            box-sizing: border-box;
+        }
+
+        .compare-material-table-left thead th.column-material-model {
+            overflow: visible !important;
+        }
+
+        .compare-material-table-left thead th.column-material-model > div {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            height: 100%;
+        }
+
+        .compare-material-table-left .toggle-columns-icon {
+            z-index: 30 !important;
+            pointer-events: auto !important;
+            flex-shrink: 0 !important;
+        }
+
+        /* 右侧表格样式 */
+        .compare-material-table-right {
+            border-collapse: separate;
+            border-spacing: 0;
+            background: #fff;
+            table-layout: fixed;
+        }
+
+        .compare-material-table-right thead {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .compare-material-table-right thead tr {
+            height: 40px;
+        }
+
+        .compare-material-table-right thead th {
+            background: #87CEEB !important;
+            color: #fff !important;
+            position: sticky;
+            top: 0;
+            height: 40px;
+            line-height: 24px;
+            vertical-align: middle;
+            box-sizing: border-box;
+        }
+
+        /* 确保两个表格的行高一致 */
+        .compare-material-table-left tbody tr,
+        .compare-material-table-right tbody tr {
+            height: 32px;
+        }
+
+        .compare-material-table-left tbody td,
+        .compare-material-table-right tbody td {
+            height: 32px;
+            line-height: 20px;
+            vertical-align: middle;
+        }
+        /* ========== 双容器布局样式结束 ========== */
+
+        /* ========== 单个版本表格固定列样式开始 ========== */
+        /* 单个版本表格表头固定列使用sticky定位 */
+        .version-material-table thead th.row-number,
+        .version-material-table thead th.material-col,
+        .version-material-table thead th.material-name-col,
+        .version-material-table thead th.equivalent-col,
+        .version-material-table thead th.price-col {
+            position: sticky;
+            z-index: 20;
+            background: #87CEEB !important; /* 表头使用浅蓝色背景 */
+            color: #fff !important; /* 表头文字使用白色 */
+        }
+
+        .version-material-table thead th.row-number {
+            left: 0;
+            width: 60px !important;
+            min-width: 60px !important;
+            max-width: 60px !important;
+        }
+
+        .version-material-table thead th.material-col {
+            left: 60px;
+            width: 100px !important;
+            min-width: 100px !important;
+            max-width: 100px !important;
+            overflow: visible !important;
+        }
+
+        .version-material-table thead th.material-col > div {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+        }
+
+        .version-material-table .toggle-columns-icon {
+            z-index: 30 !important;
+            pointer-events: auto !important;
+            flex-shrink: 0 !important;
+        }
+
+        .version-material-table thead th.material-name-col {
+            left: 160px;
+            width: 200px !important;
+            min-width: 200px !important;
+            max-width: 200px !important;
+        }
+
+        .version-material-table thead th.equivalent-col {
+            left: 360px;
+            width: 100px !important;
+            min-width: 100px !important;
+            max-width: 100px !important;
+        }
+
+        .version-material-table thead th.price-col {
+            left: 460px;
+            width: 100px !important;
+            min-width: 100px !important;
+            max-width: 100px !important;
+        }
+
+        /* 单个版本表格表体固定列使用sticky定位 */
+        .version-material-table tbody td.row-number {
+            position: sticky;
+            left: 0;
+            z-index: 10;
+            width: 60px !important;
+            min-width: 60px !important;
+            max-width: 60px !important;
+            background: #f5f5f5 !important; /* 行号列背景色 */
+        }
+
+        .version-material-table tbody td.material-col {
+            position: sticky;
+            left: 60px;
+            z-index: 10;
+            width: 100px !important;
+            min-width: 100px !important;
+            max-width: 100px !important;
+            background: #fafafa !important; /* 材料型号列背景色 */
+            overflow: visible !important; /* 确保内容不被裁剪 */
+            text-align: left !important; /* 左对齐 */
+            padding-left: 4px !important; /* 减少左侧padding，给文本更多空间 */
+            padding-right: 0 !important; /* 右侧不设置padding，由输入框内部处理 */
+        }
+
+        .version-material-table tbody td.material-name-col {
+            position: sticky;
+            left: 160px;
+            z-index: 10;
+            width: 200px !important;
+            min-width: 200px !important;
+            max-width: 200px !important;
+            background: #fafafa !important; /* 材料名称列背景色 */
+        }
+
+        .version-material-table tbody td.equivalent-col {
+            position: sticky;
+            left: 360px;
+            z-index: 10;
+            width: 100px !important;
+            min-width: 100px !important;
+            max-width: 100px !important;
+            background: #f9f9f9 !important; /* 当量列背景色 */
+        }
+
+        .version-material-table tbody td.price-col {
+            position: sticky;
+            left: 460px;
+            z-index: 10;
+            width: 100px !important;
+            min-width: 100px !important;
+            max-width: 100px !important;
+            background: #fafafa !important; /* 价格列背景色 */
+        }
+        /* ========== 单个版本表格固定列样式结束 ========== */
+
+        /* 版本列 - 配方版本数据列（A、A-1、B等），每个配方固定宽度100px */
+        .version-col {
+            width: 100px !important;
+            min-width: 100px !important;
+            max-width: 100px !important;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        /* 表头中的版本列 */
+        .material-table thead th.version-col {
+            width: 100px !important;
+            min-width: 100px !important;
+            max-width: 100px !important;
+        }
+
+        /* 数据行中的版本列 */
+        .material-table tbody td.version-col {
+            width: 100px !important;
+            min-width: 100px !important;
+            max-width: 100px !important;
+        }
+
+        .version-col:hover {
+            background: #f0f8ff;
+        }
+
+        /* 高亮版本列样式 */
+        .version-col.highlighted {
+            background: #87CEEB !important;
+            border: 2px solid #70C4E8 !important;
+            box-shadow: 0 0 8px rgba(135, 206, 235, 0.5);
+        }
+
+        /* 主版本列悬浮容器 */
+        .version-col.main-version {
+            position: relative;
+        }
+
+        .version-col.main-version:hover .add-sub-version-btn {
+            display: block;
+        }
+
+        /* 隐藏版本列 */
+        .version-col.hidden {
+            display: none !important;
+        }
+
+        /* 隐藏版本列的表头 */
+        .material-table thead th.version-col.hidden {
+            display: none !important;
+        }
+
+        /* 版本列组分隔 - 浅蓝色 */
+        .version-group-separator {
+            border-left: 2px solid #87CEEB;
+        }
+
+        /* 配方版本表头 - 添加相对定位以便按钮定位 */
+        .material-table thead th.header-row-1.version-col {
+            position: relative;
+            overflow: visible; /* 确保下拉菜单可以显示 */
+        }
+
+        /* 版本选择按钮 - 在配方版本表头内部 */
+        .version-select-btn-container {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+            /* 确保下拉菜单可以显示在容器外 */
+            overflow: visible;
+        }
+
+        /* 隐藏右侧表格中的版本选择按钮（只隐藏右边区域，左边树形结构保留） */
+        .material-table thead th .version-select-btn-container {
+            display: none !important;
+        }
+
+        .version-select-btn {
+            width: 28px;
+            height: 28px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            background: rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            padding: 0;
+            font-size: 16px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            transition: all 0.2s;
+            border-radius: 4px;
+            line-height: 1;
+        }
+
+        .version-select-btn:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .version-select-btn:active {
+            background: rgba(255, 255, 255, 0.7);
+        }
+
+        /* 版本选择下拉菜单 */
+        .version-select-dropdown {
+            position: absolute;
+            right: 0;
+            top: calc(100% + 4px);
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            min-width: 200px;
+            z-index: 10000; /* 提高z-index确保显示在最上层 */
+            display: none;
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity 0.2s, visibility 0.2s;
+        }
+
+        /* 版本选择下拉菜单头部 */
+        .version-select-dropdown-header {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 8px 12px;
+            border-bottom: 1px solid #e8e8e8;
+        }
+
+        /* 版本选择下拉菜单内容区域 */
+        .version-select-dropdown-content {
+            max-height: 250px;
+            overflow-y: auto;
+        }
+
+        .version-select-dropdown.show {
+            display: block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
+
+        .version-select-item {
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .version-select-item:last-child {
+            border-bottom: none;
+        }
+
+        .version-select-item:hover {
+            background: #f0f8ff;
+        }
+
+        /* 全部选项样式 */
+        .version-select-item.select-all {
+            border-bottom: 1px solid #e8e8e8;
+            font-weight: 500;
+            background: #fafafa;
+            justify-content: flex-start;
+        }
+
+        .version-select-item.select-all:hover {
+            background: #f0f8ff;
+        }
+
+        /* 全部选项的标签样式 */
+        .version-select-item.select-all .version-select-label {
+            flex: 0 0 auto;
+            text-align: left;
+        }
+
+        .version-select-checkbox {
+            margin-right: 8px;
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            border: 1.5px solid #d9d9d9;
+            border-radius: 3px;
+            background: #fff;
+            position: relative;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .version-select-checkbox:checked {
+            background: #338fe5;
+            border-color: #338fe5;
+        }
+
+        .version-select-checkbox:checked::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 5px;
+            width: 4px;
+            height: 8px;
+            border: solid #fff;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+
+        .version-select-checkbox:indeterminate {
+            background: #338fe5;
+            border-color: #338fe5;
+        }
+
+        .version-select-checkbox:indeterminate::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 8px;
+            height: 2px;
+            background: #fff;
+            border: none;
+        }
+
+        .version-select-checkbox:hover {
+            border-color: #338fe5;
+        }
+
+        .version-select-checkbox:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(51, 143, 229, 0.2);
+        }
+
+        .version-select-label {
+            flex: 1;
+            font-size: 14px;
+            color: #333;
+            cursor: pointer;
+            user-select: none;
+            font-weight: normal;
+        }
+
+        /* 确定文字按钮样式（普通文字，不显示按钮形态） */
+        .version-select-confirm-text {
+            color: #338fe5;
+            font-size: 14px;
+            cursor: pointer;
+            user-select: none;
+            padding: 0;
+            background: none;
+            border: none;
+            transition: color 0.2s;
+        }
+
+        .version-select-confirm-text:hover {
+            color: #64aaec;
+            text-decoration: underline;
+        }
+
+        .version-select-confirm-text:active {
+            color: #2d7fc9;
+        }
+
+        /* 行背景色 - 统一灰白色 */
+        .material-table tbody tr {
+            background: #fafafa;
+        }
+
+        .material-table tbody tr:hover {
+            background: #f5f5f5;
+        }
+
+        /* 选中行样式 - 白色背景 */
+        .material-table tbody tr.row-selected {
+            background: #fff !important;
+        }
+
+        .material-table tbody tr.row-selected:hover {
+            background: #fafafa !important;
+        }
+
+        /* 选中单元格样式 */
+        .material-table tbody td.cell-selected {
+            position: relative;
+        }
+
+        /* 选中单元格的边框 */
+        .material-table tbody td.cell-selected::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border: 2px solid #338fe5;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* 如果单元格没有自定义背景色，使用默认选中背景色 */
+        .material-table tbody td.cell-selected:not([data-cell-color]) {
+            background: #e6f7ff !important;
+        }
+
+        /* 可选中单元格样式 */
+        .material-table tbody td.selectable {
+            cursor: cell;
+        }
+
+        .material-table tbody td.selectable:hover {
+            background: #f0f8ff;
+        }
+
+        /* 创建人筛选条件（仅admin显示） */
+        .admin-only {
+            display: none;
+        }
+
+        .admin-only.show {
+            display: flex;
+        }
+
+        /* 加载状态 */
+        .table-loading {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.8);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            gap: 12px;
+            display: none;
+        }
+
+        .loading-spinner {
+            width: 32px;
+            height: 32px;
+            border: 3px solid #f0f0f0;
+            border-top-color: #338fe5;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* 空数据提示 */
+        .empty-data {
+            text-align: center;
+            padding: 40px 0;
+            color: #999;
+        }
+
+        /* 添加材料按钮区域 */
+        .add-material-section {
+            padding: 12px 16px;
+            margin-top: 8px;
+            background: #fafafa;
+            border-radius: 4px;
+            display: flex;
+            justify-content: center;
+            border: 1px dashed #d9d9d9;
+            flex-shrink: 0; /* 防止按钮区域被压缩 */
+        }
+
+        .add-material-btn {
+            padding: 6px 16px;
+            background: #338fe5;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.3s;
+        }
+
+        .add-material-btn:hover {
+            background: #64aaec;
+        }
+
+        /* 可编辑单元格 */
+        .editable-cell {
+            padding: 4px 8px;
+            border: 1px solid transparent;
+            border-radius: 2px;
+            outline: none;
+            width: 100%;
+            text-align: center;
+            background: transparent;
+            font-size: 12px;
+            font-family: inherit;
+            color: #303030;
+        }
+
+        .editable-cell:focus {
+            border-color: #338fe5;
+            background: #fff;
+            box-shadow: 0 0 0 2px rgba(51, 143, 229, 0.1);
+        }
+
+        /* 配比区输入框样式（绿框区域 - 可编辑） */
+        .version-col .version-value-input {
+            width: 100%;
+            height: 100%;
+            border: none;
+            outline: none;
+            padding: 6px 8px;
+            background: transparent;
+            font-size: 12px;
+            font-family: inherit;
+            text-align: center;
+            color: #303030;
+            box-sizing: border-box;
+        }
+
+        .version-col .version-value-input:focus {
+            background: #fff;
+            border: 1px solid #338fe5;
+            box-shadow: 0 0 0 2px rgba(51, 143, 229, 0.1);
+        }
+
+        .version-col .version-value-input:hover {
+            background: #f0f8ff;
+        }
+
+        .editable-cell.material-name {
+            text-align: left;
+        }
+
+        .editable-cell::placeholder {
+            color: #999;
+            font-style: italic;
+        }
+
+        /* ========== 分页组件样式开始 ========== */
+        .pagination-container {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 16px 0;
+            margin-top: 16px;
+            border-top: 1px solid #e8e8e8;
+            gap: 16px;
+        }
+
+        .pagination-info {
+            color: #303030;
+            font-size: 14px;
+            margin-right: auto;
+        }
+
+        .pagination-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pagination-btn {
+            width: 32px;
+            height: 32px;
+            border: 1px solid #d9d9d9;
+            background: #fff;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #303030;
+            transition: all 0.2s;
+        }
+
+        .pagination-btn:hover:not(:disabled) {
+            border-color: #338fe5;
+            color: #338fe5;
+        }
+
+        .pagination-btn:disabled {
+            background: #f5f5f5;
+            color: #d9d9d9;
+            cursor: not-allowed;
+        }
+
+        .pagination-pages {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pagination-page-btn {
+            min-width: 32px;
+            height: 32px;
+            padding: 0 8px;
+            border: 1px solid #d9d9d9;
+            background: #fff;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #303030;
+            transition: all 0.2s;
+        }
+
+        .pagination-page-btn:hover {
+            border-color: #338fe5;
+            color: #338fe5;
+        }
+
+        .pagination-page-btn.active {
+            background: #338fe5;
+            border-color: #338fe5;
+            color: #fff;
+        }
+
+        .pagination-page-btn.ellipsis {
+            border: none;
+            background: transparent;
+            cursor: default;
+        }
+
+        .pagination-page-btn.ellipsis:hover {
+            border: none;
+            color: #303030;
+        }
+
+        .pagination-options {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .page-size-selector {
+            position: relative;
+        }
+
+        .page-size-btn {
+            height: 32px;
+            padding: 0 12px;
+            border: 1px solid #d9d9d9;
+            background: #fff;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: #303030;
+            transition: all 0.2s;
+        }
+
+        .page-size-btn:hover {
+            border-color: #338fe5;
+            color: #338fe5;
+        }
+
+        .page-size-btn .arrow-down {
+            font-size: 10px;
+            color: #999;
+        }
+
+        .page-size-dropdown {
+            position: absolute;
+            bottom: 100%;
+            left: 0;
+            margin-bottom: 4px;
+            background: #fff;
+            border: 1px solid #d9d9d9;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            display: none;
+            z-index: 1000;
+            min-width: 120px;
+        }
+
+        .page-size-dropdown.show {
+            display: block;
+        }
+
+        .page-size-option {
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 14px;
+            color: #303030;
+            transition: background 0.2s;
+        }
+
+        .page-size-option:hover {
+            background: #f5f5f5;
+        }
+
+        .page-size-option.active {
+            background: #e6f7ff;
+            color: #338fe5;
+        }
+
+        .page-jump {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: #303030;
+        }
+
+        .page-jump-input {
+            width: 60px;
+            height: 32px;
+            padding: 0 8px;
+            border: 1px solid #d9d9d9;
+            border-radius: 4px;
+            text-align: center;
+            font-size: 14px;
+            color: #303030;
+        }
+
+        .page-jump-input:focus {
+            outline: none;
+            border-color: #338fe5;
+            box-shadow: 0 0 0 2px rgba(51, 143, 229, 0.1);
+        }
+
+        .page-jump-btn {
+            height: 32px;
+            padding: 0 16px;
+            border: 1px solid #338fe5;
+            background: #338fe5;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            color: #fff;
+            transition: all 0.2s;
+        }
+
+        .page-jump-btn:hover {
+            background: #2d7fc9;
+            border-color: #2d7fc9;
+        }
+        /* ========== 分页组件样式结束 ========== */
+
+        /* ========== 新增配方弹框样式开始 ========== */
+        /* 模态框遮罩层 */
+        .create-formula-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            z-index: 10003;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .create-formula-modal-overlay.show {
+            display: flex;
+        }
+
+        /* 模态框容器 */
+        .create-formula-modal-container {
+            width: 480px;
+            max-width: 90vw;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 3px 16px rgba(0, 0, 0, 0.12);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 模态框头部 */
+        .create-formula-modal-header {
+            background: #fff;
+            padding: 20px 24px 16px 24px;
+            border-bottom: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .create-formula-modal-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin: 0;
+        }
+
+        .create-formula-modal-close {
+            background: none;
+            border: none;
+            font-size: 18px;
+            color: #999;
+            cursor: pointer;
+            padding: 0;
+            width: 24px;
+            height: 24px;
+            line-height: 24px;
+            transition: color 0.2s;
+        }
+
+        .create-formula-modal-close:hover {
+            color: #666;
+        }
+
+        /* 模态框内容区 */
+        .create-formula-modal-content {
+            padding: 8px 24px 24px 24px;
+            flex: 1;
+        }
+
+        /* 表单样式 */
+        .create-formula-form-group {
+            margin-bottom: 0;
+        }
+
+        .create-formula-form-label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: #333;
+            font-weight: 400;
+        }
+
+        .create-formula-form-label .required {
+            color: #ff4d4f;
+            margin-left: 2px;
+        }
+
+        .create-formula-form-input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #d9d9d9;
+            border-radius: 4px;
+            font-size: 14px;
+            box-sizing: border-box;
+            transition: all 0.2s;
+            color: #333;
+        }
+
+        .create-formula-form-input::placeholder {
+            color: #bfbfbf;
+        }
+
+        .create-formula-form-input:focus {
+            outline: none;
+            border-color: #1890ff;
+            box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+        }
+
+        .create-formula-form-input.error {
+            border-color: #ff4d4f;
+        }
+
+        .create-formula-error-message {
+            color: #ff4d4f;
+            font-size: 12px;
+            margin-top: 4px;
+            min-height: 16px;
+        }
+
+        /* 模态框底部 */
+        .create-formula-modal-footer {
+            background: #fff;
+            border-top: none;
+            padding: 16px 24px 20px 24px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        .create-formula-modal-btn {
+            padding: 8px 20px;
+            border: 1px solid #d9d9d9;
+            border-radius: 4px;
+            background: #fff;
+            color: #333;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+            min-width: 64px;
+            height: 36px;
+            line-height: 18px;
+        }
+
+        .create-formula-modal-btn:hover {
+            border-color: #40a9ff;
+            color: #40a9ff;
+        }
+
+        .create-formula-modal-btn-primary {
+            background: #1890ff;
+            border-color: #1890ff;
+            color: #fff;
+        }
+
+        .create-formula-modal-btn-primary:hover {
+            background: #40a9ff;
+            border-color: #40a9ff;
+            color: #fff;
+        }
+
+        .create-formula-modal-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        /* ========== 新增配方弹框样式结束 ========== */
+
+        /* ========== Toast提示样式开始 ========== */
+        .toast-message {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-20px);
+            background: #52c41a;
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            font-size: 14px;
+            z-index: 10004;
+            opacity: 0;
+            transition: opacity 0.3s, transform 0.3s;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        .toast-message.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+        /* ========== Toast提示样式结束 ========== */
+
+        /* ========== 配方对比模态框样式开始 ========== */
+        .compare-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            z-index: 10004;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .compare-modal-overlay.show {
+            display: flex;
+        }
+
+        .compare-modal-container {
+            width: 90%;
+            max-width: 1400px;
+            max-height: 90vh;
+            background: #fff;
+            border-radius: 4px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .compare-modal-header {
+            background: #fff;
+            padding: 16px 20px;
+            border-bottom: 1px solid #e8e8e8;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .compare-modal-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #303030;
+            margin: 0;
+        }
+
+        .compare-modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #999;
+            cursor: pointer;
+            padding: 0;
+            width: 32px;
+            height: 32px;
+            line-height: 32px;
+            transition: color 0.3s;
+        }
+
+        .compare-modal-close:hover {
+            color: #303030;
+        }
+
+        .compare-modal-content {
+            padding: 20px;
+            flex: 1;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+        }
+
+        /* 选择区域 */
+        .compare-selection-section {
+            flex-shrink: 0;
+            margin-bottom: 16px;
+            padding: 16px;
+            background: #fafafa;
+            border-radius: 4px;
+            border: 1px solid #e8e8e8;
+        }
+
+        .compare-selection-group {
+            margin-bottom: 16px;
+        }
+
+        .compare-selection-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .compare-selection-label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #303030;
+        }
+
+        .compare-formula-selector {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+
+        .compare-formula-item {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 12px;
+            background: #fff;
+            border: 1px solid #d9d9d9;
+            border-radius: 4px;
+            min-width: 200px;
+        }
+
+        .compare-formula-item.selected {
+            border-color: #338fe5;
+            box-shadow: 0 0 0 2px rgba(51, 143, 229, 0.2);
+        }
+
+        .compare-formula-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .compare-formula-checkbox input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .compare-formula-name {
+            font-weight: 500;
+            color: #303030;
+        }
+
+        .compare-version-selector {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .compare-version-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+        }
+
+        .compare-version-checkbox input[type="checkbox"] {
+            width: 14px;
+            height: 14px;
+            cursor: pointer;
+        }
+
+        .compare-action-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #e8e8e8;
+        }
+
+        /* 对比表格区域 */
+        .compare-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .compare-table-wrapper {
+            flex: 1;
+            overflow: auto;
+            border: 1px solid #e8e8e8;
+            border-radius: 4px;
+        }
+
+        .compare-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 12px;
+        }
+
+        .compare-table thead th {
+            background: #87CEEB;
+            color: #fff;
+            padding: 8px 12px;
+            text-align: center;
+            border: 1px solid #70C4E8;
+            font-weight: bold;
+            white-space: nowrap;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .compare-table tbody td {
+            padding: 6px 12px;
+            border: 1px solid #e8e8e8;
+            text-align: center;
+            background: #fff;
+        }
+
+        .compare-table tbody tr:hover {
+            background: #f5f5f5;
+        }
+
+        .compare-material-info-col {
+            background: #fafafa;
+            font-weight: 500;
+            text-align: left;
+            padding-left: 12px;
+        }
+
+        .compare-diff-highlight {
+            background: #fff1f0 !important;
+        }
+
+        .compare-error-message {
+            color: #ff4d4f;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+        /* ========== 配方对比模态框样式结束 ========== */

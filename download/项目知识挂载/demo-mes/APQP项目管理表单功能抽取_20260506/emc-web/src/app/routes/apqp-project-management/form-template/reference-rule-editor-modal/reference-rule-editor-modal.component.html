@@ -1,0 +1,207 @@
+<div class="editor-root" [formGroup]="form">
+  <nz-form-item>
+    <nz-form-label nzRequired>ruleId</nz-form-label>
+    <nz-form-control>
+      <input nz-input formControlName="ruleId" maxlength="64" placeholder="字母数字下划线短横线" />
+    </nz-form-control>
+  </nz-form-item>
+  <nz-form-item>
+    <nz-form-label nzRequired>规则类型</nz-form-label>
+    <nz-form-control>
+      <nz-select formControlName="ruleType" nzPlaceHolder="选择">
+        <nz-option *ngFor="let o of ruleTypeOptions" [nzValue]="o.value" [nzLabel]="o.label"></nz-option>
+      </nz-select>
+    </nz-form-control>
+  </nz-form-item>
+  <nz-form-item>
+    <nz-form-label>启用</nz-form-label>
+    <nz-form-control>
+      <nz-switch formControlName="enabled"></nz-switch>
+    </nz-form-control>
+  </nz-form-item>
+  <nz-form-item>
+    <nz-form-label>优先级</nz-form-label>
+    <nz-form-control>
+      <nz-input-number formControlName="priority" [nzMin]="0" [nzStep]="1" style="width: 100%;"></nz-input-number>
+    </nz-form-control>
+  </nz-form-item>
+  <nz-form-item>
+    <nz-form-label>fillMode</nz-form-label>
+    <nz-form-control>
+      <nz-select formControlName="fillMode">
+        <nz-option *ngFor="let o of fillModeOptions" [nzValue]="o.value" [nzLabel]="o.label"></nz-option>
+      </nz-select>
+    </nz-form-control>
+  </nz-form-item>
+  <nz-form-item>
+    <nz-form-label>mergePolicy</nz-form-label>
+    <nz-form-control>
+      <nz-select formControlName="mergePolicy">
+        <nz-option *ngFor="let o of mergePolicyOptions" [nzValue]="o.value" [nzLabel]="o.label"></nz-option>
+      </nz-select>
+    </nz-form-control>
+  </nz-form-item>
+  <nz-form-item>
+    <nz-form-label>拼接换行/分割符（CONCAT_TEXT）</nz-form-label>
+    <nz-form-control>
+      <input nz-input formControlName="mergeSeparator" maxlength="32" placeholder="例如 \n---\n" />
+    </nz-form-control>
+  </nz-form-item>
+  <nz-form-item>
+    <nz-form-label>前缀标签（英文/中文逗号分隔）</nz-form-label>
+    <nz-form-control>
+      <input nz-input formControlName="prefixLabels" maxlength="500" />
+    </nz-form-control>
+  </nz-form-item>
+  <nz-form-item>
+    <nz-form-label>说明</nz-form-label>
+    <nz-form-control>
+      <textarea nz-input formControlName="description" rows="2" maxlength="512"></textarea>
+    </nz-form-control>
+  </nz-form-item>
+  <nz-form-item>
+    <nz-form-label>规则级 sourceRevisionPolicy</nz-form-label>
+    <nz-form-control>
+      <input nz-input formControlName="sourceRevisionPolicy" maxlength="64" placeholder="可选" />
+    </nz-form-control>
+  </nz-form-item>
+
+  <ng-container *ngIf="form.get('ruleType')?.value === 'DERIVED'">
+    <div class="section-title">目标（DERIVED）</div>
+    <nz-form-item>
+      <nz-form-label nzRequired>目标 formTplId</nz-form-label>
+      <nz-form-control>
+        <nz-input-number formControlName="targetFormTplId" [nzMin]="1" style="width: 100%;"></nz-input-number>
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-label nzRequired>目标 pageKey</nz-form-label>
+      <nz-form-control>
+        <input nz-input formControlName="targetPageKey" maxlength="64" />
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-label nzRequired>目标 path</nz-form-label>
+      <nz-form-control>
+        <input nz-input formControlName="targetPath" maxlength="256" placeholder="/fields/xxx" />
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-label>目标 kind</nz-form-label>
+      <nz-form-control>
+        <input nz-input formControlName="targetKind" maxlength="32" />
+      </nz-form-control>
+    </nz-form-item>
+    <div class="section-title">来源列表</div>
+    <div class="source-toolbar">
+      <button nz-button nzType="dashed" nzSize="small" type="button" (click)="addDerivedSourceRow()">添加来源</button>
+    </div>
+    <div *ngFor="let g of derivedSources.controls; let i = index" class="source-card" [formGroup]="$any(g)">
+      <div class="source-card-head">
+        <span>来源 {{ i + 1 }}</span>
+        <button nz-button nzType="link" nzDanger nzSize="small" type="button" (click)="removeDerivedSourceRow(i)">移除</button>
+      </div>
+      <nz-form-item>
+        <nz-form-label>sourceType</nz-form-label>
+        <nz-form-control>
+          <input nz-input formControlName="sourceType" maxlength="32" />
+        </nz-form-control>
+      </nz-form-item>
+      <nz-form-item>
+        <nz-form-label nzRequired>formTplId</nz-form-label>
+        <nz-form-control>
+          <nz-input-number formControlName="formTplId" [nzMin]="1" style="width: 100%;"></nz-input-number>
+        </nz-form-control>
+      </nz-form-item>
+      <nz-form-item>
+        <nz-form-label nzRequired>pageKey</nz-form-label>
+        <nz-form-control>
+          <input nz-input formControlName="pageKey" maxlength="64" />
+        </nz-form-control>
+      </nz-form-item>
+      <nz-form-item>
+        <nz-form-label nzRequired>path</nz-form-label>
+        <nz-form-control>
+          <input nz-input formControlName="path" maxlength="256" />
+        </nz-form-control>
+      </nz-form-item>
+      <nz-form-item>
+        <nz-form-label>来源 revision 策略</nz-form-label>
+        <nz-form-control>
+          <input nz-input formControlName="sourceRevisionPolicy" maxlength="64" />
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="form.get('ruleType')?.value === 'SHARED_SOURCE'">
+    <nz-form-item>
+      <nz-form-label nzRequired>sharedValueKey</nz-form-label>
+      <nz-form-control>
+        <input nz-input formControlName="sharedValueKey" maxlength="128" />
+      </nz-form-control>
+    </nz-form-item>
+    <div class="section-title">共享源（单一路径）</div>
+    <nz-form-item>
+      <nz-form-label>sourceType</nz-form-label>
+      <nz-form-control>
+        <input nz-input formControlName="sharedSourceType" maxlength="32" />
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-label>formTplId</nz-form-label>
+      <nz-form-control>
+        <nz-input-number formControlName="sharedSourceFormTplId" [nzMin]="1" style="width: 100%;"></nz-input-number>
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-label>pageKey</nz-form-label>
+      <nz-form-control>
+        <input nz-input formControlName="sharedSourcePageKey" maxlength="64" />
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-label>path</nz-form-label>
+      <nz-form-control>
+        <input nz-input formControlName="sharedSourcePath" maxlength="256" />
+      </nz-form-control>
+    </nz-form-item>
+    <div class="section-title">目标列表</div>
+    <button nz-button nzType="dashed" nzSize="small" type="button" (click)="addSharedTargetRow()">添加目标</button>
+    <div *ngFor="let g of sharedTargets.controls; let i = index" class="source-card" [formGroup]="$any(g)">
+      <div class="source-card-head">
+        <span>目标 {{ i + 1 }}</span>
+        <button nz-button nzType="link" nzDanger nzSize="small" type="button" (click)="removeSharedTargetRow(i)">移除</button>
+      </div>
+      <nz-form-item>
+        <nz-form-label nzRequired>formTplId</nz-form-label>
+        <nz-form-control>
+          <nz-input-number formControlName="formTplId" [nzMin]="1" style="width: 100%;"></nz-input-number>
+        </nz-form-control>
+      </nz-form-item>
+      <nz-form-item>
+        <nz-form-label nzRequired>pageKey</nz-form-label>
+        <nz-form-control>
+          <input nz-input formControlName="pageKey" maxlength="64" />
+        </nz-form-control>
+      </nz-form-item>
+      <nz-form-item>
+        <nz-form-label nzRequired>path</nz-form-label>
+        <nz-form-control>
+          <input nz-input formControlName="path" maxlength="256" />
+        </nz-form-control>
+      </nz-form-item>
+      <nz-form-item>
+        <nz-form-label>kind</nz-form-label>
+        <nz-form-control>
+          <input nz-input formControlName="kind" maxlength="32" />
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+  </ng-container>
+
+  <div class="footer-btns">
+    <button nz-button type="button" (click)="cancel()">取消</button>
+    <button nz-button nzType="primary" type="button" [nzLoading]="saving" (click)="submit()">保存</button>
+  </div>
+</div>

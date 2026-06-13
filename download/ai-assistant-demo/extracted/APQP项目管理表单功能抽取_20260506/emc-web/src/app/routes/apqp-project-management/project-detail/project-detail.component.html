@@ -1,0 +1,177 @@
+<div class="page-container">
+  <!-- 左侧项目信息 -->
+  <div class="left-panel">
+    <div class="title-row">
+      <div class="back-button" (click)="goBack()">
+        <span class="back-icon">←</span>
+      </div>
+      <div class="project-title">{{ projectInfo?.projectName || '-' }}</div>
+    </div>
+
+    <div class="info-item">
+      <div class="info-label">项目编号</div>
+      <div class="info-value">{{ projectInfo?.projectCode || '-' }}</div>
+    </div>
+
+    <!-- 客户类独有字段 -->
+    <ng-container *ngIf="projectType === 'customer'">
+      <div class="info-item">
+        <div class="info-label">产品型号</div>
+        <div class="info-value">{{ projectInfo?.productModel || '-' }}</div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-label">产品分类</div>
+        <div class="info-value">{{ projectInfo?.productCategoryName || '-' }}</div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-label">项目分类</div>
+        <div class="info-value">{{ projectInfo?.projectCategoryName || '-' }}</div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-label">项目周期</div>
+        <div class="info-value">{{ projectInfo?.planStartDate || '-' }} ~ {{ projectInfo?.planEndDate || '-' }}</div>
+      </div>
+    </ng-container>
+
+    <div class="info-item">
+      <div class="info-label">状态</div>
+      <div class="info-value">
+        <span class="status-tag" [ngClass]="getStatusClass(projectInfo?.status || '')">
+          {{ projectInfo?.status || '-' }}
+        </span>
+      </div>
+    </div>
+
+    <!-- 客户类显示客户 -->
+    <div class="info-item" *ngIf="projectType === 'customer'">
+      <div class="info-label">客户</div>
+      <div class="info-value">{{ projectInfo?.customerCode || '-' }}</div>
+    </div>
+
+    <div class="info-item">
+      <div class="info-label">项目负责人</div>
+      <div class="info-value">{{ projectInfo?.ownerName || '-' }}</div>
+    </div>
+
+    <div class="info-item">
+      <div class="info-label">产品描述</div>
+      <div class="info-value">{{ projectInfo?.productDescription || '-' }}</div>
+    </div>
+
+    <div class="info-item" *ngIf="projectInfo?.initialFileName">
+      <div class="info-label">关联初始文件:</div>
+      <div class="file-tags">
+        <div *ngFor="let file of initialFiles">
+          <span class="file-tag" (click)="downloadFile(file.id)">
+            <span class="file-tag-name">{{ file.name }}</span>
+            <i nz-icon nzType="download" nzTheme="outline" class="file-tag-icon"></i>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-item" *ngIf="!projectInfo?.initialFileName">
+      <div class="info-label">关联初始文件:</div>
+      <div class="info-value">-</div>
+    </div>
+
+    <!-- 客户类显示关联基础研究项目 -->
+    <div class="info-item" *ngIf="projectType === 'customer'">
+      <div class="info-label">关联基础研究项目</div>
+      <div class="info-value">{{ projectInfo?.relatedResearchProjectName || '-' }}</div>
+    </div>
+
+    <!-- 客户类统计概览 -->
+    <ng-container *ngIf="projectType === 'customer'">
+      <div class="divider"></div>
+
+      <div class="stats-section">
+        <div class="stats-title">统计概览</div>
+
+        <div class="stats-info-box">
+          <div class="stats-label-gray">当前阶段</div>
+          <div class="stats-value-center primary">{{ statistics?.currentStageName || '-' }}</div>
+        </div>
+
+        <div class="stats-info-box">
+          <div class="stats-label-gray">当前阶段截止日期</div>
+          <div class="stats-value-center primary">{{ statistics?.currentStageDeadline || '-' }}</div>
+        </div>
+
+        <div class="stats-cards">
+          <div class="stats-card">
+            <div class="stats-card-icon progress-icon">
+              <span class="icon-arrow">»</span>
+            </div>
+            <div class="stats-card-content">
+              <div class="stats-card-number">{{ statistics?.completedCount || 0 }} / {{ statistics?.totalCount || 0 }}</div>
+              <div class="stats-card-text">当前阶段<br/>内容完成量</div>
+            </div>
+          </div>
+
+          <div class="stats-card">
+            <div class="stats-card-icon warning-icon">
+              <span class="icon-warning">!</span>
+            </div>
+            <div class="stats-card-content">
+              <div class="stats-card-number danger">{{ statistics?.delayedCount || 0 }}</div>
+              <div class="stats-card-text">已延期</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+
+  <!-- 右侧内容区 -->
+  <div class="right-panel">
+    <!-- 客户类Tab -->
+    <ng-container *ngIf="projectType === 'customer'">
+      <div class="tabs">
+        <div class="tab-item" [class.active]="activeTab === 'content'" (click)="onTabChange('content')">项目内容</div>
+        <div class="tab-item" [class.active]="activeTab === 'info'" (click)="onTabChange('info')">项目信息</div>
+      </div>
+
+      <app-project-content
+        *ngIf="activeTab === 'content'"
+        [projectId]="projectId">
+      </app-project-content>
+
+      <app-project-info
+        *ngIf="activeTab === 'info'"
+        [projectInfo]="projectInfo"
+        (projectUpdated)="loadProjectData()">
+      </app-project-info>
+    </ng-container>
+
+    <!-- 基础研究类Tab -->
+    <ng-container *ngIf="projectType === 'research'">
+      <div class="panel-header">
+        <div class="tabs" style="border-bottom: none;">
+          <div class="tab-item" [class.active]="activeTab === 'data'" (click)="onTabChange('data')">关联数据</div>
+          <div class="tab-item" [class.active]="activeTab === 'info'" (click)="onTabChange('info')">项目信息</div>
+        </div>
+        <button class="btn-generate" (click)="generateCustomerProject()">生成客户类项目</button>
+      </div>
+
+      <!-- 关联数据Tab -->
+      <div *ngIf="activeTab === 'data'" class="placeholder-content">
+        <!-- TODO: 待后端提供关联数据接口后对接 -->
+        <div class="placeholder-text">
+          <div style="margin-bottom:16px;font-size:16px;color:#bbb;">生产记录</div>
+          <div>预留区域</div>
+        </div>
+      </div>
+
+      <!-- 项目信息Tab -->
+      <app-project-info
+        *ngIf="activeTab === 'info'"
+        [projectInfo]="projectInfo"
+        (projectUpdated)="loadProjectData()">
+      </app-project-info>
+    </ng-container>
+  </div>
+</div>

@@ -1,0 +1,59 @@
+<div class="redistribute-bag-modal">
+  <div class="modal-content">
+    <div class="weight-info">
+      <p>当前总重量为：<strong>{{ totalWeight }}kg</strong></p>
+    </div>
+    
+    <div class="split-info">
+      <p>分解成以下两部分：</p>
+    </div>
+    
+    <nz-form [formGroup]="redistributeForm" nzLayout="horizontal">
+      <div nz-row [nzGutter]="16">
+        <div nz-col [nzSpan]="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="8" nzFor="weight1" nzRequired>第一部分(kg)</nz-form-label>
+            <nz-form-control [nzSpan]="16" nzErrorTip="请输入有效重量">
+              <nz-input-number
+                formControlName="weight1"
+                [nzMin]="0.01"
+                [nzMax]="totalWeight"
+                [nzStep]="0.01"
+                [nzPrecision]="2"
+                nzPlaceHolder="0.00"
+                (ngModelChange)="onWeight1Change()"
+                style="width: 100%;">
+              </nz-input-number>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        
+        <div nz-col [nzSpan]="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="8" nzFor="weight2" nzRequired>第二部分(kg)</nz-form-label>
+            <nz-form-control [nzSpan]="16" nzErrorTip="请输入有效重量">
+              <nz-input-number
+                formControlName="weight2"
+                [nzMin]="0.01"
+                [nzMax]="totalWeight"
+                [nzStep]="0.01"
+                [nzPrecision]="2"
+                nzPlaceHolder="0.00"
+                (ngModelChange)="onWeight2Change()"
+                style="width: 100%;">
+              </nz-input-number>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+      
+      <div nz-row>
+        <div nz-col [nzSpan]="24">
+          <div class="weight-summary">
+            <span>总和：{{ totalWeight }}kg</span>
+          </div>
+        </div>
+      </div>
+    </nz-form>
+  </div>
+</div>

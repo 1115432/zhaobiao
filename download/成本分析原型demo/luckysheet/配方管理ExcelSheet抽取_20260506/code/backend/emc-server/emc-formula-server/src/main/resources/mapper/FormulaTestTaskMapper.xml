@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.matai.formula.dao.FormulaTestTaskMapper">
+
+    <!-- 测试任务Bo结果映射 -->
+    <resultMap id="TestTaskBoMap" type="com.matai.formula.pojo.bo.TestTaskBo">
+        <id column="id" property="id"/>
+        <result column="test_task_code" property="testTaskCode"/>
+        <result column="formula_order_id" property="formulaOrderId"/>
+        <result column="process_task_id" property="processTaskId"/>
+        <result column="order_code" property="orderCode"/>
+        <result column="formula_name" property="formulaName"/>
+        <result column="production_batch" property="productionBatch"/>
+        <result column="test_type" property="testType"/>
+        <result column="test_status" property="testStatus"/>
+        <result column="tester_id" property="testerId"/>
+        <result column="tester_name" property="testerName"/>
+        <result column="test_start_time" property="testStartTime"/>
+        <result column="test_end_time" property="testEndTime"/>
+        <result column="equipment_name" property="equipmentName"/>
+        <result column="operator_name" property="operatorName"/>
+        <result column="overall_result" property="overallResult"/>
+        <result column="production_progress" property="productionProgress"/>
+        <result column="order_by_id" property="orderById"/>
+        <result column="order_date" property="orderDate"/>
+        <result column="order_output" property="orderOutput"/>
+        <result column="product_name" property="productName"/>
+    </resultMap>
+
+    <!-- 分页查询测试任务列表 -->
+    <select id="selectTestTaskPage" resultMap="TestTaskBoMap">
+        SELECT
+            ftt.id,
+            ftt.test_task_code,
+            ftt.formula_order_id,
+            ftt.process_task_id,
+            fo.batch_no as production_batch,
+            f.formula_name,
+            ftt.test_type,
+            ftt.test_status,
+            ftt.tester_id,
+            ftt.test_start_time,
+            ftt.test_end_time,
+            e.equipment_name,
+            ftt.overall_result,
+            pt.name as production_progress,
+            fo.create_by as order_by_id,
+            fo.create_time as order_date,
+            JSON_EXTRACT(fo.json, '$.totalProduction') as order_output,
+            f.formula_name as product_name
+        FROM emc_formula_test_task ftt
+        LEFT JOIN emc_formula_order fo ON ftt.formula_order_id = fo.id
+        LEFT JOIN emc_formula f ON fo.formula_id = f.id
+        LEFT JOIN emc_process_task pt ON ftt.process_task_id = pt.id
+        LEFT JOIN emc_equipment e ON pt.workstation_id = e.id
+        WHERE ftt.deleted = 0
+        <if test="query.productionBatch != null and query.productionBatch != ''">
+            AND fo.batch_no LIKE CONCAT('%', #{query.productionBatch}, '%')
+        </if>
+        <if test="query.formulaName != null and query.formulaName != ''">
+            AND f.formula_name LIKE CONCAT('%', #{query.formulaName}, '%')
+        </if>
+        <if test="query.testStatus != null and query.testStatus != ''">
+            AND ftt.test_status = #{query.testStatus}
+        </if>
+        <if test="query.testType != null and query.testType != ''">
+            AND ftt.test_type = #{query.testType}
+        </if>
+        <if test="query.testerId != null">
+            AND ftt.tester_id = #{query.testerId}
+        </if>
+        <if test="query.startTimeBegin != null">
+            AND ftt.test_start_time &gt;= #{query.startTimeBegin}
+        </if>
+        <if test="query.startTimeEnd != null">
+            AND ftt.test_start_time &lt;= #{query.startTimeEnd}
+        </if>
+        <if test="query.overallResult != null and query.overallResult != ''">
+            AND ftt.overall_result = #{query.overallResult}
+        </if>
+        ORDER BY ftt.create_time DESC
+    </select>
+
+    <!-- 根据ID查询测试任务详情 -->
+    <select id="selectTestTaskById" resultMap="TestTaskBoMap">
+        SELECT
+            ftt.id,
+            ftt.test_task_code,
+            ftt.formula_order_id,
+            ftt.process_task_id,
+            fo.batch_no as production_batch,
+            f.formula_name,
+            ftt.test_type,
+            ftt.test_status,
+            ftt.tester_id,
+            ftt.test_start_time,
+            ftt.test_end_time,
+            e.equipment_name,
+            ftt.overall_result,
+            pt.name as production_progress,
+            fo.create_by as order_by_id,
+            fo.create_time as order_date,
+            JSON_EXTRACT(fo.json, '$.totalProduction') as order_output,
+            f.formula_name as product_name
+        FROM emc_formula_test_task ftt
+        LEFT JOIN emc_formula_order fo ON ftt.formula_order_id = fo.id
+        LEFT JOIN emc_formula f ON fo.formula_id = f.id
+        LEFT JOIN emc_process_task pt ON ftt.process_task_id = pt.id
+        LEFT JOIN emc_equipment e ON pt.workstation_id = e.id
+        WHERE ftt.id = #{id}
+        AND ftt.deleted = 0
+    </select>
+
+    <!-- 根据配方订单ID查询测试任务 -->
+    <select id="selectByFormulaOrderId" resultType="com.matai.formula.pojo.entity.FormulaTestTask">
+        SELECT *
+        FROM emc_formula_test_task
+        WHERE formula_order_id = #{formulaOrderId}
+        AND deleted = 0
+        LIMIT 1
+    </select>
+
+    <!-- 根据工序任务ID查询测试任务 -->
+    <select id="selectByProcessTaskId" resultType="com.matai.formula.pojo.entity.FormulaTestTask">
+        SELECT *
+        FROM emc_formula_test_task
+        WHERE process_task_id = #{processTaskId}
+        AND deleted = 0
+        LIMIT 1
+    </select>
+
+</mapper>

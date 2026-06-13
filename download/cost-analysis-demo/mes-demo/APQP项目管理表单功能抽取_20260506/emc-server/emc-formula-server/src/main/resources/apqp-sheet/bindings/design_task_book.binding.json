@@ -1,0 +1,70 @@
+{
+  "pageKey": "design_task_book",
+  "bindings": [
+    {
+      "field": "devRequirementContent",
+      "type": "text",
+      "target": "A26:G26"
+    },
+    {
+      "field": "industryStandard",
+      "type": "text",
+      "target": "A9:G9"
+    },
+    {
+      "field": "legalRequirement",
+      "type": "text",
+      "target": "A11:G11"
+    },
+    {
+      "field": "hazardousRequirement",
+      "type": "text",
+      "target": "C6:G6"
+    },
+    {
+      "field": "projectManagerName",
+      "type": "text",
+      "target": "C6:G6"
+    },
+    {
+      "field": "designDeptName",
+      "type": "text",
+      "target": "C6:G6"
+    },
+    {
+      "field": "supportDeptContent",
+      "type": "text",
+      "target": "C6:G6"
+    },
+    {
+      "field": "projectGoalContent",
+      "type": "text",
+      "target": "C6:G6"
+    },
+    {
+      "field": "keyTechContent",
+      "type": "text",
+      "target": "C6:G6"
+    },
+    {
+      "field": "techBaseContent",
+      "type": "text",
+      "target": "C6:G6"
+    },
+    {
+      "field": "teamSignatures",
+      "type": "text",
+      "target": "C6:G6"
+    },
+    {
+      "field": "mgmtApprovalContent",
+      "type": "text",
+      "target": "C6:G6"
+    },
+    {
+      "field": "footer.retentionYears",
+      "type": "text",
+      "target": "F38"
+    }
+  ]
+}

@@ -1,0 +1,500 @@
+.formula-check-modal {
+  display: block;
+  max-height: 685px;
+  overflow-y: hidden;
+  overflow-x: hidden;
+  max-width: 1720px;
+  .formula-info-header {
+    background: #f5f5f5;
+    padding: 6px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+
+    .formula-title {
+      font-size: 16px;
+      font-weight: 500;
+      color: #262626;
+      margin-bottom: 16px;
+    }
+
+    .formula-details {
+      .detail-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 8px;
+
+        .label {
+          color: #595959;
+          margin-right: 8px;
+          white-space: nowrap;
+        }
+
+        .value {
+          color: #262626;
+          font-weight: 500;
+        }
+
+        input {
+          flex: 1;
+          max-width: 150px;
+        }
+      }
+    }
+  }
+
+  .formula-materials {
+    .section-title {
+      background: #e6f7ff;
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #0050b3;
+      border-left: 4px solid #1890ff;
+    }
+
+    ::ng-deep .ant-table {
+      .ant-table-thead > tr > th {
+        background: #fafafa;
+        font-weight: 500;
+      }
+
+      .ant-table-tbody > tr > td {
+        padding: 8px;
+      }
+    }
+
+    .split-index {
+      color: #1890ff;
+      font-size: 12px;
+      font-weight: 500;
+      background: #e6f7ff;
+      padding: 2px 4px;
+      border-radius: 2px;
+      margin-left: 4px;
+    }
+  }
+
+  .ball-mill-list {
+    
+    .section-title {
+      background: #fff2e8;
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #d46b08;
+      border-left: 4px solid #fa8c16;
+    }
+    .header-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 8px;
+
+        .label {
+          color: #595959;
+          margin-right: 8px;
+          white-space: nowrap;
+          min-width: 80px;
+          
+          &.required::after {
+            content: '*';
+            color: #ff4d4f;
+            margin-left: 4px;
+          }
+        }
+
+        .value {
+          color: #262626;
+          font-weight: 500;
+        }
+
+        .readonly-value {
+          color: #262626;
+          font-weight: 500;
+          min-width: 60px;
+        }
+
+        input {
+          flex: 1;
+          max-width: 150px;
+        }
+      }
+
+    .ball-mill-header {
+      background: #f9f9f9;
+      padding: 16px;
+      border-radius: 4px;
+      margin-bottom: 16px;
+      border: 1px solid #e8e8e8;
+    }
+
+    ::ng-deep .ant-table {
+      .ant-table-thead > tr > th {
+        background: #fafafa;
+        font-weight: 500;
+      }
+
+      .ant-table-tbody > tr > td {
+        padding: 8px;
+      }
+    }
+
+    .split-index {
+      color: #fa8c16;
+      font-size: 12px;
+      font-weight: 500;
+      background: #fff2e8;
+      padding: 2px 4px;
+      border-radius: 2px;
+      margin-left: 4px;
+    }
+
+    .bag-statistics {
+      margin-top: 24px;
+      
+      .section-title {
+        background: #f6ffed;
+        padding: 8px 16px;
+        font-size: 14px;
+        font-weight: 500;
+        color: #389e0d;
+        border-left: 4px solid #52c41a;
+      }
+
+      .statistics-table {
+        .table-title {
+          font-size: 14px;
+          font-weight: 500;
+          color: #262626;
+          // margin-bottom: 8px;
+          text-align: center;
+          padding: 0;
+          background: #fafafa;
+          border-radius: 4px 4px 0 0;
+          border: 1px solid #e8e8e8;
+          // border-bottom: none;
+        }
+
+        ::ng-deep .ant-table {
+          .ant-table-thead > tr > th {
+            background: #fafafa;
+            font-weight: 500;
+            text-align: center;
+            padding: 8px;
+            white-space: normal;
+            word-break: break-word;
+            overflow-wrap: anywhere;
+            line-height: 1.35;
+            vertical-align: middle;
+          }
+
+          .ant-table-tbody > tr > td {
+            padding: 8px;
+            text-align: center;
+            white-space: normal;
+            word-break: break-word;
+            overflow-wrap: anywhere;
+            vertical-align: top;
+          }
+
+          .ant-table-container {
+            border-radius: 0 0 4px 4px;
+          }
+        }
+      }
+    }
+  }
+}
+// 主要内容区域样式
+.main-content {
+  min-height: 500px;
+  display: flex;
+  align-items: flex-start;
+  
+  // 左侧配方检查区域（红色区域 - 固定不滚动）
+  .formula-check-section {
+    flex: 0 0 240px;        // 固定宽度
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: #fff;
+    .section-title {
+      background: #e6f7ff;
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      height: 70px;
+      color: #0050b3;
+      border-left: 4px solid #1890ff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .formula-check-content {
+      .materials-table {
+        min-width: 220px;
+
+        // 原材料状态下拉铺满单元格
+        .formula-check-bh-cell {
+          padding-left: 6px;
+          padding-right: 6px;
+        }
+
+        .formula-check-bh-select {
+          width: 100%;
+          display: block;
+        }
+      }
+    }
+  }
+
+  // 校验错误信息样式
+    .validation-errors {
+      background: #fff2f0;
+      border: 1px solid #ffccc7;
+      border-radius: 6px;
+      padding: 16px;
+      max-height: 400px;
+      
+      .error-header {
+        display: flex;
+        align-items: center;
+        font-size: 14px;
+        font-weight: 500;
+        color: #cf1322;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #ffccc7;
+      }
+      
+      .error-list {
+        max-height: 300px;
+        overflow-y: auto;
+        
+        .error-item {
+          display: flex;
+          align-items: flex-start;
+          margin-bottom: 8px;
+          font-size: 13px;
+          color: #a8071a;
+          line-height: 1.4;
+          
+          &:last-child {
+            margin-bottom: 0;
+          }
+          
+          span {
+            flex: 1;
+          }
+        }
+      }
+    }
+
+  // 右侧材料容器：禁止横向滚动条（高搅单内表格用纵向 nzScroll 即可）
+  .materials-container {
+    flex: 1;
+    min-width: 0;
+    overflow-x: hidden;
+    display: flex;
+    align-items: flex-start;
+    // 高搅单样式
+    .formula-materials {
+      .section-title {
+        background: #e6f7ff;
+        padding: 8px 16px;
+        font-size: 14px;
+        font-weight: 500;
+        color: #0050b3;
+        display: flex;
+        align-items: center;
+        height: 70px;
+        border-left: 4px solid #1890ff;
+      }
+    }
+
+    // 球磨单样式
+    .ball-mill-list {
+      .section-title {
+        background: #fff2e8;
+        padding: 8px 16px;
+        font-size: 14px;
+        font-weight: 500;
+        color: #d46b08;
+        border-left: 4px solid #fa8c16;
+      }
+    }
+
+    // 分袋统计样式
+    .bag-statistics {
+      .section-title {
+        background: #f6ffed;
+        padding: 8px 16px;
+        font-size: 14px;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        height: 70px;
+        color: #389e0d;
+        border-left: 4px solid #52c41a;
+      }
+
+      .statistics-table {
+        .table-title {
+          font-size: 14px;
+          font-weight: 500;
+          color: #262626;
+          text-align: center;
+          padding: 0;
+          background: #fafafa;
+          border-radius: 4px 4px 0 0;
+          border: 1px solid #e8e8e8;
+        }
+
+        ::ng-deep .ant-table {
+          .ant-table-thead > tr > th {
+            background: #fafafa;
+            font-weight: 500;
+            text-align: center;
+            padding: 8px;
+            white-space: normal;
+            word-break: break-word;
+            overflow-wrap: anywhere;
+            line-height: 1.35;
+            vertical-align: middle;
+          }
+
+          .ant-table-tbody > tr > td {
+            padding: 8px;
+            text-align: center;
+            white-space: normal;
+            word-break: break-word;
+            overflow-wrap: anywhere;
+            vertical-align: top;
+          }
+
+          .ant-table-container {
+            border-radius: 0 0 4px 4px;
+          }
+        }
+      }
+    }
+  }
+}
+.over-proportion {
+  color:#e64053
+}
+
+// 响应式设计
+// @media (max-width: 1400px) {
+//   .main-content {
+//     .materials-container {
+//       flex-direction: column;
+      
+//       .formula-materials,
+//       .ball-mill-list {
+//         flex: none;
+//       }
+      
+//       .bag-statistics {
+//         flex: none;
+//         max-width: none;
+        
+//         .statistics-table {
+//           display: inline-block;
+//           margin-right: 16px;
+//           vertical-align: top;
+          
+//           &:last-child {
+//             margin-right: 0;
+//           }
+//         }
+//       }
+//     }
+//   }
+// }
+
+// @media (max-width: 1200px) {
+//   .main-content {
+//     flex-direction: column;
+    
+//     .formula-check-section {
+//       flex: none;
+//     }
+    
+//     .materials-container {
+//       margin-top: 16px;
+//     }
+//   }
+// }
+.table-col-text {
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+:host ::ng-deep {
+
+  .ant-table-pagination.ant-pagination {
+    margin: 0 !important;
+  }
+
+  .material-table-container {
+    // nzScroll 纵向滚动时 body 为 overflow:auto，易在宽度刚好撑满时出现无法拖动的横向滚动条
+    .ant-table-body {
+      overflow-x: hidden !important;
+    }
+    .ant-table-header {
+      overflow-x: hidden !important;
+    }
+    // 在 flex 区域内按容器宽度分配列宽，避免列宽之和超出容器产生横向滚动条
+    table {
+      table-layout: fixed;
+      width: 100%;
+    }
+    .ant-table-thead > tr > th:nth-child(5) {
+      padding: 4px 2px;
+      line-height: 1.25;
+    }
+    .ant-table-tbody > tr > td:nth-child(5) {
+      padding: 4px 2px;
+    }
+    .ant-table-tbody > tr > td {
+      height: auto;
+      padding: 4px 6px;
+      font-size: 12px;
+      line-height: 1.4;
+      white-space: normal;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      vertical-align: top;
+    }
+    .ant-table-tbody > tr > td:first-child {
+      text-align: left;
+    }
+    // 最后一列为下拉+操作图标，保持单行；min-width 与列 nzWidth 一致，避免撑出横向滚动
+    .ant-table-tbody > tr > td:last-child {
+      white-space: nowrap;
+      min-width: 0;
+      vertical-align: middle;
+    }
+    .ant-table-thead > tr > th {
+      height: auto;
+      background: #fafafa;
+      text-align: center;
+      padding: 6px 4px;
+      font-size: 12px;
+      line-height: 1.35;
+      white-space: normal;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      vertical-align: middle;
+    }
+    .ant-table-thead > tr > th:first-child {
+      text-align: left;
+    }
+  }
+}
+
+::ng-deep .ant-modal-body {
+  max-height: calc(80vh - 55px);
+  overflow-y: scroll;
+}

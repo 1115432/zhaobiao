@@ -1,0 +1,393 @@
+:host {
+  display: block;
+  height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+}
+
+@primary-color: #338fe5;
+@primary-hover: #64aaec;
+@bg-light: #f5f5f5;
+@bg-lighter: #fafafa;
+@border-color: #e8e8e8;
+@text-title: #303030;
+@text-secondary: #666;
+@text-muted: #909090;
+@table-border: #f0f0f0;
+
+.production-record-detail {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #f8f8f8;
+
+  .detail-header {
+    padding: 12px 20px;
+    background: #fff;
+    border-bottom: 1px solid @border-color;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .detail-header-title {
+    font-size: 16px;
+    font-weight: 500;
+    color: @text-title;
+  }
+
+  .detail-close-btn {
+    cursor: pointer;
+    color: #999;
+    font-size: 22px;
+    border: none;
+    background: none;
+    padding: 4px 8px;
+    border-radius: 4px;
+
+    &:hover {
+      background: @bg-light;
+      color: #666;
+    }
+  }
+
+  .loading-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 400px;
+  }
+
+  .detail-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+  }
+
+  .primary-color {
+    color: @primary-color;
+  }
+
+  // 基本信息栏
+  .info-card {
+    background: #fff;
+    border: 1px solid @table-border;
+    border-radius: 4px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+  }
+
+  .info-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 40px;
+  }
+
+  .info-item {
+    display: flex;
+    align-items: center;
+    font-size: 13px;
+    min-width: 200px;
+  }
+
+  .info-label {
+    color: @text-muted;
+    margin-right: 8px;
+    white-space: nowrap;
+  }
+
+  .info-value {
+    color: #333;
+    font-weight: 500;
+  }
+
+  // 区块标题
+  .section-title {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 16px;
+    padding-left: 10px;
+    border-left: 4px solid @primary-color;
+    line-height: 1.2;
+    display: flex;
+    align-items: center;
+  }
+
+  // 四栏并排布局
+  .three-col-layout {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .col-panel {
+    flex: 1;
+    background: #fff;
+    border: 1px solid @table-border;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .col-panel-header {
+    padding: 10px 12px;
+    background: @bg-lighter;
+    border-bottom: 1px solid @table-border;
+    font-size: 14px;
+    font-weight: 500;
+    color: @text-title;
+    flex-shrink: 0;
+  }
+
+  .col-panel-body {
+    padding: 0;
+    flex: 1;
+    overflow-y: auto;
+  }
+
+  .col-panel-footer {
+    padding: 8px 12px;
+    border-top: 1px solid @table-border;
+    background: @bg-lighter;
+    font-size: 13px;
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+
+  // 小表格
+  .mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+
+    th {
+      background: @bg-lighter;
+      color: @text-secondary;
+      font-weight: 600;
+      padding: 6px 8px;
+      text-align: left;
+      border-bottom: 1px solid @table-border;
+      position: sticky;
+      top: 0;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 6px 8px;
+      border-bottom: 1px solid @table-border;
+      color: #333;
+    }
+
+    tr:hover td {
+      background: #f9f9f9;
+    }
+  }
+
+  // 状态标签
+  .status-tag {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 11px;
+    border: 1px solid transparent;
+  }
+
+  .status-normal {
+    color: #52c41a;
+    background: #f6ffed;
+    border-color: #b7eb8f;
+  }
+
+  .status-replace {
+    color: #faad14;
+    background: #fffbe6;
+    border-color: #ffe58f;
+  }
+
+  .status-abnormal {
+    color: #ff4d4f;
+    background: #fff2f0;
+    border-color: #ffccc7;
+  }
+
+  .status-default {
+    color: #999;
+    background: #fafafa;
+    border-color: #d9d9d9;
+  }
+
+  // 原材料状态（bh / newBh）
+  .raw-state-solid {
+    color: #52c41a;
+    background: #f6ffed;
+    border-color: #b7eb8f;
+  }
+
+  .raw-state-liquid {
+    color: #1890ff;
+    background: #e6f7ff;
+    border-color: #91d5ff;
+  }
+
+  .raw-state-ball-mill {
+    color: #fa8c16;
+    background: #fff7e6;
+    border-color: #ffd591;
+  }
+
+  .raw-state-unknown {
+    color: #999;
+    background: #fafafa;
+    border-color: #d9d9d9;
+  }
+
+  .raw-state-empty {
+    color: #999;
+    background: #fafafa;
+    border-color: #d9d9d9;
+  }
+
+  // 球磨料编码标签
+  .ball-mill-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    background: #e6f7ff;
+    color: #1890ff;
+    border: 1px solid #91d5ff;
+    border-radius: 4px;
+    font-size: 12px;
+    margin-left: 8px;
+  }
+
+  .ball-mill-total {
+    font-size: 12px;
+    color: @text-muted;
+    margin-left: 8px;
+  }
+
+  // 分袋统计面板
+  .bag-stats-panel {
+    width: 200px;
+    flex-shrink: 0;
+    background: #fff;
+    border: 1px solid @table-border;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .bag-stats-header {
+    background: @bg-lighter;
+    border-bottom: 1px solid @table-border;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-weight: 500;
+    color: @text-title;
+  }
+
+  .bag-stats-section {
+    padding: 8px 12px;
+
+    & + .bag-stats-section {
+      border-top: 1px solid @table-border;
+    }
+  }
+
+  .bag-stats-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: @text-secondary;
+    margin-bottom: 6px;
+  }
+
+  .bag-stats-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    padding: 3px 0;
+    color: #333;
+
+    .bag-label {
+      color: @text-muted;
+    }
+  }
+
+  .bag-stats-total {
+    font-weight: 600;
+    border-top: 1px solid @table-border;
+    padding-top: 6px;
+    margin-top: 4px;
+  }
+
+  // 工艺参数区域
+  .process-card {
+    background: #fff;
+    border: 1px solid @table-border;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+
+  .process-card-body {
+    padding: 16px;
+  }
+
+  .param-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+  }
+
+  .param-item {
+    display: flex;
+    align-items: center;
+    font-size: 13px;
+    min-width: 220px;
+    width: calc(25% - 24px);
+  }
+
+  .param-label {
+    color: @text-muted;
+    margin-right: 8px;
+    white-space: nowrap;
+    min-width: 100px;
+    text-align: right;
+  }
+
+  .param-value {
+    color: #333;
+    font-weight: 500;
+  }
+
+  .param-group {
+    margin-bottom: 16px;
+  }
+
+  .param-group-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: @text-title;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed @border-color;
+  }
+
+  // 用途文本
+  .usage-text {
+    background: @bg-lighter;
+    border: 1px solid @table-border;
+    border-radius: 4px;
+    padding: 12px;
+    font-size: 13px;
+    color: #333;
+    line-height: 1.6;
+  }
+
+  .material-replace-trace {
+    color: #ff4d4f;
+    font-size: 12px;
+    margin-top: 2px;
+    line-height: 1.25;
+  }
+}

@@ -1,0 +1,298 @@
+<div class="formula-check-modal">
+  <div class="formula-info-header">
+
+    <nz-form [formGroup]="checkForm" nzLayout="horizontal">
+      <div nz-row [nzGutter]="12">
+        <div nz-col [nzSpan]="3">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="8" nzFor="model">型号</nz-form-label>
+            <nz-form-control [nzSpan]="16">
+              <span>{{ formulaData?.formulaName || '--' }}</span>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+
+        <div nz-col [nzSpan]="3">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="10" nzFor="isTestMaterial" nzRequired>料类型</nz-form-label>
+            <nz-form-control [nzSpan]="14">
+              <nz-select formControlName="isTestMaterial" nzPlaceHolder="请选择">
+                <nz-option *ngFor="let option of materialTypeOptions" [nzLabel]="option.label" [nzValue]="option.value"></nz-option>
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+
+        <div nz-col [nzSpan]="4">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="10" nzFor="totalProduction" nzRequired>总生产量(kg)</nz-form-label>
+            <nz-form-control [nzSpan]="14" nzErrorTip="请输入总生产量">
+              <input nz-input placeholder="请输入总生产量" (input)="onTotalProductionChange()" formControlName="totalProduction" />
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+
+        <div nz-col [nzSpan]="4">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="10" nzFor="maxParticleSize" nzRequired>最大颗粒度</nz-form-label>
+            <nz-form-control [nzSpan]="14">
+              <input nz-input formControlName="maxParticleSize" readonly
+                title="最大颗粒度由配方/最近一次下单记录确定，下单时不可修改" />
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+
+        <div nz-col [nzSpan]="5">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="14" nzFor="maxPackageWeight" nzRequired>配料时每袋最大重量(kg)</nz-form-label>
+            <nz-form-control [nzSpan]="10" nzErrorTip="请输入重量">
+              <input nz-input placeholder="请输入重量" formControlName="maxPackageWeight" />
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+
+        <div nz-col [nzSpan]="4">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="8" nzFor="issuer" nzRequired>发单人</nz-form-label>
+            <nz-form-control [nzSpan]="12">
+              <input nz-input formControlName="issuer" readonly />
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+
+      <!-- <div nz-row [nzGutter]="16">
+
+      </div> -->
+
+      <!-- <div nz-row>
+        <div nz-col [nzSpan]="24">
+          <nz-form-item>
+            <nz-form-control [nzOffset]="3" [nzSpan]="21">
+              <button nz-button nzType="primary" (click)="checkFormula()">配方检查</button>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div> -->
+    </nz-form>
+  </div>
+
+  <!-- 主要内容区域：配方检查和高搅单、球磨单、分袋统计并列 -->
+  <div class="main-content" style="display: flex; align-items: flex-start;">
+    <!-- 左侧：配方检查 -->
+    <div class="formula-check-section" style="flex: 0 0 240px;">
+      <div class="section-title">
+        <span>配方检查</span>
+        <div>
+          <button nz-button (click)="separate()">分离</button>
+        </div>
+      </div>
+      <div class="formula-check-content">
+        <div class="materials-table">
+          <nz-table nzBordered class="material-table-container"  [nzData]="materials" [nzFrontPagination]="false" [nzScroll]="{ y: '400px' }">
+            <thead>
+              <tr>
+                <th nzWidth="80px">原材料代码</th>
+                <th nzWidth="60px">配比</th>
+                <th nzWidth="100px">原材料状态</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of materials; let i = index">
+                <td nzWidth="80px">{{ item.materialCode }}</td>
+                <td nzWidth="60px">{{ item.proportion }}</td>
+                <td nzWidth="100px" class="formula-check-bh-cell">
+                   <nz-select
+                     class="formula-check-bh-select"
+                     nzPlaceHolder="请选择"
+                     [(ngModel)]="item.newBh"
+                     nzAllowClear
+                     [nzStatus]="isMaterialValidationFailed(item) ? 'error' : ''"
+                     (ngModelChange)="onMaterialStatusChange(item)">
+                     <nz-option nzLabel="球磨" [nzValue]="1"></nz-option>
+                     <nz-option nzLabel="液体" [nzValue]="2"></nz-option>
+                     <!-- <nz-option nzLabel="固体" [nzValue]="3"></nz-option> -->
+                   </nz-select>
+                </td>
+              </tr>
+            </tbody>
+          </nz-table>
+          <div style="text-align: right;padding-right: 20px;">总配比：{{totalProportion}}</div>
+        </div>
+      </div>
+    </div>
+    <!-- 校验错误信息显示区域 -->
+    <div style="flex: 1;height: 500px; justify-content: center; align-items: center; display: flex;" *ngIf="validationErrors.length > 0">
+      <div class="validation-errors" style="margin-top: 16px;">
+        <div class="error-header">
+          <i nz-icon nzType="exclamation-circle" nzTheme="fill" style="color: #ff4d4f; margin-right: 8px;"></i>
+          <span>校验错误信息</span>
+        </div>
+        <div class="error-list">
+          <div class="error-item" *ngFor="let error of validationErrors">
+            <i nz-icon nzType="close-circle" nzTheme="fill" style="color: #ff4d4f; margin-right: 6px;"></i>
+            <span>{{ error }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右侧：高搅单、球磨单、分袋统计并列展示 -->
+    <div class="materials-container" *ngIf="showMaterialsTable && validationErrors.length === 0" style="flex: 1; display: flex; align-items: flex-start;">
+      <!-- 高搅单 -->
+      <div class="formula-materials" style="flex: 1; min-width: 0;">
+        <div class="section-title">
+          <span>高搅单</span>
+        </div>
+        <nz-table nzBordered class="material-table-container" #materialTable [nzData]="materialsList" [nzFrontPagination]="false" [nzShowPagination]="false" [nzScroll]="{ y: '425px' }">
+          <thead>
+            <tr>
+              <th nzWidth="70px">原材料代码</th>
+              <th nzWidth="50px">类型</th>
+              <th nzWidth="60px">原材料状态</th>
+              <th nzWidth="60px">需求重量(kg)</th>
+              <th nzWidth="64px">过筛目数<br/>称量精度</th>
+              <th nzWidth="80px">分袋</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of materialsList; trackBy: trackByFn">
+              <td nzWidth="70px"><span class="table-col-text">{{ item.code }}<span *ngIf="item.splitIndex" class="split-index">-{{ item.splitIndex }}</span></span></td>
+              <td nzWidth="50px">{{ item.isMerged ? '球磨料' : item.categoryName }}</td>
+              <td nzWidth="60px">{{ item.bh }}</td>
+              <td nzWidth="60px">{{ item.weight }}</td>
+              <td nzWidth="64px">
+                <span *ngIf="item.bh !== '液体'">{{ item.accuracy || '--' }}</span>
+                <span *ngIf="item.bh === '液体'">--</span>
+              </td>
+              <td nzWidth="80px">
+                <nz-select style="width: 64px;" *ngIf="item.bh !== '液体'" [(ngModel)]="item.bag" nzPlaceHolder="请选择" (ngModelChange)="updateBagStatistics()">
+                  <nz-option *ngFor="let option of materialsBagOptions" [nzLabel]="option.label" [nzValue]="option.value"></nz-option>
+                </nz-select>
+                <i style="padding-left: 4px; color: rgb(79, 145, 237);" *ngIf="item.bh !== '液体'" (click)="redistributeBag(item)"  nz-icon nzType="diff" nzTheme="outline"></i>
+                <span *ngIf="item.bh === '液体'">--</span>
+                <!-- <button nz-button nzType="link" nzSize="small" (click)="redistributeBag(item)">再分袋</button> -->
+              </td>
+            </tr>
+          </tbody>
+        </nz-table>
+      </div>
+
+      <!-- 球磨单 -->
+      <div class="ball-mill-list" *ngIf="showBallMillTable" style="width: 620px; min-width: 0;">
+        <div class="section-title">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+            <span>球磨单</span>
+            <div>
+              <span style="padding-right: 10px;">{{ ballMillHeaders[0].ballMillCode }}</span>
+            </div>
+          </div>
+          <div *ngFor="let header of ballMillHeaders; trackBy: trackByBallMillHeaderFn">
+            <div nz-row [nzGutter]="8">
+            <div nz-col [nzSpan]="12">
+              <div class="header-item">
+                <span class="label">需求总量(kg):</span>
+                <span class="readonly-value">{{ header.requiredWeight }}</span>
+              </div>
+            </div>
+            <div nz-col [nzSpan]="12">
+              <div class="header-item">
+                <span class="label">生产总量(kg):</span>
+                <input
+                  nz-input
+                  nzSize="small"
+                  type="number"
+                  [(ngModel)]="header.productionQuantity"
+                  placeholder="请输入生产总量"
+                  (ngModelChange)="onBallMillProductionQuantityChange(header)"
+                />
+              </div>
+            </div>
+          </div>
+          </div>
+        </div>
+
+        <!-- 球磨单表格 -->
+        <nz-table nzBordered class="material-table-container" #ballMillTable [nzData]="ballMillList" [nzFrontPagination]="false" [nzShowPagination]="false" [nzScroll]="{ y: '425px' }">
+          <thead>
+            <tr>
+              <th nzWidth="70px">原材料代码</th>
+              <th nzWidth="50px">类型</th>
+              <th nzWidth="60px">原材料状态</th>
+              <th nzWidth="60px">需求重量(kg)</th>
+              <th nzWidth="64px">过筛目数<br/>称量精度</th>
+              <th nzWidth="80px">分袋</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of ballMillList; trackBy: trackByBallMillFn">
+              <td nzWidth="70px"><span class="table-col-text">{{ item.code }}<span *ngIf="item.splitIndex" class="split-index">-{{ item.splitIndex }}</span></span></td>
+              <td nzWidth="50px">{{ item.type }}</td>
+              <td nzWidth="60px">{{ item.bh }}</td>
+              <td nzWidth="60px">{{ item.requiredWeight }}</td>
+              <td nzWidth="64px">
+                <span>{{ item.accuracy || '--' }}</span>
+              </td>
+              <td nzWidth="80px">
+                <nz-select style="width: 64px;" [(ngModel)]="item.bag" nzPlaceHolder="请选择" (ngModelChange)="updateBagStatistics()">
+                  <nz-option *ngFor="let option of ballMillBagOptions" [nzLabel]="option.label" [nzValue]="option.value"></nz-option>
+                </nz-select>
+                <i style="padding-left: 4px; color: rgb(79, 145, 237);" (click)="redistributeBag(item)" nz-icon nzType="diff" nzTheme="outline"></i>
+                <!-- <button nz-button nzType="link" nzSize="small" (click)="redistributeBag(item)">再分袋</button> -->
+              </td>
+            </tr>
+          </tbody>
+        </nz-table>
+      </div>
+
+      <!-- 分袋统计 -->
+      <div class="bag-statistics" *ngIf="showBallMillTable || materialsList?.length > 0" style="width: 180px;">
+        <div class="section-title">
+          分袋统计
+        </div>
+
+        <div class="statistics-table">
+          <div class="table-title">高搅单</div>
+          <nz-table nzBordered [nzData]="materialsBagStatistics" [nzFrontPagination]="false" [nzShowPagination]="false" nzSize="small" [nzScroll]="{ y: '200px' }">
+            <thead>
+              <tr>
+                <th>分袋</th>
+                <th>袋重量汇总(kg)</th>
+                <!-- <th>材料个数</th> -->
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let stat of materialsBagStatistics">
+                <td>{{ stat.bag }}</td>
+                <td [style.color]="isMaterialsBagOverweight(stat) ? '#ff4d4f' : (stat.totalWeight > 0 ? '#000' : '#999')">{{ stat.totalWeight }}</td>
+                <!-- <td>{{ stat.count }}</td> -->
+              </tr>
+            </tbody>
+          </nz-table>
+        </div>
+
+        <div class="statistics-table" *ngIf="showBallMillTable">
+          <div class="table-title">球磨单</div>
+          <nz-table nzBordered [nzData]="ballMillBagStatistics" [nzFrontPagination]="false" [nzShowPagination]="false" nzSize="small"  [nzScroll]="{ y: '200px' }">
+            <thead>
+              <tr>
+                <th>分袋</th>
+                <th>袋重量汇总(kg)</th>
+                <!-- <th>材料个数</th> -->
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let stat of ballMillBagStatistics">
+                <td>{{ stat.bag }}</td>
+                <td [style.color]="isBallMillBagOverweight(stat) ? '#ff4d4f' : (stat.totalWeight > 0 ? '#000' : '#999')">{{ stat.totalWeight }}</td>
+                <!-- <td>{{ stat.count }}</td> -->
+              </tr>
+            </tbody>
+          </nz-table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+</div>

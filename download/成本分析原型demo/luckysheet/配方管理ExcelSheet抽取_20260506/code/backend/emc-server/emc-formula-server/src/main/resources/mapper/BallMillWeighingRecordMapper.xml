@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.matai.formula.dao.BallMillWeighingRecordMapper">
+
+    <!-- 根据工序任务ID查询称重记录 -->
+    <select id="selectByProcessTaskId" resultType="com.matai.formula.pojo.entity.BallMillWeighingRecord">
+        SELECT id, process_task_id, ball_mill_material_code, formula_order_id, batch_no,
+               planned_weight, actual_weight, weight_difference, operator_id, operator_name,
+               weighing_start_time, weighing_end_time, workstation_id, workstation_name,
+               remark, json, create_time, update_time
+        FROM emc_ball_mill_weighing_record
+        WHERE process_task_id = #{processTaskId}
+          AND deleted = 0
+    </select>
+
+    <!-- 根据球磨料编码查询称重记录列表 -->
+    <select id="selectByBallMillMaterialCode" resultType="com.matai.formula.pojo.entity.BallMillWeighingRecord">
+        SELECT id, process_task_id, ball_mill_material_code, formula_order_id, batch_no,
+               planned_weight, actual_weight, weight_difference, operator_id, operator_name,
+               weighing_start_time, weighing_end_time, workstation_id, workstation_name,
+               remark, json, create_time, update_time
+        FROM emc_ball_mill_weighing_record
+        WHERE ball_mill_material_code = #{ballMillMaterialCode}
+          AND deleted = 0
+        ORDER BY weighing_start_time DESC
+    </select>
+
+    <!-- 根据配方单ID查询称重记录列表 -->
+    <select id="selectByFormulaOrderId" resultType="com.matai.formula.pojo.entity.BallMillWeighingRecord">
+        SELECT id, process_task_id, ball_mill_material_code, formula_order_id, batch_no,
+               planned_weight, actual_weight, weight_difference, operator_id, operator_name,
+               weighing_start_time, weighing_end_time, workstation_id, workstation_name,
+               remark, json, create_time, update_time
+        FROM emc_ball_mill_weighing_record
+        WHERE formula_order_id = #{formulaOrderId}
+          AND deleted = 0
+        ORDER BY weighing_start_time DESC
+    </select>
+
+    <!-- 根据时间范围查询称重记录列表 -->
+    <select id="selectByTimeRange" resultType="com.matai.formula.pojo.entity.BallMillWeighingRecord">
+        SELECT id, process_task_id, ball_mill_material_code, formula_order_id, batch_no,
+               planned_weight, actual_weight, weight_difference, operator_id, operator_name,
+               weighing_start_time, weighing_end_time, workstation_id, workstation_name,
+               remark, json, create_time, update_time
+        FROM emc_ball_mill_weighing_record
+        WHERE weighing_start_time BETWEEN #{startTime} AND #{endTime}
+          AND deleted = 0
+        ORDER BY weighing_start_time DESC
+    </select>
+
+    <!-- 根据操作员ID查询称重记录列表 -->
+    <select id="selectByOperatorId" resultType="com.matai.formula.pojo.entity.BallMillWeighingRecord">
+        SELECT id, process_task_id, ball_mill_material_code, formula_order_id, batch_no,
+               planned_weight, actual_weight, weight_difference, operator_id, operator_name,
+               weighing_start_time, weighing_end_time, workstation_id, workstation_name,
+               remark, json, create_time, update_time
+        FROM emc_ball_mill_weighing_record
+        WHERE operator_id = #{operatorId}
+          AND deleted = 0
+        ORDER BY weighing_start_time DESC
+    </select>
+
+    <!-- 统计指定球磨料的称重次数 -->
+    <select id="countByBallMillMaterialCode" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM emc_ball_mill_weighing_record
+        WHERE ball_mill_material_code = #{ballMillMaterialCode}
+          AND deleted = 0
+    </select>
+
+</mapper>

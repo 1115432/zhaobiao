@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.matai.formula.dao.LabSampleMapper">
+
+    <resultMap id="LabSampleBoMap" type="com.matai.formula.pojo.bo.LabSampleBo">
+        <id column="id" property="id"/>
+        <result column="sample_code" property="sampleCode"/>
+        <result column="sample_name" property="sampleName"/>
+        <result column="formula_id" property="formulaId"/>
+        <result column="formula_name" property="formulaName"/>
+        <result column="formula_version" property="formulaVersion"/>
+        <result column="status" property="status"/>
+        <result column="sender_id" property="senderId"/>
+        <result column="owner_id" property="ownerId"/>
+        <result column="test_count" property="testCount"/>
+        <result column="sample_qty" property="sampleQty"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+
+    <select id="selectSamplePage" resultMap="LabSampleBoMap">
+        SELECT ls.id, ls.sample_code, ls.sample_name, ls.formula_id, f.formula_name,
+               ls.formula_version, ls.status, ls.sender_id, ls.owner_id,
+               ls.test_count, ls.sample_qty, ls.create_time
+        FROM emc_lab_sample ls
+        LEFT JOIN emc_formula f ON ls.formula_id = f.id
+        WHERE ls.deleted = 0
+        <if test="query.sampleCode != null and query.sampleCode != ''">
+            AND ls.sample_code LIKE CONCAT('%', #{query.sampleCode}, '%')
+        </if>
+        <if test="query.formulaId != null">
+            AND ls.formula_id = #{query.formulaId}
+        </if>
+        <if test="query.status != null and query.status != ''">
+            AND ls.status = #{query.status}
+        </if>
+        ORDER BY ls.create_time DESC
+    </select>
+
+    <select id="selectMaxSampleSeq" resultType="java.lang.Integer">
+        SELECT MAX(CAST(SUBSTRING(sample_code, LENGTH(#{yearPrefix}) + 1) AS UNSIGNED))
+        FROM emc_lab_sample WHERE sample_code LIKE CONCAT(#{yearPrefix}, '%')
+    </select>
+</mapper>

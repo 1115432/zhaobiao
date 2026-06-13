@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.matai.formula.dao.ProjectFormMapper">
+
+    <!-- 分页查询项目表单实例列表 -->
+    <select id="listByQuery" resultType="com.matai.formula.pojo.vo.ProjectFormListVo">
+        SELECT
+            pf.id,
+            pf.project_id AS projectId,
+            pf.project_stage_id AS projectStageId,
+            ps.stage_name AS stageName,
+            ps.stage_order AS stageOrder,
+            pf.form_tpl_id AS formTplId,
+            pf.form_name AS formName,
+            pf.file_code AS fileCode,
+            pf.page_key AS pageKey,
+            pf.status,
+            pf.revision,
+            pf.doc_number AS docNumber,
+            pf.owner_id AS ownerId,
+            pf.owner_name AS ownerName,
+            pf.submit_time AS submitTime,
+            pf.archived_time AS archivedTime,
+            pf.create_time AS createTime,
+            pf.update_time AS updateTime,
+            pf.content_order AS contentOrder,
+            pf.department_id AS departmentId,
+            pf.department_name AS departmentName,
+            pf.reviewer_id AS reviewerId,
+            pf.reviewer_name AS reviewerName,
+            pf.plan_complete_date AS planCompleteDate
+        FROM apqp_project_form pf
+        LEFT JOIN apqp_project_stage ps ON pf.project_stage_id = ps.id AND ps.deleted = 0
+        <where>
+            pf.deleted = 0
+            <if test="query.projectId != null">
+                AND pf.project_id = #{query.projectId}
+            </if>
+            <if test="query.projectStageId != null">
+                AND pf.project_stage_id = #{query.projectStageId}
+            </if>
+            <if test="query.status != null and query.status != ''">
+                AND pf.status = #{query.status}
+            </if>
+        </where>
+        ORDER BY ps.stage_order ASC, pf.file_code ASC
+    </select>
+
+    <!-- 根据项目ID查询表单实例列表 -->
+    <select id="listByProjectId" resultType="com.matai.formula.pojo.vo.ProjectFormListVo">
+        SELECT
+            pf.id,
+            pf.project_id AS projectId,
+            pf.project_stage_id AS projectStageId,
+            ps.stage_name AS stageName,
+            ps.stage_order AS stageOrder,
+            pf.form_tpl_id AS formTplId,
+            pf.form_name AS formName,
+            pf.file_code AS fileCode,
+            pf.page_key AS pageKey,
+            pf.status,
+            pf.revision,
+            pf.doc_number AS docNumber,
+            pf.owner_id AS ownerId,
+            pf.owner_name AS ownerName,
+            pf.submit_time AS submitTime,
+            pf.archived_time AS archivedTime,
+            pf.create_time AS createTime,
+            pf.update_time AS updateTime,
+            pf.content_order AS contentOrder,
+            pf.department_id AS departmentId,
+            pf.department_name AS departmentName,
+            pf.reviewer_id AS reviewerId,
+            pf.reviewer_name AS reviewerName,
+            pf.plan_complete_date AS planCompleteDate
+        FROM apqp_project_form pf
+        LEFT JOIN apqp_project_stage ps ON pf.project_stage_id = ps.id AND ps.deleted = 0
+        WHERE pf.deleted = 0
+          AND pf.project_id = #{projectId}
+        ORDER BY ps.stage_order ASC, pf.content_order ASC, pf.file_code ASC
+    </select>
+
+    <!-- 批量插入项目表单实例 -->
+    <insert id="batchInsert">
+        INSERT INTO apqp_project_form
+        (id, project_id, project_stage_id, form_tpl_id, form_name, file_code, page_key, 
+         status, revision, doc_number, owner_id, owner_name, content_order,
+         department_id, department_name, reviewer_id, reviewer_name, plan_complete_date,
+         create_time, update_time, create_by, update_by, deleted)
+        VALUES
+        <foreach collection="list" item="item" separator=",">
+            (#{item.id}, #{item.projectId}, #{item.projectStageId}, #{item.formTplId}, 
+             #{item.formName}, #{item.fileCode}, #{item.pageKey}, #{item.status}, #{item.revision},
+             #{item.docNumber}, #{item.ownerId}, #{item.ownerName}, #{item.contentOrder},
+             #{item.departmentId}, #{item.departmentName}, #{item.reviewerId}, #{item.reviewerName}, #{item.planCompleteDate},
+             #{item.createTime}, #{item.updateTime}, #{item.createBy}, #{item.updateBy}, #{item.deleted})
+        </foreach>
+    </insert>
+
+</mapper>

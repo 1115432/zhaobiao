@@ -1,0 +1,25 @@
+<nz-layout class="mat-layout-content">
+  <nz-sider 
+    class="mat-sider" 
+    nzWidth="200px" 
+    nzTheme="light"
+    nzCollapsible
+    [(nzCollapsed)]="isCollapsed"
+    [nzCollapsedWidth]="48"
+    [nzTrigger]="null">
+    <ul nz-menu [nzMode]="'inline'" [nzInlineCollapsed]="isCollapsed" class="mat-sider-content">
+      <ng-container *ngFor="let menu of menuList; trackBy: trackByFn">
+        <li *ngIf="menu.show" nz-menu-item [routerLink]="[menu.link]" nzMatchRouter="true" [nzTooltipTitle]="isCollapsed ? menu.title : ''" nzTooltipPlacement="right" nz-tooltip>
+          <i nz-icon *ngIf="menu.icon" [nzIconfont]="menu.icon"></i>
+          <span [style.padding-left]="menu.icon ? '0' : '8px'">{{ menu.title }}</span>
+        </li>
+      </ng-container>
+    </ul>
+    <div class="sider-collapse-btn" [class.collapsed]="isCollapsed" (click)="toggleCollapse()">
+      <i nz-icon [nzType]="isCollapsed ? 'double-right' : 'double-left'" nzTheme="outline"></i>
+    </div>
+  </nz-sider>
+  <nz-content>
+    <router-outlet></router-outlet>
+  </nz-content>
+</nz-layout>

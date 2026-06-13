@@ -1,0 +1,46 @@
+<nz-modal
+  [(nzVisible)]="visible"
+  nzTitle="选择对比配方版本"
+  [nzOkText]="'应用对比'"
+  [nzCancelText]="'取消'"
+  [nzOkDisabled]="selectedIds.length === 0"
+  (nzOnOk)="handleOk()"
+  (nzOnCancel)="handleCancel()"
+  nzWidth="800px">
+
+  <ng-container *nzModalContent>
+    <div class="selection-header">
+      <span>最多可选择 5 个配方版本进行对比</span>
+      <button type="button" class="btn btn-sm" (click)="clearSelection()">清空选择</button>
+    </div>
+
+    <div class="formula-list">
+      <div *ngFor="let formula of formulaVersions" class="formula-item">
+        <div class="formula-header">
+          <label class="checkbox-wrapper">
+            <input
+              #checkbox
+              type="checkbox"
+              [checked]="isSelected(formula.id)"
+              [disabled]="!isSelected(formula.id) && selectedIds.length >= 5"
+              (change)="toggleSelection(formula.id, checkbox.checked)">
+            <span class="checkbox-label">{{ formula.name }}</span>
+          </label>
+          <span
+            class="version-type"
+            [class.current]="formula.versionType === '当前版本'"
+            [class.history]="formula.versionType !== '当前版本'">
+            {{ formula.versionType }}
+          </span>
+        </div>
+        <div class="formula-meta">
+          创建时间：{{ formula.createTime || '--' }}
+        </div>
+      </div>
+    </div>
+
+    <div class="selection-footer">
+      已选择：{{ selectedIds.length }}/5
+    </div>
+  </ng-container>
+</nz-modal>

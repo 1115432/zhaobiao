@@ -1,0 +1,18 @@
+{
+  "pageKey": "process_spec_confirmation",
+  "bindings": [
+    {
+      "field": "specTable",
+      "type": "table",
+      "target": "A6:K6",
+      "columns": [
+        "seq",
+        "item",
+        "requirement",
+        "confirmed",
+        "remark"
+      ],
+      "maxRows": 1
+    }
+  ]
+}

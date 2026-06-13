@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>历史项目档案</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei","SimHei","PingFang SC",sans-serif;font-size:13px;background:#f5f6f8;color:#333;height:100vh;overflow:hidden}
+.page-wrap{display:flex;flex-direction:column;height:100vh}
+.page-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background:#fff;border-bottom:1px solid #e0e6f0;flex-shrink:0}
+.page-title{font-size:16px;font-weight:bold;color:#1c3a6e;border-left:4px solid #1c3a6e;padding-left:10px}
+.page-header-actions{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:4px;padding:6px 16px;font-size:12px;border-radius:3px;cursor:pointer;border:1px solid;transition:all .12s}
+.btn-primary{background:#1c3a6e;color:#fff;border-color:#1c3a6e}
+.btn-primary:hover{background:#254d91}
+.btn-default{background:#fff;color:#555;border-color:#ccc}
+.btn-default:hover{background:#f5f5f5}
+.btn-danger{background:#fff;color:#e74c3c;border-color:#e74c3c}
+.btn-danger:hover{background:#fdf0ef}
+.toolbar{display:flex;align-items:center;gap:8px;padding:10px 20px;background:#fff;border-bottom:1px solid #e0e6f0;flex-shrink:0;flex-wrap:wrap}
+.search-input{border:1px solid #ccc;border-radius:3px;padding:5px 10px;font-size:12px;width:180px;outline:none}
+.search-input:focus{border-color:#4a7fc1}
+.select-input{border:1px solid #ccc;border-radius:3px;padding:5px 8px;font-size:12px;outline:none;background:#fff;min-width:100px}
+.content-area{flex:1;overflow-y:auto;padding:16px 20px}
+.table-wrap{background:#fff;border:1px solid #e0e6f0;border-radius:4px;overflow:hidden}
+table{width:100%;border-collapse:collapse}
+thead{background:#f7f8fc}
+th{padding:10px 12px;font-size:12px;font-weight:600;color:#333;text-align:left;border-bottom:1px solid #e0e6f0;white-space:nowrap}
+td{padding:10px 12px;font-size:12px;color:#444;border-bottom:1px solid #f0f2f5}
+tr:hover td{background:#f8fafd}
+.tag{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:500}
+.tag-blue{background:#e8f0fe;color:#1c3a6e}
+.tag-green{background:#e8f5e9;color:#2e7d32}
+.tag-orange{background:#fff3e0;color:#e65100}
+.tag-red{background:#fce4ec;color:#c62828}
+.tag-gray{background:#f0f0f0;color:#666}
+.action-link{color:#4a7fc1;cursor:pointer;font-size:12px;text-decoration:none;margin-right:8px}
+.action-link:hover{text-decoration:underline;color:#1c3a6e}
+.action-link.danger{color:#e74c3c}
+.action-link.danger:hover{color:#c0392b}
+.pagination{display:flex;align-items:center;justify-content:flex-end;padding:12px 16px;gap:6px;font-size:12px;color:#888}
+.pagination .pg-btn{padding:4px 10px;border:1px solid #ddd;border-radius:3px;cursor:pointer;background:#fff;font-size:12px}
+.pagination .pg-btn:hover{background:#f0f4fc;border-color:#4a7fc1;color:#1c3a6e}
+.pagination .pg-btn.active{background:#1c3a6e;color:#fff;border-color:#1c3a6e}
+.pagination .pg-info{color:#888;margin-right:8px}
+
+/* 弹窗 */
+.modal-mask{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:1000;display:none;align-items:center;justify-content:center}
+.modal-mask.show{display:flex}
+.modal-box{background:#fff;border-radius:6px;width:680px;max-height:85vh;display:flex;flex-direction:column;box-shadow:0 8px 30px rgba(0,0,0,.15)}
+.modal-header{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid #e0e6f0}
+.modal-header h3{font-size:15px;color:#1c3a6e;margin:0}
+.modal-close{cursor:pointer;font-size:18px;color:#999;line-height:1}
+.modal-close:hover{color:#333}
+.modal-body{padding:20px;overflow-y:auto;flex:1}
+.modal-footer{display:flex;justify-content:flex-end;gap:8px;padding:12px 20px;border-top:1px solid #e0e6f0}
+.form-group{margin-bottom:14px}
+.form-label{display:block;font-size:12px;color:#555;margin-bottom:4px;font-weight:500}
+.form-input{width:100%;border:1px solid #ccc;border-radius:3px;padding:6px 10px;font-size:12px;outline:none}
+.form-input:focus{border-color:#4a7fc1}
+.form-textarea{width:100%;border:1px solid #ccc;border-radius:3px;padding:6px 10px;font-size:12px;outline:none;resize:vertical;min-height:60px}
+.form-select{width:100%;border:1px solid #ccc;border-radius:3px;padding:6px 10px;font-size:12px;outline:none;background:#fff}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.detail-item{padding:8px 12px;background:#f8f9fc;border-radius:3px}
+.detail-item .dl{font-size:11px;color:#999;margin-bottom:2px}
+.detail-item .dv{font-size:13px;color:#333;font-weight:500}
+.file-list{margin-top:12px}
+.file-item{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed #eee;font-size:12px;color:#444}
+.file-icon{width:20px;height:20px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.file-icon.pdf{background:#fce4ec;color:#c62828}
+.file-icon.doc{background:#e3f2fd;color:#1565c0}
+.file-icon.xls{background:#e8f5e9;color:#2e7d32}
+.file-icon.ppt{background:#fff3e0;color:#e65100}
+.file-icon.other{background:#f0f0f0;color:#666}
+</style>
+</head>
+<body>
+<div class="page-wrap">
+  <div class="page-header">
+    <div class="page-title">历史项目档案</div>
+    <div class="page-header-actions">
+      <button class="btn btn-default" onclick="location.reload()">刷新</button>
+    </div>
+  </div>
+  <div class="toolbar">
+    <input class="search-input" id="searchName" type="text" placeholder="项目名称/编号">
+    <select class="select-input" id="filterStatus">
+      <option value="">归档状态</option>
+      <option value="已归档">已归档</option>
+      <option value="归档中">归档中</option>
+    </select>
+    <select class="select-input" id="filterResult">
+      <option value="">中标结果</option>
+      <option value="中标">中标</option>
+      <option value="未中标">未中标</option>
+    </select>
+    <input class="search-input" id="filterPerson" type="text" placeholder="负责人" style="width:120px">
+    <button class="btn btn-primary" onclick="doSearch()">查询</button>
+    <button class="btn btn-default" onclick="resetSearch()">重置</button>
+  </div>
+  <div class="content-area">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:40px"><input type="checkbox" id="checkAll" onclick="toggleAll(this)"></th>
+            <th>项目编号</th>
+            <th>项目名称</th>
+            <th>行业</th>
+            <th>中标结果</th>
+            <th>金额（万元）</th>
+            <th>归档状态</th>
+            <th>负责人</th>
+            <th>归档时间</th>
+            <th style="width:180px">操作</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+    <div class="pagination" id="pagination"></div>
+  </div>
+</div>
+
+<!-- 详情弹窗 -->
+<div class="modal-mask" id="detailModal">
+  <div class="modal-box" style="width:720px">
+    <div class="modal-header">
+      <h3 id="detailTitle">档案详情</h3>
+      <span class="modal-close" onclick="closeModal('detailModal')">&times;</span>
+    </div>
+    <div class="modal-body" id="detailBody"></div>
+    <div class="modal-footer">
+      <button class="btn btn-default" onclick="closeModal('detailModal')">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- 入案例库弹窗 -->
+<div class="modal-mask" id="caseModal">
+  <div class="modal-box" style="width:500px">
+    <div class="modal-header">
+      <h3>申请入案例库</h3>
+      <span class="modal-close" onclick="closeModal('caseModal')">&times;</span>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">项目名称</label>
+        <input class="form-input" id="caseProjectName" readonly>
+      </div>
+      <div class="form-group">
+        <label class="form-label">案例亮点说明</label>
+        <textarea class="form-textarea" id="caseHighlight" rows="4" placeholder="请填写案例亮点（评分策略、创新点等）"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-default" onclick="closeModal('caseModal')">取消</button>
+      <button class="btn btn-primary" onclick="submitCase()">确认入库</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var mockData = [
+  {id:'P2026-001',name:'中融安保集团消防设施采购项目',industry:'安保服务',result:'中标',amount:1280,status:'已归档',person:'王建国',time:'2026-04-15',desc:'消防设施采购及安装，含3年维保',files:[{name:'投标文件.pdf',type:'pdf'},{name:'工程量清单.xlsx',type:'xls'}]},
+  {id:'P2026-002',name:'金证科技智慧校园信息化建设项目',industry:'教育信息化',result:'中标',amount:2350,status:'已归档',person:'李明华',time:'2026-03-28',desc:'智慧校园整体解决方案，含软硬件部署',files:[{name:'技术方案.doc',type:'doc'},{name:'报价明细.xlsx',type:'xls'}]},
+  {id:'P2026-003',name:'成都高新区市政绿化养护项目',industry:'市政工程',result:'未中标',amount:860,status:'已归档',person:'张伟',time:'2026-03-10',desc:'高新区3年绿化养护服务',files:[{name:'投标文件.pdf',type:'pdf'}]},
+  {id:'P2026-004',name:'四川交通职业技术学院实验室设备采购',industry:'教育装备',result:'中标',amount:560,status:'已归档',person:'陈静',time:'2026-02-20',desc:'实验室仪器设备采购及安装调试',files:[{name:'设备清单.xlsx',type:'xls'},{name:'技术响应.pdf',type:'pdf'}]},
+  {id:'P2026-005',name:'西南油气田管道检测服务项目',industry:'能源',result:'中标',amount:3200,status:'已归档',person:'刘强',time:'2026-01-18',desc:'天然气管道智能检测及评估',files:[{name:'检测方案.doc',type:'doc'},{name:'资质证明.pdf',type:'pdf'},{name:'报价表.xlsx',type:'xls'}]},
+  {id:'P2025-048',name:'绵阳市政务大厅智能化改造项目',industry:'政务服务',result:'未中标',amount:1750,status:'已归档',person:'王建国',time:'2025-12-05',desc:'政务大厅排队叫号及自助终端系统',files:[{name:'投标文件.pdf',type:'pdf'}]},
+  {id:'P2025-047',name:'攀钢集团环保监测系统升级项目',industry:'钢铁冶金',result:'中标',amount:980,status:'已归档',person:'李明华',time:'2025-11-22',desc:'环保在线监测系统升级改造',files:[{name:'技术方案.ppt',type:'ppt'},{name:'报价明细.xlsx',type:'xls'}]},
+  {id:'P2025-046',name:'四川省图书馆数字化平台建设项目',industry:'文化教育',result:'中标',amount:1560,status:'已归档',person:'陈静',time:'2025-10-30',desc:'图书馆数字化管理平台开发部署',files:[{name:'需求响应.doc',type:'doc'},{name:'系统演示.ppt',type:'ppt'}]}
+];
+
+var filtered = mockData.slice();
+var pageSize = 10;
+var currentPage = 1;
+
+function renderTable(){
+  var start = (currentPage-1)*pageSize;
+  var pageData = filtered.slice(start, start+pageSize);
+  var html = '';
+  pageData.forEach(function(d,i){
+    html += '<tr>';
+    html += '<td><input type="checkbox" class="row-check"></td>';
+    html += '<td>'+d.id+'</td>';
+    html += '<td style="color:#1c3a6e;cursor:pointer" onclick="showDetail('+(start+i)+')">'+d.name+'</td>';
+    html += '<td>'+d.industry+'</td>';
+    html += '<td><span class="tag '+(d.result==='中标'?'tag-green':'tag-red')+'">'+d.result+'</span></td>';
+    html += '<td style="font-weight:600">'+d.amount.toLocaleString()+'</td>';
+    html += '<td><span class="tag tag-blue">'+d.status+'</span></td>';
+    html += '<td>'+d.person+'</td>';
+    html += '<td>'+d.time+'</td>';
+    html += '<td>';
+    html += '<a class="action-link" onclick="showDetail('+(start+i)+')">详情</a>';
+    if(d.result==='中标') html += '<a class="action-link" onclick="openCaseModal('+(start+i)+')">入案例库</a>';
+    html += '</td>';
+    html += '</tr>';
+  });
+  if(pageData.length===0){
+    html = '<tr><td colspan="10" style="text-align:center;padding:40px;color:#bbb">暂无数据</td></tr>';
+  }
+  document.getElementById('tableBody').innerHTML = html;
+  renderPagination();
+}
+
+function renderPagination(){
+  var total = filtered.length;
+  var pages = Math.ceil(total/pageSize)||1;
+  var html = '<span class="pg-info">共 '+total+' 条</span>';
+  for(var i=1;i<=pages;i++){
+    html += '<span class="pg-btn'+(i===currentPage?' active':'')+'" onclick="goPage('+i+')">'+i+'</span>';
+  }
+  document.getElementById('pagination').innerHTML = html;
+}
+
+function goPage(p){currentPage=p;renderTable()}
+
+function doSearch(){
+  var name=document.getElementById('searchName').value.trim().toLowerCase();
+  var status=document.getElementById('filterStatus').value;
+  var result=document.getElementById('filterResult').value;
+  var person=document.getElementById('filterPerson').value.trim();
+  filtered=mockData.filter(function(d){
+    if(name && d.name.toLowerCase().indexOf(name)<0 && d.id.toLowerCase().indexOf(name)<0) return false;
+    if(status && d.status!==status) return false;
+    if(result && d.result!==result) return false;
+    if(person && d.person.indexOf(person)<0) return false;
+    return true;
+  });
+  currentPage=1;
+  renderTable();
+}
+
+function resetSearch(){
+  document.getElementById('searchName').value='';
+  document.getElementById('filterStatus').value='';
+  document.getElementById('filterResult').value='';
+  document.getElementById('filterPerson').value='';
+  filtered=mockData.slice();
+  currentPage=1;
+  renderTable();
+}
+
+function toggleAll(el){
+  var checks=document.querySelectorAll('.row-check');
+  checks.forEach(function(c){c.checked=el.checked});
+}
+
+function showDetail(idx){
+  var d=filtered[idx];
+  document.getElementById('detailTitle').textContent=d.name+' - 档案详情';
+  var html='<div class="detail-grid">';
+  html+='<div class="detail-item"><div class="dl">项目编号</div><div class="dv">'+d.id+'</div></div>';
+  html+='<div class="detail-item"><div class="dl">行业</div><div class="dv">'+d.industry+'</div></div>';
+  html+='<div class="detail-item"><div class="dl">中标结果</div><div class="dv"><span class="tag '+(d.result==='中标'?'tag-green':'tag-red')+'">'+d.result+'</span></div></div>';
+  html+='<div class="detail-item"><div class="dl">金额（万元）</div><div class="dv">'+d.amount.toLocaleString()+'</div></div>';
+  html+='<div class="detail-item"><div class="dl">归档状态</div><div class="dv"><span class="tag tag-blue">'+d.status+'</span></div></div>';
+  html+='<div class="detail-item"><div class="dl">负责人</div><div class="dv">'+d.person+'</div></div>';
+  html+='<div class="detail-item"><div class="dl">归档时间</div><div class="dv">'+d.time+'</div></div>';
+  html+='<div class="detail-item"><div class="dl">项目描述</div><div class="dv">'+d.desc+'</div></div>';
+  html+='</div>';
+  html+='<div class="file-list"><div style="font-size:13px;font-weight:600;color:#1c3a6e;margin-bottom:8px">关联文件</div>';
+  d.files.forEach(function(f){
+    html+='<div class="file-item"><span class="file-icon '+f.type+'">'+f.type.toUpperCase()+'</span><span>'+f.name+'</span><a class="action-link" style="margin-left:auto">下载</a></div>';
+  });
+  html+='</div>';
+  document.getElementById('detailBody').innerHTML=html;
+  openModal('detailModal');
+}
+
+var currentCaseIdx=-1;
+function openCaseModal(idx){
+  currentCaseIdx=idx;
+  var d=filtered[idx];
+  document.getElementById('caseProjectName').value=d.name;
+  document.getElementById('caseHighlight').value='';
+  openModal('caseModal');
+}
+
+function submitCase(){
+  var h=document.getElementById('caseHighlight').value.trim();
+  if(!h){alert('请填写案例亮点说明');return;}
+  closeModal('caseModal');
+  alert('已成功申请入案例库');
+}
+
+function openModal(id){document.getElementById(id).classList.add('show')}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+
+document.querySelectorAll('.modal-mask').forEach(function(m){
+  m.addEventListener('click',function(e){if(e.target===m)m.classList.remove('show')});
+});
+
+renderTable();
+</script>
+</body>
+</html>

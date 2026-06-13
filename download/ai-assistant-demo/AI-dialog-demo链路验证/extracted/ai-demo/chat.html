@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Demo - Python版 (chrome-devtools MCP)</title>
+<style>
+:root{--bg:#f4f7fb;--panel:#fff;--line:#e2e8f0;--text:#0f172a;--muted:#64748b;--blue:#2563eb;--violet:#7c3aed;--cyan:#0891b2;--danger:#dc2626;--green:#059669}
+*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:linear-gradient(180deg,#eef4ff,var(--bg) 35%);color:var(--text)}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:none}pre{margin:0;white-space:pre-wrap;word-break:break-word}code{font-family:Consolas,monospace}
+.app{height:100%;min-height:0;padding:16px;display:grid;grid-template-columns:300px minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:14px}
+.panel{background:var(--panel);border:1px solid #dde5ef;border-radius:18px;box-shadow:0 14px 32px rgba(15,23,42,.08);min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.hd{padding:16px 16px 12px;border-bottom:1px solid var(--line)}.hd h2,.hd h3,.hd h1{margin:0}
+.sub{margin:6px 0 0;color:var(--muted);font-size:12px;line-height:1.6}
+.btn{padding:10px 14px;border-radius:12px}.btn-p{background:var(--blue);color:#fff}.btn-s{background:#eff6ff;color:var(--blue)}.btn-d{background:#fef2f2;color:var(--danger)}.btn-g{background:#ecfdf5;color:var(--green)}
+.input,.area,.sel{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;outline:none;background:#fff}
+.area{min-height:80px;resize:vertical;line-height:1.6}.input:focus,.area:focus,.sel:focus{border-color:#8bb2ff;box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+/* 左侧配置 */
+.cfg{flex:1;overflow:auto;padding:12px;display:grid;gap:10px;align-content:start}
+.card{background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px}
+.card .title{font-weight:700;font-size:13px}.card .note{color:var(--muted);font-size:12px;line-height:1.6}
+.field{display:grid;gap:5px}.field label{font-size:12px;font-weight:600;color:#475569}
+.tool-item{padding:10px;background:#fff;border:1px solid var(--line);border-radius:10px;display:grid;gap:4px}
+.tool-item .tname{font-weight:700;font-size:12px}.tool-item .tdesc{color:var(--muted);font-size:11px;line-height:1.5}
+.status-dot{width:8px;height:8px;border-radius:50%;background:#e2e8f0;display:inline-block;margin-right:6px;transition:background .3s}
+.status-dot.ok{background:var(--green)}.status-dot.busy{background:var(--blue);animation:pulse .8s infinite}
+.status-dot.err{background:var(--danger)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+/* 右侧对话 */
+.chat-top{padding:16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.chat-actions{display:flex;gap:8px}
+.status{padding:8px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}
+.msgs{flex:1;overflow:auto;padding:16px;display:grid;gap:12px;align-content:start}
+.msg{display:flex;gap:12px}.msg.user{flex-direction:row-reverse}.msg.tool{opacity:.85}
+.av{width:36px;height:36px;border-radius:12px;background:#e0e7ff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0}
+.msg.user .av{background:#dbeafe}.msg.assistant .av{background:#f0fdf4}.msg.tool .av{background:#fef3c7;font-size:11px}
+.bubblebox{max-width:80%;display:grid;gap:4px}
+.meta{font-size:11px;color:var(--muted);display:flex;gap:8px}
+.bubble{padding:12px 14px;border-radius:16px;line-height:1.7;font-size:14px;background:#f8fafc;border:1px solid var(--line)}
+.msg.user .bubble{background:#eff6ff;border-color:#bfdbfe}.msg.assistant .bubble{background:#f0fdf4;border-color:#bbf7d0}
+.msg.tool .bubble{background:#fffbeb;border-color:#fde68a;font-family:Consolas,monospace;font-size:12px;white-space:pre-wrap;word-break:break-all;max-height:200px;overflow:auto}
+.chips{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:3px 10px;background:#e0e7ff;color:#4338ca;border-radius:20px;font-size:11px;font-weight:600}
+.composer{padding:14px;border-top:1px solid var(--line)}
+.box{display:grid;gap:8px}
+.sendrow{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hint{color:var(--muted);font-size:11px}
+.hidden{display:none!important}
+.welcome{color:var(--muted);font-size:14px;line-height:1.8;padding:20px 0}
+.toastbox{position:fixed;bottom:20px;right:20px;display:grid;gap:8px;z-index:9999}
+.toast{padding:10px 16px;border-radius:12px;font-size:13px;animation:fadeIn .2s}
+.toast.ok{background:#dcfce7;color:#166534}.toast.err{background:#fee2e2;color:#991b1b}.toast.warn{background:#fef3c7;color:#92400e}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.badge{display:inline-block;padding:2px 8px;border-radius:8px;font-size:10px;font-weight:700;background:#e0e7ff;color:#4338ca;margin-right:4px}
+.badge.g{background:#d1fae5;color:#065f46}
+.tool-count{display:inline-block;padding:2px 8px;background:#e0e7ff;color:#4338ca;border-radius:10px;font-size:11px;font-weight:700}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- 左侧配置 -->
+  <aside class="panel">
+    <div class="hd"><h1 style="font-size:18px">AI Demo</h1><div class="sub">Python版 · chrome-devtools MCP</div></div>
+    <div class="cfg">
+      <section class="card">
+        <div class="title">DeepSeek 连接</div>
+        <div class="field"><label>Base URL</label><input id="baseUrl" class="input" value="https://api.deepseek.com"></div>
+        <div class="field"><label>模型</label><input id="model" class="input" value="deepseek-chat"></div>
+        <div class="field"><label>API Key</label><input id="apiKey" type="password" class="input" placeholder="sk-..."></div>
+        <div style="display:flex;gap:8px">
+          <button id="saveBtn" class="btn btn-p" style="flex:1">保存配置</button>
+          <button id="importBtn" class="btn btn-s" style="flex:1">导入项目配置</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="title">
+          chrome-devtools MCP
+          <span id="toolCount" class="tool-count" style="margin-left:8px">加载中...</span>
+        </div>
+        <div class="note">后端通过 npx 启动 chrome-devtools-mcp 进程，AI 可直接操控 Chrome 浏览器。</div>
+        <div id="toolList" style="display:grid;gap:6px;max-height:300px;overflow:auto"></div>
+        <button id="refreshMcp" class="btn btn-g">重启 MCP 进程</button>
+      </section>
+
+      <section class="card">
+        <div class="title">MCP 配置参考</div>
+        <pre id="mcpJson" style="font-size:11px;background:#f1f5f9;padding:10px;border-radius:8px;overflow:auto;margin:0"></pre>
+      </section>
+    </div>
+  </aside>
+
+  <!-- 右侧对话 -->
+  <main class="panel">
+    <div class="chat-top">
+      <div><h2 style="margin:0">AI 对话</h2><div class="sub">Skill · Rule · chrome-devtools MCP</div></div>
+      <div class="chat-actions">
+        <button id="clearBtn" class="btn btn-s">清空</button>
+        <button id="stopBtn" class="btn btn-d hidden">停止</button>
+      </div>
+    </div>
+    <div class="status">
+      <div><span id="dot" class="status-dot"></span><span id="statusText">就绪</span></div>
+      <div id="statusMeta">未配置 API Key</div>
+    </div>
+    <div id="msgList" class="msgs">
+      <div class="welcome">
+        <strong>Python 版 AI Demo 已启动</strong><br>
+        后端已集成 chrome-devtools MCP，AI 可直接控制 Chrome 浏览器进行截图、DOM 分析、控制台操作等。<br><br>
+        配置好 API Key 后即可开始对话。
+      </div>
+    </div>
+    <div class="composer">
+      <div class="box">
+        <textarea id="input" class="area" placeholder="输入问题，Enter 发送，Shift+Enter 换行&#10;&#10;例如：截图当前页面 / 获取控制台日志 / 点击某个元素"></textarea>
+        <div class="sendrow">
+          <div class="hint">AI 可通过 chrome-devtools MCP 工具控制浏览器</div>
+          <button id="sendBtn" class="btn btn-p">发送消息</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<div id="toasts" class="toastbox"></div>
+
+<script>
+const CFG_KEY = 'ai-demo-py-cfg';
+let cfg = {baseUrl:'https://api.deepseek.com', model:'deepseek-chat', apiKey:''};
+let apiMsgs = [];     // API 格式历史（发给后端）
+let displayMsgs = []; // 展示用历史
+let busy = false;
+let aborted = false;
+
+// ─── 工具函数 ────────────────────────────────────────────────────
+const $=s=>document.querySelector(s);
+const fmt=t=>new Date(t).toLocaleString('zh-CN',{hour12:false});
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const now=()=>new Date().toLocaleString('zh-CN',{hour12:false});
+
+function toast(m, c='ok') {
+  const e = document.createElement('div');
+  e.className = 'toast ' + c;
+  e.textContent = m;
+  $('#toasts').appendChild(e);
+  setTimeout(()=>e.remove(), 3200);
+}
+
+function rich(s) {
+  let x = esc(String(s||''));
+  x = x.replace(/```([\s\S]*?)```/g, (_,c)=>'<pre>'+esc(c).replace(/^\n+|\n+$/g,'')+'</pre>');
+  x = x.replace(/`([^`]+)`/g, '<code>$1</code>');
+  return x.split(/\n{2,}/).map(p=>'<div>'+p.replace(/\n/g,'<br>')+'</div>').join('');
+}
+
+// ─── 配置 ────────────────────────────────────────────────────────
+function loadCfg() {
+  try { cfg = {...cfg, ...JSON.parse(localStorage.getItem(CFG_KEY)||'{}')}; } catch {}
+  $('#baseUrl').value = cfg.baseUrl;
+  $('#model').value = cfg.model;
+  $('#apiKey').value = cfg.apiKey || '';
+  renderStatus();
+}
+
+function saveCfg() {
+  cfg.baseUrl = $('#baseUrl').value.trim() || 'https://api.deepseek.com';
+  cfg.model = $('#model').value.trim() || 'deepseek-chat';
+  cfg.apiKey = $('#apiKey').value.trim();
+  localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
+  renderStatus();
+  toast('配置已保存');
+}
+
+async function importCfg() {
+  try {
+    const res = await fetch('../scripts/config.json');
+    const j = await res.json();
+    const m = j?.model_config;
+    if (!m) throw new Error('缺少 model_config');
+    cfg.baseUrl = (m.model_server||cfg.baseUrl).replace(/\/+$/,'');
+    cfg.model = m.model || cfg.model;
+    if (m.api_key) cfg.apiKey = m.api_key;
+    localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
+    $('#baseUrl').value = cfg.baseUrl;
+    $('#model').value = cfg.model;
+    $('#apiKey').value = cfg.apiKey;
+    renderStatus();
+    toast('已导入项目配置');
+  } catch(e) { toast('导入失败: '+e.message, 'err'); }
+}
+
+// ─── 状态 ────────────────────────────────────────────────────────
+function renderStatus() {
+  const dot = $('#dot'), st = $('#statusText'), sm = $('#statusMeta');
+  if (busy) {
+    dot.className = 'status-dot busy';
+    st.textContent = '生成中';
+    sm.textContent = '正在请求 DeepSeek...';
+    return;
+  }
+  const ok = !!cfg.apiKey.trim();
+  dot.className = 'status-dot ' + (ok ? 'ok' : 'err');
+  st.textContent = ok ? '就绪' : '未配置';
+  sm.textContent = ok ? `${cfg.baseUrl} · ${cfg.model}` : '请配置 API Key';
+}
+
+// ─── MCP 工具列表 ────────────────────────────────────────────────
+async function loadTools() {
+  try {
+    const res = await fetch('/api/tools');
+    const d = await res.json();
+    const tools = d.tools || [];
+    $('#toolCount').textContent = tools.length + ' 个工具';
+    $('#toolList').innerHTML = tools.length
+      ? tools.map(t=>`<div class="tool-item"><div class="tname">${esc(t.name)}</div><div class="tdesc">${esc(t.description||'')}</div></div>`).join('')
+      : '<div style="color:var(--muted);font-size:12px">暂无工具（MCP 未启动？）</div>';
+
+    // 更新 MCP 配置 JSON
+    $('#mcpJson').textContent = JSON.stringify({
+      "chrome-devtools": {
+        command: "npx",
+        args: ["-y","chrome-devtools-mcp@latest","--isolated","--executablePath","C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"]
+      }
+    }, null, 2);
+  } catch(e) {
+    $('#toolCount').textContent = '加载失败';
+    $('#toolList').innerHTML = `<div style="color:var(--danger);font-size:12px">${esc(e.message)}</div>`;
+  }
+}
+
+async function restartMcp() {
+  $('#refreshMcp').disabled = true;
+  $('#refreshMcp').textContent = '重启中...';
+  try {
+    const res = await fetch('/api/mcp/restart');
+    const d = await res.json();
+    if (d.ok) { toast(`MCP 已重启，${d.tools} 个工具`); await loadTools(); }
+    else toast('重启失败: ' + d.error, 'err');
+  } catch(e) { toast('请求失败: '+e.message,'err'); }
+  finally { $('#refreshMcp').disabled=false; $('#refreshMcp').textContent='重启 MCP 进程'; }
+}
+
+// ─── 渲染消息 ────────────────────────────────────────────────────
+function renderMsgs() {
+  if (!displayMsgs.length) return;
+  $('#msgList').innerHTML = displayMsgs.map(m => {
+    const roleLabel = m.role==='user'?'你':m.role==='tool'?'工具':m.role==='assistant'?'AI':'';
+    const avLabel = m.role==='user'?'你':m.role==='tool'?'工':m.role==='assistant'?'AI':'?';
+    return `<div class="msg ${m.role}">
+      <div class="av">${avLabel}</div>
+      <div class="bubblebox">
+        <div class="meta"><span>${esc(roleLabel)}${m.role==='tool'?` · ${esc(m.tool_name||'')}`:''}</span><span>${m._time||''}</span></div>
+        <div class="bubble">${m.role==='tool'?esc(m.content||''):rich(m.content||'')}${
+          Array.isArray(m.tool_calls)&&m.tool_calls.length
+            ?`<div class="chips">${m.tool_calls.map(c=>`<span class="chip">${esc(c.name)}</span>`).join('')}</div>`
+            :''
+        }</div>
+      </div>
+    </div>`;
+  }).join('');
+  requestAnimationFrame(()=>{ const el=$('#msgList'); el.scrollTop=el.scrollHeight; });
+}
+
+function addDisplay(m) {
+  m._time = now();
+  displayMsgs.push(m);
+  renderMsgs();
+}
+
+// ─── 发送对话 ────────────────────────────────────────────────────
+async function send() {
+  if (busy) return;
+  const text = $('#input').value.trim();
+  if (!text) return;
+  if (!cfg.apiKey.trim()) { toast('请先配置 API Key', 'warn'); return; }
+
+  // 加入历史
+  apiMsgs.push({role:'user', content:text});
+  addDisplay({role:'user', content:text});
+
+  $('#input').value = '';
+  aborted = false;
+  busy = true;
+  renderStatus();
+  $('#stopBtn').classList.remove('hidden');
+
+  const fetchCtrl = new AbortController();
+  const fetchTimer = setTimeout(() => fetchCtrl.abort(), 20 * 60 * 1000); // 20分钟
+  try {
+    const res = await fetch('/api/chat', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      signal: fetchCtrl.signal,
+      body: JSON.stringify({
+        messages: apiMsgs,
+        api_key: cfg.apiKey,
+        base_url: cfg.baseUrl,
+        model: cfg.model,
+        temperature: 0.7,
+        max_tokens: 4096,
+      })
+    });
+    if (!res.ok) {
+      const d = await res.json().catch(()=>({}));
+      throw new Error(d.detail || `HTTP ${res.status}`);
+    }
+    const d = await res.json();
+    // api_delta 追加到 apiMsgs（含完整tool_call_id）
+    for (const m of (d.api_delta || [])) apiMsgs.push(m);
+    // display_messages 追加到 displayMsgs
+    for (const m of (d.display_messages || [])) addDisplay(m);
+  } catch(e) {
+    if (!aborted) {
+      addDisplay({role:'assistant', content:'请求失败：'+e.message});
+      toast(e.message, 'err');
+    }
+  } finally {
+    clearTimeout(fetchTimer);
+    busy = false;
+    aborted = false;
+    renderStatus();
+    $('#stopBtn').classList.add('hidden');
+  }
+}
+
+// ─── 事件绑定 ────────────────────────────────────────────────────
+$('#saveBtn').onclick = saveCfg;
+$('#importBtn').onclick = importCfg;
+$('#sendBtn').onclick = send;
+$('#clearBtn').onclick = () => {
+  if (!confirm('确定清空当前会话吗？')) return;
+  apiMsgs = [];
+  displayMsgs = [];
+  $('#msgList').innerHTML = '<div class="welcome"><strong>会话已清空</strong></div>';
+  toast('已清空');
+};
+$('#stopBtn').onclick = () => { aborted = true; busy = false; renderStatus(); $('#stopBtn').classList.add('hidden'); toast('已停止', 'warn'); };
+$('#refreshMcp').onclick = restartMcp;
+$('#input').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); }
+});
+
+// ─── 初始化 ──────────────────────────────────────────────────────
+loadCfg();
+loadTools();
+importCfg().catch(()=>{});
+</script>
+</body>
+</html>

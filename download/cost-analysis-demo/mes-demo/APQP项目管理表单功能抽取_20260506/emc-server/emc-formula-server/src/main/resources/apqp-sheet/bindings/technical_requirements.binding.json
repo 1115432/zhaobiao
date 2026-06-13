@@ -1,0 +1,15 @@
+{
+  "pageKey": "technical_requirements",
+  "bindings": [
+    {
+      "field": "footer.fileCodeVersion",
+      "type": "text",
+      "target": "B3"
+    },
+    {
+      "field": "footer.retentionYears",
+      "type": "text",
+      "target": "D3"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+flowchart TD
+    A["用户上传招标文件"] --> B["AI对话解析招标文件"]
+    B --> C{"解析是否成功?"}
+    C -->|"否"| D["提示解析失败，允许重试"]
+    D --> B
+    C -->|"是"| E["用户点击'提取入库'"]
+    E --> F["构建结构化提取Prompt"]
+    F --> G["要求AI按4张表结构输出JSON"]
+    G --> H["调用DeepSeek AI分析"]
+    H --> I{"AI返回JSON有效?"}
+    I -->|"否"| J["返回错误提示"]
+    I -->|"是"| K["解析4类JSON数据"]
+    K --> L{"是否匹配已有项目?"}
+    L -->|"是-项目ID>0"| M["更新bid_project"]
+    L -->|"否-项目ID=0"| N["新增bid_project"]
+    M --> O["写入bid_basic_info"]
+    N --> O
+    O --> P["批量写入bid_essential_clause"]
+    P --> Q["批量写入bid_biz_requirement"]
+    Q --> R["批量写入bid_score_rule"]
+    R --> S["返回projectId给前端"]
+    S --> T["显示提取入库成功"]
+
+    U["用户追加提问"] --> V["保留上一轮所有已生成数据"]
+    V --> W["新识别内容自动补充合并"]
+    W --> X{"已有信息与新增是否冲突?"}
+    X -->|"否"| Y["新内容补充到对应分类表"]
+    X -->|"是"| Z["保留两条并标注差异"]
+    Y --> AA["不清空历史数据"]
+    Z --> AA
+    AA --> AB["返回补充入库结果"]
+
+    AC["用户打开已入库项目详情"] --> AD["查询bid_project列表"]
+    AD --> AE["按projectId查询4张表数据"]
+    AE --> AF["Tab1:招标基础信息表"]
+    AE --> AG["Tab2:实质性条款汇总表"]
+    AE --> AH["Tab3:商务资质要求表"]
+    AE --> AI["Tab4:商务评分细则表"]
+    AF --> AJ["4-Tab分类展示解析结果"]
+    AG --> AJ
+    AH --> AJ
+    AI --> AJ
+    AJ --> AK["评分Tab关联编号可对照资质Tab查看"]
+
+    style N fill:#e6f3ff,stroke:#2563eb
+    style O fill:#fff3e0,stroke:#d97706
+    style P fill:#fff3e0,stroke:#d97706
+    style Q fill:#fff3e0,stroke:#d97706
+    style R fill:#fff3e0,stroke:#d97706

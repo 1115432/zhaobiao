@@ -1,0 +1,21 @@
+<nz-spin [nzSpinning]="uploading">
+  <form nz-form nzLayout="vertical">
+    <nz-form-item>
+      <nz-form-label nzRequired>导入文件</nz-form-label>
+      <nz-form-control>
+        <nz-upload
+          [nzFileList]="fileList"
+          [nzBeforeUpload]="beforeUpload"
+          [nzRemove]="removeFile"
+          [nzMultiple]="false"
+          [nzAccept]="'.xlsx,.xls'"
+        >
+          <button nz-button type="button">
+            <i nz-icon nzType="upload"></i>
+            选择文件
+          </button>
+        </nz-upload>
+      </nz-form-control>
+    </nz-form-item>
+  </form>
+</nz-spin>

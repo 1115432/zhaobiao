@@ -1,0 +1,26 @@
+{
+  "pageKey": "initial_special_characteristics",
+  "bindings": [
+    {
+      "field": "productModel",
+      "type": "text",
+      "target": "C4:F4"
+    },
+    {
+      "field": "noteContent",
+      "type": "text",
+      "target": "C6:F6"
+    },
+    {
+      "field": "drafter.name",
+      "type": "text",
+      "target": "B20:J20"
+    },
+    {
+      "field": "drafter.date",
+      "type": "date",
+      "target": "K20",
+      "format": "yyyy-MM-dd"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "pageKey": "workshop_layout",
+  "bindings": [
+    {
+      "field": "productName",
+      "type": "text",
+      "target": "K3"
+    },
+    {
+      "field": "layoutDesc",
+      "type": "text",
+      "target": "A5:A24"
+    },
+    {
+      "field": "layoutDiagram",
+      "type": "text",
+      "target": "A5:A24"
+    }
+  ]
+}

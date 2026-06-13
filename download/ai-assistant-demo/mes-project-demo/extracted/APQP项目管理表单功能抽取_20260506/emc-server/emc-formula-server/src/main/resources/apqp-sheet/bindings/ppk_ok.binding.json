@@ -1,0 +1,26 @@
+{
+  "pageKey": "ppk_ok",
+  "bindings": [
+    {
+      "field": "productModel",
+      "type": "text",
+      "target": "B4:F4"
+    },
+    {
+      "field": "conclusion",
+      "type": "text",
+      "target": "A7"
+    },
+    {
+      "field": "reviewer.name",
+      "type": "text",
+      "target": "F10:AH10"
+    },
+    {
+      "field": "reviewer.date",
+      "type": "date",
+      "target": "AI10",
+      "format": "yyyy-MM-dd"
+    }
+  ]
+}

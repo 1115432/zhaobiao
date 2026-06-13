@@ -1,0 +1,21 @@
+{
+  "pageKey": "characteristic_matrix",
+  "bindings": [
+    {
+      "field": "productName",
+      "type": "text",
+      "target": "K3:AD3"
+    },
+    {
+      "field": "reviewer.name",
+      "type": "text",
+      "target": "AA5:AC5"
+    },
+    {
+      "field": "reviewer.date",
+      "type": "date",
+      "target": "AD5",
+      "format": "yyyy-MM-dd"
+    }
+  ]
+}

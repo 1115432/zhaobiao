@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.matai.formula.dao.ProductCategoryProjectCategoryRefMapper">
+
+    <select id="countProductRefByProjectCategoryIds"
+            resultType="com.matai.formula.pojo.bo.ProjectCategoryProductRefCount">
+        SELECT project_category_id AS projectCategoryId, COUNT(1) AS refCount
+        FROM apqp_product_category_project_category_ref
+        WHERE deleted = 0
+          AND project_category_id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        GROUP BY project_category_id
+    </select>
+
+    <!-- 批量写入关联关系 -->
+    <insert id="insertBatch">
+        INSERT INTO apqp_product_category_project_category_ref
+            (id, product_category_id, project_category_id, create_time, create_by, deleted)
+        VALUES
+        <foreach collection="projectCategoryIds" item="projectCategoryId" separator=",">
+            (#{productCategoryId} + #{projectCategoryId}, #{productCategoryId}, #{projectCategoryId}, NOW(), #{createBy}, 0)
+        </foreach>
+    </insert>
+
+    <!-- 按产品分类ID物理删除历史关联关系 -->
+    <delete id="deleteByProductCategoryId">
+        DELETE FROM apqp_product_category_project_category_ref
+        WHERE product_category_id = #{productCategoryId}
+    </delete>
+
+</mapper>

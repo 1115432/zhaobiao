@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAG知识库</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei","SimHei","PingFang SC",sans-serif;font-size:13px;background:#f5f6f8;color:#333;height:100vh;overflow:hidden;display:flex;flex-direction:column}
+a{color:#4a7fc1;text-decoration:none;cursor:pointer}
+a:hover{text-decoration:underline}
+
+/* 按钮 */
+.btn{display:inline-flex;align-items:center;gap:4px;padding:5px 14px;font-size:12px;border-radius:2px;cursor:pointer;border:1px solid;transition:all .12s;background:none;font-family:inherit;white-space:nowrap}
+.btn-primary{background:#8a5fc8;color:#fff;border-color:#8a5fc8}.btn-primary:hover{background:#7a4fb8}
+.btn-default{background:#fff;color:#555;border-color:#ccc}.btn-default:hover{background:#f5f5f5}
+.btn-sm{padding:3px 10px;font-size:11px}
+.btn-danger{background:#fff;color:#e05050;border-color:#e05050}.btn-danger:hover{background:#fef0f0}
+.btn-warn{background:#fff;color:#d97706;border-color:#d97706}.btn-warn:hover{background:#fff8e6}
+.lnk{background:none;border:none;color:#4a7fc1;cursor:pointer;padding:0;font-size:12px}.lnk:hover{text-decoration:underline}
+.dlnk{background:none;border:none;color:#e05050;cursor:pointer;padding:0;font-size:12px}.dlnk:hover{text-decoration:underline}
+.wlnk{background:none;border:none;color:#d97706;cursor:pointer;padding:0;font-size:12px}.wlnk:hover{text-decoration:underline}
+
+/* 输入 */
+.fi,.fs{border:1px solid #d9d9d9;border-radius:2px;padding:5px 10px;font-size:12px;outline:none;font-family:inherit;transition:border-color .15s}
+.fi:focus,.fs:focus{border-color:#8a5fc8}.fs{background:#fff;cursor:pointer}
+.fi-120{width:120px}.fi-160{width:160px}.fi-200{width:200px}.fi-260{width:260px}.fi-360{width:360px}
+
+/* 页头 */
+.page-hd{background:#fff;border-bottom:1px solid #e0e6f0;padding:12px 20px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between}
+.page-title{font-size:15px;font-weight:bold;color:#1c3a6e;border-left:4px solid #8a5fc8;padding-left:10px}
+
+/* Tab导航 */
+.tab-nav{background:#fff;border-bottom:2px solid #e0e6f0;padding:0 20px;display:flex;flex-shrink:0}
+.ti{padding:10px 16px;font-size:13px;color:#666;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .15s;white-space:nowrap}
+.ti:hover{color:#8a5fc8}.ti.active{color:#8a5fc8;font-weight:bold;border-bottom-color:#8a5fc8}
+
+/* Tab内容 */
+.tab-body{flex:1;overflow-y:auto;padding:16px 20px}
+.tp{display:none}.tp.active{display:block}
+
+/* 容量条 */
+.cap-bar{display:flex;align-items:center;gap:14px;background:#f6f0ff;border:1px solid #e0d4f5;border-radius:6px;padding:10px 18px;margin-bottom:14px}
+.cap-label{font-size:13px;color:#555;white-space:nowrap}
+.cap-progress{flex:1;height:10px;background:#e8ddf5;border-radius:5px;overflow:hidden;position:relative}
+.cap-fill{height:100%;border-radius:5px;transition:width .3s}
+.cap-text{font-size:13px;color:#333;white-space:nowrap;font-weight:500}
+
+/* 筛选栏 */
+.filter-bar{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.filter-label{font-size:13px;color:#555;white-space:nowrap}
+.radio-group{display:flex;gap:0}
+.radio-btn{padding:4px 12px;font-size:12px;border:1px solid #d9d9d9;cursor:pointer;transition:all .12s;background:#fff;color:#555}
+.radio-btn:first-child{border-radius:2px 0 0 2px}
+.radio-btn:last-child{border-radius:0 2px 2px 0}
+.radio-btn+.radio-btn{border-left:none}
+.radio-btn.active{background:#8a5fc8;color:#fff;border-color:#8a5fc8}
+.radio-btn:hover:not(.active){background:#f5f0ff}
+
+/* 知识库卡片网格 */
+.kb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.kb-card{border:1px solid #e0e6f0;border-radius:6px;padding:16px;background:#fff;cursor:pointer;transition:all .2s;position:relative}
+.kb-card:hover{box-shadow:0 4px 14px rgba(138,95,200,.12);border-color:#d0c0e8}
+.kb-card-new{border:2px dashed #c0b0d8;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:160px;cursor:pointer;color:#999;transition:all .2s;background:#faf8ff}
+.kb-card-new:hover{border-color:#8a5fc8;color:#8a5fc8;background:#f3eeff}
+.kb-card-new .new-icon{font-size:28px;margin-bottom:6px}
+.kb-card-new .new-text{font-size:13px}
+
+/* 卡片属性标签 */
+.kb-attr{position:absolute;top:12px;right:12px}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;white-space:nowrap}
+.bg-g{background:#fef0f0;color:#c62828}.bg-p{background:#e8f0fd;color:#1565c0}.bg-u{background:#f0f0f0;color:#888}
+
+/* 卡片内容 */
+.kb-head{display:flex;align-items:flex-start;margin-bottom:8px;padding-right:60px}
+.kb-icon{width:36px;height:36px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-right:10px;flex-shrink:0}
+.kb-icon.c1{background:#e8f4fd;color:#1976d2}.kb-icon.c2{background:#e8f5e9;color:#2e7d32}.kb-icon.c3{background:#fce4ec;color:#c62828}
+.kb-icon.c4{background:#fff3e0;color:#e65100}.kb-icon.c5{background:#f3e5f5;color:#7b1fa2}.kb-icon.c6{background:#e0f2f1;color:#00695c}
+.kb-name{font-size:14px;font-weight:600;color:#1a1a1a;margin-bottom:2px}
+.kb-desc{font-size:12px;color:#888;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kb-mount{font-size:11px;color:#8a5fc8;margin-top:3px}
+.kb-meta{display:flex;gap:12px;margin:10px 0;padding:8px 0;border-top:1px solid #f5f5f5;border-bottom:1px solid #f5f5f5}
+.meta-item{text-align:center;flex:1}
+.meta-val{font-size:15px;font-weight:600;color:#333}
+.meta-key{font-size:11px;color:#aaa;margin-top:1px}
+.kb-foot{display:flex;justify-content:space-between;align-items:center}
+.kb-time{font-size:12px;color:#bbb}
+.kb-actions{display:flex;gap:6px}
+
+/* 抽屉面板 */
+.drawer-mask{display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:1000;transition:opacity .2s}
+.drawer-mask.open{display:flex;justify-content:flex-end}
+.drawer{width:680px;background:#fff;height:100vh;overflow-y:auto;box-shadow:-4px 0 16px rgba(0,0,0,.1);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .25s}
+.drawer-mask.open .drawer{transform:translateX(0)}
+.drawer-hd{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid #e0e6f0;flex-shrink:0}
+.drawer-hd h3{font-size:15px;color:#1c3a6e;font-weight:600}
+.drawer-close{cursor:pointer;font-size:20px;color:#aaa;line-height:1}.drawer-close:hover{color:#555}
+.drawer-body{flex:1;overflow-y:auto;padding:16px 20px}
+
+/* 文件上传区 */
+.upload-zone{border:2px dashed #d9d9d9;border-radius:6px;padding:18px;text-align:center;color:#aaa;font-size:13px;cursor:pointer;margin-bottom:14px;transition:all .2s;background:#fafafa;position:relative}
+.upload-zone:hover{border-color:#8a5fc8;color:#8a5fc8;background:#f8f4ff}
+.upload-zone .uz-icon{font-size:24px;margin-bottom:4px}
+.upload-zone .uz-hint{font-size:11px;color:#bbb;margin-top:4px}
+.upload-input{position:absolute;inset:0;opacity:0;cursor:pointer}
+
+/* 文件列表 */
+.file-toolbar{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse}
+thead th{background:#f5f7fc;font-size:12px;font-weight:600;color:#555;padding:8px 10px;text-align:left;border-bottom:1px solid #e0e6f0;white-space:nowrap}
+tbody td{padding:8px 10px;font-size:12px;color:#444;border-bottom:1px solid #f0f2f8;vertical-align:middle}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:#faf8ff}
+.ft-tag{display:inline-block;padding:1px 6px;border-radius:3px;font-size:11px;font-weight:600}
+.ft-md{background:#e8f5e9;color:#2e7d32}.ft-pdf{background:#fce4ec;color:#c62828}.ft-word{background:#e3f2fd;color:#1565c0}
+.ft-excel{background:#e8f5e9;color:#2e7d32}.ft-ppt{background:#fff3e0;color:#e65100}.ft-txt{background:#f5f5f5;color:#555}
+.status-dot{display:inline-flex;align-items:center;gap:4px;font-size:12px}
+.dot{width:6px;height:6px;border-radius:50%;display:inline-block}
+.dot-ok{background:#52c41a}.dot-loading{background:#faad14;animation:blink 1s infinite}.dot-fail{background:#ff4d4f}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.pager{display:flex;align-items:center;justify-content:space-between;padding:8px 0;font-size:12px;color:#888;margin-top:8px}
+.pager-btns{display:flex;gap:4px}
+.pb{padding:3px 8px;border:1px solid #ddd;border-radius:2px;cursor:pointer;font-size:12px;background:#fff}
+.pb.active{background:#8a5fc8;color:#fff;border-color:#8a5fc8}
+
+/* 弹窗 */
+.mask{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:2000;justify-content:center;align-items:center}
+.mask.open{display:flex}
+.modal{background:#fff;border-radius:4px;display:flex;flex-direction:column;box-shadow:0 6px 24px rgba(0,0,0,.18);max-height:85vh}
+.modal-sm{width:480px}.modal-md{width:560px}
+.mh{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid #e0e6f0}
+.mh-title{font-weight:bold;font-size:14px;color:#1c3a6e}
+.mc-btn{cursor:pointer;color:#aaa;font-size:20px;line-height:1}.mc-btn:hover{color:#555}
+.mb{padding:20px;overflow-y:auto;flex:1}
+.mf{padding:12px 20px;border-top:1px solid #e0e6f0;display:flex;justify-content:flex-end;gap:8px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ff{grid-column:span 2}
+.fr label{display:block;font-size:12px;color:#666;margin-bottom:4px}
+.req{color:#e05050}
+.fr .fi,.fr .fs,.fr textarea{width:100%}
+textarea.fi{resize:vertical;min-height:60px;display:block}
+.attr-hint{margin-top:4px;font-size:11px;color:#909399;line-height:1.5}
+.warn-box{margin-top:6px;padding:6px 10px;background:#fff7e6;border:1px solid #ffd591;border-radius:4px;font-size:11px;color:#d48806;display:flex;align-items:flex-start;gap:4px}
+
+/* 语义检索 */
+.search-box{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.search-box .fi{flex:1;padding:8px 12px;font-size:13px}
+.search-result{background:#fff;border:1px solid #e0e6f0;border-radius:4px;margin-bottom:10px;padding:14px 18px;cursor:pointer;transition:all .15s}
+.search-result:hover{border-color:#c0b0d8;box-shadow:0 2px 8px rgba(138,95,200,.08)}
+.sr-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.sr-kb{font-size:12px;color:#8a5fc8;font-weight:500}
+.sr-score{font-size:11px;color:#888}
+.sr-file{font-size:13px;font-weight:600;color:#333;margin-bottom:4px}
+.sr-snippet{font-size:12px;color:#666;line-height:1.6;background:#f8f6ff;padding:8px 10px;border-radius:3px;border-left:3px solid #8a5fc8}
+.sr-meta{display:flex;gap:12px;margin-top:6px;font-size:11px;color:#aaa}
+
+/* 详情 */
+.dg{display:grid;grid-template-columns:100px 1fr 100px 1fr;gap:6px 0}
+.dl{font-size:12px;color:#999;padding:4px 0}
+.dv{font-size:12px;color:#333;padding:4px 12px 4px 0}
+.ds{margin-bottom:12px}
+.ds h4{font-size:13px;color:#1c3a6e;border-bottom:1px solid #e8edf5;padding-bottom:5px;margin-bottom:8px}
+
+/* toast */
+#toast{display:none;position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:rgba(30,30,30,.88);color:#fff;padding:8px 22px;border-radius:4px;font-size:13px;z-index:9999}
+
+/* 容量警告 */
+.cap-warn{display:flex;align-items:center;gap:6px;padding:6px 12px;background:#fff8e6;border:1px solid #fde68a;border-radius:3px;font-size:12px;color:#92400e;margin-bottom:10px}
+.cap-full{display:flex;align-items:center;gap:6px;padding:6px 12px;background:#fff2f0;border:1px solid #ffccc7;border-radius:3px;font-size:12px;color:#cf1322;margin-bottom:10px}
+</style>
+</head>
+<body>
+
+<!-- 页头 -->
+<div class="page-hd">
+  <div class="page-title">RAG知识库</div>
+  <div style="display:flex;gap:8px">
+    <button class="btn btn-primary" onclick="openCreateDialog()">＋ 新建知识库</button>
+  </div>
+</div>
+
+<!-- Tab导航 -->
+<div class="tab-nav">
+  <div class="ti active" onclick="switchTab('manage',this)">知识库管理</div>
+  <div class="ti" onclick="switchTab('search',this)">语义检索</div>
+</div>
+
+<!-- Tab内容 -->
+<div class="tab-body">
+
+<!-- ===== 知识库管理 ===== -->
+<div class="tp active" id="pane-manage">
+  <!-- 容量概览 -->
+  <div class="cap-bar">
+    <span class="cap-label">存储容量</span>
+    <div class="cap-progress">
+      <div class="cap-fill" id="capFill" style="width:42%;background:linear-gradient(90deg,#8a5fc8,#b07ae8)"></div>
+    </div>
+    <span class="cap-text" id="capText">42.3 MB / 100 MB</span>
+    <button class="btn btn-sm btn-default" onclick="toast('请联系管理员升级容量')">升级容量</button>
+  </div>
+
+  <!-- 属性筛选 -->
+  <div class="filter-bar">
+    <span class="filter-label">属性：</span>
+    <div class="radio-group">
+      <div class="radio-btn active" onclick="filterAttr('',this)">全部</div>
+      <div class="radio-btn" onclick="filterAttr('global',this)">🌐 全局</div>
+      <div class="radio-btn" onclick="filterAttr('project',this)">📁 项目</div>
+      <div class="radio-btn" onclick="filterAttr('personal',this)">👤 个人</div>
+    </div>
+    <input class="fi fi-200" placeholder="搜索知识库名称" id="kbSearchInput" oninput="renderKbGrid()" style="margin-left:auto">
+  </div>
+
+  <!-- 知识库卡片网格 -->
+  <div class="kb-grid" id="kbGrid"></div>
+</div>
+
+<!-- ===== 语义检索 ===== -->
+<div class="tp" id="pane-search">
+  <div class="search-box">
+    <select class="fs fi-160" id="searchKbSelect">
+      <option value="">全部知识库</option>
+    </select>
+    <input class="fi" placeholder="输入自然语言进行语义检索，如：招投标保证金缴纳要求" id="searchInput">
+    <button class="btn btn-primary" onclick="doSearch()">🔍 检索</button>
+  </div>
+  <div id="searchResults"></div>
+</div>
+
+</div>
+
+<!-- ===== 文件管理抽屉 ===== -->
+<div class="drawer-mask" id="drawerMask" onclick="closeDrawer(event)">
+  <div class="drawer" onclick="event.stopPropagation()">
+    <div class="drawer-hd">
+      <h3 id="drawerTitle">知识库文件</h3>
+      <span class="drawer-close" onclick="closeDrawer()">✕</span>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </div>
+</div>
+
+<!-- ===== 新建/编辑知识库弹窗 ===== -->
+<div class="mask" id="kbDialog">
+  <div class="modal modal-sm">
+    <div class="mh">
+      <span class="mh-title" id="kbDialogTitle">新建知识库</span>
+      <span class="mc-btn" onclick="closeKbDialog()">✕</span>
+    </div>
+    <div class="mb">
+      <div class="fg">
+        <div class="ff fr">
+          <label>名称 <span class="req">*</span></label>
+          <input class="fi" id="kbFormName" placeholder="请输入知识库名称" maxlength="30">
+        </div>
+        <div class="ff fr">
+          <label>描述</label>
+          <textarea class="fi" id="kbFormDesc" placeholder="请输入知识库描述（可选）" maxlength="100"></textarea>
+        </div>
+        <div class="fr">
+          <label>图标</label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap" id="iconPicker">
+            <span class="kb-icon c1 icon-opt active" data-icon="📚" onclick="pickIcon(this)">📚</span>
+            <span class="kb-icon c2 icon-opt" data-icon="🏢" onclick="pickIcon(this)">🏢</span>
+            <span class="kb-icon c3 icon-opt" data-icon="🔍" onclick="pickIcon(this)">🔍</span>
+            <span class="kb-icon c4 icon-opt" data-icon="📋" onclick="pickIcon(this)">📋</span>
+            <span class="kb-icon c5 icon-opt" data-icon="📁" onclick="pickIcon(this)">📁</span>
+            <span class="kb-icon c6 icon-opt" data-icon="📖" onclick="pickIcon(this)">📖</span>
+            <span class="kb-icon c1 icon-opt" data-icon="📊" onclick="pickIcon(this)">📊</span>
+            <span class="kb-icon c2 icon-opt" data-icon="⚙️" onclick="pickIcon(this)">⚙️</span>
+          </div>
+        </div>
+        <div class="fr">
+          <label>图标颜色</label>
+          <select class="fs" id="kbFormColor">
+            <option value="c1">蓝色</option><option value="c2">绿色</option><option value="c3">红色</option>
+            <option value="c4">橙色</option><option value="c5">紫色</option><option value="c6">青色</option>
+          </select>
+        </div>
+        <div class="ff fr">
+          <label>属性 <span class="req">*</span></label>
+          <select class="fs" id="kbFormAttr" onchange="onAttrChange()">
+            <option value="personal">个人（仅本人可见）</option>
+            <option value="project">项目（可被项目挂载）</option>
+            <option value="global">全局（全平台可见，需管理员权限）</option>
+          </select>
+          <div class="attr-hint" id="attrHint">个人属性：仅创建者本人可见和使用，无法被项目挂载。</div>
+          <div class="warn-box" id="attrWarn" style="display:none">该知识库已被项目挂载，请先解除挂载关系后再切换属性。</div>
+        </div>
+      </div>
+    </div>
+    <div class="mf">
+      <button class="btn btn-default" onclick="closeKbDialog()">取消</button>
+      <button class="btn btn-primary" onclick="submitKbForm()">确认</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 删除确认弹窗 ===== -->
+<div class="mask" id="delDialog">
+  <div class="modal modal-sm">
+    <div class="mh">
+      <span class="mh-title">删除确认</span>
+      <span class="mc-btn" onclick="closeDelDialog()">✕</span>
+    </div>
+    <div class="mb">
+      <div style="display:flex;align-items:flex-start;gap:10px">
+        <span style="color:#ff4d4f;font-size:20px">⚠️</span>
+        <div>
+          <div style="font-weight:600;margin-bottom:4px">确定删除「<span id="delKbName"></span>」？</div>
+          <div style="font-size:12px;color:#888">删除后，库内所有文件和向量数据将被永久清除，不可恢复。</div>
+          <div id="delMountWarn" style="display:none;margin-top:8px;padding:6px 10px;background:#fff7e6;border:1px solid #ffd591;border-radius:4px;font-size:12px;color:#d48806">该知识库已被项目挂载，请先解除挂载关系后再删除。</div>
+        </div>
+      </div>
+    </div>
+    <div class="mf">
+      <button class="btn btn-default" onclick="closeDelDialog()">取消</button>
+      <button class="btn btn-danger" id="delConfirmBtn" onclick="confirmDelete()">确认删除</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 知识库详情弹窗 ===== -->
+<div class="mask" id="detailDialog">
+  <div class="modal modal-md">
+    <div class="mh">
+      <span class="mh-title">知识库详情</span>
+      <span class="mc-btn" onclick="closeDetailDialog()">✕</span>
+    </div>
+    <div class="mb" id="detailBody"></div>
+    <div class="mf">
+      <button class="btn btn-default" onclick="closeDetailDialog()">关闭</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+// ==================== Mock数据 ====================
+var kbList = [
+  {id:'1',name:'招投标行业政策法规库',desc:'收录国家及地方招投标相关法律法规、政策文件、行政规章，供AI对话语义检索引用',icon:'📖',color:'c1',attr:'global',fileCount:23,totalSize:187400000,vectorCount:1456,mountedCount:5,createTime:'2026-03-10 09:30'},
+  {id:'2',name:'企业资质与业绩知识库',desc:'汇集企业资质证书、业绩证明、项目人员简历等素材文件，支撑投标文件自动编制',icon:'🏢',color:'c2',attr:'project',fileCount:41,totalSize:312500000,vectorCount:2890,mountedCount:3,createTime:'2026-04-02 14:15'},
+  {id:'3',name:'竞争对手分析知识库',desc:'存储竞争对手企业档案、历史参标记录、优劣势分析报告，辅助投标策略制定',icon:'🔍',color:'c3',attr:'project',fileCount:15,totalSize:98600000,vectorCount:872,mountedCount:2,createTime:'2026-04-18 11:00'},
+  {id:'4',name:'技术方案参考模板库',desc:'积累历次投标技术方案、架构设计文档、解决方案模板，供新项目快速参考复用',icon:'📋',color:'c4',attr:'personal',fileCount:18,totalSize:156200000,vectorCount:1230,mountedCount:0,createTime:'2026-05-05 16:40'},
+  {id:'5',name:'历史投标文件归档库',desc:'归档已完成投标项目的全套文件，包括投标书、技术方案、商务文件及评审反馈',icon:'📁',color:'c5',attr:'project',fileCount:36,totalSize:524000000,vectorCount:3560,mountedCount:4,createTime:'2026-05-12 08:20'},
+  {id:'6',name:'行业标准规范库',desc:'收录国标、行标及地方标准文件，涵盖工程建设、信息化、安全等领域的规范要求',icon:'📊',color:'c6',attr:'global',fileCount:29,totalSize:223800000,vectorCount:1890,mountedCount:6,createTime:'2026-05-20 10:55'}
+];
+
+var fileListData = {
+  '1':[
+    {id:'f1',fileName:'政府采购法及实施条例（2024修订版）.pdf',fileType:'PDF',fileSize:8500000,parseStatus:2,vectorStatus:2,vectorCount:86,createTime:'2026-03-10 10:15'},
+    {id:'f2',fileName:'招投标法实施细则解读.docx',fileType:'DOCX',fileSize:3200000,parseStatus:2,vectorStatus:2,vectorCount:42,createTime:'2026-03-11 09:30'},
+    {id:'f3',fileName:'四川省招投标管理办法.pdf',fileType:'PDF',fileSize:5600000,parseStatus:2,vectorStatus:2,vectorCount:68,createTime:'2026-03-15 14:20'},
+    {id:'f4',fileName:'工程建设项目招标范围和规模标准.md',fileType:'MD',fileSize:450000,parseStatus:2,vectorStatus:2,vectorCount:12,createTime:'2026-04-01 11:00'},
+    {id:'f5',fileName:'电子招投标系统技术规范.pdf',fileType:'PDF',fileSize:12800000,parseStatus:3,vectorStatus:3,vectorCount:0,createTime:'2026-04-10 16:30'},
+    {id:'f6',fileName:'招标投标违规处罚条例.docx',fileType:'DOCX',fileSize:2100000,parseStatus:2,vectorStatus:2,vectorCount:28,createTime:'2026-05-02 08:45'}
+  ],
+  '2':[
+    {id:'f7',fileName:'建筑智能化工程专业承包壹级资质.pdf',fileType:'PDF',fileSize:4500000,parseStatus:2,vectorStatus:2,vectorCount:35,createTime:'2026-04-02 15:00'},
+    {id:'f8',fileName:'ISO27001信息安全管理体系认证.pdf',fileType:'PDF',fileSize:3200000,parseStatus:2,vectorStatus:2,vectorCount:28,createTime:'2026-04-05 10:20'},
+    {id:'f9',fileName:'2024年度企业业绩汇总表.xlsx',fileType:'XLSX',fileSize:1800000,parseStatus:2,vectorStatus:2,vectorCount:45,createTime:'2026-04-08 09:15'},
+    {id:'f10',fileName:'高级项目经理人员简历库.docx',fileType:'DOCX',fileSize:5600000,parseStatus:1,vectorStatus:1,vectorCount:0,createTime:'2026-04-12 14:30'},
+    {id:'f11',fileName:'CMMI5级评估证书.pdf',fileType:'PDF',fileSize:2800000,parseStatus:2,vectorStatus:2,vectorCount:22,createTime:'2026-04-15 11:00'}
+  ],
+  '3':[
+    {id:'f12',fileName:'华为技术有限公司企业档案.docx',fileType:'DOCX',fileSize:6800000,parseStatus:2,vectorStatus:2,vectorCount:56,createTime:'2026-04-18 11:30'},
+    {id:'f13',fileName:'中兴通讯近三年参标分析.xlsx',fileType:'XLSX',fileSize:2400000,parseStatus:2,vectorStatus:2,vectorCount:38,createTime:'2026-04-20 09:00'},
+    {id:'f14',fileName:'浪潮集团优劣势分析报告.pdf',fileType:'PDF',fileSize:9200000,parseStatus:2,vectorStatus:2,vectorCount:72,createTime:'2026-04-22 16:15'},
+    {id:'f15',fileName:'东软集团历史中标记录.csv',fileType:'CSV',fileSize:1200000,parseStatus:3,vectorStatus:3,vectorCount:0,createTime:'2026-04-25 10:40'},
+    {id:'f16',fileName:'用友网络竞争策略分析.md',fileType:'MD',fileSize:680000,parseStatus:2,vectorStatus:2,vectorCount:18,createTime:'2026-05-01 08:30'}
+  ],
+  '4':[
+    {id:'f17',fileName:'智慧城市技术方案模板v3.0.docx',fileType:'DOCX',fileSize:15600000,parseStatus:2,vectorStatus:2,vectorCount:120,createTime:'2026-05-05 17:00'},
+    {id:'f18',fileName:'政务云平台架构设计参考.pdf',fileType:'PDF',fileSize:22000000,parseStatus:2,vectorStatus:2,vectorCount:185,createTime:'2026-05-06 09:30'},
+    {id:'f19',fileName:'数据安全解决方案模板.md',fileType:'MD',fileSize:950000,parseStatus:2,vectorStatus:2,vectorCount:24,createTime:'2026-05-08 14:20'},
+    {id:'f20',fileName:'AI辅助评标方案框架.docx',fileType:'DOCX',fileSize:8900000,parseStatus:2,vectorStatus:2,vectorCount:68,createTime:'2026-05-10 11:15'},
+    {id:'f21',fileName:'运维服务技术方案模板.pptx',fileType:'PPTX',fileSize:18500000,parseStatus:1,vectorStatus:1,vectorCount:0,createTime:'2026-05-12 16:00'}
+  ],
+  '5':[
+    {id:'f22',fileName:'深圳智慧政务项目投标书.pdf',fileType:'PDF',fileSize:35000000,parseStatus:2,vectorStatus:2,vectorCount:280,createTime:'2026-05-12 09:00'},
+    {id:'f23',fileName:'广州轨道交通技术方案.docx',fileType:'DOCX',fileSize:28000000,parseStatus:2,vectorStatus:2,vectorCount:210,createTime:'2026-05-13 10:30'},
+    {id:'f24',fileName:'杭州城市大脑商务标书.pdf',fileType:'PDF',fileSize:18000000,parseStatus:2,vectorStatus:2,vectorCount:145,createTime:'2026-05-14 14:00'},
+    {id:'f25',fileName:'成都医疗系统投标文件.docx',fileType:'DOCX',fileSize:22000000,parseStatus:2,vectorStatus:2,vectorCount:168,createTime:'2026-05-15 11:20'},
+    {id:'f26',fileName:'武汉工业互联网项目评审反馈.pdf',fileType:'PDF',fileSize:5600000,parseStatus:2,vectorStatus:2,vectorCount:42,createTime:'2026-05-16 08:45'},
+    {id:'f27',fileName:'重庆智慧园区投标技术附件.xlsx',fileType:'XLSX',fileSize:8500000,parseStatus:3,vectorStatus:3,vectorCount:0,createTime:'2026-05-18 15:30'}
+  ],
+  '6':[
+    {id:'f28',fileName:'GB/T 50326-2017 建设工程项目管理规范.pdf',fileType:'PDF',fileSize:15000000,parseStatus:2,vectorStatus:2,vectorCount:95,createTime:'2026-05-20 11:00'},
+    {id:'f29',fileName:'GB 50174-2017 数据中心设计规范.pdf',fileType:'PDF',fileSize:18000000,parseStatus:2,vectorStatus:2,vectorCount:110,createTime:'2026-05-21 09:30'},
+    {id:'f30',fileName:'信息安全技术 网络安全等级保护基本要求.pdf',fileType:'PDF',fileSize:12000000,parseStatus:2,vectorStatus:2,vectorCount:78,createTime:'2026-05-22 14:15'},
+    {id:'f31',fileName:'智慧城市评价指标体系.md',fileType:'MD',fileSize:560000,parseStatus:2,vectorStatus:2,vectorCount:15,createTime:'2026-05-23 10:00'},
+    {id:'f32',fileName:'电子政务云平台建设规范.docx',fileType:'DOCX',fileSize:8500000,parseStatus:2,vectorStatus:2,vectorCount:62,createTime:'2026-05-24 16:20'}
+  ]
+};
+
+var searchMockResults = [
+  {kbName:'招投标行业政策法规库',fileName:'政府采购法及实施条例（2024修订版）.pdf',score:0.92,snippet:'第二十六条 招标采购单位应当根据招标项目的特点和需要编制招标文件。招标文件应当包括以下内容：（一）投标邀请书；（二）投标人须知；（三）评标标准和方法；（四）合同条款...',fileType:'PDF',fileSize:'8.2 MB'},
+  {kbName:'招投标行业政策法规库',fileName:'招投标法实施细则解读.docx',score:0.87,snippet:'投标保证金应当按照招标文件的要求提交，金额不得超过招标项目估算价的2%。投标保证金有效期应当与投标有效期一致。未按招标文件要求提交投标保证金的，招标人应当...',fileType:'DOCX',fileSize:'3.1 MB'},
+  {kbName:'行业标准规范库',fileName:'信息安全技术 网络安全等级保护基本要求.pdf',score:0.81,snippet:'第三级安全保护要求：应采用密码技术保证重要数据在传输过程中的完整性、保密性，应对重要数据进行异地灾备，应建立数据分类分级管理制度，对重要数据的访问进行严格...',fileType:'PDF',fileSize:'11.5 MB'},
+  {kbName:'历史投标文件归档库',fileName:'深圳智慧政务项目投标书.pdf',score:0.76,snippet:'本项目保证金缴纳方式为银行保函，金额为人民币贰拾万元整（¥200,000.00），有效期90天。保函须由国有商业银行或股份制商业银行开具，格式详见招标文件...',fileType:'PDF',fileSize:'33.8 MB'},
+  {kbName:'竞争对手分析知识库',fileName:'浪潮集团优劣势分析报告.pdf',score:0.68,snippet:'浪潮在政务云领域具有较强竞争力，但在AI辅助决策方面布局较晚。其投标策略通常以低价+本地化服务为核心竞争力，保证金缴纳方式偏好银行转账...',fileType:'PDF',fileSize:'8.9 MB'}
+];
+
+// ==================== 工具方法 ====================
+function formatSize(bytes){
+  if(!bytes||bytes===0)return '0 B';
+  if(bytes<1024)return bytes+' B';
+  if(bytes<1048576)return (bytes/1024).toFixed(1)+' KB';
+  if(bytes<1073741824)return (bytes/1048576).toFixed(1)+' MB';
+  return (bytes/1073741824).toFixed(1)+' GB';
+}
+function attrLabel(a){return{global:'全局',project:'项目',personal:'个人'}[a]||'个人'}
+function attrBadgeClass(a){return{global:'bg-g',project:'bg-p',personal:'bg-u'}[a]||'bg-u'}
+function parseStatusText(s){return{0:'待解析',1:'解析中',2:'解析完成',3:'解析失败'}[s]||'未知'}
+function parseStatusDot(s){return{0:'dot-loading',1:'dot-loading',2:'dot-ok',3:'dot-fail'}[s]||''}
+function vectorStatusText(s){return{0:'待向量化',1:'向量化中',2:'向量化完成',3:'向量化失败'}[s]||'未知'}
+function fileTypeClass(t){var m={MD:'ft-md',TXT:'ft-txt',PDF:'ft-pdf',DOC:'ft-word',DOCX:'ft-word',XLS:'ft-excel',XLSX:'ft-excel',CSV:'ft-excel',PPT:'ft-ppt',PPTX:'ft-ppt',HTML:'ft-txt',HTM:'ft-txt',JSON:'ft-txt',YAML:'ft-txt',XML:'ft-txt'};return m[(t||'').toUpperCase()]||'ft-txt'}
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(function(){t.style.display='none'},2000)}
+
+// ==================== Tab切换 ====================
+function switchTab(id,el){
+  document.querySelectorAll('.ti').forEach(function(t){t.classList.remove('active')});
+  el.classList.add('active');
+  document.querySelectorAll('.tp').forEach(function(p){p.classList.remove('active')});
+  document.getElementById('pane-'+id).classList.add('active');
+  if(id==='search')populateSearchKbSelect();
+}
+
+// ==================== 筛选 ====================
+var currentFilter='';
+function filterAttr(attr,el){
+  currentFilter=attr;
+  document.querySelectorAll('.radio-btn').forEach(function(b){b.classList.remove('active')});
+  el.classList.add('active');
+  renderKbGrid();
+}
+
+function renderKbGrid(){
+  var grid=document.getElementById('kbGrid');
+  var search=document.getElementById('kbSearchInput').value.toLowerCase();
+  var filtered=kbList.filter(function(kb){
+    if(currentFilter&&kb.attr!==currentFilter)return false;
+    if(search&&kb.name.toLowerCase().indexOf(search)<0&&kb.desc.toLowerCase().indexOf(search)<0)return false;
+    return true;
+  });
+  var html='<div class="kb-card-new" onclick="openCreateDialog()"><div class="new-icon">＋</div><div class="new-text">新建知识库</div></div>';
+  filtered.forEach(function(kb){
+    html+='<div class="kb-card" onclick="openDrawer(\''+kb.id+'\')">';
+    html+='<div class="kb-attr"><span class="badge '+attrBadgeClass(kb.attr)+'">'+attrLabel(kb.attr)+'</span></div>';
+    html+='<div class="kb-head"><span class="kb-icon '+kb.color+'">'+kb.icon+'</span><div><div class="kb-name">'+kb.name+'</div><div class="kb-desc">'+kb.desc+'</div>';
+    if(kb.attr==='project'&&kb.mountedCount>0)html+='<div class="kb-mount">🔗 已被 '+kb.mountedCount+' 个项目挂载</div>';
+    html+='</div></div>';
+    html+='<div class="kb-meta"><div class="meta-item"><div class="meta-val">'+kb.fileCount+'</div><div class="meta-key">文件数</div></div>';
+    html+='<div class="meta-item"><div class="meta-val">'+formatSize(kb.totalSize)+'</div><div class="meta-key">已用容量</div></div>';
+    html+='<div class="meta-item"><div class="meta-val">'+kb.vectorCount.toLocaleString()+'</div><div class="meta-key">向量片段</div></div></div>';
+    html+='<div class="kb-foot"><span class="kb-time">'+kb.createTime+'</span>';
+    html+='<div class="kb-actions"><button class="lnk" onclick="event.stopPropagation();openDetail(\''+kb.id+'\')">详情</button>';
+    html+='<button class="lnk" onclick="event.stopPropagation();openEditDialog(\''+kb.id+'\')">编辑</button>';
+    html+='<button class="dlnk" onclick="event.stopPropagation();openDelDialog(\''+kb.id+'\')">删除</button></div></div>';
+    html+='</div>';
+  });
+  grid.innerHTML=html;
+}
+
+// ==================== 文件管理抽屉 ====================
+var currentDrawerKbId=null;
+function openDrawer(kbId){
+  currentDrawerKbId=kbId;
+  var kb=kbList.find(function(k){return k.id===kbId});
+  if(!kb)return;
+  document.getElementById('drawerTitle').textContent=kb.name;
+  renderDrawerBody(kbId);
+  document.getElementById('drawerMask').classList.add('open');
+}
+function closeDrawer(e){
+  if(e&&e.target!==document.getElementById('drawerMask'))return;
+  document.getElementById('drawerMask').classList.remove('open');
+  currentDrawerKbId=null;
+}
+function renderDrawerBody(kbId){
+  var kb=kbList.find(function(k){return k.id===kbId});
+  var files=fileListData[kbId]||[];
+  var body=document.getElementById('drawerBody');
+  var capPct=kb?Math.round(kb.totalSize/(100*1048576)*100):0;
+  var html='';
+  // 容量
+  if(capPct>=100){
+    html+='<div class="cap-full">⚠️ 容量已用尽，请升级套餐后再上传文件</div>';
+  }else if(capPct>=70){
+    html+='<div class="cap-warn">⚠️ 容量已使用 '+capPct+'%，请注意控制上传文件大小</div>';
+  }
+  // 工具栏
+  html+='<div class="file-toolbar">';
+  html+='<input class="fi" placeholder="搜索文件名" id="fileSearchInput" oninput="filterFiles()" style="flex:1">';
+  html+='<button class="btn btn-primary" '+(capPct>=100?'disabled':'')+' onclick="toggleUpload()">＋ 上传文件</button>';
+  html+='</div>';
+  // 上传区
+  html+='<div id="uploadZone" style="display:none">';
+  html+='<div class="upload-zone"><input class="upload-input" type="file" accept=".md,.txt,.doc,.docx,.pdf,.xls,.xlsx,.csv,.ppt,.pptx,.html,.htm,.json,.yaml,.xml" onchange="handleUpload(this)">';
+  html+='<div class="uz-icon">📂</div><div>拖拽文件到此处，或 <a>点击选择</a></div>';
+  html+='<div class="uz-hint">支持 .md .txt .doc .docx .pdf .xls .xlsx .csv .ppt .pptx .html .json .yaml .xml，单文件 ≤ 20MB</div></div></div>';
+  // 文件表
+  html+='<div class="card" style="background:#fff;border:1px solid #e0e6f0;border-radius:3px;overflow:hidden"><table>';
+  html+='<thead><tr><th>文件名</th><th style="width:70px;text-align:center">大小</th><th style="width:80px;text-align:center">解析状态</th><th style="width:90px;text-align:center">向量化</th><th style="width:70px;text-align:center">向量数</th><th style="width:120px;text-align:center">上传时间</th><th style="width:100px;text-align:center">操作</th></tr></thead>';
+  html+='<tbody id="fileTableBody">';
+  files.forEach(function(f){
+    html+='<tr>';
+    html+='<td><span class="ft-tag '+fileTypeClass(f.fileType)+'">'+f.fileType+'</span> '+f.fileName+'</td>';
+    html+='<td style="text-align:center;color:#666">'+formatSize(f.fileSize)+'</td>';
+    html+='<td style="text-align:center"><span class="status-dot"><span class="dot '+parseStatusDot(f.parseStatus)+'"></span>'+parseStatusText(f.parseStatus)+'</span></td>';
+    html+='<td style="text-align:center"><span class="status-dot"><span class="dot '+parseStatusDot(f.vectorStatus)+'"></span>'+vectorStatusText(f.vectorStatus)+'</span></td>';
+    html+='<td style="text-align:center">'+f.vectorCount+'</td>';
+    html+='<td style="text-align:center;color:#888">'+f.createTime+'</td>';
+    html+='<td style="text-align:center">';
+    if(f.parseStatus===3)html+='<button class="wlnk" onclick="reparseFile(\''+f.id+'\')">重新解析</button> ';
+    html+='<button class="dlnk" onclick="deleteFile(\''+f.id+'\')">删除</button>';
+    html+='</td></tr>';
+  });
+  html+='</tbody></table></div>';
+  html+='<div class="pager"><span>共 '+files.length+' 个文件</span><div class="pager-btns"><span class="pb active">1</span></div></div>';
+  body.innerHTML=html;
+}
+function toggleUpload(){
+  var z=document.getElementById('uploadZone');
+  z.style.display=z.style.display==='none'?'block':'none';
+}
+function handleUpload(input){
+  if(!input.files||!input.files[0])return;
+  var file=input.files[0];
+  if(file.size>20*1048576){toast('文件大小超过限制（最大20MB）');input.value='';return}
+  toast('文件「'+file.name+'」上传成功，系统正在解析向量化...');
+  input.value='';
+}
+function filterFiles(){
+  var kw=document.getElementById('fileSearchInput').value.toLowerCase();
+  var rows=document.querySelectorAll('#fileTableBody tr');
+  rows.forEach(function(r){r.style.display=r.textContent.toLowerCase().indexOf(kw)>=0?'':'none'});
+}
+function reparseFile(fid){toast('已发起重新解析，请稍候...')}
+function deleteFile(fid){if(confirm('确定删除该文件？删除后将同步清除向量数据。'))toast('文件已删除')}
+
+// ==================== 新建/编辑知识库 ====================
+var editingKbId=null;
+var selectedIcon='📚';
+function openCreateDialog(){
+  editingKbId=null;
+  document.getElementById('kbDialogTitle').textContent='新建知识库';
+  document.getElementById('kbFormName').value='';
+  document.getElementById('kbFormDesc').value='';
+  document.getElementById('kbFormAttr').value='personal';
+  document.getElementById('kbFormColor').value='c1';
+  selectedIcon='📚';
+  resetIconPicker();
+  onAttrChange();
+  document.getElementById('kbDialog').classList.add('open');
+}
+function openEditDialog(kbId){
+  var kb=kbList.find(function(k){return k.id===kbId});
+  if(!kb)return;
+  editingKbId=kbId;
+  document.getElementById('kbDialogTitle').textContent='编辑知识库';
+  document.getElementById('kbFormName').value=kb.name;
+  document.getElementById('kbFormDesc').value=kb.desc;
+  document.getElementById('kbFormAttr').value=kb.attr;
+  document.getElementById('kbFormColor').value=kb.color;
+  selectedIcon=kb.icon;
+  resetIconPicker();
+  onAttrChange();
+  if(kb.attr==='project'&&kb.mountedCount>0){
+    document.getElementById('attrWarn').style.display='flex';
+  }
+  document.getElementById('kbDialog').classList.add('open');
+}
+function closeKbDialog(){document.getElementById('kbDialog').classList.remove('open')}
+function pickIcon(el){
+  document.querySelectorAll('.icon-opt').forEach(function(o){o.classList.remove('active');o.style.outline='none'});
+  el.classList.add('active');el.style.outline='2px solid #8a5fc8';
+  selectedIcon=el.getAttribute('data-icon');
+}
+function resetIconPicker(){
+  document.querySelectorAll('.icon-opt').forEach(function(o){
+    o.classList.remove('active');o.style.outline='none';
+    if(o.getAttribute('data-icon')===selectedIcon){o.classList.add('active');o.style.outline='2px solid #8a5fc8'}
+  });
+}
+function onAttrChange(){
+  var v=document.getElementById('kbFormAttr').value;
+  var hints={personal:'个人属性：仅创建者本人可见和使用，无法被项目挂载。',project:'项目属性：可被项目挂载使用，项目成员均可通过AI对话引用。',global:'全局属性：所有用户均可见，由管理员统一维护。'};
+  document.getElementById('attrHint').textContent=hints[v]||'';
+  document.getElementById('attrWarn').style.display='none';
+}
+function submitKbForm(){
+  var name=document.getElementById('kbFormName').value.trim();
+  if(!name){toast('请输入知识库名称');return}
+  var attr=document.getElementById('kbFormAttr').value;
+  var color=document.getElementById('kbFormColor').value;
+  var desc=document.getElementById('kbFormDesc').value.trim();
+  if(editingKbId){
+    var kb=kbList.find(function(k){return k.id===editingKbId});
+    if(kb){kb.name=name;kb.desc=desc;kb.attr=attr;kb.icon=selectedIcon;kb.color=color}
+    toast('编辑成功');
+  }else{
+    kbList.push({id:String(Date.now()),name:name,desc:desc,icon:selectedIcon,color:color,attr:attr,fileCount:0,totalSize:0,vectorCount:0,mountedCount:0,createTime:new Date().toLocaleString('zh-CN',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).replace(/\//g,'-')});
+    toast('创建成功');
+  }
+  closeKbDialog();
+  renderKbGrid();
+}
+
+// ==================== 删除知识库 ====================
+var delTargetId=null;
+function openDelDialog(kbId){
+  delTargetId=kbId;
+  var kb=kbList.find(function(k){return k.id===kbId});
+  if(!kb)return;
+  document.getElementById('delKbName').textContent=kb.name;
+  var warn=document.getElementById('delMountWarn');
+  var btn=document.getElementById('delConfirmBtn');
+  if(kb.attr==='project'&&kb.mountedCount>0){
+    warn.style.display='block';btn.disabled=true;btn.style.opacity='0.5';
+  }else{
+    warn.style.display='none';btn.disabled=false;btn.style.opacity='1';
+  }
+  document.getElementById('delDialog').classList.add('open');
+}
+function closeDelDialog(){document.getElementById('delDialog').classList.remove('open');delTargetId=null}
+function confirmDelete(){
+  if(delTargetId){kbList=kbList.filter(function(k){return k.id!==delTargetId});toast('删除成功');renderKbGrid()}
+  closeDelDialog();
+}
+
+// ==================== 知识库详情 ====================
+function openDetail(kbId){
+  var kb=kbList.find(function(k){return k.id===kbId});
+  if(!kb)return;
+  var files=fileListData[kbId]||[];
+  var capPct=Math.round(kb.totalSize/(100*1048576)*100);
+  var capColor=capPct>=90?'#ff4d4f':capPct>=70?'#faad14':'#52c41a';
+  var html='<div class="ds"><h4>基本信息</h4>';
+  html+='<div class="dg">';
+  html+='<div class="dl">名称</div><div class="dv">'+kb.name+'</div>';
+  html+='<div class="dl">属性</div><div class="dv"><span class="badge '+attrBadgeClass(kb.attr)+'">'+attrLabel(kb.attr)+'</span></div>';
+  html+='<div class="dl">描述</div><div class="dv" style="grid-column:span 3">'+kb.desc+'</div>';
+  html+='<div class="dl">创建时间</div><div class="dv">'+kb.createTime+'</div>';
+  html+='<div class="dl">挂载次数</div><div class="dv">'+kb.mountedCount+' 次</div>';
+  html+='</div></div>';
+  html+='<div class="ds"><h4>容量使用</h4>';
+  html+='<div style="display:flex;align-items:center;gap:12px">';
+  html+='<div style="flex:1;height:12px;background:#e8ddf5;border-radius:6px;overflow:hidden"><div style="height:100%;width:'+capPct+'%;background:'+capColor+';border-radius:6px"></div></div>';
+  html+='<span style="font-size:13px;font-weight:500">'+formatSize(kb.totalSize)+' / 100 MB（'+capPct+'%）</span></div></div>';
+  html+='<div class="ds"><h4>文件概况</h4>';
+  html+='<div style="display:flex;gap:20px">';
+  html+='<div style="text-align:center"><div style="font-size:20px;font-weight:600;color:#333">'+kb.fileCount+'</div><div style="font-size:11px;color:#aaa;margin-top:2px">文件总数</div></div>';
+  html+='<div style="text-align:center"><div style="font-size:20px;font-weight:600;color:#333">'+kb.vectorCount.toLocaleString()+'</div><div style="font-size:11px;color:#aaa;margin-top:2px">向量片段</div></div>';
+  var failCount=files.filter(function(f){return f.parseStatus===3}).length;
+  if(failCount>0)html+='<div style="text-align:center"><div style="font-size:20px;font-weight:600;color:#e05050">'+failCount+'</div><div style="font-size:11px;color:#aaa;margin-top:2px">解析失败</div></div>';
+  html+='</div></div>';
+  html+='<div class="ds"><h4>文件列表</h4><table><thead><tr><th>文件名</th><th style="width:70px;text-align:center">大小</th><th style="width:80px;text-align:center">解析状态</th><th style="width:80px;text-align:center">向量数</th></tr></thead><tbody>';
+  files.forEach(function(f){
+    html+='<tr><td><span class="ft-tag '+fileTypeClass(f.fileType)+'">'+f.fileType+'</span> '+f.fileName+'</td>';
+    html+='<td style="text-align:center">'+formatSize(f.fileSize)+'</td>';
+    html+='<td style="text-align:center"><span class="status-dot"><span class="dot '+parseStatusDot(f.parseStatus)+'"></span>'+parseStatusText(f.parseStatus)+'</span></td>';
+    html+='<td style="text-align:center">'+f.vectorCount+'</td></tr>';
+  });
+  html+='</tbody></table></div>';
+  document.getElementById('detailBody').innerHTML=html;
+  document.getElementById('detailDialog').classList.add('open');
+}
+function closeDetailDialog(){document.getElementById('detailDialog').classList.remove('open')}
+
+// ==================== 语义检索 ====================
+function populateSearchKbSelect(){
+  var sel=document.getElementById('searchKbSelect');
+  if(sel.options.length>1)return;
+  kbList.forEach(function(kb){
+    var opt=document.createElement('option');opt.value=kb.id;opt.textContent=kb.name;
+    sel.appendChild(opt);
+  });
+}
+function doSearch(){
+  var kw=document.getElementById('searchInput').value.trim();
+  if(!kw){toast('请输入检索关键词');return}
+  var container=document.getElementById('searchResults');
+  container.innerHTML='<div style="text-align:center;padding:30px;color:#aaa;font-size:13px">检索中...</div>';
+  setTimeout(function(){
+    var html='<div style="margin-bottom:12px;font-size:13px;color:#666">找到 <b style="color:#8a5fc8">'+searchMockResults.length+'</b> 条相关结果</div>';
+    searchMockResults.forEach(function(r){
+      html+='<div class="search-result">';
+      html+='<div class="sr-head"><span class="sr-kb">📚 '+r.kbName+'</span><span class="sr-score">相关度 '+(r.score*100).toFixed(0)+'%</span></div>';
+      html+='<div class="sr-file"><span class="ft-tag '+fileTypeClass(r.fileType)+'">'+r.fileType+'</span> '+r.fileName+'<span style="margin-left:8px;font-size:11px;color:#aaa">'+r.fileSize+'</span></div>';
+      html+='<div class="sr-snippet">'+r.snippet+'</div>';
+      html+='<div class="sr-meta"><span>向量匹配</span><span>片段数: '+Math.floor(r.score*200)+'</span></div>';
+      html+='</div>';
+    });
+    container.innerHTML=html;
+  },600);
+}
+
+// ==================== 初始化 ====================
+renderKbGrid();
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.matai.formula.dao.LabTestRecordMapper">
+
+    <resultMap id="LabTestRecordBoMap" type="com.matai.formula.pojo.bo.LabTestRecordBo">
+        <id column="id" property="id"/>
+        <result column="sample_id" property="sampleId"/>
+        <result column="sample_code" property="sampleCode"/>
+        <result column="formula_name" property="formulaName"/>
+        <result column="test_round" property="testRound"/>
+        <result column="test_project" property="testProject"/>
+        <result column="standard_value" property="standardValue"/>
+        <result column="actual_value" property="actualValue"/>
+        <result column="unit" property="unit"/>
+        <result column="is_pass" property="isPass"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+
+    <select id="selectRecordPage" resultMap="LabTestRecordBoMap">
+        SELECT r.id, r.sample_id, ls.sample_code, f.formula_name,
+               r.test_round, r.test_project, r.standard_value, r.actual_value,
+               r.unit, r.is_pass, r.create_time
+        FROM emc_lab_test_record r
+        LEFT JOIN emc_lab_sample ls ON r.sample_id = ls.id
+        LEFT JOIN emc_formula f ON ls.formula_id = f.id
+        WHERE r.deleted = 0
+        <if test="query.sampleCode != null and query.sampleCode != ''">
+            AND ls.sample_code LIKE CONCAT('%', #{query.sampleCode}, '%')
+        </if>
+        <if test="query.testProject != null and query.testProject != ''">
+            AND r.test_project LIKE CONCAT('%', #{query.testProject}, '%')
+        </if>
+        <if test="query.isPass != null">
+            AND r.is_pass = #{query.isPass}
+        </if>
+        ORDER BY r.create_time DESC
+    </select>
+
+    <select id="selectMaxRound" resultType="java.lang.Integer">
+        SELECT MAX(test_round) FROM emc_lab_test_record
+        WHERE sample_id = #{sampleId} AND deleted = 0
+    </select>
+
+    <select id="selectBySampleIdAndRound" resultType="com.matai.formula.pojo.entity.LabTestRecord">
+        SELECT * FROM emc_lab_test_record
+        WHERE sample_id = #{sampleId} AND test_round = #{testRound} AND deleted = 0
+    </select>
+</mapper>

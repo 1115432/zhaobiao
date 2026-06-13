@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en" style="overflow: auto;">
+
+<head>
+  <meta charset="utf-8">
+  <title>工作台</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" id="appFavicon" type="image/x-icon" href="assets/img/logo.png">
+  <style type="text/css">
+    .preloader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      /* background: #040038; */
+      z-index: 9999;
+      transition: opacity .65s;
+    }
+
+    .container {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      align-items: center;
+      width: 50px;
+      height: 50px;
+    }
+
+    .container.animation-2,
+    .container.animation-3,
+    .container.animation-4 {
+      -webkit-animation: rotation 1s infinite;
+      animation: rotation 1s infinite;
+    }
+
+    .container.animation-3 .shape1 {
+      border-top-left-radius: 20px;
+    }
+
+    .container.animation-3 .shape2 {
+      border-top-right-radius: 20px;
+    }
+
+    .container.animation-3 .shape3 {
+      border-bottom-left-radius: 20px;
+    }
+
+    .container.animation-3 .shape4 {
+      border-bottom-right-radius: 20px;
+    }
+
+    .container .shape {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border-radius: 1px;
+    }
+
+    .container .shape.shape1 {
+      left: 0;
+      top: 0;
+      background-color: #5C6BC0;
+    }
+
+    .container .shape.shape2 {
+      right: 0;
+      top: 0;
+      background-color: #8BC34A;
+    }
+
+    .container .shape.shape3 {
+      bottom: 0;
+      background-color: #FFB74D;
+    }
+
+    .container .shape.shape4 {
+      bottom: 0;
+      right: 0;
+      background-color: #F44336;
+    }
+
+    @-webkit-keyframes rotation {
+      from {
+        -webkit-transform: rotate(0deg);
+        transform: rotate(0deg);
+      }
+
+      to {
+        -webkit-transform: rotate(360deg);
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes rotation {
+      from {
+        -webkit-transform: rotate(0deg);
+        transform: rotate(0deg);
+      }
+
+      to {
+        -webkit-transform: rotate(360deg);
+        transform: rotate(360deg);
+      }
+    }
+
+    .animation-3 .shape1 {
+      -webkit-animation: animation3shape1 0.5s ease 0s infinite alternate;
+      animation: animation3shape1 0.5s ease 0s infinite alternate;
+    }
+
+    @-webkit-keyframes animation3shape1 {
+      from {
+        -webkit-transform: translate(0, 0);
+        transform: translate(0, 0);
+      }
+
+      to {
+        -webkit-transform: translate(5px, 5px);
+        transform: translate(5px, 5px);
+      }
+    }
+
+    @keyframes animation3shape1 {
+      from {
+        -webkit-transform: translate(0, 0);
+        transform: translate(0, 0);
+      }
+
+      to {
+        -webkit-transform: translate(5px, 5px);
+        transform: translate(5px, 5px);
+      }
+    }
+
+    .animation-3 .shape2 {
+      -webkit-animation: animation3shape2 0.5s ease 0s infinite alternate;
+      animation: animation3shape2 0.5s ease 0s infinite alternate;
+    }
+
+    @-webkit-keyframes animation3shape2 {
+      from {
+        -webkit-transform: translate(0, 0);
+        transform: translate(0, 0);
+      }
+
+      to {
+        -webkit-transform: translate(-5px, 5px);
+        transform: translate(-5px, 5px);
+      }
+    }
+
+    @keyframes animation3shape2 {
+      from {
+        -webkit-transform: translate(0, 0);
+        transform: translate(0, 0);
+      }
+
+      to {
+        -webkit-transform: translate(-5px, 5px);
+        transform: translate(-5px, 5px);
+      }
+    }
+
+    .animation-3 .shape3 {
+      -webkit-animation: animation3shape3 0.5s ease 0s infinite alternate;
+      animation: animation3shape3 0.5s ease 0s infinite alternate;
+    }
+
+    @-webkit-keyframes animation3shape3 {
+      from {
+        -webkit-transform: translate(0, 0);
+        transform: translate(0, 0);
+      }
+
+      to {
+        -webkit-transform: translate(5px, -5px);
+        transform: translate(5px, -5px);
+      }
+    }
+
+    @keyframes animation3shape3 {
+      from {
+        -webkit-transform: translate(0, 0);
+        transform: translate(0, 0);
+      }
+
+      to {
+        -webkit-transform: translate(5px, -5px);
+        transform: translate(5px, -5px);
+      }
+    }
+
+    .animation-3 .shape4 {
+      -webkit-animation: animation3shape4 0.5s ease 0s infinite alternate;
+      animation: animation3shape4 0.5s ease 0s infinite alternate;
+    }
+
+    @-webkit-keyframes animation3shape4 {
+      from {
+        -webkit-transform: translate(0, 0);
+        transform: translate(0, 0);
+      }
+
+      to {
+        -webkit-transform: translate(-5px, -5px);
+        transform: translate(-5px, -5px);
+      }
+    }
+
+    @keyframes animation3shape4 {
+      from {
+        -webkit-transform: translate(0, 0);
+        transform: translate(0, 0);
+      }
+
+      to {
+        -webkit-transform: translate(-5px, -5px);
+        transform: translate(-5px, -5px);
+      }
+    }
+
+    .preloader-hidden-add {
+      opacity: 1;
+      display: block;
+    }
+
+    .preloader-hidden-add-active {
+      opacity: 0;
+    }
+
+    .preloader-hidden {
+      display: none;
+    }
+  </style>
+  <!-- Luckysheet CSS (本地文件) -->
+  <link rel="stylesheet" href="assets/luckysheet/css/pluginsCss.css" />
+  <link rel="stylesheet" href="assets/luckysheet/css/plugins.css" />
+  <link rel="stylesheet" href="assets/luckysheet/css/luckysheet.css" />
+  <link rel="stylesheet" href="assets/luckysheet/css/iconfont.css" />
+</head>
+
+<body>
+  <app-root></app-root>
+  <!-- Luckysheet JS (本地文件) -->
+  <script src="assets/luckysheet/js/plugin.js"></script>
+  <script src="assets/luckysheet/js/luckysheet.umd.js"></script>
+  <div class="preloader">
+    <!-- http://www.17sucai.com/pins/demo-show?id=29819 -->
+    <div class="container animation-3">
+      <div class="shape shape1"></div>
+      <div class="shape shape2"></div>
+      <div class="shape shape3"></div>
+      <div class="shape shape4"></div>
+    </div>
+  </div>
+</body>
+
+</html>

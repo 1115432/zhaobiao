@@ -1,0 +1,10 @@
+{
+  "pageKey": "pfmea_pilot_line",
+  "bindings": [
+    {
+      "field": "footer.fileCodeVersion",
+      "type": "text",
+      "target": "AA5"
+    }
+  ]
+}

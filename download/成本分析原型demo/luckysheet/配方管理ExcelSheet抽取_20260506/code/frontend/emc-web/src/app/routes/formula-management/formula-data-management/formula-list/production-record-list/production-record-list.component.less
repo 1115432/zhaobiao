@@ -1,0 +1,86 @@
+:host {
+  display: block;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.production-record-list {
+  height: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+  padding: 16px;
+
+  .record-count {
+    margin-bottom: 16px;
+    font-size: 14px;
+    color: #666;
+  }
+
+  .mat-color-primary {
+    color: #338fe5;
+    font-weight: 500;
+  }
+
+  nz-table {
+    ::ng-deep .ant-table-tbody > tr > td {
+      padding: 12px 16px;
+    }
+
+    ::ng-deep .ant-table-thead > tr > th {
+      padding: 12px 16px;
+      background: #fafafa;
+      font-weight: 500;
+      color: #666;
+    }
+
+    /** 固定列表头与内容区表头背景一致（避免「操作」列视觉上偏白） */
+    ::ng-deep .ant-table-thead > tr > th.ant-table-cell-fix-right {
+      background: #fafafa !important;
+    }
+
+    /** 仅数据行 hover；占位行（空状态）不参与，避免鼠标移入整块区域变色 */
+    ::ng-deep .ant-table-tbody > tr:not(.ant-table-placeholder):hover > td {
+      background: #f5f5f5;
+    }
+  }
+
+  a {
+    color: #338fe5;
+    cursor: pointer;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  ::ng-deep .ant-pagination-total-text {
+    position: absolute;
+    left: 0;
+  }
+
+  .mci-table-total {
+    color: #666;
+  }
+
+  /**
+   * 空状态高度不能与「弹窗 body 530px」按旧 scroll 区照搬相加，否则加上统计区/表头/分页后会超过 530px，
+   * 在 nzBodyStyle 下会挤出整条竖滚动条。改为在剩余空间内居中即可。
+   */
+  .production-record-table-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: 200px;
+    padding: 24px 0;
+  }
+
+  /** 无数据、未启用 nzScroll 时，去掉表格 body 默认纵向滚动轨（避免出现细竖条） */
+  &.production-record-list--empty nz-table ::ng-deep .ant-table-body {
+    overflow-x: auto;
+    overflow-y: hidden !important;
+  }
+}
+
+// 详情全屏弹窗样式见 src/styles.less（.ant-modal.production-record-detail-modal），此处曾用错误后代选择器且列表关闭后样式会卸载

@@ -1,0 +1,54 @@
+flowchart LR
+    subgraph 输入源
+        A["招标文件DOCX"]
+        B["用户对话消息"]
+    end
+
+    subgraph AI处理
+        C["DeepSeek AI\n结构化提取"]
+        D["4类JSON输出"]
+    end
+
+    subgraph 数据存储
+        E["bid_project\n项目基础表"]
+        F["bid_package\n包信息表"]
+        G["bid_basic_info\n招标基础关键信息表【新增】"]
+        H["bid_essential_clause\n实质性条款表【新增】"]
+        I["bid_biz_requirement\n商务资质要求表【新增】"]
+        J["bid_score_rule\n商务评分细则表【新增】"]
+    end
+
+    subgraph 前端展示
+        K["Tab1:招标基础信息"]
+        L["Tab2:实质性条款"]
+        M["Tab3:商务资质要求"]
+        N["Tab4:商务评分细则"]
+    end
+
+    A -->|"上传解析"| C
+    B -->|"追加提问"| C
+    C -->|"按4表结构输出"| D
+    D -->|"project字段"| E
+    D -->|"packages数组"| F
+    D -->|"basicInfo对象"| G
+    D -->|"essentialClauses数组"| H
+    D -->|"bizRequirements数组"| I
+    D -->|"scoreRules数组"| J
+
+    E -->|"project_id关联"| G
+    E -->|"project_id关联"| H
+    E -->|"project_id关联"| I
+    E -->|"project_id关联"| J
+    J -->|"rel_biz_no关联"| I
+    J -->|"rel_person_no关联"| I
+    J -->|"rel_perf_no关联"| I
+
+    G -->|"查询展示"| K
+    H -->|"查询展示"| L
+    I -->|"查询展示"| M
+    J -->|"查询展示"| N
+
+    style G fill:#fff3e0,stroke:#d97706
+    style H fill:#fff3e0,stroke:#d97706
+    style I fill:#fff3e0,stroke:#d97706
+    style J fill:#fff3e0,stroke:#d97706

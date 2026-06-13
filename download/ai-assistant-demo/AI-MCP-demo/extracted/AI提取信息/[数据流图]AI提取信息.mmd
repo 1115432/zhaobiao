@@ -1,0 +1,36 @@
+flowchart LR
+    subgraph 用户操作
+        A["上传.docx文件"] --> B["追问提问"]
+        B --> A
+        A --> C["输出到数据库"]
+        A --> D["保存对话记录"]
+    end
+
+    subgraph 后端处理
+        E["文件上传接口\n/api/upload"] --> F["文档解析器\nApache POI"]
+        F --> G["文档全文文本"]
+        G --> H["System Prompt构建\n(文档全文+分析指令)"]
+        H --> I["AI分析接口\n/api/chat"]
+        I --> J["DeepSeek AI API"]
+        J --> K["结构化JSON结果\n(摘要+关键信息)"]
+        K --> L["前端渲染\n摘要文本+信息表格"]
+        B --> I
+        C --> M["入库接口\n/api/output-db"]
+        D --> N["保存接口\n/api/save-chat"]
+    end
+
+    subgraph 数据存储
+        O["本地文件存储\nuploads/目录"]
+        P["doc_analysis_result表\n(新增)"]
+        Q["chat_history表\n(新增)"]
+    end
+
+    A -->|文件流| E
+    E -->|保存文件| O
+    E -->|解析文档| F
+    K -->|分析结果| L
+    L -->|确认写入| M
+    M -->|INSERT| P
+    L -->|确认保存| N
+    N -->|INSERT| Q
+    F -->|全文内容| G

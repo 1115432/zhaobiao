@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>文件智能检查</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:"Microsoft YaHei","SimHei","PingFang SC",sans-serif;font-size:13px;background:#f5f6f8;color:#333;height:100vh;overflow:hidden;display:flex;flex-direction:column;}
+    /* 顶部操作区 */
+    .top-bar{background:#fff;border-bottom:1px solid #dce3ef;padding:14px 20px;display:flex;align-items:center;gap:16px;flex-shrink:0;}
+    .file-selector{display:flex;align-items:center;gap:10px;flex:1;}
+    .fs-label{font-size:13px;color:#555;white-space:nowrap;}
+    .fs-select{border:1px solid #ccc;border-radius:2px;padding:6px 10px;font-size:13px;outline:none;min-width:340px;}
+    .fs-select:focus{border-color:#4a7fc1;}
+    .btn{display:inline-block;padding:6px 16px;font-size:12px;border-radius:2px;cursor:pointer;border:1px solid;}
+    .btn-primary{background:#1c3a6e;color:#fff;border-color:#1c3a6e;}
+    .btn-primary:hover{background:#254d91;}
+    .btn-orange{background:#e07b3a;color:#fff;border-color:#e07b3a;}
+    .btn-orange:hover{background:#c96d30;}
+    .btn-def{background:#fff;color:#555;border-color:#ccc;}
+    .btn-def:hover{background:#f5f5f5;}
+    .btn-green{background:#27a65a;color:#fff;border-color:#27a65a;}
+    /* 整体评分条 */
+    .score-bar{background:#fff;border-bottom:1px solid #e0e6f0;padding:14px 20px;display:flex;align-items:center;gap:24px;flex-shrink:0;}
+    .score-main{display:flex;align-items:center;gap:12px;}
+    .score-circle{width:64px;height:64px;border-radius:50%;background:conic-gradient(#27a65a 0deg 295deg,#e0e6f0 295deg);display:flex;align-items:center;justify-content:center;position:relative;}
+    .score-inner{width:50px;height:50px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex-direction:column;}
+    .score-num{font-size:18px;font-weight:700;color:#1c3a6e;line-height:1;}
+    .score-total{font-size:10px;color:#aaa;}
+    .score-info{font-size:12px;color:#555;}
+    .score-info strong{color:#1c3a6e;font-size:14px;}
+    .score-divider{width:1px;height:50px;background:#e0e6f0;}
+    .score-stats{display:flex;gap:20px;}
+    .stat-item{text-align:center;}
+    .stat-num{font-size:20px;font-weight:700;}
+    .stat-num.err{color:#c45757;}
+    .stat-num.warn{color:#e07b3a;}
+    .stat-num.ok{color:#27a65a;}
+    .stat-label{font-size:11px;color:#aaa;margin-top:2px;}
+    .check-time{font-size:12px;color:#aaa;margin-left:auto;}
+    /* 主内容 */
+    .main-wrap{display:flex;flex:1;overflow:hidden;}
+    .left-col{width:540px;flex-shrink:0;display:flex;flex-direction:column;border-right:1px solid #dce3ef;overflow:hidden;}
+    .right-col{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+    /* 维度卡片 */
+    .dim-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:14px 16px;flex-shrink:0;}
+    .dim-card{background:#fff;border:1px solid #e0e6f0;border-radius:3px;padding:12px 14px;cursor:pointer;transition:border-color .15s,box-shadow .15s;}
+    .dim-card:hover{border-color:#4a7fc1;box-shadow:0 2px 8px rgba(74,127,193,.1);}
+    .dim-card.active{border-color:#e07b3a;box-shadow:0 2px 8px rgba(224,123,58,.15);}
+    .dim-card.active .dc-title{color:#e07b3a;}
+    .dc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+    .dc-icon{font-size:16px;}
+    .dc-score-badge{font-size:13px;font-weight:700;}
+    .dc-score-badge.ok{color:#27a65a;}
+    .dc-score-badge.warn{color:#e07b3a;}
+    .dc-score-badge.fail{color:#c45757;}
+    .dc-title{font-size:12px;font-weight:600;color:#333;margin-bottom:4px;}
+    .dc-status{font-size:11px;}
+    .dc-status.ok{color:#27a65a;}
+    .dc-status.warn{color:#e07b3a;}
+    .dc-status.fail{color:#c45757;}
+    .dc-progress{height:4px;background:#f0f0f0;border-radius:2px;margin-top:8px;}
+    .dc-progress-fill{height:4px;border-radius:2px;}
+    .dc-progress-fill.ok{background:#27a65a;}
+    .dc-progress-fill.warn{background:#e07b3a;}
+    .dc-progress-fill.fail{background:#c45757;}
+    /* 问题列表 */
+    .issue-panel{flex:1;display:flex;flex-direction:column;overflow:hidden;padding:0 16px 16px;}
+    .ip-header{display:flex;align-items:center;justify-content:space-between;padding:10px 0 8px;}
+    .ip-title{font-size:13px;font-weight:700;color:#1c3a6e;}
+    .ip-filters{display:flex;gap:6px;}
+    .filter-btn{padding:3px 10px;border:1px solid #ddd;border-radius:2px;font-size:11px;cursor:pointer;background:#fff;color:#555;}
+    .filter-btn.active{background:#e07b3a;color:#fff;border-color:#e07b3a;}
+    .issue-list{flex:1;overflow-y:auto;}
+    .issue-item{background:#fff;border:1px solid #e0e6f0;border-radius:3px;margin-bottom:8px;overflow:hidden;cursor:pointer;transition:border-color .12s;}
+    .issue-item:hover{border-color:#4a7fc1;}
+    .issue-item.active{border-color:#e07b3a;}
+    .ii-header{padding:9px 12px;display:flex;align-items:center;gap:8px;}
+    .sev-tag{display:inline-block;padding:2px 7px;border-radius:2px;font-size:11px;font-weight:600;white-space:nowrap;}
+    .sev-tag.high{background:#fde8e8;color:#c45757;}
+    .sev-tag.med{background:#fff4e6;color:#e07b3a;}
+    .sev-tag.low{background:#e8f6ee;color:#27a65a;}
+    .ii-desc{font-size:12px;color:#333;flex:1;line-height:1.4;}
+    .ii-cat{font-size:11px;color:#aaa;white-space:nowrap;}
+    .ii-body{padding:8px 12px;background:#fafbfc;border-top:1px solid #f0f0f0;font-size:12px;color:#555;line-height:1.6;display:none;}
+    .ii-body.show{display:block;}
+    .ii-body strong{color:#333;}
+    .ii-action-row{margin-top:8px;display:flex;gap:6px;}
+    .ibtn{padding:3px 10px;border:1px solid #4a7fc1;color:#4a7fc1;border-radius:2px;font-size:11px;cursor:pointer;background:none;}
+    .ibtn:hover{background:#eaf0fc;}
+    .ibtn.done{border-color:#27a65a;color:#27a65a;}
+    /* 右侧检查报告 */
+    .report-panel{flex:1;display:flex;flex-direction:column;overflow:hidden;padding:14px 16px;}
+    .rp-title{font-size:13px;font-weight:700;color:#1c3a6e;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;}
+    .rp-body{flex:1;overflow-y:auto;}
+    .report-section{background:#fff;border:1px solid #e0e6f0;border-radius:3px;margin-bottom:12px;overflow:hidden;}
+    .rs-hd{background:#f5f7fc;border-bottom:1px solid #e0e6f0;padding:8px 14px;font-size:12px;font-weight:600;color:#1c3a6e;display:flex;align-items:center;justify-content:space-between;}
+    .rs-bd{padding:12px 14px;font-size:12px;color:#555;line-height:1.8;}
+    .rs-bd ul{padding-left:18px;}
+    .rs-bd li{margin-bottom:4px;}
+    .dim-row{display:flex;align-items:center;justify-content:space-between;padding:5px 0;border-bottom:1px solid #f5f5f5;}
+    .dim-row:last-child{border-bottom:none;}
+    .dr-label{color:#555;}
+    .dr-score{font-weight:700;}
+    .dr-score.ok{color:#27a65a;}
+    .dr-score.warn{color:#e07b3a;}
+    .dr-score.fail{color:#c45757;}
+    /* 模态框 */
+    .mmask{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.4);z-index:100;align-items:center;justify-content:center;}
+    .mmask.show{display:flex;}
+    .modal{background:#fff;border-radius:4px;width:520px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.15);}
+    .mhd{background:#1c3a6e;color:#fff;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;}
+    .mhd-title{font-size:14px;font-weight:600;}
+    .mhd-close{background:none;border:none;color:#fff;cursor:pointer;font-size:20px;line-height:1;}
+    .mbd{padding:20px;}
+    .mft{padding:12px 20px;border-top:1px solid #f0f0f0;display:flex;justify-content:flex-end;gap:8px;}
+    /* 动画 */
+    .checking-anim{display:none;align-items:center;gap:10px;padding:20px;background:#fff4e6;border-bottom:1px solid #f9d9b0;}
+    .checking-anim.show{display:flex;}
+    .spin{width:18px;height:18px;border:2px solid #f9d9b0;border-top-color:#e07b3a;border-radius:50%;animation:spin .8s linear infinite;flex-shrink:0;}
+    @keyframes spin{to{transform:rotate(360deg);}}
+    /* 滚动条 */
+    .issue-list::-webkit-scrollbar,.rp-body::-webkit-scrollbar{width:4px;}
+    .issue-list::-webkit-scrollbar-thumb,.rp-body::-webkit-scrollbar-thumb{background:#ddd;border-radius:2px;}
+  </style>
+</head>
+<body>
+  <!-- 顶部操作区 -->
+  <div class="top-bar">
+    <div class="file-selector">
+      <span class="fs-label">待检查文件：</span>
+      <select class="fs-select">
+        <option>某市政道路改造工程（一期）投标文件_v1.4.docx（当前版本）</option>
+        <option>智慧园区综合管理系统采购投标文件_v2.1.docx</option>
+        <option>污水处理厂扩建工程投标文件_v1.0.docx</option>
+        <option>某医院信息化系统投标文件_v3.2.docx</option>
+      </select>
+    </div>
+    <button class="btn btn-orange" onclick="startCheck()">重新检查</button>
+    <button class="btn btn-def" onclick="document.getElementById('reportModal').classList.add('show')">导出检查报告</button>
+    <button class="btn btn-primary" onclick="alert('已将检查报告提交至审批流程，请在"协同与审批"模块跟踪。')">提交审批</button>
+  </div>
+
+  <!-- AI检查中动画 -->
+  <div class="checking-anim" id="checkingAnim">
+    <div class="spin"></div>
+    <span style="font-size:13px;color:#e07b3a;">AI 正在执行全文智能检查，预计需要 30-60 秒...</span>
+  </div>
+
+  <!-- 整体评分 -->
+  <div class="score-bar" id="scoreBar">
+    <div class="score-main">
+      <div class="score-circle">
+        <div class="score-inner">
+          <span class="score-num">82</span>
+          <span class="score-total">/100</span>
+        </div>
+      </div>
+      <div class="score-info">
+        <div><strong>综合检查评分：82 分</strong>（良好）</div>
+        <div style="margin-top:4px;color:#aaa;font-size:12px;">基于6个检查维度综合评定，建议修复高危问题后再提交</div>
+      </div>
+    </div>
+    <div class="score-divider"></div>
+    <div class="score-stats">
+      <div class="stat-item"><div class="stat-num err">3</div><div class="stat-label">高危问题</div></div>
+      <div class="stat-item"><div class="stat-num warn">5</div><div class="stat-label">中级警告</div></div>
+      <div class="stat-item"><div class="stat-num ok">2</div><div class="stat-label">低级提示</div></div>
+    </div>
+    <div class="score-divider"></div>
+    <div class="check-time">
+      最近检查：2026-05-26 15:58<br>
+      <span style="color:#4a7fc1;cursor:pointer;" onclick="startCheck()">重新检查</span>
+    </div>
+  </div>
+
+  <div class="main-wrap">
+    <!-- 左侧：维度卡片 + 问题列表 -->
+    <div class="left-col">
+      <!-- 六大检查维度 -->
+      <div class="dim-grid">
+        <div class="dim-card active" onclick="filterByDim(this,'all')">
+          <div class="dc-top"><span class="dc-icon">📋</span><span class="dc-score-badge warn">82</span></div>
+          <div class="dc-title">综合评分</div>
+          <div class="dc-status warn">10项问题</div>
+          <div class="dc-progress"><div class="dc-progress-fill warn" style="width:82%"></div></div>
+        </div>
+        <div class="dim-card" onclick="filterByDim(this,'complete')">
+          <div class="dc-top"><span class="dc-icon">✅</span><span class="dc-score-badge ok">95</span></div>
+          <div class="dc-title">完整性检查</div>
+          <div class="dc-status ok">基本完整，1项遗漏</div>
+          <div class="dc-progress"><div class="dc-progress-fill ok" style="width:95%"></div></div>
+        </div>
+        <div class="dim-card" onclick="filterByDim(this,'consist')">
+          <div class="dc-top"><span class="dc-icon">🔗</span><span class="dc-score-badge warn">78</span></div>
+          <div class="dc-title">一致性检查</div>
+          <div class="dc-status warn">3项内容不一致</div>
+          <div class="dc-progress"><div class="dc-progress-fill warn" style="width:78%"></div></div>
+        </div>
+        <div class="dim-card" onclick="filterByDim(this,'error')">
+          <div class="dc-top"><span class="dc-icon">🔍</span><span class="dc-score-badge warn">85</span></div>
+          <div class="dc-title">常见错误检测</div>
+          <div class="dc-status warn">2项格式问题</div>
+          <div class="dc-progress"><div class="dc-progress-fill warn" style="width:85%"></div></div>
+        </div>
+        <div class="dim-card" onclick="filterByDim(this,'comply')">
+          <div class="dc-top"><span class="dc-icon">⚖️</span><span class="dc-score-badge fail">70</span></div>
+          <div class="dc-title">合规性审查</div>
+          <div class="dc-status fail">2项违规风险</div>
+          <div class="dc-progress"><div class="dc-progress-fill fail" style="width:70%"></div></div>
+        </div>
+        <div class="dim-card" onclick="filterByDim(this,'sensitive')">
+          <div class="dc-top"><span class="dc-icon">🔒</span><span class="dc-score-badge ok">100</span></div>
+          <div class="dc-title">敏感信息检查</div>
+          <div class="dc-status ok">未发现敏感信息</div>
+          <div class="dc-progress"><div class="dc-progress-fill ok" style="width:100%"></div></div>
+        </div>
+      </div>
+
+      <!-- 问题列表 -->
+      <div class="issue-panel">
+        <div class="ip-header">
+          <div class="ip-title" id="issueTitle">全部问题（10项）</div>
+          <div class="ip-filters">
+            <button class="filter-btn active" onclick="filterSev(this,'all')">全部</button>
+            <button class="filter-btn" onclick="filterSev(this,'high')" style="color:#c45757;border-color:#c45757;">高危 3</button>
+            <button class="filter-btn" onclick="filterSev(this,'med')" style="color:#e07b3a;border-color:#e07b3a;">警告 5</button>
+            <button class="filter-btn" onclick="filterSev(this,'low')" style="color:#27a65a;border-color:#27a65a;">提示 2</button>
+          </div>
+        </div>
+        <div class="issue-list" id="issueList">
+          <!-- 问题1: 高危 -->
+          <div class="issue-item" data-dim="comply" data-sev="high" onclick="toggleIssue(this)">
+            <div class="ii-header">
+              <span class="sev-tag high">高危</span>
+              <span class="ii-desc">投标报价（3,160万元）与工程量清单合计金额（3,187万元）不一致，差额27万元</span>
+              <span class="ii-cat">合规性</span>
+            </div>
+            <div class="ii-body">
+              <strong>问题位置：</strong>商务标封面报价 vs 工程量清单汇总表<br>
+              <strong>招标要求：</strong>投标报价必须与工程量清单报价合计保持一致（第七章 §7.3）<br>
+              <strong>风险影响：</strong>数字不一致属于重大错误，可能导致废标<br>
+              <strong>修复建议：</strong>核查各分项单价并重新汇总，确保封面总价与清单合计完全一致
+              <div class="ii-action-row">
+                <button class="ibtn" onclick="this.textContent='已修复';this.classList.add('done');event.stopPropagation()">标记为已修复</button>
+                <button class="ibtn" onclick="event.stopPropagation();alert('已定位至投标文件第五章工程量清单汇总页。')">定位至文档</button>
+              </div>
+            </div>
+          </div>
+          <!-- 问题2: 高危 -->
+          <div class="issue-item" data-dim="comply" data-sev="high" onclick="toggleIssue(this)">
+            <div class="ii-header">
+              <span class="sev-tag high">高危</span>
+              <span class="ii-desc">投标文件正本缺少法定代表人签字页（第5章规定必须签字）</span>
+              <span class="ii-cat">合规性</span>
+            </div>
+            <div class="ii-body">
+              <strong>问题位置：</strong>投标文件第一章 第5页<br>
+              <strong>招标要求：</strong>投标文件正本须由法定代表人或授权代理人签字并加盖公章（第五章 §5.4）<br>
+              <strong>风险影响：</strong>缺少签字可能被认定为废标文件<br>
+              <strong>修复建议：</strong>打印签字页，完成法定代表人或授权代理人签字并加盖公章后重新归并
+              <div class="ii-action-row">
+                <button class="ibtn" onclick="this.textContent='已修复';this.classList.add('done');event.stopPropagation()">标记为已修复</button>
+                <button class="ibtn" onclick="event.stopPropagation();alert('已定位至投标文件第一章签字确认页。')">定位至文档</button>
+              </div>
+            </div>
+          </div>
+          <!-- 问题3: 高危 -->
+          <div class="issue-item" data-dim="consist" data-sev="high" onclick="toggleIssue(this)">
+            <div class="ii-header">
+              <span class="sev-tag high">高危</span>
+              <span class="ii-desc">施工进度计划总工期为19个月，与招标文件要求的18个月不符</span>
+              <span class="ii-cat">一致性</span>
+            </div>
+            <div class="ii-body">
+              <strong>问题位置：</strong>技术标 第四章 施工进度计划表<br>
+              <strong>招标要求：</strong>总工期须为18个月（第三章 §3.5），超出工期为实质性偏离<br>
+              <strong>风险影响：</strong>工期不响应可能导致废标<br>
+              <strong>修复建议：</strong>重新调整施工进度计划，压缩至18个月内，并更新相关里程碑节点
+              <div class="ii-action-row">
+                <button class="ibtn" onclick="this.textContent='已修复';this.classList.add('done');event.stopPropagation()">标记为已修复</button>
+                <button class="ibtn" onclick="event.stopPropagation()">定位至文档</button>
+              </div>
+            </div>
+          </div>
+          <!-- 问题4: 警告 -->
+          <div class="issue-item" data-dim="consist" data-sev="med" onclick="toggleIssue(this)">
+            <div class="ii-header">
+              <span class="sev-tag med">警告</span>
+              <span class="ii-desc">投标函中的项目编号（SZGC-2026-0524-00）与招标文件编号（SZGC-2026-0524-001）不一致</span>
+              <span class="ii-cat">一致性</span>
+            </div>
+            <div class="ii-body">
+              <strong>问题位置：</strong>投标书 第一章 投标函 第2行<br>
+              <strong>说明：</strong>疑似末尾少了"1"，请核实并修正<br>
+              <strong>修复建议：</strong>将投标函中的项目编号更正为 SZGC-2026-0524-001
+              <div class="ii-action-row">
+                <button class="ibtn" onclick="this.textContent='已修复';this.classList.add('done');event.stopPropagation()">标记为已修复</button>
+                <button class="ibtn" onclick="event.stopPropagation()">定位至文档</button>
+              </div>
+            </div>
+          </div>
+          <!-- 问题5: 警告 -->
+          <div class="issue-item" data-dim="error" data-sev="med" onclick="toggleIssue(this)">
+            <div class="ii-header">
+              <span class="sev-tag med">警告</span>
+              <span class="ii-desc">第三章企业业绩表格中存在空白单元格（第4行"竣工验收日期"列未填写）</span>
+              <span class="ii-cat">完整性</span>
+            </div>
+            <div class="ii-body">
+              <strong>问题位置：</strong>第三章 企业业绩 第4行<br>
+              <strong>修复建议：</strong>补充第4个业绩项的竣工验收日期，并附竣工验收文件扫描件
+              <div class="ii-action-row">
+                <button class="ibtn" onclick="this.textContent='已修复';this.classList.add('done');event.stopPropagation()">标记为已修复</button>
+              </div>
+            </div>
+          </div>
+          <!-- 问题6: 警告 -->
+          <div class="issue-item" data-dim="error" data-sev="med" onclick="toggleIssue(this)">
+            <div class="ii-header">
+              <span class="sev-tag med">警告</span>
+              <span class="ii-desc">技术方案中多处字体不统一（混用宋体和微软雅黑），不符合统一排版要求</span>
+              <span class="ii-cat">格式</span>
+            </div>
+            <div class="ii-body">
+              <strong>问题位置：</strong>第四章 技术标 第3节、第7节<br>
+              <strong>招标要求：</strong>投标文件使用统一字体（招标文件第五章 §5.3 排版规范）<br>
+              <strong>修复建议：</strong>统一正文字体为宋体12号，标题为黑体，使用格式刷统一处理
+              <div class="ii-action-row">
+                <button class="ibtn" onclick="this.textContent='已修复';this.classList.add('done');event.stopPropagation()">标记为已修复</button>
+              </div>
+            </div>
+          </div>
+          <!-- 问题7: 警告 -->
+          <div class="issue-item" data-dim="consist" data-sev="med" onclick="toggleIssue(this)">
+            <div class="ii-header">
+              <span class="sev-tag med">警告</span>
+              <span class="ii-desc">偏离表第6项显示"BIM应用方案：未响应"，可能影响2分加分项</span>
+              <span class="ii-cat">评分点</span>
+            </div>
+            <div class="ii-body">
+              <strong>说明：</strong>BIM应用方案为加分项，提供则得2分，不提供则0分<br>
+              <strong>建议：</strong>如有余力，在提交前补充BIM应用专项方案，可提升竞标评分
+              <div class="ii-action-row">
+                <button class="ibtn" onclick="this.textContent='已知晓';this.classList.add('done');event.stopPropagation()">已知晓，忽略</button>
+                <button class="ibtn" onclick="event.stopPropagation();alert('已跳转至投标文件生成页面，可补充BIM方案章节。')">前往补充</button>
+              </div>
+            </div>
+          </div>
+          <!-- 问题8: 警告 -->
+          <div class="issue-item" data-dim="consist" data-sev="med" onclick="toggleIssue(this)">
+            <div class="ii-header">
+              <span class="sev-tag med">警告</span>
+              <span class="ii-desc">社保缴纳证明仅覆盖项目经理，技术负责人及造价工程师的社保证明未附</span>
+              <span class="ii-cat">完整性</span>
+            </div>
+            <div class="ii-body">
+              <strong>招标要求：</strong>项目经理、技术负责人、注册造价工程师均须提供近6个月社保证明（第三章 §3.2）<br>
+              <strong>修复建议：</strong>从人事部门取得技术负责人和造价工程师近6个月社保缴纳记录，附入第三章
+              <div class="ii-action-row">
+                <button class="ibtn" onclick="this.textContent='已修复';this.classList.add('done');event.stopPropagation()">标记为已修复</button>
+              </div>
+            </div>
+          </div>
+          <!-- 问题9: 提示 -->
+          <div class="issue-item" data-dim="complete" data-sev="low" onclick="toggleIssue(this)">
+            <div class="ii-header">
+              <span class="sev-tag low">提示</span>
+              <span class="ii-desc">绿色施工方案未包含施工废弃物处置承诺（招标文件建议性条款）</span>
+              <span class="ii-cat">完整性</span>
+            </div>
+            <div class="ii-body">
+              <strong>说明：</strong>非强制要求，属于加分项内容完善建议<br>
+              <strong>修复建议：</strong>在绿色施工方案中补充一段施工废弃物分类处置、减量化措施的说明
+              <div class="ii-action-row">
+                <button class="ibtn" onclick="this.textContent='已知晓';this.classList.add('done');event.stopPropagation()">已知晓</button>
+              </div>
+            </div>
+          </div>
+          <!-- 问题10: 提示 -->
+          <div class="issue-item" data-dim="error" data-sev="low" onclick="toggleIssue(this)">
+            <div class="ii-header">
+              <span class="sev-tag low">提示</span>
+              <span class="ii-desc">封面页缺少副本标识（正本已有"正本"字样，副本未标注"副本 X/3"）</span>
+              <span class="ii-cat">格式</span>
+            </div>
+            <div class="ii-body">
+              <strong>说明：</strong>招标文件要求正本1份、副本3份，各份均需在封面标注<br>
+              <strong>修复建议：</strong>在打印副本时，在封面加盖或标注"副本 1/3""副本 2/3""副本 3/3"
+              <div class="ii-action-row">
+                <button class="ibtn" onclick="this.textContent='已知晓';this.classList.add('done');event.stopPropagation()">已知晓</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右侧检查报告摘要 -->
+    <div class="right-col">
+      <div class="report-panel">
+        <div class="rp-title">
+          检查报告摘要
+          <button class="btn btn-def" style="font-size:11px;padding:3px 10px;" onclick="document.getElementById('reportModal').classList.add('show')">导出完整报告</button>
+        </div>
+        <div class="rp-body">
+          <div class="report-section">
+            <div class="rs-hd">各维度评分详情</div>
+            <div class="rs-bd">
+              <div class="dim-row"><span class="dr-label">完整性检查</span><span class="dr-score ok">95 / 100</span></div>
+              <div class="dim-row"><span class="dr-label">一致性检查</span><span class="dr-score warn">78 / 100</span></div>
+              <div class="dim-row"><span class="dr-label">常见错误检测</span><span class="dr-score warn">85 / 100</span></div>
+              <div class="dim-row"><span class="dr-label">合规性审查</span><span class="dr-score fail">70 / 100</span></div>
+              <div class="dim-row"><span class="dr-label">敏感信息检查</span><span class="dr-score ok">100 / 100</span></div>
+              <div class="dim-row"><span class="dr-label">评分点覆盖分析</span><span class="dr-score warn">80 / 100</span></div>
+            </div>
+          </div>
+
+          <div class="report-section">
+            <div class="rs-hd">评分点覆盖情况</div>
+            <div class="rs-bd">
+              <div class="dim-row"><span class="dr-label">商务标（报价）40分</span><span class="dr-score ok">已覆盖</span></div>
+              <div class="dim-row"><span class="dr-label">技术标（施工方案）30分</span><span class="dr-score ok">已覆盖</span></div>
+              <div class="dim-row"><span class="dr-label">企业类似业绩 10分</span><span class="dr-score ok">已覆盖（3项）</span></div>
+              <div class="dim-row"><span class="dr-label">项目班子综合 10分</span><span class="dr-score warn">部分覆盖</span></div>
+              <div class="dim-row"><span class="dr-label">企业信用等级 5分</span><span class="dr-score ok">已覆盖（AA级）</span></div>
+              <div class="dim-row"><span class="dr-label">绿色施工方案 3分</span><span class="dr-score ok">已覆盖</span></div>
+              <div class="dim-row"><span class="dr-label">BIM应用方案 2分</span><span class="dr-score fail">未覆盖（-2分）</span></div>
+            </div>
+          </div>
+
+          <div class="report-section">
+            <div class="rs-hd">AI 修复建议摘要</div>
+            <div class="rs-bd">
+              <ul>
+                <li style="color:#c45757;margin-bottom:6px;"><strong>【必须修复】</strong>投标总报价与清单合计不一致（差额27万）→ 重新核算报价</li>
+                <li style="color:#c45757;margin-bottom:6px;"><strong>【必须修复】</strong>缺少法定代表人签字页 → 补充签字并盖章</li>
+                <li style="color:#c45757;margin-bottom:6px;"><strong>【必须修复】</strong>施工进度计划总工期19个月超标 → 压缩至18个月</li>
+                <li style="color:#e07b3a;margin-bottom:6px;"><strong>【建议修复】</strong>项目编号错误（末位数字缺失）→ 核实并更正</li>
+                <li style="color:#e07b3a;margin-bottom:6px;"><strong>【建议修复】</strong>补充技术负责人、造价工程师社保证明</li>
+                <li style="color:#27a65a;"><strong>【可选优化】</strong>补充BIM应用方案可额外得2分</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="report-section">
+            <div class="rs-hd">历史检查对比</div>
+            <div class="rs-bd">
+              <div class="dim-row"><span class="dr-label">本次检查（v1.4）</span><span class="dr-score warn">82分 / 10项问题</span></div>
+              <div class="dim-row"><span class="dr-label">上次检查（v1.3）</span><span class="dr-score fail">71分 / 15项问题</span></div>
+              <div class="dim-row"><span class="dr-label">首次检查（v1.0）</span><span class="dr-score fail">58分 / 22项问题</span></div>
+              <div style="margin-top:8px;font-size:12px;color:#27a65a;">↑ 相较上次检查，得分提升 11 分，问题减少 5 项</div>
+            </div>
+          </div>
+
+          <div style="padding:14px 0;display:flex;gap:8px;">
+            <button class="btn btn-primary" style="flex:1;" onclick="alert('已将本次检查报告提交至审批流程，请等待审批人审批。')">确认无误，提交审批</button>
+            <button class="btn btn-orange" style="flex:1;" onclick="alert('已跳转至投标文件生成页面，可继续修改完善。')">返回继续修改</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 导出报告弹窗 -->
+  <div class="mmask" id="reportModal">
+    <div class="modal">
+      <div class="mhd">
+        <div class="mhd-title">导出检查报告</div>
+        <button class="mhd-close" onclick="document.getElementById('reportModal').classList.remove('show')">×</button>
+      </div>
+      <div class="mbd">
+        <div style="margin-bottom:14px;">
+          <label style="font-size:12px;color:#555;display:block;margin-bottom:6px;">报告格式</label>
+          <select style="width:100%;border:1px solid #ccc;border-radius:2px;padding:6px 10px;font-size:12px;">
+            <option>PDF（.pdf）- 推荐</option>
+            <option>Word（.docx）</option>
+            <option>Excel（.xlsx）</option>
+          </select>
+        </div>
+        <div style="margin-bottom:14px;">
+          <label style="font-size:12px;color:#555;display:block;margin-bottom:6px;">报告内容</label>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <label style="font-size:12px;display:flex;align-items:center;gap:6px;"><input type="checkbox" checked> 各维度评分详情</label>
+            <label style="font-size:12px;display:flex;align-items:center;gap:6px;"><input type="checkbox" checked> 问题列表及修复建议</label>
+            <label style="font-size:12px;display:flex;align-items:center;gap:6px;"><input type="checkbox" checked> 评分点覆盖分析</label>
+            <label style="font-size:12px;display:flex;align-items:center;gap:6px;"><input type="checkbox"> 历史检查对比</label>
+          </div>
+        </div>
+        <div style="background:#f7f9fc;border:1px solid #e0e6f0;border-radius:3px;padding:10px;font-size:12px;color:#555;">
+          报告文件名：某市政道路改造工程（一期）_检查报告_20260526.pdf
+        </div>
+      </div>
+      <div class="mft">
+        <button class="btn btn-def" onclick="document.getElementById('reportModal').classList.remove('show')">取消</button>
+        <button class="btn btn-primary" onclick="document.getElementById('reportModal').classList.remove('show');alert('检查报告导出成功，文件已保存至下载目录。')">确认导出</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  function toggleIssue(el) {
+    var body = el.querySelector('.ii-body');
+    var isOpen = body.classList.contains('show');
+    document.querySelectorAll('.ii-body').forEach(function(b){b.classList.remove('show');});
+    document.querySelectorAll('.issue-item').forEach(function(i){i.classList.remove('active');});
+    if(!isOpen){ body.classList.add('show'); el.classList.add('active'); }
+  }
+
+  function filterByDim(card, dim) {
+    document.querySelectorAll('.dim-card').forEach(function(c){c.classList.remove('active');});
+    card.classList.add('active');
+    var items = document.querySelectorAll('.issue-item');
+    var count = 0;
+    items.forEach(function(item){
+      if(dim==='all' || item.getAttribute('data-dim')===dim){
+        item.style.display=''; count++;
+      } else {
+        item.style.display='none';
+      }
+    });
+    var labels = {all:'全部问题',complete:'完整性问题',consist:'一致性问题',error:'错误检测问题',comply:'合规性问题',sensitive:'敏感信息问题'};
+    document.getElementById('issueTitle').textContent = (labels[dim]||'全部问题') + '（' + count + '项）';
+  }
+
+  function filterSev(btn, sev) {
+    document.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('active');});
+    btn.classList.add('active');
+    var items = document.querySelectorAll('.issue-item');
+    var count = 0;
+    items.forEach(function(item){
+      if(sev==='all' || item.getAttribute('data-sev')===sev){
+        item.style.display=''; count++;
+      } else {
+        item.style.display='none';
+      }
+    });
+  }
+
+  function startCheck() {
+    var anim = document.getElementById('checkingAnim');
+    var sb = document.getElementById('scoreBar');
+    anim.classList.add('show');
+    sb.style.display='none';
+    document.getElementById('issueList').style.opacity='0.3';
+    setTimeout(function(){
+      anim.classList.remove('show');
+      sb.style.display='flex';
+      document.getElementById('issueList').style.opacity='1';
+      alert('检查完成，共发现10项问题，综合评分82分。');
+    }, 2500);
+  }
+
+  document.getElementById('reportModal').addEventListener('click', function(e){
+    if(e.target===this) this.classList.remove('show');
+  });
+</script>
+</body>
+</html>

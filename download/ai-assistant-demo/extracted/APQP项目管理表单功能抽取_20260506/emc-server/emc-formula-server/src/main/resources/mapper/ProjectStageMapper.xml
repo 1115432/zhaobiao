@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.matai.formula.dao.ProjectStageMapper">
+
+    <!-- 根据项目ID查询阶段实例列表 -->
+    <select id="listByProjectId" resultType="com.matai.formula.pojo.vo.ProjectStageVo">
+        SELECT
+            id,
+            project_id AS projectId,
+            stage_tpl_id AS stageTplId,
+            stage_name AS stageName,
+            stage_order AS stageOrder,
+            status,
+            plan_end_date AS planEndDate,
+            actual_end_date AS actualEndDate,
+            create_time AS createTime,
+            update_time AS updateTime
+        FROM apqp_project_stage
+        WHERE deleted = 0
+          AND project_id = #{projectId}
+        ORDER BY stage_order ASC
+    </select>
+
+    <!-- 批量插入项目阶段实例 -->
+    <insert id="batchInsert">
+        INSERT INTO apqp_project_stage
+        (id, project_id, stage_tpl_id, stage_name, stage_order, status, plan_end_date, 
+         create_time, update_time, create_by, update_by, deleted)
+        VALUES
+        <foreach collection="list" item="item" separator=",">
+            (#{item.id}, #{item.projectId}, #{item.stageTplId}, #{item.stageName}, #{item.stageOrder}, 
+             #{item.status}, #{item.planEndDate}, #{item.createTime}, #{item.updateTime}, 
+             #{item.createBy}, #{item.updateBy}, #{item.deleted})
+        </foreach>
+    </insert>
+
+</mapper>

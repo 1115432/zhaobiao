@@ -1,0 +1,215 @@
+<div class="mat-layout-shadow" style="padding: 0 20px 20px 20px;">
+  <app-page-title title="项目管理"></app-page-title>
+
+  <!-- Tab页签 -->
+  <div class="tab-container">
+    <div class="tab-item" [class.active]="activeTab === 'customer'" (click)="switchTab('customer')">客户类</div>
+    <div class="tab-item" [class.active]="activeTab === 'research'" (click)="switchTab('research')">基础研究类</div>
+  </div>
+
+  <div style="height: calc(100vh - 210px);">
+    <!-- 客户类搜索表单 -->
+    <nz-form *ngIf="activeTab === 'customer'" [formGroup]="searchForm">
+      <div nz-row [nzGutter]="16" class="mci-search-row">
+        <div nz-col [nzXs]="24" [nzSm]="12" [nzMd]="8" [nzLg]="6" [nzXl]="5">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="8" style="text-align: right;">项目名称</nz-form-label>
+            <nz-form-control [nzSpan]="16">
+              <nz-input-group [nzSuffix]="projectNameClearTpl">
+                <input nz-input placeholder="请输入" formControlName="projectName" />
+              </nz-input-group>
+              <ng-template #projectNameClearTpl>
+                <i nz-icon nzType="close-circle" nzTheme="fill" *ngIf="searchForm.get('projectName')?.value"
+                  (click)="searchForm.get('projectName')?.setValue('')"
+                  style="cursor: pointer; color: rgba(0,0,0,.25);"></i>
+              </ng-template>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div nz-col [nzXs]="24" [nzSm]="12" [nzMd]="8" [nzLg]="6" [nzXl]="4">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="8" style="text-align: right;">状态</nz-form-label>
+            <nz-form-control [nzSpan]="16">
+              <nz-select formControlName="status" nzPlaceHolder="全部" nzAllowClear>
+                <nz-option nzValue="进行中" nzLabel="进行中"></nz-option>
+                <nz-option nzValue="终止" nzLabel="终止"></nz-option>
+                <nz-option nzValue="已完成" nzLabel="已完成"></nz-option>
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div nz-col [nzXs]="24" [nzSm]="12" [nzMd]="8" [nzLg]="6" [nzXl]="4">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="8" style="text-align: right;">产品分类</nz-form-label>
+            <nz-form-control [nzSpan]="16">
+              <nz-select formControlName="productCategoryId" nzPlaceHolder="全部" nzAllowClear>
+                <nz-option *ngFor="let item of productCategoryList" [nzValue]="item.id"
+                  [nzLabel]="item.categoryName"></nz-option>
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div nz-col [nzXs]="24" [nzSm]="12" [nzMd]="8" [nzLg]="6" [nzXl]="5">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="8" style="text-align: right;">项目周期</nz-form-label>
+            <nz-form-control [nzSpan]="16">
+              <nz-range-picker formControlName="dateRange" nzMode="month" style="width: 100%;"></nz-range-picker>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div nz-col [nzXs]="24" [nzSm]="12" [nzMd]="8" [nzLg]="6" [nzXl]="4">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="8" style="text-align: right;">客户</nz-form-label>
+            <nz-form-control [nzSpan]="16">
+              <nz-input-group [nzSuffix]="customerKeywordClearTpl">
+                <input nz-input placeholder="请输入" formControlName="customerKeyword" />
+              </nz-input-group>
+              <ng-template #customerKeywordClearTpl>
+                <i nz-icon nzType="close-circle" nzTheme="fill" *ngIf="searchForm.get('customerKeyword')?.value"
+                  (click)="searchForm.get('customerKeyword')?.setValue('')"
+                  style="cursor: pointer; color: rgba(0,0,0,.25);"></i>
+              </ng-template>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div nz-col [nzXs]="24" [nzSm]="12" [nzMd]="8" [nzLg]="6" [nzXl]="2">
+          <nz-form-item>
+            <nz-form-control>
+              <button nz-button nzType="primary" (click)="search()">查询</button>
+              <button nz-button (click)="reset()" style="margin-left: 8px;">重置</button>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+    </nz-form>
+
+    <!-- 基础研究类搜索表单 -->
+    <nz-form *ngIf="activeTab === 'research'" [formGroup]="researchSearchForm">
+      <div nz-row [nzGutter]="16" class="mci-search-row">
+        <div nz-col [nzXs]="24" [nzSm]="12" [nzMd]="8" [nzLg]="6" [nzXl]="5">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="8" style="text-align: right;">项目名称</nz-form-label>
+            <nz-form-control [nzSpan]="16">
+              <nz-input-group [nzSuffix]="researchNameClearTpl">
+              <input nz-input placeholder="请输入" formControlName="projectName" />
+            </nz-input-group>
+            <ng-template #researchNameClearTpl>
+              <i nz-icon nzType="close-circle" nzTheme="fill" *ngIf="researchSearchForm.get('projectName')?.value"
+                 (click)="researchSearchForm.get('projectName')?.setValue('')" style="cursor: pointer; color: rgba(0,0,0,.25);"></i>
+            </ng-template>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div nz-col [nzXs]="24" [nzSm]="12" [nzMd]="8" [nzLg]="6" [nzXl]="4">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="8" style="text-align: right;">状态</nz-form-label>
+            <nz-form-control [nzSpan]="16">
+              <nz-select formControlName="status" nzPlaceHolder="全部" nzAllowClear>
+                <nz-option nzValue="进行中" nzLabel="进行中"></nz-option>
+                <nz-option nzValue="终止" nzLabel="终止"></nz-option>
+                <nz-option nzValue="已完成" nzLabel="已完成"></nz-option>
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div nz-col [nzXs]="24" [nzSm]="12" [nzMd]="8" [nzLg]="6" [nzXl]="2">
+          <nz-form-item>
+            <nz-form-control>
+              <button nz-button nzType="primary" (click)="searchResearch()">查询</button>
+              <button nz-button (click)="resetResearch()" style="margin-left: 8px;">重置</button>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+    </nz-form>
+
+    <!-- 操作按钮 -->
+    <div style="margin-top: 16px; margin-bottom: 16px;">
+      <button nz-button nzType="primary" nzSize="small" (click)="addProject()">
+        <i nz-icon nzType="plus"></i> 新建项目
+      </button>
+    </div>
+
+    <!-- 客户类数据表格 -->
+    <nz-table *ngIf="activeTab === 'customer'" #projectTable [nzData]="dataSet" [nzLoading]="loading" [nzPageSize]="page.pageSize"
+      [nzPageIndex]="page.pageNum" [nzTotal]="total" [nzShowTotal]="totalTpl" [nzShowPagination]="true"
+      [nzFrontPagination]="false" [nzShowSizeChanger]="true" [nzPageSizeOptions]="[10, 20, 50, 100]"
+      [nzScroll]="{ x: '1400px' }" (nzPageIndexChange)="onPageIndexChange($event)"
+      (nzPageSizeChange)="onPageSizeChange($event)" nzBordered nzSize="middle">
+      <thead>
+        <tr>
+          <th nzWidth="220px" nzLeft>项目名称</th>
+          <th nzWidth="80px">状态</th>
+          <th nzWidth="90px">当前阶段</th>
+          <th nzWidth="130px">当前阶段截止日期</th>
+          <th nzWidth="180px">项目编号</th>
+          <th nzWidth="100px">产品分类</th>
+          <th nzWidth="160px">项目周期</th>
+          <th nzWidth="100px">客户</th>
+          <th nzWidth="80px">创建人</th>
+          <th nzWidth="100px">创建时间</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of projectTable.data; trackBy: trackByFn">
+          <td nzLeft class="project-name-cell">
+            <a (click)="viewDetail(item)">{{ item.projectName }}</a>
+          </td>
+          <td class="center-cell">
+            <span [class]="getStatusClass(item.status)">{{ item.status || '-' }}</span>
+          </td>
+          <td class="center-cell">{{ item.currentStageName || '-' }}</td>
+          <td class="center-cell">{{ item.currentStageDeadline || '-' }}</td>
+          <td class="center-cell">{{ item.projectCode || '-' }}</td>
+          <td class="center-cell">{{ item.productCategoryName || '-' }}</td>
+          <td class="center-cell">{{ formatPeriod(item.planStartDate, item.planEndDate) }}</td>
+          <td class="center-cell">{{ item.customerCode || item.customerName || '-' }}</td>
+          <td class="center-cell">{{ item.creatorName || item.ownerName || '-' }}</td>
+          <td class="center-cell">{{ item.createTime | date:'yyyy-MM-dd' }}</td>
+        </tr>
+      </tbody>
+      <ng-template #totalTpl let-total>
+        <span>共&nbsp;{{total}}&nbsp;条数据&nbsp;</span>
+      </ng-template>
+    </nz-table>
+
+    <!-- 基础研究类数据表格 -->
+    <nz-table *ngIf="activeTab === 'research'" #researchTable [nzData]="researchDataSet" [nzLoading]="researchLoading"
+      [nzPageSize]="researchPage.pageSize" [nzPageIndex]="researchPage.pageNum" [nzTotal]="researchTotal"
+      [nzShowTotal]="researchTotalTpl" [nzShowPagination]="true" [nzFrontPagination]="false"
+      [nzShowSizeChanger]="true" [nzPageSizeOptions]="[10, 20, 50, 100]"
+      [nzScroll]="{ x: '900px' }"
+      (nzPageIndexChange)="onResearchPageIndexChange($event)"
+      (nzPageSizeChange)="onResearchPageSizeChange($event)" nzBordered nzSize="middle">
+      <thead>
+        <tr>
+          <th nzWidth="280px" nzLeft>项目名称</th>
+          <th nzWidth="80px">状态</th>
+          <th nzWidth="200px">项目编号</th>
+          <th nzWidth="120px">项目负责人</th>
+          <th nzWidth="100px">创建人</th>
+          <th nzWidth="120px">创建时间</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of researchTable.data; trackBy: trackByFn">
+          <td nzLeft class="project-name-cell">
+            <a (click)="viewDetail(item)">{{ item.projectName }}</a>
+          </td>
+          <td class="center-cell">
+            <span [class]="getStatusClass(item.status)">{{ item.status || '-' }}</span>
+          </td>
+          <td class="center-cell">{{ item.projectCode || '-' }}</td>
+          <td class="center-cell">{{ item.ownerName || '-' }}</td>
+          <td class="center-cell">{{ item.creatorName || item.ownerName || '-' }}</td>
+          <td class="center-cell">{{ item.createTime | date:'yyyy-MM-dd' }}</td>
+        </tr>
+      </tbody>
+      <ng-template #researchTotalTpl let-total>
+        <span class="mci-table-total">
+          共<span class="mat-color-primary">&nbsp;{{ total }}&nbsp;</span>条数据
+        </span>
+      </ng-template>
+    </nz-table>
+  </div>
+</div>

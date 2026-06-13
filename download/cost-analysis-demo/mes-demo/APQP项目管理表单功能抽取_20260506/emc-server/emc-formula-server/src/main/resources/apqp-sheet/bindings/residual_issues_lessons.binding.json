@@ -1,0 +1,10 @@
+{
+  "pageKey": "residual_issues_lessons",
+  "bindings": [
+    {
+      "field": "experienceContent",
+      "type": "text",
+      "target": "B5:H5"
+    }
+  ]
+}

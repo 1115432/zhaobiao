@@ -1,0 +1,27 @@
+{
+  "pageKey": "project_application",
+  "bindings": [
+    { "field": "_sheet_docNumber", "type": "text", "target": "B2:D2" },
+    { "field": "_sheet_tplVersion", "type": "text", "target": "F2:G2" },
+    { "field": "submitDept", "type": "text", "target": "C3:E3" },
+    { "field": "applicant", "type": "text", "target": "G3:J3" },
+    { "field": "projectName", "type": "text", "target": "C4:E4" },
+    { "field": "productModel", "type": "text", "target": "G4:J4" },
+    { "field": "salesTarget", "type": "text", "target": "C5:E5" },
+    { "field": "applyDate", "type": "date", "target": "G5:J5", "format": "yyyy-MM-dd" },
+    { "field": "devRequirementContent", "type": "richTextBlock", "target": "A7:J8" },
+    { "field": "industryStandard", "type": "richTextBlock", "target": "A10:J10" },
+    { "field": "legalRequirement", "type": "richTextBlock", "target": "A12:J12" },
+    { "field": "hazardousRequirement", "type": "richTextBlock", "target": "A14:J14" },
+    { "field": "marketAnalysisContent", "type": "richTextBlock", "target": "A16:J16" },
+    { "field": "competitorContent", "type": "richTextBlock", "target": "A18:J18" },
+    { "field": "existingTechContent", "type": "richTextBlock", "target": "A20:J21" },
+    { "field": "_sheet_devAnalysisSummary", "type": "richTextBlock", "target": "C23:J28" },
+    { "field": "_sheet_profitSummary", "type": "richTextBlock", "target": "C29:J29" },
+    { "field": "projectCostContent", "type": "richTextBlock", "target": "A31:J31" },
+    { "field": "_sheet_reviewSummary", "type": "richTextBlock", "target": "A33:J33" },
+    { "field": "_sheet_signoffSummary", "type": "richTextBlock", "target": "A34:J34" },
+    { "field": "footer.fileCodeVersion", "type": "footerValue", "target": "B35" },
+    { "field": "footer.retentionYears", "type": "footerValue", "target": "F35" }
+  ]
+}

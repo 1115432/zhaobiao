@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>需求原型 — 已入库项目解析结果详情</title>
+  <style>
+    /* ===== 全局变量（与现有 App.vue 对齐） ===== */
+    :root {
+      --bg: #f4f7fb;
+      --panel: #fff;
+      --line: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --blue: #2563eb;
+      --blue-light: #eff6ff;
+      --blue-border: #bfdbfe;
+      --green: #059669;
+      --green-light: #ecfdf5;
+      --green-border: #bbf7d0;
+      --danger: #dc2626;
+      --violet: #7c3aed;
+      --amber: #d97706;
+      --amber-light: #fffbeb;
+      --amber-border: #fde68a;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", -apple-system, sans-serif;
+      background: linear-gradient(180deg, #eef4ff, var(--bg) 35%);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.6;
+      padding: 16px;
+    }
+    button { cursor: pointer; border: none; font: inherit; }
+    .btn {
+      padding: 7px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+    .btn-secondary { background: var(--blue-light); color: var(--blue); }
+    .btn-secondary:hover { background: #dbeafe; }
+
+    /* ===== 场景容器（主内容区，无 header/menu） ===== */
+    .scene {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .scene-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      padding: 6px 12px;
+      background: #f1f5f9;
+      border-radius: 8px;
+      display: inline-block;
+    }
+
+    /* ===== 弹窗触发按钮 ===== */
+    .trigger-bar {
+      padding: 16px;
+      background: var(--panel);
+      border: 1px solid #dde5ef;
+      border-radius: 18px;
+      box-shadow: 0 14px 32px rgba(15,23,42,0.08);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* ===== 弹窗遮罩 ===== */
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      animation: fadeUp 0.2s;
+    }
+    .modal-mask.hidden { display: none; }
+
+    /* ===== 弹窗主体 ===== */
+    .modal {
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 20px 60px rgba(15,23,42,0.2);
+      width: 960px;
+      max-width: 96vw;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .modal-header h3 { font-size: 15px; }
+    .modal-close {
+      width: 28px; height: 28px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 28px;
+      text-align: center;
+      cursor: pointer;
+      border: none;
+    }
+    .modal-close:hover { background: #e2e8f0; }
+    .modal-body {
+      padding: 16px 20px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .modal-footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* ===== 项目列表表格 ===== */
+    .project-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .project-table th, .project-table td {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      text-align: left;
+    }
+    .project-table th {
+      background: #f1f5f9;
+      font-weight: 600;
+      font-size: 12px;
+      color: #475569;
+      white-space: nowrap;
+    }
+    .project-row { cursor: pointer; transition: background 0.1s; }
+    .project-row:hover td { background: #f8fafc; }
+    .project-name-cell {
+      max-width: 260px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+    .expand-link { color: var(--blue); font-size: 12px; white-space: nowrap; }
+    .expand-link:hover { text-decoration: underline; }
+
+    /* ===== 展开详情行 ===== */
+    .detail-row td {
+      padding: 0 !important;
+      border-bottom: 2px solid var(--blue-border);
+    }
+    .detail-content {
+      padding: 0;
+      background: #fafbfe;
+    }
+
+    /* ===== Tab 导航（新增） ===== */
+    .tab-nav {
+      display: flex;
+      gap: 2px;
+      border-bottom: 2px solid var(--line);
+      padding: 0 16px;
+      background: #f8fafc;
+    }
+    .tab-btn {
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .tab-btn:hover { color: var(--blue); }
+    .tab-btn.active {
+      color: var(--blue);
+      border-bottom-color: var(--blue);
+      font-weight: 600;
+    }
+
+    /* ===== Tab 内容区 ===== */
+    .tab-pane { display: none; padding: 16px; }
+    .tab-pane.active { display: block; }
+
+    /* ===== 通用信息表（表1 基础信息） ===== */
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .info-table td {
+      padding: 8px 12px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: top;
+    }
+    .info-table .lbl {
+      width: 130px;
+      color: var(--muted);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .info-table .val { color: #334155; }
+    .source-tag {
+      display: inline-block;
+      padding: 1px 6px;
+      background: #f0f4ff;
+      border: 1px solid var(--blue-border);
+      border-radius: 4px;
+      font-size: 11px;
+      color: var(--blue);
+      margin-top: 2px;
+    }
+
+    /* ===== 通用解析结果表格（表2/3/4） ===== */
+    .result-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    .result-table th {
+      background: #f1f5f9;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      font-weight: 600;
+      color: #475569;
+      white-space: nowrap;
+      text-align: left;
+    }
+    .result-table td {
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      vertical-align: top;
+      color: #334155;
+      line-height: 1.5;
+    }
+    .result-table tr:hover td { background: #f8fafc; }
+
+    /* 条款类型标签 */
+    .tag {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .tag-deny { background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; }
+    .tag-hard  { background: var(--amber-light); color: var(--amber); border: 1px solid var(--amber-border); }
+    .tag-must  { background: var(--blue-light); color: var(--blue); border: 1px solid var(--blue-border); }
+
+    /* 要求类别标签 */
+    .tag-ent  { background: #f3e8ff; color: #7c3aed; border: 1px solid #ddd6fe; }
+    .tag-per  { background: var(--green-light); color: var(--green); border: 1px solid var(--green-border); }
+    .tag-perf { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
+    .tag-fin  { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+    .tag-biz  { background: #f8fafc; color: #64748b; border: 1px solid var(--line); }
+
+    /* 原文片段引用样式 */
+    .origin-text {
+      font-size: 11px;
+      color: var(--muted);
+      background: #f8fafc;
+      border-left: 2px solid var(--blue-border);
+      padding: 3px 8px;
+      margin-top: 3px;
+      border-radius: 0 4px 4px 0;
+    }
+
+    /* 关联编号 */
+    .ref-num {
+      display: inline-block;
+      padding: 0 5px;
+      background: #f0f4ff;
+      border: 1px solid var(--blue-border);
+      border-radius: 3px;
+      font-size: 11px;
+      color: var(--blue);
+      margin: 1px 2px;
+    }
+
+    /* 空状态 */
+    .empty-tip {
+      text-align: center;
+      padding: 30px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* 分页（样式复用现有） */
+    .pagination {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .page-btn {
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: var(--muted);
+      font-size: 12px;
+      border: none;
+      cursor: pointer;
+    }
+    .page-btn:hover { background: #e2e8f0; }
+    .page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="scene">
+  <span class="scene-label">📐 原型预览 — 已入库项目详情（主内容区，无 header/menu）· 2026-05-07</span>
+
+  <!-- 已入库项目按钮 -->
+  <div class="trigger-bar">
+    <button class="btn btn-secondary" onclick="document.getElementById('projectModal').classList.remove('hidden')">
+      📋 已入库项目
+    </button>
+    <span style="font-size:12px;color:var(--muted)">点击按钮打开项目列表弹窗，再点击任意项目行展开解析结果</span>
+  </div>
+</div>
+
+<!-- ===== 项目列表弹窗 ===== -->
+<div id="projectModal" class="modal-mask hidden">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>📋 已入库项目列表</h3>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <table class="project-table">
+        <thead>
+          <tr>
+            <th>项目名称</th>
+            <th>采购预算</th>
+            <th>采购单位</th>
+            <th>截止时间</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="projectTbody">
+          <!-- 由 JS 动态渲染 -->
+        </tbody>
+      </table>
+    </div>
+    <div class="modal-footer">
+      <div class="pagination">
+        <button class="page-btn" disabled>上一页</button>
+        <span>1 / 1</span>
+        <button class="page-btn" disabled>下一页</button>
+        <span style="margin-left:8px">10条/页</span>
+      </div>
+      <button class="btn btn-secondary" onclick="closeModal()">关闭</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== Mock 数据 =====
+const mockProjects = [
+  {
+    id: 1,
+    projectName: "青海省水上交通安全监管系统网络安全运维服务采购项目",
+    budget: "1,760,000.00 元",
+    purchaser: "青海省地方海事局",
+    deadline: "2026年04月28日上午09:30（北京时间）",
+    // 表1：招标基础关键信息
+    basicInfo: {
+      projectName:  "青海省水上交通安全监管系统网络安全运维服务采购项目",
+      purchaser:    "青海省地方海事局",
+      agent:        "青海省政府采购中心",
+      signupTime:   "2026年04月15日至2026年04月21日",
+      openTime:     "2026年04月28日上午09:30（北京时间）",
+      budget:       "176万元",
+      period:       "12个月",
+      payMethod:    "按季度付款，验收合格后30日内支付当期款项",
+      projectScope: "负责网络安全日常运维、漏洞扫描、安全加固、应急响应等服务",
+      sources: {
+        projectName: "第一章第1.1条，第1页",
+        budget: "第二章第2.3条，第5页",
+        payMethod: "合同条款第8条，第18页"
+      }
+    },
+    // 表2：实质性条款
+    essentialClauses: [
+      { no:"E001", type:"deny",  content:"投标人必须具备有效的信息系统安全集成服务资质证书（三级及以上）",  require:"提供证书原件扫描件，不符合者否决",  chapter:"第三章资格要求",  page:"P12",  origin:"投标人须具备...信息系统安全集成服务资质（三级或三级以上）..." },
+      { no:"E002", type:"deny",  content:"项目负责人须持有CISP或CISM认证证书",              require:"提供证书复印件，缺少则否决",              chapter:"第三章商务要求",  page:"P13",  origin:"项目负责人应具有...CISP或CISM认证之一..." },
+      { no:"E003", type:"hard",  content:"投标报价不得超过最高限价176万元",                  require:"报价超出最高限价则视为无效投标",          chapter:"第二章评审办法",  page:"P8",   origin:"...投标报价超过预算金额者，其投标文件作无效处理..." },
+      { no:"E004", type:"hard",  content:"投标文件须提供盖章且签字的承诺函",                  require:"格式和内容不符合要求的投标文件按无效处理",  chapter:"第四章投标文件",  page:"P20",  origin:"...投标人应在投标文件中提供法人授权书及诚信承诺函..." },
+      { no:"E005", type:"must",  content:"投标人须在青海省内具有固定经营场所",                require:"提供营业执照或租赁合同证明",              chapter:"第三章资格要求",  page:"P12",  origin:"投标人应在...青海省...具有固定办公场所..." },
+      { no:"E006", type:"must",  content:"服务响应时间：一般故障4小时内响应，紧急故障2小时内到场", require:"投标书中须明确承诺响应时限",             chapter:"第五章技术要求",  page:"P25",  origin:"...一般故障须在4小时内响应...紧急故障须在2小时内到场处置..." },
+      { no:"E007", type:"deny",  content:"近三年内无重大安全事故或违规记录",                  require:"提供承诺函，如发现虚假陈述取消资格",      chapter:"第三章资格要求",  page:"P14",  origin:"...投标人近三年内不得有重大安全生产事故或违规行为..." },
+    ],
+    // 表3：商务资质要求
+    bizRequirements: [
+      { no:"B001", cat:"ent",  content:"信息系统安全集成服务资质（三级及以上）",          level:"三级或以上",    relScore:"S003",  chapter:"第三章",  page:"P12",  origin:"投标人须具备...三级或三级以上..." },
+      { no:"B002", cat:"ent",  content:"信息安全服务资质（CCRC颁发）",                  level:"三级或以上",    relScore:"—",     chapter:"第三章",  page:"P12",  origin:"持有CCRC颁发的...信息安全服务资质..." },
+      { no:"B003", cat:"per",  content:"项目负责人须持有CISP或CISM认证",               level:"CISP/CISM",   relScore:"S005",  chapter:"第三章",  page:"P13",  origin:"项目负责人应具有CISP或CISM认证之一..." },
+      { no:"B004", cat:"per",  content:"至少配备3名具有CISP证书的安全工程师",           level:"CISP",        relScore:"S006",  chapter:"第三章",  page:"P13",  origin:"...配备安全工程师不少于3名，均须持有CISP..." },
+      { no:"B005", cat:"perf", content:"近三年内完成过1项200万元以上网络安全运维项目",   level:"合同额≥200万",  relScore:"S004",  chapter:"第三章",  page:"P14",  origin:"...近三年完成同类项目合同金额不低于200万元..." },
+      { no:"B006", cat:"perf", content:"近三年内完成过为政府机关提供的网络安全服务合同", level:"政府类项目",    relScore:"S004",  chapter:"第三章",  page:"P14",  origin:"...具备为政府机关提供网络安全服务的业绩..." },
+      { no:"B007", cat:"fin",  content:"近三年年均营业额不低于500万元",                 level:"年均≥500万",   relScore:"—",     chapter:"第三章",  page:"P15",  origin:"...近三年年均营业额不低于500万元人民币..." },
+      { no:"B008", cat:"biz",  content:"投标报价不得低于成本价，不得高于最高限价176万元", level:"≤176万",       relScore:"—",     chapter:"第二章",  page:"P8",   origin:"...投标报价不得超出预算金额..." },
+    ],
+    // 表4：商务评分细则
+    scoreItems: [
+      { no:"S001", factor:"价格评审", content:"价格分=满分×（基准价/投标价）",                     score:40, relB:"—",         relP:"—",    relPerf:"—",    chapter:"第二章", page:"P9",  origin:"...价格评分采用...计算公式..." },
+      { no:"S002", factor:"技术方案", content:"技术方案完整性、针对性、可行性综合评分",              score:20, relB:"—",         relP:"B003,B004", relPerf:"—", chapter:"第二章", page:"P9",  origin:"...技术方案满分20分..." },
+      { no:"S003", factor:"资质实力", content:"提供信息系统安全集成服务资质三级得3分，二级及以上得5分", score:5,  relB:"B001,B002", relP:"—",    relPerf:"—",    chapter:"第二章", page:"P10", origin:"...资质满分5分..." },
+      { no:"S004", factor:"业绩能力", content:"每提供1项200万以上同类业绩得3分，最高得9分",          score:9,  relB:"—",         relP:"—",    relPerf:"B005,B006", chapter:"第二章", page:"P10", origin:"...业绩评分标准..." },
+      { no:"S005", factor:"人员配置", content:"项目负责人持CISP得2分，持CISM得3分",                score:3,  relB:"—",         relP:"B003", relPerf:"—",    chapter:"第二章", page:"P11", origin:"...项目负责人资质评分..." },
+      { no:"S006", factor:"人员配置", content:"安全工程师每多配备1名CISP人员得1分，最高得3分",       score:3,  relB:"—",         relP:"B004", relPerf:"—",    chapter:"第二章", page:"P11", origin:"...工程师配备加分项..." },
+      { no:"S007", factor:"服务承诺", content:"承诺年度服务报告≥12份得5分，≥4份得3分",              score:5,  relB:"—",         relP:"—",    relPerf:"—",    chapter:"第二章", page:"P11", origin:"...服务承诺满分5分..." },
+      { no:"S008", factor:"信用评价", content:"投标人具备AAA信用认证得3分，AA得2分",                score:3,  relB:"—",         relP:"—",    relPerf:"—",    chapter:"第二章", page:"P11", origin:"...信用评价...AAA..." },
+      { no:"S009", factor:"售后保障", content:"本地化服务中心在西宁者得2分",                        score:2,  relB:"—",         relP:"—",    relPerf:"B005", chapter:"第二章", page:"P12", origin:"...本地化服务能力..." },
+    ]
+  }
+];
+
+const catMap    = { ent:"企业资质", per:"人员资质", perf:"业绩要求", fin:"财务要求", biz:"商务限制" };
+const catTagMap = { ent:"tag-ent", per:"tag-per", perf:"tag-perf", fin:"tag-fin", biz:"tag-biz" };
+const typeMap   = { deny:"否决性", hard:"硬性约束", must:"实质性响应" };
+const typeTagMap= { deny:"tag-deny", hard:"tag-hard", must:"tag-must" };
+
+let expandedId = null;
+let activeTab  = {};   // { [projectId]: tabName }
+
+function closeModal() {
+  document.getElementById('projectModal').classList.add('hidden');
+}
+
+function renderProjects() {
+  const tbody = document.getElementById('projectTbody');
+  let html = '';
+  mockProjects.forEach(p => {
+    const isExpand = expandedId === p.id;
+    html += `
+      <tr class="project-row" onclick="toggleExpand(${p.id})">
+        <td class="project-name-cell" title="${p.projectName}">${p.projectName}</td>
+        <td>${p.budget}</td>
+        <td>${p.purchaser}</td>
+        <td>${p.deadline}</td>
+        <td><span class="expand-link">${isExpand ? '收起' : '详情'}</span></td>
+      </tr>`;
+    if (isExpand) {
+      html += `<tr class="detail-row"><td colspan="5">${renderDetail(p)}</td></tr>`;
+    }
+  });
+  tbody.innerHTML = html;
+}
+
+function toggleExpand(id) {
+  expandedId = expandedId === id ? null : id;
+  if (!activeTab[id]) activeTab[id] = 'basic';
+  renderProjects();
+}
+
+function switchTab(projectId, tabName) {
+  activeTab[projectId] = tabName;
+  renderProjects();
+}
+
+function renderDetail(p) {
+  const tab = activeTab[p.id] || 'basic';
+  const tabs = [
+    { key:'basic', label:'📋 招标基础信息' },
+    { key:'clause', label:'⚠️ 实质性条款（' + p.essentialClauses.length + '）' },
+    { key:'biz', label:'🏢 商务资质要求（' + p.bizRequirements.length + '）' },
+    { key:'score', label:'📊 商务评分细则（' + p.scoreItems.length + '）' },
+  ];
+
+  let navHtml = '<div class="tab-nav">';
+  tabs.forEach(t => {
+    navHtml += `<button class="tab-btn${tab===t.key?' active':''}" onclick="event.stopPropagation();switchTab(${p.id},'${t.key}')">${t.label}</button>`;
+  });
+  navHtml += '</div>';
+
+  let paneHtml = '';
+
+  // ===== 表1 基础信息 =====
+  const bi = p.basicInfo;
+  paneHtml += `<div class="tab-pane${tab==='basic'?' active':''}">
+    <table class="info-table">
+      <tbody>
+        <tr><td class="lbl">项目名称</td><td class="val">${bi.projectName}<br><span class="source-tag">来源：${bi.sources.projectName}</span></td></tr>
+        <tr><td class="lbl">采购人</td><td class="val">${bi.purchaser}</td></tr>
+        <tr><td class="lbl">采购代理机构</td><td class="val">${bi.agent}</td></tr>
+        <tr><td class="lbl">报名时间</td><td class="val">${bi.signupTime}</td></tr>
+        <tr><td class="lbl">开标时间</td><td class="val">${bi.openTime}</td></tr>
+        <tr><td class="lbl">预算金额</td><td class="val">${bi.budget}<br><span class="source-tag">来源：${bi.sources.budget}</span></td></tr>
+        <tr><td class="lbl">合同期限</td><td class="val">${bi.period}</td></tr>
+        <tr><td class="lbl">付款方式</td><td class="val">${bi.payMethod}<br><span class="source-tag">来源：${bi.sources.payMethod}</span></td></tr>
+        <tr><td class="lbl">项目概况</td><td class="val">${bi.projectScope}</td></tr>
+      </tbody>
+    </table>
+  </div>`;
+
+  // ===== 表2 实质性条款 =====
+  let clauseRows = p.essentialClauses.map(c => `
+    <tr>
+      <td style="white-space:nowrap">${c.no}</td>
+      <td><span class="tag ${typeTagMap[c.type]}">${typeMap[c.type]}</span></td>
+      <td>${c.content}</td>
+      <td>${c.require}</td>
+      <td style="white-space:nowrap">${c.chapter}</td>
+      <td style="white-space:nowrap">${c.page}</td>
+      <td><div class="origin-text">${c.origin}</div></td>
+    </tr>`).join('');
+  paneHtml += `<div class="tab-pane${tab==='clause'?' active':''}">
+    <table class="result-table">
+      <thead><tr><th>编号</th><th>条款类型</th><th>条款内容</th><th>响应要求</th><th>来源章节</th><th>来源页码</th><th>原文片段</th></tr></thead>
+      <tbody>${clauseRows}</tbody>
+    </table>
+  </div>`;
+
+  // ===== 表3 商务资质要求 =====
+  let bizRows = p.bizRequirements.map(b => `
+    <tr>
+      <td style="white-space:nowrap">${b.no}</td>
+      <td><span class="tag ${catTagMap[b.cat]}">${catMap[b.cat]}</span></td>
+      <td>${b.content}</td>
+      <td style="white-space:nowrap">${b.level}</td>
+      <td style="white-space:nowrap">${b.relScore !== '—' ? '<span class="ref-num">'+b.relScore+'</span>' : '—'}</td>
+      <td style="white-space:nowrap">${b.chapter}</td>
+      <td style="white-space:nowrap">${b.page}</td>
+      <td><div class="origin-text">${b.origin}</div></td>
+    </tr>`).join('');
+  paneHtml += `<div class="tab-pane${tab==='biz'?' active':''}">
+    <table class="result-table">
+      <thead><tr><th>编号</th><th>要求类别</th><th>具体要求</th><th>资质等级</th><th>关联评分项</th><th>来源章节</th><th>来源页码</th><th>原文片段</th></tr></thead>
+      <tbody>${bizRows}</tbody>
+    </table>
+  </div>`;
+
+  // ===== 表4 商务评分细则 =====
+  let scoreRows = p.scoreItems.map(s => `
+    <tr>
+      <td style="white-space:nowrap">${s.no}</td>
+      <td style="white-space:nowrap">${s.factor}</td>
+      <td>${s.content}</td>
+      <td style="white-space:nowrap;text-align:center"><strong>${s.score}</strong> 分</td>
+      <td>${s.relB !== '—' ? s.relB.split(',').map(x=>'<span class="ref-num">'+x+'</span>').join('') : '—'}</td>
+      <td>${s.relP !== '—' ? s.relP.split(',').map(x=>'<span class="ref-num">'+x+'</span>').join('') : '—'}</td>
+      <td>${s.relPerf !== '—' ? s.relPerf.split(',').map(x=>'<span class="ref-num">'+x+'</span>').join('') : '—'}</td>
+      <td style="white-space:nowrap">${s.chapter}</td>
+      <td style="white-space:nowrap">${s.page}</td>
+      <td><div class="origin-text">${s.origin}</div></td>
+    </tr>`).join('');
+  paneHtml += `<div class="tab-pane${tab==='score'?' active':''}">
+    <table class="result-table">
+      <thead><tr><th>评分项</th><th>评分因素</th><th>评分内容</th><th>分值</th><th>关联资质要求</th><th>关联人员要求</th><th>关联业绩要求</th><th>来源章节</th><th>来源页码</th><th>原文片段</th></tr></thead>
+      <tbody>${scoreRows}</tbody>
+    </table>
+  </div>`;
+
+  return `<div class="detail-content">${navHtml}${paneHtml}</div>`;
+}
+
+// 初始渲染
+renderProjects();
+</script>
+</body>
+</html>

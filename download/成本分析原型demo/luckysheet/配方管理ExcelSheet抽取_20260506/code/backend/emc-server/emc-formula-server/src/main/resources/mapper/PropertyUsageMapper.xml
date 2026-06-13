@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.matai.formula.dao.PropertyUsageMapper">
+
+    <!-- 结果映射 -->
+    <resultMap id="BaseResultMap" type="com.matai.formula.pojo.entity.PropertyUsage">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="property_id" property="propertyId" jdbcType="BIGINT"/>
+        <result column="data_id" property="dataId" jdbcType="BIGINT"/>
+        <result column="use_type" property="useType" jdbcType="INTEGER"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
+        <result column="update_time" property="updateTime" jdbcType="TIMESTAMP"/>
+        <result column="create_by" property="createBy" jdbcType="BIGINT"/>
+        <result column="update_by" property="updateBy" jdbcType="BIGINT"/>
+        <result column="deleted" property="deleted" jdbcType="INTEGER"/>
+    </resultMap>
+
+    <!-- 基础字段 -->
+    <sql id="Base_Column_List">
+        id
+        , property_id, data_id, use_type, create_time, update_time, create_by, update_by, deleted, is_require
+    </sql>
+
+    <!-- 根据查询条件查询属性使用记录列表 -->
+    <select id="listByQuery" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM emc_property_usage
+        <where>
+            deleted = 0
+            <if test="query.propertyId != null">
+                AND property_id = #{query.propertyId}
+            </if>
+            <if test="query.dataId != null">
+                AND data_id = #{query.dataId}
+            </if>
+            <if test="query.useType != null">
+                AND use_type = #{query.useType.code}
+            </if>
+        </where>
+        ORDER BY create_time ASC
+    </select>
+
+    <!-- 根据属性ID查询使用记录 -->
+    <select id="listByPropertyId" resultMap="BaseResultMap">
+        SELECT DISTINCT
+        <include refid="Base_Column_List"/>
+        FROM emc_property_usage pu
+        WHERE pu.deleted = 0
+        AND pu.property_id = #{propertyId}
+        AND (
+            -- 通用属性(use_type=1)不需要关联验证
+            pu.use_type = 1
+            OR
+            -- 原料类型(use_type=2)需验证原料分类存在
+            (pu.use_type = 2 AND EXISTS (
+                SELECT 1 FROM emc_material_category mc
+                WHERE mc.id = pu.data_id AND mc.deleted = 0
+            ))
+            OR
+            -- 中间体类型(use_type=3)需验证中间体分类存在
+            (pu.use_type = 3 AND EXISTS (
+                SELECT 1 FROM emc_intermediate_category ic
+                WHERE ic.id = pu.data_id AND ic.deleted = 0
+            ))
+        )
+        ORDER BY pu.create_time DESC
+    </select>
+
+    <!-- 根据数据ID和使用类型查询使用记录 -->
+    <select id="listByDataIdAndUseType" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM emc_property_usage
+        WHERE deleted = 0
+        AND data_id = #{dataId}
+        AND use_type = #{useType}
+        ORDER BY create_time DESC
+    </select>
+
+    <!-- 根据使用类型查询使用记录 -->
+    <select id="listByUseType" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM emc_property_usage
+        WHERE deleted = 0
+        AND use_type = #{useType}
+        ORDER BY create_time DESC
+    </select>
+
+</mapper>

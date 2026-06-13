@@ -1,0 +1,44 @@
+<div class="form-preview-modal">
+  <div class="modal-header">
+    <span class="modal-title">{{ modalTitle }}</span>
+    <button nz-button nzType="text" (click)="close()" class="close-btn">
+      <i nz-icon nzType="close"></i>
+    </button>
+  </div>
+
+  <div class="modal-body" *ngIf="!loading">
+    <!-- 有预览定义 -->
+    <ng-container *ngIf="hasPreviewDef && formMeta">
+      <app-form-preview-renderer [formMeta]="formMeta"></app-form-preview-renderer>
+    </ng-container>
+
+    <!-- 无预览定义 -->
+    <ng-container *ngIf="!hasPreviewDef">
+      <div class="no-preview-def">
+        <nz-empty nzNotFoundContent="该表单暂未配置预览定义"></nz-empty>
+        <div class="basic-info" *ngIf="formMeta || formName">
+          <div class="info-row">
+            <span class="info-label">表单名称：</span>
+            <span class="info-value">{{ formMeta?.formName || formName }}</span>
+          </div>
+          <div class="info-row" *ngIf="formMeta?.fileCode || fileCode">
+            <span class="info-label">文件编号：</span>
+            <span class="info-value">{{ formMeta?.fileCode || fileCode }}</span>
+          </div>
+          <div class="info-row" *ngIf="formMeta?.tplVersion || tplVersion">
+            <span class="info-label">版本：</span>
+            <span class="info-value">{{ formMeta?.tplVersion || tplVersion }}</span>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+
+  <div class="modal-body loading-container" *ngIf="loading">
+    <nz-spin nzSimple nzSize="large"></nz-spin>
+  </div>
+
+  <div class="modal-footer">
+    <button nz-button nzType="default" (click)="close()">关闭</button>
+  </div>
+</div>

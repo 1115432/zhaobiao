@@ -1,0 +1,31 @@
+<div class="replace-modal">
+  <div class="modal-content">
+    <!-- 被替代品信息 -->
+    <div class="material-info">
+      <p>旧原材料代码：<strong style="color: #ff4d4f;">{{ materialData?.materialCode }}</strong></p>
+      <p class="material-name">原材料名称：{{ materialData?.materialName }}</p>
+    </div>
+    
+    <!-- 替代选项：多项时全部展示，单选其一；选项过多时可滚动 -->
+    <div class="replace-options">
+      <p class="options-title">请选择替代品：</p>
+
+      <div class="replace-options-scroll">
+        <nz-radio-group [(ngModel)]="selectedOption" (ngModelChange)="onSelectionChange()">
+          <div class="option-item" *ngFor="let material of materialData?.replaceMaterials">
+            <label nz-radio [nzValue]="material.materialReplaceCode">
+              {{ material.materialReplaceCode }}
+            </label>
+            <span class="material-name">{{ material.materialReplaceName }}</span>
+          </div>
+
+          <div class="option-item">
+            <label nz-radio nzValue="no-replace">
+              不替代
+            </label>
+          </div>
+        </nz-radio-group>
+      </div>
+    </div>
+  </div>
+</div>

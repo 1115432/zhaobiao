@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.matai.formula.dao.ProductCategoryMapper">
+
+    <!-- 分页查询产品分类列表（含关联项目分类信息） -->
+    <select id="listByQuery" resultType="com.matai.formula.pojo.vo.ProductCategoryListVo">
+        SELECT
+            pc.id,
+            pc.category_name AS categoryName,
+            MAX(CASE WHEN IFNULL(prj.ref_count, 0) = 0 THEN 1 ELSE 0 END) AS canDelete,
+            <!-- 仅聚合仍存在于 apqp_project_category 且未删除的行，避免脏 ref 导致前端回填已失效 ID、保存时 countByIds 校验失败 -->
+            GROUP_CONCAT(DISTINCT CASE WHEN pjc.id IS NOT NULL THEN ref.project_category_id END ORDER BY ref.project_category_id SEPARATOR ',') AS projectCategoryIdsStr,
+            GROUP_CONCAT(DISTINCT CASE WHEN pjc.id IS NOT NULL THEN pjc.category_name END ORDER BY ref.project_category_id SEPARATOR ',') AS projectCategoryNamesStr
+        FROM apqp_product_category pc
+        LEFT JOIN (
+            SELECT product_category_id, COUNT(*) AS ref_count
+            FROM apqp_project
+            WHERE deleted = 0
+            GROUP BY product_category_id
+        ) prj ON pc.id = prj.product_category_id
+        LEFT JOIN apqp_product_category_project_category_ref ref
+            ON pc.id = ref.product_category_id AND ref.deleted = 0
+        LEFT JOIN apqp_project_category pjc
+            ON ref.project_category_id = pjc.id AND pjc.deleted = 0
+        <where>
+            pc.deleted = 0
+            <if test="query.categoryName != null and query.categoryName != ''">
+                AND pc.category_name LIKE CONCAT('%', #{query.categoryName}, '%')
+            </if>
+        </where>
+        GROUP BY pc.id, pc.category_name
+        ORDER BY pc.create_time DESC
+    </select>
+
+    <!-- 统计同名记录数量（用于唯一性校验） -->
+    <select id="countByName" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM apqp_product_category
+        WHERE category_name = #{categoryName}
+          AND deleted = 0
+    </select>
+
+    <!-- 统计排除自身后的同名记录数量（用于编辑唯一性校验） -->
+    <select id="countByNameExcludeId" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM apqp_product_category
+        WHERE category_name = #{categoryName}
+          AND id != #{excludeId}
+          AND deleted = 0
+    </select>
+
+    <!-- 统计项目表引用该分类的数量（用于删除引用校验） -->
+    <select id="countProjectRef" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM apqp_project
+        WHERE product_category_id = #{categoryId}
+          AND deleted = 0
+    </select>
+
+</mapper>

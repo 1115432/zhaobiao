@@ -1,0 +1,10 @@
+{
+  "pageKey": "dfmea_emg_family",
+  "bindings": [
+    {
+      "field": "footer.fileCodeVersion",
+      "type": "text",
+      "target": "AA5"
+    }
+  ]
+}

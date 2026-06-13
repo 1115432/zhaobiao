@@ -1,0 +1,56 @@
+sequenceDiagram
+    autonumber
+    actor 用户
+    participant 前端页面
+    participant 后端服务 as 后端服务(8300)
+    participant DocParser as 文档解析器(Apache POI)
+    participant DeepSeek as DeepSeek AI API
+    participant MySQL as MySQL数据库
+
+    rect rgb(235, 245, 255)
+    Note over 用户,MySQL: 文件上传与AI分析流程
+    用户->>前端页面: 上传.docx文件(拖拽/点击)
+    前端页面->>前端页面: 校验文件格式(.docx)
+    前端页面->>后端服务: POST /api/upload(file)
+    后端服务->>DocParser: 解析文档全文内容
+    DocParser-->>后端服务: 返回文档全文文本
+    后端服务-->>前端页面: 返回上传成功+文档内容
+    前端页面->>前端页面: 收起上传区,展示分析中状态
+    后端服务->>后端服务: 构建System Prompt(文档全文+分析指令)
+    后端服务->>DeepSeek: 发送分析请求(messages+tools)
+    DeepSeek-->>后端服务: 返回结构化JSON(摘要+关键信息)
+    后端服务-->>前端页面: 返回分析结果
+    前端页面->>前端页面: 渲染摘要文本+关键信息表格
+    end
+
+    rect rgb(236, 253, 245)
+    Note over 用户,MySQL: 多轮问答流程
+    用户->>前端页面: 输入追问问题
+    前端页面->>后端服务: POST /api/chat(messages)
+    后端服务->>DeepSeek: 发送完整上下文(文档+历史+追问)
+    DeepSeek-->>后端服务: 返回AI回答
+    后端服务-->>前端页面: 返回回答内容
+    前端页面->>前端页面: 渲染AI回答消息
+    end
+
+    rect rgb(255, 251, 235)
+    Note over 用户,MySQL: 分析结果入库流程
+    用户->>前端页面: 点击"输出到数据库"
+    前端页面->>前端页面: 弹出预览弹窗(展示入库数据)
+    用户->>前端页面: 确认写入
+    前端页面->>后端服务: POST /api/output-db(分析结果列表)
+    后端服务->>MySQL: INSERT INTO doc_analysis_result
+    MySQL-->>后端服务: 写入成功
+    后端服务-->>前端页面: 返回入库成功
+    前端页面->>前端页面: Toast提示+系统消息反馈
+    end
+
+    rect rgb(237, 233, 254)
+    Note over 用户,MySQL: 对话记录保存流程
+    用户->>前端页面: 点击"保存记录"
+    前端页面->>后端服务: POST /api/save-chat(对话历史)
+    后端服务->>MySQL: INSERT INTO chat_history
+    MySQL-->>后端服务: 写入成功
+    后端服务-->>前端页面: 返回保存成功
+    前端页面->>前端页面: Toast提示+系统消息反馈
+    end

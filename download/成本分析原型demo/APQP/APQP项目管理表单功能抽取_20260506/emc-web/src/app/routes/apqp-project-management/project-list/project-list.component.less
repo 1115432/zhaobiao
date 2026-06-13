@@ -1,0 +1,93 @@
+.tab-container {
+  display: flex;
+  border-bottom: 1px solid #f0f0f0;
+  margin-bottom: 16px;
+}
+
+.tab-item {
+  padding: 12px 20px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #666;
+  position: relative;
+  transition: color 0.3s;
+
+  &:hover {
+    color: #338fe5;
+  }
+
+  &.active {
+    color: #338fe5;
+    font-weight: 500;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: #338fe5;
+    }
+  }
+}
+
+.project-name-cell {
+  a {
+    color: #338fe5;
+    cursor: pointer;
+    line-height: 1.4;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.center-cell {
+  text-align: center;
+}
+
+.status-tag {
+  display: inline-block;
+  height: 22px;
+  line-height: 22px;
+  padding: 0 12px;
+  border-radius: 11px;
+  font-size: 12px;
+
+  &.status-running {
+    background: #e6f7ff;
+    color: #1890ff;
+    border: 1px solid #91d5ff;
+  }
+
+  &.status-completed {
+    background: #f6ffed;
+    color: #52c41a;
+    border: 1px solid #b7eb8f;
+  }
+
+  &.status-terminated {
+    background: #fff2f0;
+    color: #ff4d4f;
+    border: 1px solid #ffccc7;
+  }
+}
+
+:host ::ng-deep {
+  .mci-search-row {
+    .ant-form-item {
+      margin-bottom: 12px;
+    }
+  }
+
+  .ant-table-thead > tr > th {
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .ant-table-tbody > tr > td {
+    font-size: 12px;
+  }
+}

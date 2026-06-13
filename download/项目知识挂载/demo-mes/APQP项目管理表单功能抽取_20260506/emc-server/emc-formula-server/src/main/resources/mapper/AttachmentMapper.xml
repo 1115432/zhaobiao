@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.matai.formula.dao.AttachmentMapper">
+
+    <!-- 根据业务类型和业务ID查询附件关联列表 -->
+    <select id="listByQuery" resultType="com.matai.formula.pojo.vo.AttachmentListVo">
+        SELECT
+            id,
+            biz_type AS bizType,
+            biz_id AS bizId,
+            file_uuid AS fileUuid,
+            file_name AS fileName,
+            file_size AS fileSize,
+            file_type AS fileType,
+            uploader_id AS uploaderId,
+            uploader_name AS uploaderName,
+            create_time AS createTime
+        FROM apqp_attachment
+        <where>
+            deleted = 0
+            <if test="query.bizType != null and query.bizType != ''">
+                AND biz_type = #{query.bizType}
+            </if>
+            <if test="query.bizId != null">
+                AND biz_id = #{query.bizId}
+            </if>
+        </where>
+        ORDER BY create_time DESC
+    </select>
+
+    <!-- 根据业务类型和业务ID查询附件关联列表 -->
+    <select id="listByBiz" resultType="com.matai.formula.pojo.vo.AttachmentListVo">
+        SELECT
+            id,
+            biz_type AS bizType,
+            biz_id AS bizId,
+            file_uuid AS fileUuid,
+            file_name AS fileName,
+            file_size AS fileSize,
+            file_type AS fileType,
+            uploader_id AS uploaderId,
+            uploader_name AS uploaderName,
+            create_time AS createTime
+        FROM apqp_attachment
+        WHERE deleted = 0
+          AND biz_type = #{bizType}
+          AND biz_id = #{bizId}
+        ORDER BY create_time DESC
+    </select>
+
+</mapper>

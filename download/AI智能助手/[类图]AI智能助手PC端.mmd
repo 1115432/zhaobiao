@@ -1,0 +1,319 @@
+classDiagram
+    class DocParseController {
+        +upload(MultipartFile file, Long projectId) AjaxResult
+        +getResult(Long projectId) AjaxResult
+        +listItems(Long parseId) AjaxResult
+        +updateItem(BidDocParseItem item) AjaxResult
+        +confirmItem(Long id) AjaxResult
+        +retryParse(Long parseId) AjaxResult
+    }
+
+    class DocGenerateController {
+        +createTask(DocGenerateTaskDTO dto) AjaxResult
+        +listTasks(Long projectId) AjaxResult
+        +listSections(Long taskId) AjaxResult
+        +generateSection(Long id) AjaxResult
+        +updateSection(BidDocGenerateSection section) AjaxResult
+        +confirmSection(Long id) AjaxResult
+        +mergeDocument(Long taskId) AjaxResult
+        +recommendKnowledge(Long taskId) AjaxResult
+        +adoptKnowledge(KnowledgeAdoptDTO dto) AjaxResult
+    }
+
+    class DocCheckController {
+        +upload(MultipartFile file, Long projectId) AjaxResult
+        +getReport(Long projectId) AjaxResult
+        +listItems(Long reportId) AjaxResult
+        +fixItem(Long id) AjaxResult
+        +retryCheck(Long reportId) AjaxResult
+        +exportReport(Long reportId) AjaxResult
+    }
+
+    class DocVersionController {
+        +createVersion(DocVersionDTO dto) AjaxResult
+        +listVersions(String docName) AjaxResult
+        +getVersion(Long id) AjaxResult
+        +compareVersions(Long v1, Long v2) AjaxResult
+        +rollbackVersion(String docName, Long versionId, Long operatorId, String operatorName) AjaxResult
+        +addVersionLabel(Long id, String label, String remark) AjaxResult
+    }
+
+    class IDocParseService {
+        <<interface>>
+        +uploadAndParse(Long projectId, String fileUrl, String fileName) BidDocParseResult
+        +getResultByProjectId(Long projectId) BidDocParseResult
+        +retryParse(Long parseId) BidDocParseResult
+    }
+
+    class IDocParseItemService {
+        <<interface>>
+        +listByParseId(Long parseId) List~BidDocParseItem~
+        +updateItem(BidDocParseItem item) boolean
+        +confirmItem(Long id) boolean
+        +batchInsert(List~BidDocParseItem~ items) int
+    }
+
+    class IDocGenerateService {
+        <<interface>>
+        +createTask(DocGenerateTaskDTO dto) BidDocGenerateTask
+        +listTasks(Long projectId) List~BidDocGenerateTask~
+        +mergeSections(Long taskId) BidDocVersion
+        +recommendKnowledge(Long taskId) List~BidKnowledgeItem~
+        +adoptKnowledge(KnowledgeAdoptDTO dto) boolean
+    }
+
+    class IDocGenerateSectionService {
+        <<interface>>
+        +listByTaskId(Long taskId) List~BidDocGenerateSection~
+        +generateSection(Long id) BidDocGenerateSection
+        +updateSection(BidDocGenerateSection section) boolean
+        +confirmSection(Long id) boolean
+    }
+
+    class IDocCheckService {
+        <<interface>>
+        +uploadAndCheck(Long projectId, String fileUrl, String fileName, Long docVersionId) BidDocCheckReport
+        +getReportByProjectId(Long projectId) BidDocCheckReport
+        +retryCheck(Long reportId) BidDocCheckReport
+        +exportReport(Long reportId) byte[]
+    }
+
+    class IDocCheckItemService {
+        <<interface>>
+        +listByReportId(Long reportId) List~BidDocCheckItem~
+        +fixItem(Long id) boolean
+        +batchInsert(List~BidDocCheckItem~ items) int
+    }
+
+    class IDocVersionService {
+        <<interface>>
+        +listVersions(String docName) List~BidDocVersion~
+        +getVersion(Long id) BidDocVersion
+        +compareVersions(Long v1, Long v2) Map~String,Object~
+        +rollbackVersion(String docName, Long versionId, Long operatorId, String operatorName) BidDocVersion
+        +addVersionLabel(Long id, String label, String remark) boolean
+    }
+
+    class BidDocParseResult {
+        -Long id
+        -Long projectId
+        -String fileUrl
+        -String fileName
+        -Integer parseStatus
+        -String summary
+        -Integer totalItems
+        -String modelCode
+        -Integer isValid
+        -Long createUser
+        -Date createTime
+        -Long updateUser
+        -Date updateTime
+        -Long tenantId
+    }
+
+    class BidDocParseItem {
+        -Long id
+        -Long parseId
+        -String itemType
+        -String originalText
+        -String aiInterpretation
+        -String responseRequirement
+        -Integer severity
+        -Integer sortOrder
+        -Integer isConfirmed
+        -Integer isValid
+        -Long createUser
+        -Date createTime
+        -Long updateUser
+        -Date updateTime
+        -Long tenantId
+    }
+
+    class BidDocCheckReport {
+        -Long id
+        -Long projectId
+        -String fileUrl
+        -String fileName
+        -Long docVersionId
+        -Integer checkStatus
+        -Integer totalScore
+        -Integer seriousCount
+        -Integer warningCount
+        -Integer infoCount
+        -String modelCode
+        -Integer isValid
+        -Long createUser
+        -Date createTime
+        -Long updateUser
+        -Date updateTime
+        -Long tenantId
+    }
+
+    class BidDocCheckItem {
+        -Long id
+        -Long reportId
+        -String checkType
+        -Integer severity
+        -String chapterLocation
+        -String paragraphLocation
+        -String issueDescription
+        -String suggestion
+        -Integer isFixed
+        -Integer sortOrder
+        -Integer isValid
+        -Long createUser
+        -Date createTime
+        -Long updateUser
+        -Date updateTime
+        -Long tenantId
+    }
+
+    class BidDocGenerateTask {
+        -Long id
+        -Long projectId
+        -Long parseId
+        -Long templateId
+        -Integer taskStatus
+        -Integer totalSections
+        -Integer completedSections
+        -String modelCode
+        -Integer isValid
+        -Long createUser
+        -Date createTime
+        -Long updateUser
+        -Date updateTime
+        -Long tenantId
+    }
+
+    class BidDocGenerateSection {
+        -Long id
+        -Long taskId
+        -String sectionName
+        -String sectionType
+        -String content
+        -String knowledgeRefs
+        -Integer generateStatus
+        -Integer sortOrder
+        -Integer isValid
+        -Long createUser
+        -Date createTime
+        -Long updateUser
+        -Date updateTime
+        -Long tenantId
+    }
+
+    class BidDocVersion {
+        -Long id
+        -String docName
+        -Integer versionNo
+        -String versionLabel
+        -Long snapshotId
+        -String contentText
+        -String fileSize
+        -Long operatorId
+        -String operatorName
+        -String remark
+        -Date createTime
+    }
+
+    class BidProject {
+        -Long projectId
+        -String projectName
+        -String projectCode
+        -String ownerOrg
+        -String status
+        -Integer progress
+        -Date deadline
+        -BigDecimal budget
+        -String projectType
+        -Long projectManagerId
+        -String remark
+        -String priority
+        -String description
+        -BigDecimal bidAmount
+        -Long deptId
+        -Date createTime
+    }
+
+    class BidTemplate {
+        -Long id
+        -String templateName
+        -Long categoryId
+        -String industry
+        -String templateType
+        -String status
+        -String fileUrl
+        -String fileName
+        -String description
+        -Integer refCount
+        -Integer version
+        -Long createBy
+        -Date createTime
+    }
+
+    class BidKnowledgeItem {
+        -Long id
+        -String itemType
+        -String title
+        -String industry
+        -Long projectId
+        -String status
+        -String highlight
+        -String fileUrl
+        -String fileName
+        -Date validUntil
+        -String materialType
+        -String standardCode
+        -String standardVersion
+        -String standardStatus
+        -Integer refCount
+        -Long sourceId
+        -Long createBy
+        -Date createTime
+    }
+
+    class AiModelConfig {
+        -Long id
+        -String modelCode
+        -String modelName
+        -String apiKey
+        -String baseUrl
+        -String apiModel
+        -String modelType
+        -Integer isEnabled
+        -String description
+        -Integer isValid
+        -Long createUser
+        -Date createTime
+        -Long updateUser
+        -Date updateTime
+        -Long tenantId
+    }
+
+    DocParseController --> IDocParseService : 调用
+    DocParseController --> IDocParseItemService : 调用
+    DocGenerateController --> IDocGenerateService : 调用
+    DocGenerateController --> IDocGenerateSectionService : 调用
+    DocCheckController --> IDocCheckService : 调用
+    DocCheckController --> IDocCheckItemService : 调用
+    DocVersionController --> IDocVersionService : 调用
+
+    IDocParseService ..> BidDocParseResult : 产出
+    IDocParseItemService ..> BidDocParseItem : 产出
+    IDocGenerateService ..> BidDocGenerateTask : 产出
+    IDocGenerateService ..> BidDocVersion : 产出
+    IDocGenerateService ..> BidKnowledgeItem : 查询
+    IDocGenerateService ..> BidTemplate : 查询
+    IDocGenerateSectionService ..> BidDocGenerateSection : 产出
+    IDocCheckService ..> BidDocCheckReport : 产出
+    IDocCheckItemService ..> BidDocCheckItem : 产出
+    IDocVersionService ..> BidDocVersion : 产出
+
+    BidDocParseResult "1" --> "*" BidDocParseItem : 包含
+    BidDocGenerateTask "1" --> "*" BidDocGenerateSection : 包含
+    BidDocCheckReport "1" --> "*" BidDocCheckItem : 包含
+    BidProject "1" --> "*" BidDocParseResult : 关联
+    BidProject "1" --> "*" BidDocGenerateTask : 关联
+    BidProject "1" --> "*" BidDocCheckReport : 关联
+    BidDocParseResult "1" --> "0..1" BidDocGenerateTask : 驱动
+    BidDocGenerateTask "1" --> "0..1" BidDocVersion : 生成

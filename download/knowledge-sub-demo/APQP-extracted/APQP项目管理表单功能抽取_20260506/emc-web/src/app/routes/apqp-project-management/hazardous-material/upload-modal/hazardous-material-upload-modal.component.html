@@ -1,0 +1,69 @@
+<nz-form [formGroup]="form" nzLayout="vertical">
+  <nz-form-item *ngIf="!isUpdate">
+    <nz-form-label nzRequired>客户</nz-form-label>
+    <nz-form-control nzErrorTip="请选择客户">
+      <nz-select
+        formControlName="customers"
+        nzPlaceHolder="请选择客户（可多选）"
+        nzMode="multiple"
+        nzShowSearch
+        nzAllowClear
+        [nzMaxTagCount]="3"
+        [nzLoading]="customerLoading"
+      >
+        <nz-option *ngFor="let opt of customerOptions" [nzLabel]="opt" [nzValue]="opt"></nz-option>
+      </nz-select>
+    </nz-form-control>
+  </nz-form-item>
+
+  <nz-form-item *ngIf="isUpdate && currentFile">
+    <nz-form-label>当前文件</nz-form-label>
+    <nz-form-control>
+      <div class="current-file-info">
+        <span>{{ currentFile.fileName }}</span>
+        <nz-tag [nzColor]="'blue'">{{ currentFile.version }}</nz-tag>
+      </div>
+      <nz-alert 
+        nzType="info" 
+        [nzMessage]="'提示：文件将升级到 ' + getNextVersion(currentFile.version) + ' 版本'" 
+        nzShowIcon
+        style="margin-top: 8px;">
+      </nz-alert>
+    </nz-form-control>
+  </nz-form-item>
+
+  <nz-form-item>
+    <nz-form-label nzRequired>{{ isUpdate ? '新版本文件' : '有害物质文件' }}</nz-form-label>
+    <nz-form-control>
+      <nz-upload
+        [nzFileList]="fileList"
+        [nzBeforeUpload]="beforeUpload"
+        [nzRemove]="removeFile"
+        [nzMultiple]="!isUpdate"
+        [nzAccept]="'.pdf,.doc,.docx,.xlsx,.xls,.zip,.rar'"
+        nzType="drag"
+      >
+        <p class="ant-upload-drag-icon">
+          <i nz-icon nzType="inbox"></i>
+        </p>
+        <p class="ant-upload-text">点击或拖拽文件到此区域上传</p>
+        <p class="ant-upload-hint">
+          支持PDF、Word、Excel、ZIP、RAR格式{{ isUpdate ? '，仅支持单文件上传' : '，支持多文件上传' }}
+        </p>
+      </nz-upload>
+    </nz-form-control>
+  </nz-form-item>
+
+  <nz-form-item>
+    <nz-form-label>{{ isUpdate ? '更新说明' : '备注' }}</nz-form-label>
+    <nz-form-control>
+      <textarea 
+        nz-input 
+        formControlName="remark" 
+        [placeholder]="isUpdate ? '请输入更新说明' : '请输入备注信息，不超过200字'" 
+        rows="4"
+        [maxLength]="200">
+      </textarea>
+    </nz-form-control>
+  </nz-form-item>
+</nz-form>

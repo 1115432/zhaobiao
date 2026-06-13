@@ -1,0 +1,45 @@
+{
+  "pageKey": "phase_review_report_1",
+  "bindings": [
+    {
+      "field": "customerName",
+      "type": "text",
+      "target": "C4:E4"
+    },
+    {
+      "field": "stageSelect",
+      "type": "text",
+      "target": "C5:H5"
+    },
+    {
+      "field": "reviewType",
+      "type": "text",
+      "target": "A12:H12"
+    },
+    {
+      "field": "inputReview",
+      "type": "text",
+      "target": "A11:H11"
+    },
+    {
+      "field": "outputReview",
+      "type": "text",
+      "target": "A11:H11"
+    },
+    {
+      "field": "implementContent",
+      "type": "text",
+      "target": "F19:H19"
+    },
+    {
+      "field": "teamSignatures",
+      "type": "text",
+      "target": "C21"
+    },
+    {
+      "field": "mgmtContent",
+      "type": "text",
+      "target": "F22:G22"
+    }
+  ]
+}

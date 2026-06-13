@@ -1,0 +1,10 @@
+{
+  "pageKey": "design_for_manufacturing",
+  "bindings": [
+    {
+      "field": "productModel",
+      "type": "text",
+      "target": "C4:E4"
+    }
+  ]
+}

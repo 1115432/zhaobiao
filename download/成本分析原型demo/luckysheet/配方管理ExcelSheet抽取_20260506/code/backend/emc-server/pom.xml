@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.matai</groupId>
+        <artifactId>matai-cloud-parent</artifactId>
+        <version>1.0.5</version>
+    </parent>
+
+    <groupId>com.matai.emc</groupId>
+    <artifactId>emc-materials-research-management</artifactId>
+    <version>${revision}</version>
+    <packaging>pom</packaging>
+
+    <name>EMC材料研发综合管理平台</name>
+    <description>EMC材料研发综合管理平台</description>
+
+    <properties>
+        <revision>1.0.0-SNAPSHOT</revision>
+        <matai-sso-sdk.version>4.0.4</matai-sso-sdk.version>
+        <poi.version>5.4.1</poi.version>
+    </properties>
+
+    <modules>
+        <module>emc-apqp-server</module>
+        <module>emc-formula-server</module>
+        <module>emc-formula-client</module>
+    </modules>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>com.matai</groupId>
+                <artifactId>sso-java-sdk</artifactId>
+                <version>${matai-sso-sdk.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.poi</groupId>
+                <artifactId>poi-ooxml</artifactId>
+                <version>${poi.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <repositories>
+        <repository>
+            <id>nexus</id>
+            <name>nexus for matai</name>
+            <url>http://v3.matclouds.com:8888/repository/maven-public/</url>
+            <releases>
+                <enabled>true</enabled>
+            </releases>
+            <snapshots>
+                <enabled>true</enabled>
+            </snapshots>
+        </repository>
+    </repositories>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <version>${spring-boot-maven-plugin.version}</version>
+                <executions>
+                    <execution>
+                        <id>repackage</id>
+                        <goals>
+                            <goal>repackage</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-checkstyle-plugin</artifactId>
+                <version>${maven-checkstyle-plugin.version}</version>
+                <configuration>
+                    <configLocation>checkstyle.xml</configLocation>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

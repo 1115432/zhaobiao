@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>项目知识挂载</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Microsoft YaHei", "SimHei", "PingFang SC", sans-serif;
+      font-size: 13px;
+      background: #f5f6f8;
+      color: #333;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    /* 页面容器 */
+    .page-container {
+      padding: 20px;
+      background: #fff;
+      height: 100vh;
+      overflow-y: auto;
+      box-sizing: border-box;
+    }
+
+    /* 页头 */
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .page-header-left h2 { font-size: 18px; font-weight: 600; color: #1c3a6e; margin: 0; }
+    .page-header-left p { font-size: 13px; color: #888; margin-top: 4px; }
+
+    /* 项目选择栏 */
+    .project-selector-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #f6f8ff;
+      border: 1px solid #dce6ff;
+      border-radius: 8px;
+      padding: 14px 20px;
+      margin-bottom: 20px;
+    }
+    .project-selector-bar .label { font-size: 13px; color: #555; white-space: nowrap; font-weight: 500; }
+    .project-select {
+      flex: 1;
+      max-width: 360px;
+      height: 32px;
+      border: 1px solid #d0d7e5;
+      border-radius: 4px;
+      padding: 0 10px;
+      font-size: 13px;
+      color: #333;
+      background: #fff;
+      outline: none;
+      cursor: pointer;
+    }
+    .project-select:focus { border-color: #4a7fc1; }
+    .project-info-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 10px;
+      border-radius: 3px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .tag-active { background: #e8f5e9; color: #2e7d32; }
+    .tag-pending { background: #fff3e0; color: #e65100; }
+
+    /* 挂载上限提示 */
+    .mount-limit-bar {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: linear-gradient(135deg, #f0f4fc 0%, #e8edf8 100%);
+      border: 1px solid #d0dce8;
+      border-radius: 8px;
+      padding: 14px 20px;
+      margin-bottom: 20px;
+    }
+    .mount-limit-bar .limit-label { font-size: 13px; color: #555; white-space: nowrap; }
+    .mount-limit-bar .limit-progress { flex: 1; max-width: 300px; }
+    .mount-limit-bar .limit-text { font-size: 13px; color: #333; white-space: nowrap; font-weight: 600; }
+    .mount-limit-bar .limit-hint { font-size: 12px; color: #888; margin-left: auto; }
+
+    /* 进度条 */
+    .progress-bar {
+      height: 8px;
+      background: #e8edf5;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .progress-bar .progress-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 0.3s;
+    }
+    .fill-green { background: linear-gradient(90deg, #52c41a, #73d13d); }
+    .fill-orange { background: linear-gradient(90deg, #faad14, #ffc53d); }
+    .fill-red { background: linear-gradient(90deg, #ff4d4f, #ff7875); }
+
+    /* Tab 切换 */
+    .tab-bar {
+      display: flex;
+      border-bottom: 2px solid #e8edf5;
+      margin-bottom: 20px;
+    }
+    .tab-item {
+      padding: 10px 24px;
+      font-size: 14px;
+      color: #666;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      transition: all 0.15s;
+      font-weight: 500;
+    }
+    .tab-item:hover { color: #1c3a6e; }
+    .tab-item.active { color: #1c3a6e; border-bottom: 2px solid #1c3a6e; font-weight: 600; }
+    .tab-item .tab-count {
+      display: inline-block;
+      background: #e8edf5;
+      color: #555;
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 10px;
+      margin-left: 4px;
+    }
+    .tab-item.active .tab-count { background: #1c3a6e; color: #fff; }
+
+    /* 已挂载区域 */
+    .mounted-section { display: block; }
+    .mounted-section.hidden { display: none; }
+    .available-section { display: none; }
+    .available-section.visible { display: block; }
+
+    /* 空状态 */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: #bbb;
+    }
+    .empty-state .empty-icon { font-size: 48px; margin-bottom: 12px; display: block; }
+    .empty-state .empty-text { font-size: 14px; color: #999; }
+    .empty-state .empty-hint { font-size: 12px; color: #bbb; margin-top: 6px; }
+
+    /* 已挂载卡片列表 */
+    .mounted-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 16px;
+    }
+
+    /* 已挂载卡片 */
+    .mounted-card {
+      border: 1px solid #e0e6f0;
+      border-radius: 8px;
+      background: #fff;
+      padding: 20px;
+      position: relative;
+      transition: box-shadow 0.2s;
+    }
+    .mounted-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+
+    .mounted-card .card-status {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+    }
+    .mounted-card .card-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding-right: 70px;
+    }
+    .mounted-card .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .icon-blue { background: #e8f4fd; color: #1976d2; }
+    .icon-green { background: #e8f5e9; color: #2e7d32; }
+    .icon-purple { background: #f3e5f5; color: #7b1fa2; }
+    .icon-orange { background: #fff3e0; color: #e65100; }
+    .icon-teal { background: #e0f2f1; color: #00695c; }
+
+    .mounted-card .card-title { font-size: 15px; font-weight: 600; color: #1a1a1a; margin-bottom: 3px; }
+    .mounted-card .card-desc { font-size: 12px; color: #888; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+    .mounted-card .card-meta {
+      display: flex;
+      gap: 20px;
+      margin: 12px 0;
+      padding: 10px 0;
+      border-top: 1px solid #f5f5f5;
+      border-bottom: 1px solid #f5f5f5;
+    }
+    .meta-item { text-align: center; flex: 1; }
+    .meta-item .meta-val { font-size: 16px; font-weight: 600; color: #333; }
+    .meta-item .meta-key { font-size: 11px; color: #aaa; margin-top: 2px; }
+
+    .mounted-card .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+    }
+    .card-time { font-size: 12px; color: #bbb; }
+    .card-actions { display: flex; gap: 6px; }
+
+    /* 属性标签 */
+    .attr-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .attr-global { background: #fff1f0; color: #cf1322; }
+    .attr-project { background: #e6f7ff; color: #096dd9; }
+
+    /* 状态标签 */
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+    .status-mounted { background: #f6ffed; color: #389e0d; }
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .dot-green { background: #52c41a; }
+
+    /* 按钮 */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 14px;
+      font-size: 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      border: 1px solid;
+      transition: all 0.12s;
+      white-space: nowrap;
+    }
+    .btn-primary { background: #1c3a6e; color: #fff; border-color: #1c3a6e; }
+    .btn-primary:hover { background: #254d91; }
+    .btn-danger { background: #fff; color: #ff4d4f; border-color: #ffccc7; }
+    .btn-danger:hover { background: #fff1f0; border-color: #ff4d4f; }
+    .btn-default { background: #fff; color: #555; border-color: #d0d7e5; }
+    .btn-default:hover { background: #f5f5f5; }
+    .btn-link { background: none; border: none; color: #4a7fc1; padding: 2px 6px; font-size: 12px; cursor: pointer; }
+    .btn-link:hover { color: #1c3a6e; text-decoration: underline; }
+    .btn-link.danger { color: #ff4d4f; }
+    .btn-link.danger:hover { color: #cf1322; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* 可挂载列表 */
+    .available-list { display: flex; flex-direction: column; gap: 12px; }
+
+    .available-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border: 1px solid #e0e6f0;
+      border-radius: 8px;
+      background: #fff;
+      padding: 16px 20px;
+      transition: box-shadow 0.2s;
+    }
+    .available-item:hover { box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+
+    .available-item .item-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .available-item .item-info { flex: 1; }
+    .available-item .item-name { font-size: 14px; font-weight: 600; color: #1a1a1a; margin-bottom: 2px; }
+    .available-item .item-desc { font-size: 12px; color: #888; }
+    .available-item .item-stats {
+      display: flex;
+      gap: 16px;
+      margin-top: 6px;
+    }
+    .available-item .stat { font-size: 12px; color: #666; }
+    .available-item .stat b { color: #333; font-weight: 600; }
+
+    /* 搜索栏 */
+    .search-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .search-input {
+      border: 1px solid #d0d7e5;
+      border-radius: 4px;
+      padding: 6px 12px;
+      font-size: 13px;
+      width: 240px;
+      outline: none;
+    }
+    .search-input:focus { border-color: #4a7fc1; }
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+    }
+    .filter-label { font-size: 12px; color: #888; white-space: nowrap; }
+    .radio-group {
+      display: flex;
+      gap: 0;
+      border: 1px solid #d0d7e5;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .radio-btn {
+      padding: 4px 12px;
+      font-size: 12px;
+      color: #555;
+      cursor: pointer;
+      border: none;
+      background: #fff;
+      transition: all 0.12s;
+    }
+    .radio-btn:hover { background: #f0f4fc; }
+    .radio-btn.active { background: #1c3a6e; color: #fff; }
+
+    /* 对话框遮罩 */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-overlay.visible { display: flex; }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 8px;
+      width: 420px;
+      max-width: 90vw;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+      overflow: hidden;
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .modal-header h3 { font-size: 15px; font-weight: 600; color: #1a1a1a; margin: 0; }
+    .modal-close { font-size: 18px; color: #999; cursor: pointer; background: none; border: none; line-height: 1; }
+    .modal-close:hover { color: #333; }
+    .modal-body { padding: 20px; }
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: 12px 20px;
+      border-top: 1px solid #f0f0f0;
+    }
+
+    /* 确认对话框内容 */
+    .confirm-content {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .confirm-icon { font-size: 22px; color: #faad14; flex-shrink: 0; margin-top: 2px; }
+    .confirm-text .confirm-title { font-weight: 600; margin-bottom: 6px; font-size: 14px; }
+    .confirm-text .confirm-desc { font-size: 13px; color: #888; line-height: 1.6; }
+    .confirm-warn {
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: #fff7e6;
+      border: 1px solid #ffd591;
+      border-radius: 6px;
+      font-size: 12px;
+      color: #d48806;
+      line-height: 1.5;
+    }
+
+    /* Toast 提示 */
+    .toast-container {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .toast {
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      animation: toastIn 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .toast-success { background: #f6ffed; border: 1px solid #b7eb8f; color: #389e0d; }
+    .toast-error { background: #fff2f0; border: 1px solid #ffccc7; color: #cf1322; }
+    .toast-warning { background: #fffbe6; border: 1px solid #ffe58f; color: #d48806; }
+    @keyframes toastIn { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+
+    /* 详情抽屉 */
+    .drawer-overlay {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background: rgba(0,0,0,0.3);
+      z-index: 900;
+      display: none;
+    }
+    .drawer-overlay.visible { display: block; }
+    .drawer-panel {
+      position: fixed;
+      top: 0;
+      right: -640px;
+      bottom: 0;
+      width: 640px;
+      background: #fff;
+      z-index: 901;
+      box-shadow: -4px 0 20px rgba(0,0,0,0.1);
+      transition: right 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .drawer-panel.open { right: 0; }
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid #f0f0f0;
+      flex-shrink: 0;
+    }
+    .drawer-header h3 { font-size: 16px; font-weight: 600; color: #1a1a1a; margin: 0; }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 20px; }
+    .drawer-close { font-size: 20px; color: #999; cursor: pointer; background: none; border: none; }
+    .drawer-close:hover { color: #333; }
+
+    /* 详情信息 */
+    .detail-section { margin-bottom: 20px; }
+    .detail-section-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1c3a6e;
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 8px 12px;
+    }
+    .detail-label { font-size: 13px; color: #888; text-align: right; }
+    .detail-value { font-size: 13px; color: #333; }
+
+    /* 文件列表表格 */
+    .file-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    .file-table th {
+      background: #fafafa;
+      color: #333;
+      font-weight: 600;
+      padding: 8px 10px;
+      border: 1px solid #e8edf5;
+      text-align: left;
+    }
+    .file-table td {
+      padding: 7px 10px;
+      border: 1px solid #e8edf5;
+      color: #555;
+    }
+    .file-table tr:nth-child(even) td { background: #fafbfc; }
+    .file-table tr:hover td { background: #f0f4fc; }
+
+    .file-type-tag {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .type-pdf { background: #fce4ec; color: #c62828; }
+    .type-doc { background: #e3f2fd; color: #1565c0; }
+    .type-xls { background: #e8f5e9; color: #2e7d32; }
+    .type-md { background: #f3e5f5; color: #7b1fa2; }
+    .type-txt { background: #f5f5f5; color: #555; }
+
+    .parse-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+    }
+    .ps-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .ps-ok { background: #52c41a; }
+    .ps-fail { background: #ff4d4f; }
+    .ps-loading { background: #faad14; animation: blink 1s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+    /* 分页 */
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      margin-top: 16px;
+    }
+    .page-btn {
+      width: 28px;
+      height: 28px;
+      border: 1px solid #d0d7e5;
+      border-radius: 4px;
+      background: #fff;
+      color: #555;
+      font-size: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .page-btn:hover { border-color: #4a7fc1; color: #4a7fc1; }
+    .page-btn.active { background: #1c3a6e; color: #fff; border-color: #1c3a6e; }
+    .page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .page-total { font-size: 12px; color: #888; margin-right: 8px; }
+
+    /* 挂载成功动画 */
+    .mount-success-anim {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #fff;
+      border-radius: 12px;
+      padding: 30px 40px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+      z-index: 1500;
+      text-align: center;
+      display: none;
+    }
+    .mount-success-anim.visible { display: block; animation: popIn 0.3s ease; }
+    @keyframes popIn { from { opacity: 0; transform: translate(-50%, -50%) scale(0.8); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+    .mount-success-anim .success-icon { font-size: 40px; margin-bottom: 10px; display: block; }
+    .mount-success-anim .success-text { font-size: 15px; font-weight: 600; color: #389e0d; }
+  </style>
+</head>
+<body>
+
+<div class="page-container">
+  <!-- 页头 -->
+  <div class="page-header">
+    <div class="page-header-left">
+      <h2>项目知识挂载</h2>
+      <p>将知识库挂载到当前项目，AI对话时自动检索已挂载知识库</p>
+    </div>
+  </div>
+
+  <!-- 项目选择栏 -->
+  <div class="project-selector-bar">
+    <span class="label">当前项目：</span>
+    <select class="project-select" id="projectSelect" onchange="onProjectChange()">
+      <option value="">请选择项目</option>
+    </select>
+    <span id="projectStatusTag"></span>
+  </div>
+
+  <!-- 挂载上限提示 -->
+  <div class="mount-limit-bar" id="mountLimitBar" style="display:none">
+    <span class="limit-label">挂载配额</span>
+    <div class="limit-progress">
+      <div class="progress-bar">
+        <div class="progress-fill fill-green" id="limitFill" style="width:0%"></div>
+      </div>
+    </div>
+    <span class="limit-text" id="limitText">0 / 3</span>
+    <span class="limit-hint">每个项目最多挂载3个知识库</span>
+  </div>
+
+  <!-- Tab 切换 -->
+  <div class="tab-bar">
+    <div class="tab-item active" data-tab="mounted" onclick="switchTab('mounted')">
+      已挂载知识库<span class="tab-count" id="mountedCount">0</span>
+    </div>
+    <div class="tab-item" data-tab="available" onclick="switchTab('available')">
+      可挂载知识库<span class="tab-count" id="availableCount">0</span>
+    </div>
+  </div>
+
+  <!-- 已挂载区域 -->
+  <div class="mounted-section" id="mountedSection">
+    <div class="empty-state" id="mountedEmpty">
+      <span class="empty-icon">🔗</span>
+      <div class="empty-text">尚未挂载任何知识库</div>
+      <div class="empty-hint">切换到「可挂载知识库」标签页，选择知识库进行挂载</div>
+    </div>
+    <div class="mounted-grid" id="mountedGrid"></div>
+  </div>
+
+  <!-- 可挂载区域 -->
+  <div class="available-section" id="availableSection">
+    <div class="search-bar">
+      <input class="search-input" type="text" id="availableSearch" placeholder="搜索知识库名称" oninput="filterAvailable()">
+      <button class="btn btn-default" onclick="filterAvailable()">查询</button>
+      <div class="filter-group">
+        <span class="filter-label">属性：</span>
+        <div class="radio-group" id="attrFilter">
+          <div class="radio-btn active" data-val="" onclick="setAttrFilter(this,'')">全部</div>
+          <div class="radio-btn" data-val="global" onclick="setAttrFilter(this,'global')">全局</div>
+          <div class="radio-btn" data-val="project" onclick="setAttrFilter(this,'project')">项目</div>
+        </div>
+      </div>
+    </div>
+    <div class="empty-state" id="availableEmpty" style="display:none">
+      <span class="empty-icon">📭</span>
+      <div class="empty-text">没有可挂载的知识库</div>
+      <div class="empty-hint">请先在RAG知识库管理中创建全局或项目属性的知识库</div>
+    </div>
+    <div class="available-list" id="availableList"></div>
+  </div>
+</div>
+
+<!-- 卸载确认对话框 -->
+<div class="modal-overlay" id="unmountModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>卸载确认</h3>
+      <button class="modal-close" onclick="closeUnmountModal()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="confirm-content">
+        <span class="confirm-icon">⚠️</span>
+        <div class="confirm-text">
+          <div class="confirm-title" id="unmountTitle">确定卸载该知识库？</div>
+          <div class="confirm-desc" id="unmountDesc">卸载后，AI对话将不再检索该知识库内容，知识库本身不会被删除。</div>
+          <div class="confirm-warn" id="unmountWarn" style="display:none">
+            卸载后当前项目正在进行的AI对话可能受到影响，请确认无活跃对话后再操作。
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-default" onclick="closeUnmountModal()">取消</button>
+      <button class="btn btn-danger" id="unmountConfirmBtn" onclick="confirmUnmount()">确认卸载</button>
+    </div>
+  </div>
+</div>
+
+<!-- 挂载成功动画 -->
+<div class="mount-success-anim" id="mountSuccessAnim">
+  <span class="success-icon">✅</span>
+  <div class="success-text" id="mountSuccessText">挂载成功</div>
+</div>
+
+<!-- 知识库详情抽屉 -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+<div class="drawer-panel" id="drawerPanel">
+  <div class="drawer-header">
+    <h3 id="drawerTitle">知识库详情</h3>
+    <button class="drawer-close" onclick="closeDrawer()">&times;</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+</div>
+
+<!-- Toast 容器 -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+  // ==================== Mock 数据 ====================
+  var projects = [
+    { id: 'P001', name: '中融安保2026年度安保服务项目', status: 'active', industry: '安保服务' },
+    { id: 'P002', name: '金证科技智慧园区建设项目', status: 'active', industry: '智慧园区' },
+    { id: 'P003', name: '成都市第三人民医院信息化升级项目', status: 'pending', industry: '医疗信息化' },
+    { id: 'P004', name: '西南交通大学实验室设备采购项目', status: 'active', industry: '教育装备' },
+    { id: 'P005', name: '四川高速公路ETC系统扩容项目', status: 'active', industry: '交通信息化' }
+  ];
+
+  var knowledgeBases = [
+    {
+      id: 'KB001', name: '安保行业招标规范库', attr: 'global', icon: '🛡️', iconClass: 'icon-blue',
+      description: '收录全国安保行业招标文件规范、评分标准及行业法规，供全平台用户检索引用',
+      fileCount: 128, vectorCount: 3560, totalSize: 52428800, mountedCount: 5,
+      createTime: '2026-04-12 09:30',
+      files: [
+        { name: '安保服务招标评分标准v3.2.pdf', type: 'pdf', size: '2.4 MB', parseStatus: 2, vectors: 86 },
+        { name: '保安服务管理条例(2025修订).doc', type: 'doc', size: '1.1 MB', parseStatus: 2, vectors: 42 },
+        { name: '安保行业资质审查要点.md', type: 'md', size: '0.3 MB', parseStatus: 2, vectors: 18 },
+        { name: '全国安保招标文件模板汇总.pdf', type: 'pdf', size: '5.8 MB', parseStatus: 2, vectors: 210 },
+        { name: '安保服务合同范本.doc', type: 'doc', size: '0.8 MB', parseStatus: 3, vectors: 0 }
+      ]
+    },
+    {
+      id: 'KB002', name: '智慧园区技术方案库', attr: 'global', icon: '🏙️', iconClass: 'icon-green',
+      description: '涵盖智慧园区建设技术方案、设备选型指南、物联网架构设计等核心知识',
+      fileCount: 76, vectorCount: 2180, totalSize: 31457280, mountedCount: 3,
+      createTime: '2026-03-28 14:15',
+      files: [
+        { name: '智慧园区总体技术方案.pdf', type: 'pdf', size: '8.2 MB', parseStatus: 2, vectors: 320 },
+        { name: '物联网网关选型对比.xlsx', type: 'xls', size: '1.5 MB', parseStatus: 2, vectors: 56 },
+        { name: '园区安防系统架构设计.md', type: 'md', size: '0.6 MB', parseStatus: 2, vectors: 28 },
+        { name: '5G+智慧园区应用场景.doc', type: 'doc', size: '3.1 MB', parseStatus: 2, vectors: 145 }
+      ]
+    },
+    {
+      id: 'KB003', name: '医疗信息化标准库', attr: 'global', icon: '🏥', iconClass: 'icon-purple',
+      description: '收录医疗信息化建设标准、HIS系统规范、电子病历要求及卫健委相关政策文件',
+      fileCount: 94, vectorCount: 2870, totalSize: 41943040, mountedCount: 2,
+      createTime: '2026-05-08 10:20',
+      files: [
+        { name: '医院信息化建设标准(2025版).pdf', type: 'pdf', size: '6.5 MB', parseStatus: 2, vectors: 280 },
+        { name: '电子病历系统功能规范.doc', type: 'doc', size: '2.3 MB', parseStatus: 2, vectors: 98 },
+        { name: '卫健委智慧医院评估标准.md', type: 'md', size: '0.4 MB', parseStatus: 2, vectors: 22 },
+        { name: 'HIS系统接口规范v2.1.pdf', type: 'pdf', size: '3.7 MB', parseStatus: 2, vectors: 160 }
+      ]
+    },
+    {
+      id: 'KB004', name: '金证科技项目知识库', attr: 'project', icon: '💼', iconClass: 'icon-orange',
+      description: '金证科技历史项目积累的招投标经验、技术方案及竞争对手分析资料',
+      fileCount: 45, vectorCount: 1320, totalSize: 20971520, mountedCount: 1,
+      createTime: '2026-05-15 16:40',
+      files: [
+        { name: '金证科技历史项目汇总.xlsx', type: 'xls', size: '1.8 MB', parseStatus: 2, vectors: 64 },
+        { name: '智慧园区竞标分析报告.pdf', type: 'pdf', size: '4.2 MB', parseStatus: 2, vectors: 190 },
+        { name: '金证科技技术白皮书.md', type: 'md', size: '0.5 MB', parseStatus: 2, vectors: 32 },
+        { name: '竞争对手分析-海康威视.doc', type: 'doc', size: '2.1 MB', parseStatus: 2, vectors: 88 }
+      ]
+    },
+    {
+      id: 'KB005', name: '交通行业招投标案例库', attr: 'global', icon: '🚄', iconClass: 'icon-teal',
+      description: '收录高速公路、城市轨道交通等领域招投标案例与行业技术标准',
+      fileCount: 62, vectorCount: 1890, totalSize: 26214400, mountedCount: 4,
+      createTime: '2026-04-20 11:05',
+      files: [
+        { name: '高速公路ETC系统技术规范.pdf', type: 'pdf', size: '5.1 MB', parseStatus: 2, vectors: 220 },
+        { name: '交通信息化招标案例集.doc', type: 'doc', size: '3.4 MB', parseStatus: 2, vectors: 150 },
+        { name: '智慧交通建设指南.md', type: 'md', size: '0.7 MB', parseStatus: 2, vectors: 35 }
+      ]
+    },
+    {
+      id: 'KB006', name: '教育装备采购标准库', attr: 'global', icon: '🎓', iconClass: 'icon-blue',
+      description: '收录高校实验室设备采购标准、教育信息化建设规范及招标文件范本',
+      fileCount: 53, vectorCount: 1560, totalSize: 18874368, mountedCount: 1,
+      createTime: '2026-05-22 08:50',
+      files: [
+        { name: '高校实验室建设标准.pdf', type: 'pdf', size: '4.0 MB', parseStatus: 2, vectors: 175 },
+        { name: '教育装备采购招标文件范本.doc', type: 'doc', size: '2.8 MB', parseStatus: 2, vectors: 120 },
+        { name: '实验室安全管理办法.md', type: 'md', size: '0.3 MB', parseStatus: 2, vectors: 15 }
+      ]
+    },
+    {
+      id: 'KB007', name: '中融安保项目专属知识库', attr: 'project', icon: '🔒', iconClass: 'icon-orange',
+      description: '中融安保项目相关的招标文件解析结果、竞争对手情报及投标策略资料',
+      fileCount: 32, vectorCount: 980, totalSize: 15728640, mountedCount: 0,
+      createTime: '2026-06-01 13:25',
+      files: [
+        { name: '中融安保招标文件解析报告.pdf', type: 'pdf', size: '3.6 MB', parseStatus: 2, vectors: 160 },
+        { name: '竞争对手情报-振远护卫.doc', type: 'doc', size: '1.9 MB', parseStatus: 2, vectors: 72 },
+        { name: '投标策略与报价分析.md', type: 'md', size: '0.4 MB', parseStatus: 2, vectors: 20 }
+      ]
+    }
+  ];
+
+  // 挂载关系 mock
+  var mountRecords = [
+    { id: 'M001', projectId: 'P001', kbId: 'KB001', mountUser: '张三', mountTime: '2026-06-02 09:15' },
+    { id: 'M002', projectId: 'P001', kbId: 'KB007', mountUser: '张三', mountTime: '2026-06-03 14:30' },
+    { id: 'M003', projectId: 'P002', kbId: 'KB002', mountUser: '李四', mountTime: '2026-05-20 10:00' },
+    { id: 'M004', projectId: 'P002', kbId: 'KB004', mountUser: '李四', mountTime: '2026-05-20 10:05' },
+    { id: 'M005', projectId: 'P005', kbId: 'KB005', mountUser: '王五', mountTime: '2026-06-01 16:40' }
+  ];
+
+  var currentProjectId = '';
+  var currentAttrFilter = '';
+  var unmountTargetId = null;
+
+  // ==================== 初始化 ====================
+  function init() {
+    var select = document.getElementById('projectSelect');
+    projects.forEach(function(p) {
+      var opt = document.createElement('option');
+      opt.value = p.id;
+      opt.textContent = p.name;
+      select.appendChild(opt);
+    });
+  }
+
+  // ==================== 项目切换 ====================
+  function onProjectChange() {
+    currentProjectId = document.getElementById('projectSelect').value;
+    if (!currentProjectId) {
+      document.getElementById('mountLimitBar').style.display = 'none';
+      document.getElementById('mountedGrid').innerHTML = '';
+      document.getElementById('mountedEmpty').style.display = '';
+      document.getElementById('availableList').innerHTML = '';
+      document.getElementById('mountedCount').textContent = '0';
+      document.getElementById('availableCount').textContent = '0';
+      document.getElementById('projectStatusTag').innerHTML = '';
+      return;
+    }
+    var project = projects.find(function(p) { return p.id === currentProjectId; });
+    var statusHtml = project.status === 'active'
+      ? '<span class="project-info-tag tag-active">● 进行中</span>'
+      : '<span class="project-info-tag tag-pending">● 待启动</span>';
+    document.getElementById('projectStatusTag').innerHTML = statusHtml;
+
+    renderMountLimit();
+    renderMounted();
+    renderAvailable();
+  }
+
+  // ==================== 挂载配额 ====================
+  function getMountedCount() {
+    return mountRecords.filter(function(r) { return r.projectId === currentProjectId; }).length;
+  }
+
+  function renderMountLimit() {
+    var count = getMountedCount();
+    var bar = document.getElementById('mountLimitBar');
+    bar.style.display = '';
+    var pct = Math.round(count / 3 * 100);
+    var fill = document.getElementById('limitFill');
+    fill.style.width = pct + '%';
+    fill.className = 'progress-fill ' + (pct >= 100 ? 'fill-red' : pct >= 67 ? 'fill-orange' : 'fill-green');
+    document.getElementById('limitText').textContent = count + ' / 3';
+  }
+
+  // ==================== Tab 切换 ====================
+  function switchTab(tab) {
+    var tabs = document.querySelectorAll('.tab-item');
+    tabs.forEach(function(t) { t.classList.remove('active'); });
+    document.querySelector('.tab-item[data-tab="' + tab + '"]').classList.add('active');
+
+    var mountedSection = document.getElementById('mountedSection');
+    var availableSection = document.getElementById('availableSection');
+    if (tab === 'mounted') {
+      mountedSection.classList.remove('hidden');
+      availableSection.classList.remove('visible');
+    } else {
+      mountedSection.classList.add('hidden');
+      availableSection.classList.add('visible');
+    }
+  }
+
+  // ==================== 已挂载列表 ====================
+  function renderMounted() {
+    var records = mountRecords.filter(function(r) { return r.projectId === currentProjectId; });
+    var grid = document.getElementById('mountedGrid');
+    var empty = document.getElementById('mountedEmpty');
+    document.getElementById('mountedCount').textContent = records.length;
+
+    if (records.length === 0) {
+      grid.innerHTML = '';
+      empty.style.display = '';
+      return;
+    }
+    empty.style.display = 'none';
+
+    var html = '';
+    records.forEach(function(rec) {
+      var kb = knowledgeBases.find(function(k) { return k.id === rec.kbId; });
+      if (!kb) return;
+      html += '<div class="mounted-card">'
+        + '<div class="card-status"><span class="status-tag status-mounted"><span class="status-dot dot-green"></span>已挂载</span></div>'
+        + '<div class="card-header">'
+        + '  <div class="card-icon ' + kb.iconClass + '">' + kb.icon + '</div>'
+        + '  <div>'
+        + '    <div class="card-title">' + kb.name + '</div>'
+        + '    <div class="card-desc">' + kb.description + '</div>'
+        + '  </div>'
+        + '</div>'
+        + '<div class="card-meta">'
+        + '  <div class="meta-item"><div class="meta-val">' + kb.fileCount + '</div><div class="meta-key">文件数</div></div>'
+        + '  <div class="meta-item"><div class="meta-val">' + formatSize(kb.totalSize) + '</div><div class="meta-key">已用容量</div></div>'
+        + '  <div class="meta-item"><div class="meta-val">' + kb.vectorCount + '</div><div class="meta-key">向量片段</div></div>'
+        + '</div>'
+        + '<div class="card-footer">'
+        + '  <span class="card-time">挂载人：' + rec.mountUser + '　' + rec.mountTime + '</span>'
+        + '  <div class="card-actions">'
+        + '    <button class="btn-link" onclick="openDrawer(\'' + kb.id + '\')">查看详情</button>'
+        + '    <button class="btn-link danger" onclick="openUnmountModal(\'' + rec.id + '\', \'' + kb.name + '\')">卸载</button>'
+        + '  </div>'
+        + '</div>'
+        + '</div>';
+    });
+    grid.innerHTML = html;
+  }
+
+  // ==================== 可挂载列表 ====================
+  function renderAvailable() {
+    var mountedKbIds = mountRecords
+      .filter(function(r) { return r.projectId === currentProjectId; })
+      .map(function(r) { return r.kbId; });
+
+    // 仅全局和项目属性可挂载，排除已挂载
+    var available = knowledgeBases.filter(function(kb) {
+      if (kb.attr !== 'global' && kb.attr !== 'project') return false;
+      if (mountedKbIds.indexOf(kb.id) !== -1) return false;
+      return true;
+    });
+
+    // 应用筛选
+    var search = document.getElementById('availableSearch').value.toLowerCase();
+    if (search) {
+      available = available.filter(function(kb) { return kb.name.toLowerCase().indexOf(search) !== -1; });
+    }
+    if (currentAttrFilter) {
+      available = available.filter(function(kb) { return kb.attr === currentAttrFilter; });
+    }
+
+    var list = document.getElementById('availableList');
+    var empty = document.getElementById('availableEmpty');
+    document.getElementById('availableCount').textContent = available.length;
+
+    var isFull = getMountedCount() >= 3;
+
+    if (available.length === 0) {
+      list.innerHTML = '';
+      empty.style.display = '';
+      return;
+    }
+    empty.style.display = 'none';
+
+    var html = '';
+    available.forEach(function(kb) {
+      var attrTag = kb.attr === 'global'
+        ? '<span class="attr-tag attr-global">全局</span>'
+        : '<span class="attr-tag attr-project">项目</span>';
+
+      html += '<div class="available-item">'
+        + '<div class="item-icon ' + kb.iconClass + '">' + kb.icon + '</div>'
+        + '<div class="item-info">'
+        + '  <div class="item-name">' + kb.name + ' ' + attrTag + '</div>'
+        + '  <div class="item-desc">' + kb.description + '</div>'
+        + '  <div class="item-stats">'
+        + '    <span class="stat">文件：<b>' + kb.fileCount + '</b></span>'
+        + '    <span class="stat">向量：<b>' + kb.vectorCount + '</b></span>'
+        + '    <span class="stat">容量：<b>' + formatSize(kb.totalSize) + '</b></span>'
+        + '    <span class="stat">已被挂载：<b>' + kb.mountedCount + '</b> 次</span>'
+        + '  </div>'
+        + '</div>'
+        + '<button class="btn btn-primary" ' + (isFull ? 'disabled' : '') + ' onclick="handleMount(\'' + kb.id + '\')">'
+        + (isFull ? '配额已满' : '挂载')
+        + '</button>'
+        + '</div>';
+    });
+    list.innerHTML = html;
+  }
+
+  function filterAvailable() {
+    if (!currentProjectId) return;
+    renderAvailable();
+  }
+
+  function setAttrFilter(el, val) {
+    currentAttrFilter = val;
+    var btns = document.querySelectorAll('#attrFilter .radio-btn');
+    btns.forEach(function(b) { b.classList.remove('active'); });
+    el.classList.add('active');
+    renderAvailable();
+  }
+
+  // ==================== 挂载操作 ====================
+  function handleMount(kbId) {
+    if (!currentProjectId) {
+      showToast('请先选择项目', 'warning');
+      return;
+    }
+    if (getMountedCount() >= 3) {
+      showToast('已达到最大挂载数量（3个）', 'error');
+      return;
+    }
+    // 检查重复
+    var exists = mountRecords.find(function(r) { return r.projectId === currentProjectId && r.kbId === kbId; });
+    if (exists) {
+      showToast('该知识库已挂载', 'warning');
+      return;
+    }
+    var kb = knowledgeBases.find(function(k) { return k.id === kbId; });
+    if (!kb) return;
+
+    // 创建挂载记录
+    var newId = 'M' + String(mountRecords.length + 1).padStart(3, '0');
+    mountRecords.push({
+      id: newId,
+      projectId: currentProjectId,
+      kbId: kbId,
+      mountUser: '张三',
+      mountTime: formatNow()
+    });
+    kb.mountedCount++;
+
+    // 显示成功动画
+    var anim = document.getElementById('mountSuccessAnim');
+    document.getElementById('mountSuccessText').textContent = '「' + kb.name + '」挂载成功';
+    anim.classList.add('visible');
+    setTimeout(function() { anim.classList.remove('visible'); }, 1500);
+
+    showToast('挂载成功', 'success');
+    renderMountLimit();
+    renderMounted();
+    renderAvailable();
+  }
+
+  // ==================== 卸载操作 ====================
+  function openUnmountModal(recordId, kbName) {
+    unmountTargetId = recordId;
+    document.getElementById('unmountTitle').textContent = '确定卸载「' + kbName + '」？';
+    document.getElementById('unmountDesc').textContent = '卸载后，AI对话将不再检索该知识库内容，知识库本身不会被删除。';
+    document.getElementById('unmountWarn').style.display = '';
+    document.getElementById('unmountModal').classList.add('visible');
+  }
+
+  function closeUnmountModal() {
+    document.getElementById('unmountModal').classList.remove('visible');
+    unmountTargetId = null;
+  }
+
+  function confirmUnmount() {
+    if (!unmountTargetId) return;
+    var idx = mountRecords.findIndex(function(r) { return r.id === unmountTargetId; });
+    if (idx !== -1) {
+      var rec = mountRecords[idx];
+      var kb = knowledgeBases.find(function(k) { return k.id === rec.kbId; });
+      if (kb) kb.mountedCount = Math.max(0, kb.mountedCount - 1);
+      mountRecords.splice(idx, 1);
+    }
+    closeUnmountModal();
+    showToast('卸载成功', 'success');
+    renderMountLimit();
+    renderMounted();
+    renderAvailable();
+  }
+
+  // ==================== 知识库详情抽屉 ====================
+  function openDrawer(kbId) {
+    var kb = knowledgeBases.find(function(k) { return k.id === kbId; });
+    if (!kb) return;
+
+    document.getElementById('drawerTitle').textContent = kb.name;
+    var body = document.getElementById('drawerBody');
+
+    var attrLabel = kb.attr === 'global' ? '全局' : kb.attr === 'project' ? '项目' : '个人';
+    var attrClass = kb.attr === 'global' ? 'attr-global' : 'attr-project';
+
+    var html = '<div class="detail-section">'
+      + '<div class="detail-section-title">基本信息</div>'
+      + '<div class="detail-grid">'
+      + '  <div class="detail-label">知识库名称</div><div class="detail-value">' + kb.name + '</div>'
+      + '  <div class="detail-label">属性</div><div class="detail-value"><span class="attr-tag ' + attrClass + '">' + attrLabel + '</span></div>'
+      + '  <div class="detail-label">文件数量</div><div class="detail-value">' + kb.fileCount + ' 个</div>'
+      + '  <div class="detail-label">向量片段</div><div class="detail-value">' + kb.vectorCount + ' 条</div>'
+      + '  <div class="detail-label">已用容量</div><div class="detail-value">' + formatSize(kb.totalSize) + '</div>'
+      + '  <div class="detail-label">挂载次数</div><div class="detail-value">' + kb.mountedCount + ' 次</div>'
+      + '  <div class="detail-label">创建时间</div><div class="detail-value">' + kb.createTime + '</div>'
+      + '</div></div>';
+
+    html += '<div class="detail-section">'
+      + '<div class="detail-section-title">文件列表</div>'
+      + '<table class="file-table">'
+      + '<tr><th>文件名</th><th>类型</th><th>大小</th><th>解析状态</th><th>向量数</th></tr>';
+
+    kb.files.forEach(function(f) {
+      var typeClass = 'type-txt';
+      if (f.type === 'pdf') typeClass = 'type-pdf';
+      else if (f.type === 'doc') typeClass = 'type-doc';
+      else if (f.type === 'xls') typeClass = 'type-xls';
+      else if (f.type === 'md') typeClass = 'type-md';
+
+      var psClass = 'ps-ok', psText = '完成';
+      if (f.parseStatus === 3) { psClass = 'ps-fail'; psText = '失败'; }
+      else if (f.parseStatus === 1) { psClass = 'ps-loading'; psText = '解析中'; }
+
+      html += '<tr>'
+        + '<td>' + f.name + '</td>'
+        + '<td><span class="file-type-tag ' + typeClass + '">' + f.type.toUpperCase() + '</span></td>'
+        + '<td>' + f.size + '</td>'
+        + '<td><span class="parse-status"><span class="ps-dot ' + psClass + '"></span>' + psText + '</span></td>'
+        + '<td>' + f.vectors + '</td>'
+        + '</tr>';
+    });
+
+    html += '</table></div>';
+
+    body.innerHTML = html;
+    document.getElementById('drawerOverlay').classList.add('visible');
+    document.getElementById('drawerPanel').classList.add('open');
+  }
+
+  function closeDrawer() {
+    document.getElementById('drawerOverlay').classList.remove('visible');
+    document.getElementById('drawerPanel').classList.remove('open');
+  }
+
+  // ==================== 工具方法 ====================
+  function formatSize(bytes) {
+    if (!bytes || bytes === 0) return '0 B';
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+    if (bytes < 1024 * 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+    return (bytes / (1024 * 1024 * 1024)).toFixed(1) + ' GB';
+  }
+
+  function formatNow() {
+    var d = new Date();
+    var pad = function(n) { return String(n).padStart(2, '0'); };
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate())
+      + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+
+  function showToast(msg, type) {
+    var container = document.getElementById('toastContainer');
+    var toast = document.createElement('div');
+    toast.className = 'toast toast-' + (type || 'success');
+    var icon = type === 'success' ? '✓' : type === 'error' ? '✕' : '⚠';
+    toast.innerHTML = '<span>' + icon + '</span><span>' + msg + '</span>';
+    container.appendChild(toast);
+    setTimeout(function() {
+      toast.style.opacity = '0';
+      toast.style.transition = 'opacity 0.3s';
+      setTimeout(function() { container.removeChild(toast); }, 300);
+    }, 2500);
+  }
+
+  // ==================== 启动 ====================
+  init();
+</script>
+</body>
+</html>

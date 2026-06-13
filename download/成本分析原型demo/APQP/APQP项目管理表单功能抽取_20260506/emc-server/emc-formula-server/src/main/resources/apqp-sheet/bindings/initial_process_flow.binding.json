@@ -1,0 +1,52 @@
+{
+  "pageKey": "initial_process_flow",
+  "bindings": [
+    {
+      "field": "docNo",
+      "type": "text",
+      "target": "E1"
+    },
+    {
+      "field": "version",
+      "type": "text",
+      "target": "E1:O1"
+    },
+    {
+      "field": "productModel",
+      "type": "text",
+      "target": "E1"
+    },
+    {
+      "field": "productName",
+      "type": "text",
+      "target": "E1"
+    },
+    {
+      "field": "drafter.name",
+      "type": "text",
+      "target": "B47"
+    },
+    {
+      "field": "drafter.date",
+      "type": "date",
+      "target": "B47",
+      "format": "yyyy-MM-dd"
+    },
+    {
+      "field": "reviewer.name",
+      "type": "text",
+      "target": "D47:N47"
+    },
+    {
+      "field": "reviewer.date",
+      "type": "date",
+      "target": "O47",
+      "format": "yyyy-MM-dd"
+    },
+    {
+      "field": "footer.fileCodeVersion",
+      "type": "text",
+      "target": "E2"
+    }
+  ]
+}

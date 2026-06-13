@@ -1,0 +1,25 @@
+{
+  "pageKey": "customer_sample_approval",
+  "bindings": [
+    {
+      "field": "sampleInfo",
+      "type": "text",
+      "target": "B7:G7"
+    },
+    {
+      "field": "testResult",
+      "type": "text",
+      "target": "B7:G7"
+    },
+    {
+      "field": "approvalResult",
+      "type": "text",
+      "target": "A7"
+    },
+    {
+      "field": "remark",
+      "type": "text",
+      "target": "B7:G7"
+    }
+  ]
+}

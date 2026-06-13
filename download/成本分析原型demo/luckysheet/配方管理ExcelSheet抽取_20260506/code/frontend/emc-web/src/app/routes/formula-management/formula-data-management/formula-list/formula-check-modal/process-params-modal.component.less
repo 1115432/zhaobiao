@@ -1,0 +1,385 @@
+.process-params-modal {
+  .modal-header {
+    padding: 16px 0;
+    border-bottom: 1px solid #f0f0f0;
+    margin-bottom: 16px;
+
+    h4 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: #262626;
+    }
+  }
+
+  .modal-content {
+    max-height: calc(80vh - 120px);
+    overflow-y: auto;
+    padding-right: 8px;
+
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 3px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: #c1c1c1;
+      border-radius: 3px;
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+      background: #a8a8a8;
+    }
+  }
+
+  .section-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #262626;
+    margin-bottom: 16px;
+    padding: 8px 12px;
+    background: #f5f5f5;
+    border-left: 4px solid #1890ff;
+
+    .weight-info {
+      font-weight: normal;
+      color: #666;
+      margin-left: 8px;
+    }
+
+    .sub-title {
+      font-weight: normal;
+      color: #999;
+      font-size: 12px;
+      margin-left: 8px;
+    }
+  }
+
+  .card-row {
+    margin-bottom: 16px;
+    div {
+      margin-bottom: 16px;
+    }
+
+    // 覆盖上一行对 div 的 16px，避免偶联剂嵌套列再被撑高一档
+    .high-mix-nested-coupling-col {
+      margin-bottom: 8px;
+    }
+  }
+
+  .section-card {
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 6px;
+    padding: 16px;
+    height: 100%;
+    min-height: 200px;
+
+    // 高搅含嵌套偶联剂区块：取消最小高度以免留白过高，标题略收紧
+    &.section-card--high-mix {
+      min-height: 0;
+      padding: 12px 14px;
+
+      .section-title {
+        margin-bottom: 10px;
+        padding-bottom: 6px;
+      }
+
+      // 高搅主表单项略紧凑（排除偶联剂嵌套列，由 .nested-process-card 内单独控制）
+      > .ant-row > .ant-col:not(.high-mix-nested-coupling-col) nz-form-item {
+        margin-bottom: 8px;
+      }
+    }
+
+    &.extrusion-card {
+      min-height: 300px;
+    }
+
+    // 分散/后混/磁选/离心：默认仅标题栏+「需要执行」，避免空白大卡片占位
+    &.section-card--optional-process {
+      min-height: 0;
+
+      .section-title-with-execute {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+
+        .section-title-main {
+          flex: 1;
+          min-width: 0;
+        }
+
+        label.ant-checkbox-wrapper {
+          flex-shrink: 0;
+          margin: 0;
+          font-weight: normal;
+          white-space: nowrap;
+        }
+      }
+
+      .optional-process-body {
+        margin-top: 4px;
+      }
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e9ecef;
+
+      .weight-info {
+        font-size: 12px;
+        color: #666;
+        font-weight: normal;
+        margin-left: 8px;
+      }
+
+      .sub-title {
+        font-size: 12px;
+        color: #999;
+        font-weight: normal;
+        margin-left: 8px;
+      }
+
+      label {
+        margin: 0;
+        font-weight: 600;
+      }
+    }
+
+    nz-form-item {
+      margin-bottom: 12px;
+    }
+
+    input, nz-select {
+      font-size: 12px;
+    }
+
+    .range-input {
+       display: flex;
+       align-items: center;
+       
+       span {
+         font-size: 12px;
+         color: #666;
+         white-space: nowrap;
+       }
+     }
+   }
+
+   // 挤出区域特殊样式
+   .extrusion-zones {
+     margin-bottom: 16px;
+     
+     .zone-item {
+       text-align: center;
+       margin-bottom: 8px;
+       
+       .zone-label {
+         font-size: 12px;
+         color: #666;
+         margin-bottom: 4px;
+         font-weight: 500;
+       }
+       
+       .zone-input {
+         input {
+           text-align: center;
+           font-size: 12px;
+         }
+       }
+     }
+   }
+
+   // 压力输入框样式
+   .pressure-input {
+     display: flex;
+     align-items: center;
+     
+     span {
+       font-size: 12px;
+       color: #666;
+       white-space: nowrap;
+     }
+   }
+
+   // 内联标签输入框样式
+    .inline-label-input {
+     display: flex;
+     align-items: center;
+     
+     span {
+       font-size: 12px;
+       color: #666;
+       white-space: nowrap;
+     }
+   }
+
+   // 高搅内嵌套的偶联剂工序卡片（紧凑布局，避免与 .card-row div 外边距重复累加）
+   .nested-process-card {
+     background: #fff;
+     border: 1px solid #e9ecef;
+     border-radius: 4px;
+     padding: 8px 10px 10px;
+     margin: 0 0 4px;
+     box-shadow: none;
+
+     // .card-row 内全局 `div { margin-bottom: 16px }` 会作用于内部 ant-col，归零后统一只用表单项控制行距
+     div.ant-col {
+       margin-bottom: 0;
+     }
+
+     // 各添加方式行数不同：统一表单项垂直间距（含仅有一行的「添加方式」与下一组字段之间）
+     nz-form-item {
+       margin-bottom: 12px;
+     }
+
+     .nested-process-card-title {
+       font-size: 12px;
+       font-weight: 600;
+       color: #333;
+       margin: 0 0 8px;
+       padding-bottom: 4px;
+       border-bottom: 1px solid #f0f0f0;
+       line-height: 1.3;
+     }
+   }
+
+  nz-form-item {
+    margin-bottom: 16px;
+  }
+
+  nz-form-label {
+    font-size: 13px;
+  }
+
+  .ant-form-item-label > label {
+    font-size: 13px;
+  }
+
+  .ant-select,
+  .ant-input {
+    font-size: 13px;
+  }
+
+  .ant-checkbox-wrapper {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  // 挤出模块样式
+  .section-card {
+    .sub-title {
+      font-size: 12px;
+      color: #999;
+      font-weight: normal;
+      margin-left: 8px;
+    }
+
+    .range-input {
+      display: flex;
+      align-items: center;
+      
+      input {
+        text-align: center;
+      }
+      
+      span {
+        color: #666;
+        font-size: 14px;
+      }
+    }
+
+    // 挤出区域温度设置行
+    .extrusion-zones {
+      .ant-col {
+        text-align: center;
+        
+        nz-form-label {
+          justify-content: center;
+        }
+      }
+    }
+
+    // 工艺用途文本域
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+  }
+
+  // 离心模块样式
+  .centrifuge-card {
+    nz-input-group {
+      .ant-input-group-addon {
+        background-color: #fafafa;
+        border-color: #d9d9d9;
+        color: #666;
+        font-size: 12px;
+      }
+    }
+  }
+
+  // 表单项间距优化
+  nz-form-item {
+    margin-bottom: 16px;
+    
+    nz-form-label {
+      font-size: 13px;
+      
+      &[nzSpan="10"] {
+        font-size: 12px;
+      }
+    }
+  }
+
+  // 输入框样式优化
+  input[nz-input], nz-select {
+    font-size: 13px;
+    
+    &::placeholder {
+      color: #bfbfbf;
+      font-size: 12px;
+    }
+  }
+
+  // 选择框样式
+  nz-select {
+    .ant-select-selector {
+      font-size: 13px;
+    }
+  }
+
+  // 测试区域样式
+  .test-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+    
+    nz-form-item {
+      margin-bottom: 12px;
+      
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+    
+    .ant-checkbox-wrapper {
+      font-size: 14px;
+      font-weight: 500;
+    }
+    
+    button {
+      width: 120px;
+    }
+  }
+}

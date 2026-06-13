@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.matai.formula.dao.HazardousSubstanceMapper">
+
+    <resultMap id="VoResultMap" type="com.matai.formula.pojo.vo.HazardousSubstanceVo">
+        <result column="id" property="id" jdbcType="BIGINT"/>
+        <result column="customer_id" property="customerId" jdbcType="BIGINT"/>
+        <result column="customerCode" property="customerCode" jdbcType="VARCHAR"/>
+        <result column="customerName" property="customerName" jdbcType="VARCHAR"/>
+        <result column="file_uuid" property="fileUuid" jdbcType="VARCHAR"/>
+        <result column="file_name" property="fileName" jdbcType="VARCHAR"/>
+        <result column="version" property="version" jdbcType="VARCHAR"/>
+        <result column="description" property="description" jdbcType="VARCHAR"/>
+        <result column="updater_name" property="updaterName" jdbcType="VARCHAR"/>
+        <result column="update_time" property="updateTime" jdbcType="TIMESTAMP"/>
+        <result column="is_fixed" property="isFixed" jdbcType="BOOLEAN"/>
+    </resultMap>
+
+    <select id="selectPageWithCustomer" resultMap="VoResultMap">
+        SELECT
+            hs.id,
+            hs.customer_id,
+            c.code AS customerCode,
+            c.name AS customerName,
+            hs.file_uuid,
+            hs.file_name,
+            CONCAT('V', (SELECT COUNT(*) + 1 FROM apqp_hazardous_substance_history hsh 
+                WHERE hsh.substance_id = hs.id AND hsh.deleted = 0)) AS version,
+            hs.description,
+            hs.updater_name,
+            hs.update_time,
+            CASE WHEN c.code = 'K0000' THEN 1 ELSE 0 END AS is_fixed
+        FROM apqp_hazardous_substance hs
+        LEFT JOIN apqp_customer c ON hs.customer_id = c.id AND c.deleted = 0
+        <where>
+            hs.deleted = 0
+            <if test="query.keyword != null and query.keyword != ''">
+                AND (c.name LIKE CONCAT('%', #{query.keyword}, '%') 
+                OR c.code LIKE CONCAT('%', #{query.keyword}, '%'))
+            </if>
+        </where>
+        ORDER BY CASE WHEN c.code = 'K0000' THEN 0 ELSE 1 END, c.code ASC, hs.id ASC
+    </select>
+
+    <update id="logicDeleteByCustomerIds">
+        UPDATE apqp_hazardous_substance
+        SET deleted = 1,
+            update_by = #{updateBy},
+            update_time = CURRENT_TIMESTAMP
+        WHERE customer_id IN
+        <foreach collection="customerIds" item="customerId" open="(" separator="," close=")">
+            #{customerId}
+        </foreach>
+        AND deleted = 0
+    </update>
+
+</mapper>

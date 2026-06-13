@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.matai.formula.dao.ReviewTaskMapper">
+
+    <!-- 根据表单实例ID查询评审任务列表 -->
+    <select id="listByProjectFormId" resultType="com.matai.formula.pojo.entity.ReviewTask">
+        SELECT
+            id,
+            project_form_id AS projectFormId,
+            revision,
+            status,
+            reviewer_id AS reviewerId,
+            reviewer_name AS reviewerName,
+            conclusion,
+            opinion,
+            create_time AS createTime,
+            update_time AS updateTime,
+            create_by AS createBy,
+            update_by AS updateBy,
+            deleted
+        FROM apqp_review_task
+        WHERE deleted = 0
+          AND project_form_id = #{projectFormId}
+        ORDER BY create_time DESC
+    </select>
+
+    <!-- 查询待评审任务 -->
+    <select id="getPendingTask" resultType="com.matai.formula.pojo.entity.ReviewTask">
+        SELECT
+            id,
+            project_form_id AS projectFormId,
+            revision,
+            status,
+            reviewer_id AS reviewerId,
+            reviewer_name AS reviewerName,
+            conclusion,
+            opinion,
+            create_time AS createTime,
+            update_time AS updateTime,
+            create_by AS createBy,
+            update_by AS updateBy,
+            deleted
+        FROM apqp_review_task
+        WHERE deleted = 0
+          AND project_form_id = #{projectFormId}
+          AND revision = #{revision}
+          AND status = '待评审'
+        LIMIT 1
+    </select>
+
+</mapper>

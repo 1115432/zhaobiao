@@ -1,0 +1,1981 @@
+{
+  "entry": {
+    "no": "35",
+    "stage": "第二阶段产品设计与开发",
+    "fileNumber": "ZL-CX-06B-30",
+    "content": "饼料打样记录",
+    "note": "",
+    "categories": [
+      "车规品全新开发",
+      "车规的配方变更/工规品的开发-引用基础DFMEA",
+      "配方变更（原料种类不变，比例）引用家族DFMEA",
+      "工艺变更（工序和参数）引用家族PFMEA"
+    ]
+  },
+  "sheetName": "饼料打样记录",
+  "sheetData": {
+    "data": [
+      [
+        {
+          "value": "饼料打样记录",
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 18,
+            "bold": true,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": null,
+            "right": null,
+            "top": null,
+            "bottom": null
+          },
+          "number_format": "General"
+        },
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": null,
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": null,
+            "right": null,
+            "top": null,
+            "bottom": null
+          },
+          "number_format": "General"
+        },
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": null,
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": null,
+            "right": null,
+            "top": null,
+            "bottom": null
+          },
+          "number_format": "General"
+        },
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": null,
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": null,
+            "right": null,
+            "top": null,
+            "bottom": null
+          },
+          "number_format": "General"
+        },
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": null,
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": null,
+            "right": null,
+            "top": null,
+            "bottom": null
+          },
+          "number_format": "General"
+        },
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": null,
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": null,
+            "right": null,
+            "top": null,
+            "bottom": null
+          },
+          "number_format": "General"
+        },
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": null,
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": null,
+            "right": null,
+            "top": null,
+            "bottom": null
+          },
+          "number_format": "General"
+        },
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": null,
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": null,
+            "right": null,
+            "top": null,
+            "bottom": null
+          },
+          "number_format": "General"
+        }
+      ],
+      [
+        {
+          "value": "产品名称",
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": "center",
+            "wrapText": true,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": "低应力封装用环氧塑封料",
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "Times New Roman",
+            "size": 10.5,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrapText": true,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": null,
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": null,
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": "顾客名称",
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 10.5,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": "center",
+            "wrapText": true,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": "华为技术有限公司",
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrapText": true,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": null,
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": null,
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": "规格/型号",
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": "center",
+            "wrapText": true,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": "EMG-900-LS",
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "Times New Roman",
+            "size": 10.5,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrapText": true,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        }
+      ],
+      [
+        {
+          "value": "序号",
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": true,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": null,
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": "试验阶段",
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": true,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": null,
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": "产品型号",
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": true,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": null,
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": "产品批号",
+          "formula": null,
+          "fill": {
+            "fgColor": "FFFFFFFF",
+            "bgColor": "Values must be of type <class 'str'>",
+            "patternType": "solid"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": true,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": null,
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": "饼料规格",
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": true,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": null,
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": "实验目的",
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": true,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": null,
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": "结果反馈",
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": true,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": null,
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": "备注",
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": true,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": null,
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        }
+      ],
+      [
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": "center",
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": "center",
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": "center",
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": "center",
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": "center",
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": "center",
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": "center",
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": "center",
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        }
+      ],
+      [
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": "center",
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": "center",
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": "center",
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": "center",
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": "center",
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": "center",
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": "center",
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": "center",
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        }
+      ],
+      [
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": "center",
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": "center",
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": "center",
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": "center",
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": "center",
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": "center",
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": "center",
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": "center",
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        }
+      ],
+      [
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": "center",
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": "center",
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": "center",
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": "center",
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": "center",
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": "center",
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": "center",
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        },
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": "center",
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": "thin",
+            "right": "thin",
+            "top": "thin",
+            "bottom": "thin"
+          },
+          "number_format": "General"
+        }
+      ],
+      [
+        {
+          "value": "制定",
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": null,
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": null,
+            "right": null,
+            "top": null,
+            "bottom": null
+          },
+          "number_format": "General"
+        },
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": null,
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": null,
+            "right": null,
+            "top": null,
+            "bottom": null
+          },
+          "number_format": "General"
+        },
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": null,
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": null,
+            "right": null,
+            "top": null,
+            "bottom": null
+          },
+          "number_format": "yyyy\"年\"m\"月\"d\"日\";@"
+        },
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "FFFFFFFF",
+            "bgColor": "Values must be of type <class 'str'>",
+            "patternType": "solid"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": null,
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": null,
+            "right": null,
+            "top": null,
+            "bottom": null
+          },
+          "number_format": "General"
+        },
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": null,
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": null,
+            "right": null,
+            "top": null,
+            "bottom": null
+          },
+          "number_format": "General"
+        },
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": null,
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": null,
+            "right": null,
+            "top": null,
+            "bottom": null
+          },
+          "number_format": "General"
+        },
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": null,
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": null,
+            "right": null,
+            "top": null,
+            "bottom": null
+          },
+          "number_format": "General"
+        },
+        {
+          "value": null,
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": null,
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": null,
+            "right": null,
+            "top": null,
+            "bottom": null
+          },
+          "number_format": "General"
+        }
+      ]
+    ],
+    "merged_cells": [
+      {
+        "range": "A1:F1",
+        "start_row": 1,
+        "start_col": 1,
+        "end_row": 1,
+        "end_col": 6
+      },
+      {
+        "range": "E2:F2",
+        "start_row": 2,
+        "start_col": 5,
+        "end_row": 2,
+        "end_col": 6
+      },
+      {
+        "range": "B2:C2",
+        "start_row": 2,
+        "start_col": 2,
+        "end_row": 2,
+        "end_col": 3
+      }
+    ],
+    "max_row": 8,
+    "max_col": 8
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "pageKey": "product_process_special_char",
+  "bindings": [
+    {
+      "field": "productName",
+      "type": "text",
+      "target": "B3:I3"
+    }
+  ]
+}

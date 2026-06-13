@@ -1,0 +1,59 @@
+{
+  "pageKey": "pilot_production_record",
+  "bindings": [
+    {
+      "field": "productName",
+      "type": "text",
+      "target": "K4"
+    },
+    {
+      "field": "customerName",
+      "type": "text",
+      "target": "K4"
+    },
+    {
+      "field": "productModel",
+      "type": "text",
+      "target": "B4:F4"
+    },
+    {
+      "field": "recordTable",
+      "type": "table",
+      "target": "A6:E6",
+      "columns": [
+        "seq",
+        "testPhase",
+        "productModel",
+        "batchNo",
+        "testPurpose",
+        "formulaChange",
+        "processParam",
+        "result",
+        "remark"
+      ],
+      "maxRows": 1
+    },
+    {
+      "field": "drafter.name",
+      "type": "text",
+      "target": "B23:J23"
+    },
+    {
+      "field": "drafter.date",
+      "type": "date",
+      "target": "K23",
+      "format": "yyyy-MM-dd"
+    },
+    {
+      "field": "reviewer.name",
+      "type": "text",
+      "target": "K4"
+    },
+    {
+      "field": "reviewer.date",
+      "type": "date",
+      "target": "K4",
+      "format": "yyyy-MM-dd"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "pageKey": "change_list",
+  "bindings": [
+    {
+      "field": "changeTable",
+      "type": "table",
+      "target": "B3:O3",
+      "columns": [
+        "seq",
+        "receiveDate",
+        "customer",
+        "changeSource",
+        "changeNo",
+        "formulaVersion",
+        "productModel",
+        "changeDesc",
+        "planDate",
+        "responsible",
+        "cnSubmitDate",
+        "ppapSubmitDate",
+        "ppapApproveDate",
+        "implementDate"
+      ],
+      "maxRows": 1
+    }
+  ]
+}

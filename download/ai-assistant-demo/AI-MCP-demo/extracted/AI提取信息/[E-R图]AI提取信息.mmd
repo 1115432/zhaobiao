@@ -1,0 +1,29 @@
+erDiagram
+    DOC_INFO ||--o{ DOC_ANALYSIS_RESULT : "包含分析结果"
+    DOC_INFO ||--o{ CHAT_HISTORY : "包含对话记录"
+
+    DOC_INFO {
+        bigint id PK "文档ID"
+        varchar file_name "文件名称"
+        bigint file_size "文件大小(字节)"
+        text content "文档全文内容"
+        varchar upload_path "上传存储路径"
+        datetime created_at "上传时间"
+    }
+
+    DOC_ANALYSIS_RESULT {
+        bigint id PK "结果ID"
+        bigint doc_id FK "文档ID"
+        varchar category "信息类别"
+        text content "提取内容"
+        varchar confidence "置信度(高/中/低)"
+        datetime created_at "提取时间"
+    }
+
+    CHAT_HISTORY {
+        bigint id PK "记录ID"
+        varchar session_id "会话ID"
+        varchar role "角色(user/assistant/system)"
+        longtext content "消息内容"
+        datetime created_at "消息时间"
+    }

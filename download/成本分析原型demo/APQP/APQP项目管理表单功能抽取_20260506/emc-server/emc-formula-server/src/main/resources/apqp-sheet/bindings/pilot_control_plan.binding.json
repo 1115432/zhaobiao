@@ -1,0 +1,10 @@
+{
+  "pageKey": "pilot_control_plan",
+  "bindings": [
+    {
+      "field": "footer.fileCodeVersion",
+      "type": "text",
+      "target": "A3"
+    }
+  ]
+}

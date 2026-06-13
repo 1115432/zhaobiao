@@ -1,0 +1,68 @@
+<div class="content-container">
+  <div class="toolbar">
+    <button nz-button nzType="primary" nzSize="small" (click)="exportTasks()">
+      <i nz-icon nzType="export"></i> 批量导出内容
+    </button>
+  </div>
+
+  <nz-spin [nzSpinning]="loading">
+    <div class="table-container">
+      <!-- 树状表格 -->
+      <table class="tree-table">
+        <thead>
+          <tr>
+            <th style="width: 200px;">序号</th>
+            <th>内容</th>
+            <th style="width: 100px;">状态</th>
+            <th style="width: 120px;">责任部门</th>
+            <th style="width: 120px;">责任人</th>
+            <th style="width: 120px;">审核人</th>
+            <th style="width: 120px;">计划完成时间</th>
+            <th style="width: 120px;">实际完成日期</th>
+            <th style="width: 200px;">操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          <ng-container *ngFor="let stage of stageGroups; trackBy: trackByStage">
+            <!-- 阶段标题行 -->
+            <tr class="stage-row" (click)="toggleStage(stage)">
+              <td class="stage-index-cell">
+                <span class="expand-icon">{{ stage.expanded ? '-' : '+' }}</span>
+              </td>
+              <td colspan="8" class="stage-title-cell">
+                <span class="stage-title">{{ getStageTitle(stage) }}</span>
+              </td>
+            </tr>
+            
+            <!-- 任务行 -->
+            <ng-container *ngIf="stage.expanded">
+              <tr class="task-row" *ngFor="let task of stage.tasks; trackBy: trackByTask">
+                <td class="task-index-cell">{{ task['globalIndex'] }}</td>
+                <td class="task-content-cell">{{ task.contentName }}</td>
+                <td>
+                  <span class="status-wrapper">
+                    <i class="status-icon" nz-icon nzType="exclamation-circle"
+                       *ngIf="task.isDelayed && isDelayStatus(task.status)"></i>
+                    <span class="task-status" [ngClass]="getStatusClass(task.status)">{{ task.status }}</span>
+                  </span>
+                </td>
+                <td>{{ task.departmentName || '-' }}</td>
+                <td>{{ task.responsibleName || '-' }}</td>
+                <td>{{ task.reviewerName || '-' }}</td>
+                <td>{{ task.planCompleteDate || '-' }}</td>
+                <td>{{ task.actualCompleteDate || '-' }}</td>
+                <td>
+                  <a class="action-link" (click)="viewTask(task)">查看</a>
+                  <a class="action-link" (click)="editTask(task)">编辑</a>
+                  <a class="action-link" *ngIf="canSubmit(task)" (click)="submitTask(task)">提交</a>
+                  <a class="action-link" *ngIf="canWithdraw(task)" (click)="withdrawTask(task)">撤回</a>
+                  <a class="action-link" *ngIf="canReview(task)" (click)="reviewTask(task)">审核</a>
+                </td>
+              </tr>
+            </ng-container>
+          </ng-container>
+        </tbody>
+      </table>
+    </div>
+  </nz-spin>
+</div>

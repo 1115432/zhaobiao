@@ -1,0 +1,31 @@
+{
+  "pageKey": "scale_up_review_record",
+  "bindings": [
+    {
+      "field": "reviewSummary",
+      "type": "text",
+      "target": "B7:G7"
+    },
+    {
+      "field": "issues",
+      "type": "text",
+      "target": "B7:G7"
+    },
+    {
+      "field": "conclusion",
+      "type": "text",
+      "target": "B7:G7"
+    },
+    {
+      "field": "approver.name",
+      "type": "text",
+      "target": "G19"
+    },
+    {
+      "field": "approver.date",
+      "type": "date",
+      "target": "H19",
+      "format": "yyyy-MM-dd"
+    }
+  ]
+}

@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>38. 会议纪要(中试）</title>
+  <style>
+
+  :root {
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: #f7f7f7;
+    color: #222;
+  }
+
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 20px;
+    background: #ffffff;
+    border-bottom: 1px solid #ccc;
+  }
+
+  .toolbar-left {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .page-title {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.2;
+    word-break: break-word;
+  }
+
+  .page-subtitle {
+    color: #666;
+    font-size: 12px;
+  }
+
+  .toolbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .toolbar-actions a,
+  .toolbar-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 8px 16px;
+    background: #4CAF50;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    text-decoration: none;
+  }
+
+  .toolbar-actions a:hover,
+  .toolbar-actions button:hover {
+    background: #45a049;
+  }
+
+  .container {
+    padding: 20px;
+  }
+
+  .meta-card {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .meta-item {
+    padding: 12px 14px;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+
+  .meta-label {
+    margin-bottom: 6px;
+    color: #666;
+    font-size: 12px;
+  }
+
+  .meta-value {
+    word-break: break-word;
+  }
+
+  .sheet-wrapper {
+    overflow: auto;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+
+  .sheet-content {
+    min-height: 600px;
+    padding: 12px;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    background: #fff;
+  }
+
+  td,
+  th {
+    border: 1px solid #ccc;
+    padding: 4px 8px;
+    min-width: 80px;
+    height: 25px;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .merged-cell {
+    text-align: center;
+    font-weight: bold;
+  }
+
+  .missing-sheet {
+    padding: 24px;
+    background: #fffdf2;
+    border: 1px solid #e3d8a3;
+    border-radius: 4px;
+    line-height: 1.7;
+  }
+
+  .missing-sheet h2 {
+    margin: 0 0 12px;
+    font-size: 18px;
+  }
+
+  .missing-sheet p {
+    margin: 0 0 10px;
+  }
+
+  .index-table td,
+  .index-table th {
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .status-ok {
+    color: #1f7a1f;
+    font-weight: bold;
+  }
+
+  .status-missing {
+    color: #9a6a00;
+    font-weight: bold;
+  }
+
+  @media (max-width: 720px) {
+    .toolbar {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .container {
+      padding: 12px;
+    }
+
+    .sheet-content {
+      padding: 8px;
+    }
+  }
+
+    body {
+      background: #fff;
+    }
+
+    .page-sheet {
+      overflow: auto;
+      padding: 0;
+    }
+
+    .page-sheet .sheet-content {
+      min-height: 0;
+      padding: 0;
+    }
+
+    .page-sheet .missing-sheet {
+      margin: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-sheet">
+    <div class="sheet-content" id="sheetContent"></div>
+  </div>
+
+  <script>
+    const PAGE_PAYLOAD = {"entry":{"no":"38","stage":"第二阶段产品设计与开发","fileNumber":"ZL-CX-06B-33","content":"会议纪要(中试）","note":"","categories":["车规品全新开发","车规的配方变更/工规品的开发-引用基础DFMEA","配方变更（原料种类不变，比例）引用家族DFMEA"]},"sheetName":"会议纪要（中试）","sheetData":{"data":[[{"value":"会议纪要","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":18,"bold":true,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":"center","vertical":"center","wrapText":null,"textRotation":0},"border":{"left":null,"right":null,"top":null,"bottom":null},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":11,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":null,"vertical":null,"wrapText":null,"textRotation":0},"border":{"left":null,"right":null,"top":null,"bottom":null},"number_format":"General"}],[{"value":"题  目","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":12,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":"center","vertical":"center","wrapText":true,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":"样件设计评审会议","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":12,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":"center","vertical":"center","wrapText":true,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"}],[{"value":"时  间","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":12,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":"center","vertical":"center","wrapText":true,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":"='设计评审记录 '!F5","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"Times New Roman","size":12,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":"center","vertical":"center","wrapText":true,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"}],[{"value":"地  点","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":12,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":"center","vertical":"center","wrapText":true,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":"202会议室","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":12,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":"center","vertical":"center","wrapText":true,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"}],[{"value":"参加人员","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":12,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":"center","vertical":"center","wrapText":true,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":"谭伟、段杨杨、侍二增、崔亮、蒋慧珺、易健、周林、刘红杰、范丹丹","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":12,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":"center","vertical":"center","wrapText":true,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"}],[{"value":"会","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":12,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":"center","vertical":"center","wrapText":true,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":"1．DFMEA","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"Times New Roman","size":12,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":"justify","vertical":"center","wrapText":true,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"}],[{"value":"议","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":12,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":"center","vertical":"center","wrapText":true,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":"2．样件控制计划","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"Times New Roman","size":12,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":"justify","vertical":"center","wrapText":true,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"}],[{"value":"资","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":12,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":"center","vertical":"center","wrapText":true,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":"3．初始配方单","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"Times New Roman","size":12,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":"justify","vertical":"center","wrapText":true,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"}],[{"value":"料","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":12,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":"center","vertical":"center","wrapText":true,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":"4.  产品检验报告","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"Times New Roman","size":12,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":"justify","vertical":"center","wrapText":true,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"}],[{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":11,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":null,"vertical":"center","wrapText":true,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"Times New Roman","size":12,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":"justify","vertical":"center","wrapText":true,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"}],[{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":11,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":null,"vertical":"center","wrapText":true,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"Times New Roman","size":12,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":"justify","vertical":"center","wrapText":true,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"}],[{"value":"会仪内容","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":12,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":"center","vertical":"center","wrapText":true,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":"在评审会上大家对智能功率模块用高导热环氧塑封料研发的工作进行了总结，对项目组的工作成果给予了充分的肯定。《DFMEA》中分析了对顾客端可能出现失效原因的分析，也做出相应的探测失效手段以及预防失效方法。样件控制计划识别对特殊特性的要求，满足样件正常生产控制。《产品检验报告》中符合顾客要求提出的质量目标，包括1、凝胶化时间，流动长度，满足顾客封装要求；2、导热性良好，3、吸水率、粘结力、a1、a2达到顾客可靠性技术指标要求。4、Br、Sb满足ROSH\\REACH，阻燃性1/8达FV0级，满足UL安全的要求。生产所需原材料，都为公司优质供应商，原材料品质保障，货源充足。本项目生产工艺属于公司主导材料生产，生产工艺成熟。生产材料需要低温存储，公司冷仓库，和冷运车能满足低温存储要求。\n大家认为试制样品满足对顾客的要求，并且得到顾客确认产品性能符合要求。","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":12,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":"left","vertical":"top","wrapText":true,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"}],[{"value":"会议结论","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":12,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":"center","vertical":"center","wrapText":true,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":"低应力封装用环氧塑封料的设计合理，样件性能满足顾客要求，具有生产制造的可行性，可转入下一阶段。","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":12,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":"justify","vertical":"center","wrapText":true,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"}],[{"value":"编制：范丹丹","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":12,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":"justify","vertical":"center","wrapText":null,"textRotation":0},"border":{"left":null,"right":null,"top":null,"bottom":null},"number_format":"General"},{"value":"=B4","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":11,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":"left","vertical":"center","wrapText":null,"textRotation":0},"border":{"left":null,"right":null,"top":null,"bottom":null},"number_format":"yyyy\"年\"m\"月\"d\"日\";@"}],[{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":12,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":"left","vertical":"center","wrapText":null,"textRotation":0},"border":{"left":null,"right":null,"top":null,"bottom":null},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":11,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":"left","vertical":"center","wrapText":null,"textRotation":0},"border":{"left":null,"right":null,"top":null,"bottom":null},"number_format":"yyyy\"年\"m\"月\"d\"日\";@"}],[{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":11,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":null,"vertical":null,"wrapText":null,"textRotation":0},"border":{"left":null,"right":null,"top":null,"bottom":null},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":11,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":"center","vertical":"center","wrapText":null,"textRotation":0},"border":{"left":null,"right":null,"top":null,"bottom":null},"number_format":"General"}]],"merged_cells":[{"range":"A2:B2","start_row":1,"start_col":1,"end_row":1,"end_col":2}],"max_row":16,"max_col":2}};
+
+    function applyFontStyles(cellElement, cellData) {
+      if (!cellData.font) {
+        return;
+      }
+
+      if (cellData.font.name) {
+        cellElement.style.fontFamily = cellData.font.name;
+      }
+      if (cellData.font.size) {
+        cellElement.style.fontSize = cellData.font.size + 'pt';
+      }
+      if (cellData.font.bold) {
+        cellElement.style.fontWeight = 'bold';
+      }
+      if (cellData.font.italic) {
+        cellElement.style.fontStyle = 'italic';
+      }
+      if (cellData.font.underline) {
+        cellElement.style.textDecoration = 'underline';
+      }
+      if (/^[0-9a-fA-F]{6,8}$/.test(cellData.font.color || '')) {
+        cellElement.style.color = '#' + cellData.font.color;
+      }
+    }
+
+    function applyFillStyles(cellElement, cellData) {
+      if (/^[0-9a-fA-F]{6,8}$/.test(cellData.fill && cellData.fill.fgColor || '')) {
+        cellElement.style.backgroundColor = '#' + cellData.fill.fgColor;
+      }
+    }
+
+    function applyAlignmentStyles(cellElement, cellData) {
+      if (!cellData.alignment) {
+        return;
+      }
+
+      if (cellData.alignment.horizontal === 'center') {
+        cellElement.style.textAlign = 'center';
+      } else if (cellData.alignment.horizontal === 'right') {
+        cellElement.style.textAlign = 'right';
+      } else if (cellData.alignment.horizontal === 'left') {
+        cellElement.style.textAlign = 'left';
+      }
+
+      if (cellData.alignment.vertical === 'center') {
+        cellElement.style.verticalAlign = 'middle';
+      } else if (cellData.alignment.vertical === 'top') {
+        cellElement.style.verticalAlign = 'top';
+      } else if (cellData.alignment.vertical === 'bottom') {
+        cellElement.style.verticalAlign = 'bottom';
+      }
+
+      if (cellData.alignment.wrapText) {
+        cellElement.style.whiteSpace = 'pre-wrap';
+      }
+    }
+
+    function applyBorderStyles(cellElement, cellData) {
+      if (!cellData.border) {
+        return;
+      }
+
+      if (cellData.border.left && cellData.border.left !== 'None') {
+        cellElement.style.borderLeft = '1px solid #000';
+      }
+      if (cellData.border.right && cellData.border.right !== 'None') {
+        cellElement.style.borderRight = '1px solid #000';
+      }
+      if (cellData.border.top && cellData.border.top !== 'None') {
+        cellElement.style.borderTop = '1px solid #000';
+      }
+      if (cellData.border.bottom && cellData.border.bottom !== 'None') {
+        cellElement.style.borderBottom = '1px solid #000';
+      }
+    }
+
+    function renderMissingState() {
+      const container = document.getElementById('sheetContent');
+      container.innerHTML = '';
+
+      const panel = document.createElement('div');
+      panel.className = 'missing-sheet';
+      panel.innerHTML = [
+        '<h2>未找到独立工作表</h2>',
+        '<p>当前条目来自“新产品开发流程分类-”，但工作簿中没有找到可直接拆分的原始工作表。</p>',
+        PAGE_PAYLOAD.entry.note ? '<p>备注：' + PAGE_PAYLOAD.entry.note + '</p>' : '',
+        '<p>此页面保留了条目标题、阶段、文件编号和适用分类，方便单独查阅。</p>'
+      ].join('');
+
+      container.appendChild(panel);
+    }
+
+    function renderSheet() {
+      const container = document.getElementById('sheetContent');
+      container.innerHTML = '';
+
+      if (!PAGE_PAYLOAD.sheetData) {
+        renderMissingState();
+        return;
+      }
+
+      const table = document.createElement('table');
+      const sheetData = PAGE_PAYLOAD.sheetData;
+
+      for (let rowIndex = 0; rowIndex < sheetData.max_row; rowIndex += 1) {
+        const row = document.createElement('tr');
+
+        for (let colIndex = 0; colIndex < sheetData.max_col; colIndex += 1) {
+          const cell = document.createElement('td');
+          const cellData = sheetData.data[rowIndex] && sheetData.data[rowIndex][colIndex];
+
+          if (cellData) {
+            cell.textContent = cellData.value == null ? '' : String(cellData.value);
+            applyFontStyles(cell, cellData);
+            applyFillStyles(cell, cellData);
+            applyAlignmentStyles(cell, cellData);
+            applyBorderStyles(cell, cellData);
+          }
+
+          row.appendChild(cell);
+        }
+
+        table.appendChild(row);
+      }
+
+      if (Array.isArray(sheetData.merged_cells)) {
+        sheetData.merged_cells.forEach((merge) => {
+          const startRow = merge.start_row - 1;
+          const startCol = merge.start_col - 1;
+          const rowSpan = merge.end_row - merge.start_row + 1;
+          const colSpan = merge.end_col - merge.start_col + 1;
+          const targetCell = table.rows[startRow] && table.rows[startRow].cells[startCol];
+
+          if (!targetCell) {
+            return;
+          }
+
+          targetCell.rowSpan = rowSpan;
+          targetCell.colSpan = colSpan;
+          targetCell.classList.add('merged-cell');
+
+          for (let rowIndex = startRow; rowIndex < startRow + rowSpan; rowIndex += 1) {
+            for (let colIndex = startCol; colIndex < startCol + colSpan; colIndex += 1) {
+              if (rowIndex === startRow && colIndex === startCol) {
+                continue;
+              }
+
+              const hiddenCell = table.rows[rowIndex] && table.rows[rowIndex].cells[colIndex];
+              if (hiddenCell) {
+                hiddenCell.style.display = 'none';
+              }
+            }
+          }
+        });
+      }
+
+      container.appendChild(table);
+    }
+
+    renderSheet();
+  </script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<nz-spin [nzSpinning]="loading">
+  <form nz-form [formGroup]="form" nzLayout="vertical">
+    <nz-form-item>
+      <nz-form-label nzRequired>客户名称</nz-form-label>
+      <nz-form-control [nzErrorTip]="getNameErrorTip()">
+        <input nz-input formControlName="name" placeholder="请输入客户名称，不超过100字符" maxlength="100" />
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label nzRequired>客户代码</nz-form-label>
+      <nz-form-control [nzErrorTip]="getCodeErrorTip()">
+        <input nz-input formControlName="code" placeholder="请输入客户代码，不超过50字符" maxlength="50" />
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label nzRequired>销售负责人</nz-form-label>
+      <nz-form-control [nzErrorTip]="getSalesOwnerErrorTip()">
+        <input nz-input formControlName="salesOwner" placeholder="请输入销售负责人，不超过50字符" maxlength="50" />
+      </nz-form-control>
+    </nz-form-item>
+  </form>
+</nz-spin>

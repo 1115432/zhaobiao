@@ -1,0 +1,26 @@
+{
+  "pageKey": "sample_production_plan",
+  "bindings": [
+    {
+      "field": "productName",
+      "type": "text",
+      "target": "B3:E3"
+    },
+    {
+      "field": "productModel",
+      "type": "text",
+      "target": "G3"
+    },
+    {
+      "field": "compileDate",
+      "type": "date",
+      "target": "G4:I4",
+      "format": "yyyy-MM-dd"
+    },
+    {
+      "field": "footer.retentionYears",
+      "type": "text",
+      "target": "C8"
+    }
+  ]
+}

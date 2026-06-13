@@ -1,0 +1,441 @@
+<!-- 生产记录详情页（全屏视图） -->
+<div class="production-record-detail">
+  <!-- 顶部操作栏 -->
+  <div class="detail-header">
+    <span class="detail-header-title">配方检查下单</span>
+    <button class="detail-close-btn" (click)="goBack()">✕</button>
+  </div>
+
+  <!-- 加载状态 -->
+  <div *ngIf="loading" class="loading-container">
+    <nz-spin nzTip="加载中..."></nz-spin>
+  </div>
+
+  <!-- 详情内容 -->
+  <div *ngIf="!loading && detailData" class="detail-body">
+    <!-- 1）顶部基本信息栏 -->
+    <div class="info-card">
+      <div class="info-row">
+        <div class="info-item">
+          <span class="info-label">型号:</span>
+          <span class="info-value">{{ detailData.formulaName || '-' }}</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">料类型:</span>
+          <span class="info-value">{{ getMaterialTypeText() }}</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">总生产量(kg):</span>
+          <span class="info-value">{{ getTotalWeight() }}</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">最大颗粒度:</span>
+          <span class="info-value">{{ detailData.maxParticleSize || detailData.orderData?.maxParticleSize || '-' }}</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">配料时每袋最大重量(kg):</span>
+          <span class="info-value">{{ getMaxBagWeight() }}</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">发单人:</span>
+          <span class="info-value">{{ detailData.issuerName || '-' }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2）配方/高搅/球磨/分袋 四栏 -->
+    <div class="section-title">配方检查 / 高搅单 / 球磨单</div>
+    <div class="three-col-layout">
+      <!-- 左栏：配方检查 -->
+      <div class="col-panel">
+        <div class="col-panel-header">配方检查</div>
+        <div class="col-panel-body">
+          <table class="mini-table">
+            <thead>
+              <tr>
+                <th>原材料代码</th>
+                <th style="text-align:left;">配比</th>
+                <th>原材料状态</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of getFormulaCheckMaterials()">
+                <td>{{ item.code || item.materialCode || '-' }}</td>
+                <td style="text-align:left;">{{ getFormulaCheckProportionDisplay(item) }}</td>
+                <td>
+                  <span class="status-tag"
+                    [ngClass]="getRawMaterialStateClass(item)">
+                    {{ getRawMaterialStateText(item) }}
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="col-panel-footer">
+          总配比: <span class="primary-color">{{ getFormulaCheckTotalProportionDisplay() }}</span>
+        </div>
+      </div>
+
+      <!-- 中栏：高搅单 -->
+      <div class="col-panel">
+        <div class="col-panel-header">高搅单</div>
+        <div class="col-panel-body">
+          <table class="mini-table">
+            <thead>
+              <tr>
+                <th>代码</th>
+                <th>名称</th>
+                <th>类型</th>
+                <th>原材料状态</th>
+                <th>重量(kg)</th>
+                <th>过筛</th>
+                <th>精度</th>
+                <th>分袋</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of getHighMixMaterials()">
+                <td>
+                  <div>{{ item.code || item.materialCode || '-' }}</div>
+                  <div *ngIf="materialReplaceTraceText(item)" class="material-replace-trace">{{ materialReplaceTraceText(item) }}</div>
+                </td>
+                <td>{{ item.name || item.materialName || '-' }}</td>
+                <td>{{ getMaterialTypeDisplay(item) }}</td>
+                <td>
+                  <span class="status-tag"
+                    [ngClass]="getRawMaterialStateClass(item)">
+                    {{ getRawMaterialStateText(item) }}
+                  </span>
+                </td>
+                <td>{{ item.weight || item.requiredWeight || 0 }}</td>
+                <td>{{ item.screenMesh || '-' }}</td>
+                <td>{{ item.accuracy || item.weighingAccuracy || '-' }}</td>
+                <td>{{ item.bag || item.bagCount || '-' }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 右栏：球磨单 -->
+      <div class="col-panel">
+        <div class="col-panel-header">
+          球磨单
+          <span class="ball-mill-tag" *ngIf="detailData.ballMillMaterialCode">{{ detailData.ballMillMaterialCode }}</span>
+          <span class="ball-mill-total" *ngIf="getBallMillTotalWeight()">生产总量: {{ getBallMillTotalWeight() }}kg</span>
+        </div>
+        <div class="col-panel-body">
+          <table class="mini-table">
+            <thead>
+              <tr>
+                <th>代码</th>
+                <th>名称</th>
+                <th>类型</th>
+                <th>原材料状态</th>
+                <th>重量(kg)</th>
+                <th>过筛</th>
+                <th>精度</th>
+                <th>分袋</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of getBallMillMaterials()">
+                <td>
+                  <div>{{ item.code || item.materialCode || '-' }}</div>
+                  <div *ngIf="materialReplaceTraceText(item)" class="material-replace-trace">{{ materialReplaceTraceText(item) }}</div>
+                </td>
+                <td>{{ item.name || item.materialName || '-' }}</td>
+                <td>{{ getMaterialTypeDisplay(item) }}</td>
+                <td>
+                  <span class="status-tag"
+                    [ngClass]="getRawMaterialStateClass(item)">
+                    {{ getRawMaterialStateText(item) }}
+                  </span>
+                </td>
+                <td>{{ item.weight || item.requiredWeight || 0 }}</td>
+                <td>{{ item.screenMesh || '-' }}</td>
+                <td>{{ item.accuracy || item.weighingAccuracy || '-' }}</td>
+                <td>{{ item.bag || item.bagCount || '-' }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 分袋统计 -->
+      <div class="bag-stats-panel">
+        <div class="bag-stats-header">分袋统计</div>
+        <div class="bag-stats-section" *ngIf="getHighMixBagStats().length > 0">
+          <div class="bag-stats-title">高搅单分袋</div>
+          <div class="bag-stats-item" *ngFor="let bag of getHighMixBagStats()">
+            <span class="bag-label">{{ bag.label }}</span>
+            <span>{{ bag.weight }} kg</span>
+          </div>
+          <div class="bag-stats-item bag-stats-total">
+            <span>合计</span>
+            <span>{{ getHighMixBagStatsTotal() }} kg</span>
+          </div>
+        </div>
+        <div class="bag-stats-section" *ngIf="getBallMillBagStats().length > 0">
+          <div class="bag-stats-title">球磨单分袋</div>
+          <div class="bag-stats-item" *ngFor="let bag of getBallMillBagStats()">
+            <span class="bag-label">{{ bag.label }}</span>
+            <span>{{ bag.weight }} kg</span>
+          </div>
+          <div class="bag-stats-item bag-stats-total">
+            <span>合计</span>
+            <span>{{ getBallMillBagStatsTotal() }} kg</span>
+          </div>
+        </div>
+        <!-- 无分袋数据时的提示 -->
+        <div class="bag-stats-section" *ngIf="getHighMixBagStats().length === 0 && getBallMillBagStats().length === 0">
+          <div class="bag-stats-title" style="color: #999;">暂无分袋数据</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3）工艺参数设置区域 -->
+    <div class="section-title">{{ getProcessTitle() }}</div>
+    <div class="process-card">
+      <div class="process-card-body">
+        <!-- 基本信息 -->
+        <div class="param-group">
+          <div class="param-group-title">基本信息</div>
+          <div class="param-grid">
+            <div class="param-item">
+              <span class="param-label">生产产线:</span>
+              <span class="param-value">{{ detailData.orderData?.productionLineConfig?.productionLine || detailData.productionLine || '-' }}</span>
+            </div>
+            <div class="param-item">
+              <span class="param-label">最大颗粒度:</span>
+              <span class="param-value">{{ detailData.orderData?.maxParticleSize || detailData.maxParticleSize || '-' }}</span>
+            </div>
+            <div class="param-item">
+              <span class="param-label">清机要求:</span>
+              <span class="param-value">{{ getCleaningLevelText() }}</span>
+            </div>
+            <div class="param-item">
+              <span class="param-label">参考批号:</span>
+              <span class="param-value">{{ detailData.orderData?.productionLineConfig?.referenceBatchNumber || detailData.orderData?.referenceBatchNo || '-' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 球磨 -->
+        <div class="param-group">
+          <div class="param-group-title">球磨</div>
+          <div class="param-grid">
+            <div class="param-item">
+              <span class="param-label">球磨机编号:</span>
+              <span class="param-value">{{ formatBallMillEquipmentDisplay(detailData.orderData?.ballMillConfig) }}</span>
+            </div>
+            <div class="param-item">
+              <span class="param-label">球磨时间:</span>
+              <span class="param-value">{{ detailData.orderData?.ballMillConfig?.time || detailData.orderData?.ballMillConfig?.ballMillTime || '-' }}</span>
+            </div>
+            <div class="param-item">
+              <span class="param-label">球磨转速:</span>
+              <span class="param-value">{{ detailData.orderData?.ballMillConfig?.speed || detailData.orderData?.ballMillConfig?.ballMillSpeed || '-' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 高搅 -->
+        <div class="param-group">
+          <div class="param-group-title">高搅</div>
+          <div class="param-grid">
+            <div class="param-item">
+              <span class="param-label">高搅机编号:</span>
+              <span class="param-value">{{ formatHighMixEquipmentDisplay(detailData.orderData?.highMixConfig) }}</span>
+            </div>
+            <div class="param-item">
+              <span class="param-label">添加方式:</span>
+              <span class="param-value">{{ getHighMixAdditionMethodText(detailData.orderData?.highMixConfig?.additionMethod || detailData.orderData?.highMixConfig?.addingMethod) }}</span>
+            </div>
+            <div class="param-item">
+              <span class="param-label">液体加入后混合时间:</span>
+              <span class="param-value">{{ detailData.orderData?.highMixConfig?.liquidAddTime || detailData.orderData?.highMixConfig?.liquidMixTime || '-' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 分散机设置 -->
+        <div class="param-group">
+          <div class="param-group-title">分散机设置</div>
+          <div class="param-grid">
+            <div class="param-item">
+              <span class="param-label">粉碎压力:</span>
+              <span class="param-value">{{ detailData.orderData?.disperserConfig?.crushingPressure || '-' }}</span>
+            </div>
+            <div class="param-item">
+              <span class="param-label">加料压力:</span>
+              <span class="param-value">{{ detailData.orderData?.disperserConfig?.feedingPressure || '-' }}</span>
+            </div>
+            <div class="param-item">
+              <span class="param-label">加料速度:</span>
+              <span class="param-value">{{ detailData.orderData?.disperserConfig?.feedingSpeed || '-' }}</span>
+            </div>
+            <div class="param-item">
+              <span class="param-label">引风频率:</span>
+              <span class="param-value">{{ detailData.orderData?.disperserConfig?.airDrawFrequency || detailData.orderData?.disperserConfig?.inducedAirFrequency || '-' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 后混 -->
+        <div class="param-group">
+          <div class="param-group-title">后混</div>
+          <div class="param-grid">
+            <div class="param-item">
+              <span class="param-label">后混时间:</span>
+              <span class="param-value">{{ detailData.orderData?.postMixConfig?.time || detailData.orderData?.postMixConfig?.postMixTime || '-' }}</span>
+            </div>
+            <div class="param-item">
+              <span class="param-label">后混转速:</span>
+              <span class="param-value">{{ detailData.orderData?.postMixConfig?.speed || detailData.orderData?.postMixConfig?.postMixSpeed || '-' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 磁选 -->
+        <div class="param-group">
+          <div class="param-group-title">磁选</div>
+          <div class="param-grid">
+            <div class="param-item">
+              <span class="param-label">磁选时间:</span>
+              <span class="param-value">{{ detailData.orderData?.magneticSeparationTime || detailData.orderData?.magneticSeparationConfig?.magneticSeparationTime || '-' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 偶联剂添加方式 -->
+        <div class="param-group">
+          <div class="param-group-title">偶联剂添加方式</div>
+          <div class="param-grid">
+            <div class="param-item">
+              <span class="param-label">添加方式:</span>
+              <span class="param-value">{{ getCouplingAgentMethodText(detailData.orderData?.couplingAgentConfig?.method || detailData.orderData?.couplingAgentConfig?.addingMethod) }}</span>
+            </div>
+            <div class="param-item">
+              <span class="param-label">添加时间:</span>
+              <span class="param-value">{{ detailData.orderData?.couplingAgentConfig?.time || detailData.orderData?.couplingAgentConfig?.addingTime || '-' }}</span>
+            </div>
+            <div class="param-item">
+              <span class="param-label">液体添加时间:</span>
+              <span class="param-value">{{ detailData.orderData?.couplingAgentConfig?.liquidAddingTime || '-' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 离心 -->
+        <div class="param-group">
+          <div class="param-group-title">离心</div>
+          <div class="param-grid">
+            <div class="param-item">
+              <span class="param-label">高频加热机电流(预热):</span>
+              <span class="param-value">{{ detailData.orderData?.centrifugeConfig?.heaterCurrent || detailData.orderData?.centrifugalConfig?.highFrequencyHeatingCurrentPreheat || '-' }}</span>
+            </div>
+            <div class="param-item">
+              <span class="param-label">高频加热机电流(开机):</span>
+              <span class="param-value">{{ detailData.orderData?.centrifugeConfig?.openCurrent || detailData.orderData?.centrifugalConfig?.highFrequencyHeatingCurrentStartup || '-' }}</span>
+            </div>
+            <div class="param-item">
+              <span class="param-label">离心机转速:</span>
+              <span class="param-value">{{ detailData.orderData?.centrifugeConfig?.speed || detailData.orderData?.centrifugalConfig?.centrifugalSpeed || '-' }}</span>
+            </div>
+            <div class="param-item">
+              <span class="param-label">震动频率:</span>
+              <span class="param-value">{{ detailData.orderData?.centrifugeConfig?.vibrationFreq || detailData.orderData?.centrifugalConfig?.vibrationFrequency || '-' }}</span>
+            </div>
+            <div class="param-item">
+              <span class="param-label">冷风机温度:</span>
+              <span class="param-value">{{ detailData.orderData?.centrifugeConfig?.coolerTemp || detailData.orderData?.centrifugalConfig?.coldAirTemperature || '-' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 挤出 -->
+        <div class="param-group">
+          <div class="param-group-title">挤出</div>
+          <div class="param-grid">
+            <div class="param-item">
+              <span class="param-label">2区温度:</span>
+              <span class="param-value">{{ detailData.orderData?.extrusionConfig?.zone2 || detailData.orderData?.extrusionConfig?.zone2Temperature || '-' }}</span>
+            </div>
+            <div class="param-item">
+              <span class="param-label">3区温度:</span>
+              <span class="param-value">{{ detailData.orderData?.extrusionConfig?.zone3 || detailData.orderData?.extrusionConfig?.zone3Temperature || '-' }}</span>
+            </div>
+            <div class="param-item">
+              <span class="param-label">4区温度:</span>
+              <span class="param-value">{{ detailData.orderData?.extrusionConfig?.zone4 || detailData.orderData?.extrusionConfig?.zone4Temperature || '-' }}</span>
+            </div>
+            <div class="param-item">
+              <span class="param-label">5区温度:</span>
+              <span class="param-value">{{ detailData.orderData?.extrusionConfig?.zone5 || detailData.orderData?.extrusionConfig?.zone5Temperature || '-' }}</span>
+            </div>
+            <div class="param-item">
+              <span class="param-label">芯轴:</span>
+              <span class="param-value">{{ detailData.orderData?.extrusionConfig?.mandrel || detailData.orderData?.extrusionConfig?.coreShaft || '-' }}</span>
+            </div>
+            <div class="param-item">
+              <span class="param-label">定量加料:</span>
+              <span class="param-value">{{ detailData.orderData?.extrusionConfig?.quantitativeFeeding || '-' }}</span>
+            </div>
+            <div class="param-item">
+              <span class="param-label">主机转速:</span>
+              <span class="param-value">{{ detailData.orderData?.extrusionConfig?.mainEngineSpeed || '-' }}</span>
+            </div>
+            <div class="param-item">
+              <span class="param-label">粉碎机转速:</span>
+              <span class="param-value">{{ detailData.orderData?.extrusionConfig?.crusherSpeed || '-' }}</span>
+            </div>
+            <div class="param-item">
+              <span class="param-label">压延片厚度:</span>
+              <span class="param-value">{{ detailData.orderData?.extrusionConfig?.rollingThickness || '-' }}</span>
+            </div>
+            <div class="param-item">
+              <span class="param-label">筛网大小:</span>
+              <span class="param-value">{{ detailData.orderData?.extrusionConfig?.meshSize || detailData.orderData?.extrusionConfig?.screenSize || '-' }}</span>
+            </div>
+            <div class="param-item">
+              <span class="param-label">凝胶时间:</span>
+              <span class="param-value">{{ getGelTimeRange() }}</span>
+            </div>
+            <div class="param-item">
+              <span class="param-label">流动长度:</span>
+              <span class="param-value">{{ getFlowLengthRange() }}</span>
+            </div>
+            <div class="param-item">
+              <span class="param-label">可溶性筛网目数:</span>
+              <span class="param-value">{{ detailData.orderData?.extrusionConfig?.solubleMesh || detailData.orderData?.extrusionConfig?.solubleScreenMesh || '-' }}</span>
+            </div>
+            <div class="param-item">
+              <span class="param-label">出料温度:</span>
+              <span class="param-value">{{ formatExtrusionOutputTempDisplay() }}</span>
+            </div>
+            <div class="param-item">
+              <span class="param-label">需截料重量:</span>
+              <span class="param-value">{{ formatExtrusionLoadWeightDisplay() }}</span>
+            </div>
+            <div class="param-item">
+              <span class="param-label">出料速率:</span>
+              <span class="param-value">{{ detailData.orderData?.extrusionConfig?.dischargeRate || '-' }}</span>
+            </div>
+            <div class="param-item">
+              <span class="param-label">叶片组合:</span>
+              <span class="param-value">{{ detailData.orderData?.extrusionConfig?.bladeCombination || '-' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 本工艺用途 -->
+        <div class="param-group" style="margin-bottom: 0;">
+          <div class="param-group-title">本工艺用途</div>
+          <div class="usage-text">{{ detailData.orderData?.processUsage || '-' }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,21 @@
+{
+  "pageKey": "team_feasibility_commitment",
+  "bindings": [
+    {
+      "field": "conclusion",
+      "type": "text",
+      "target": "A9:G9"
+    },
+    {
+      "field": "approver.name",
+      "type": "text",
+      "target": "C36:G36"
+    },
+    {
+      "field": "approver.date",
+      "type": "date",
+      "target": "H36",
+      "format": "yyyy-MM-dd"
+    }
+  ]
+}

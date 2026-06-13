@@ -1,0 +1,21 @@
+{
+  "pageKey": "design_feasibility",
+  "bindings": [
+    {
+      "field": "conclusion",
+      "type": "text",
+      "target": "A6:H6"
+    },
+    {
+      "field": "approver.name",
+      "type": "text",
+      "target": "B2:E2"
+    },
+    {
+      "field": "approver.date",
+      "type": "date",
+      "target": "F2",
+      "format": "yyyy-MM-dd"
+    }
+  ]
+}

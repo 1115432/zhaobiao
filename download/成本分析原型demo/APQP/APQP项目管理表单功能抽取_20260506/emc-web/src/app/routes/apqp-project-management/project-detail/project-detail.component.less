@@ -1,0 +1,388 @@
+.page-container {
+  display: flex;
+  gap: 10px;
+  height: calc(100vh - 120px);
+}
+
+/* 左侧信息区 */
+.left-panel {
+  width: 280px;
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 0 2px 0 rgba(31, 31, 31, .2), 0 4px 6px 0 rgba(31, 31, 216, .05);
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.back-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  color: #666;
+  background: #f5f5f5;
+  border-radius: 4px;
+  transition: all 0.3s;
+  flex-shrink: 0;
+
+  &:hover {
+    color: #338fe5;
+    background: #e6f7ff;
+  }
+
+  .back-icon {
+    font-size: 20px;
+    font-weight: bold;
+  }
+}
+
+.project-title {
+  font-size: 16px;
+  font-weight: bold;
+  color: #303030;
+  line-height: 1.4;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.info-item {
+  display: flex;
+  margin-bottom: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.info-label {
+  color: #909090;
+  flex-shrink: 0;
+  width: 120px;
+  text-align: left;
+  padding-right: 8px;
+  white-space: nowrap;
+}
+
+.info-value {
+  color: #303030;
+  word-break: break-all;
+  flex: 1;
+  min-width: 0;
+}
+
+.file-tags {
+  margin-top: 0;
+}
+
+.file-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #f5f5f5;
+  color: #338fe5;
+  border: none;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px;
+  line-height: 20px;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-bottom: 6px;
+
+  &:hover {
+    background: #ebebeb;
+  }
+
+  .file-tag-name {
+    word-break: break-all;
+  }
+
+  .file-tag-icon {
+    font-size: 12px;
+    flex-shrink: 0;
+    color: #999;
+  }
+}
+
+.file-link {
+  color: #338fe5;
+  cursor: pointer;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.status-tag {
+  display: inline-block;
+  height: 22px;
+  line-height: 22px;
+  padding: 0 12px;
+  border-radius: 11px;
+  font-size: 13px;
+
+  &.status-running {
+    background: #e6f7ff;
+    color: #1890ff;
+    border: 1px solid #91d5ff;
+  }
+
+  &.status-completed {
+    background: #f6ffed;
+    color: #52c41a;
+    border: 1px solid #b7eb8f;
+  }
+
+  &.status-terminated {
+    background: #fff2f0;
+    color: #ff4d4f;
+    border: 1px solid #ffccc7;
+  }
+}
+
+.divider {
+  height: 1px;
+  background: #f0f0f0;
+  margin: 12px 0;
+}
+
+.stats-section {
+  background: #fafafa;
+  border-radius: 4px;
+  padding: 6px;
+  margin-top: 10px;
+}
+
+.stats-title {
+  font-size: 14px;
+  font-weight: bold;
+  color: #303030;
+  margin-bottom: 6px;
+}
+
+.stats-info-box {
+  background: #fff;
+  border-radius: 4px;
+  padding: 5px 8px;
+  margin-bottom: 5px;
+  text-align: center;
+}
+
+.stats-label-gray {
+  color: #999;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.stats-value-center {
+  color: #303030;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.2;
+
+  &.primary {
+    color: #1890ff;
+  }
+}
+
+.stats-cards {
+  display: flex;
+  gap: 5px;
+  margin-top: 4px;
+}
+
+.stats-card {
+  flex: 1;
+  background: #fff;
+  border-radius: 4px;
+  padding: 4px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.stats-card-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  &.progress-icon {
+    background: #ffa940;
+    color: #fff;
+
+    .icon-arrow {
+      font-size: 22px;
+      font-weight: bold;
+    }
+  }
+
+  &.warning-icon {
+    background: #fff;
+    border: 2px solid #ff4d4f;
+    color: #ff4d4f;
+
+    .icon-warning {
+      font-size: 24px;
+      font-weight: bold;
+      line-height: 1;
+    }
+  }
+}
+
+.stats-card-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+}
+
+.stats-card-number {
+  font-size: 18px;
+  font-weight: bold;
+  color: #303030;
+  line-height: 1;
+
+  &.danger {
+    color: #ff4d4f;
+  }
+}
+
+.stats-card-text {
+  font-size: 12px;
+  color: #666;
+  line-height: 1.2;
+  font-weight: 400;
+}
+
+.stats-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.stats-label {
+  color: #909090;
+}
+
+.stats-value {
+  color: #303030;
+  font-weight: 500;
+
+  &.primary {
+    color: #338fe5;
+  }
+
+  &.danger {
+    color: #ff4d4f;
+  }
+}
+
+/* 右侧内容区 */
+.right-panel {
+  flex: 1;
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 0 2px 0 rgba(31, 31, 31, .2), 0 4px 6px 0 rgba(31, 31, 216, .05);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.btn-generate {
+  height: 36px;
+  padding: 0 20px;
+  background: #338fe5;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.3s;
+
+  &:hover {
+    background: #1a7fd4;
+  }
+}
+
+.placeholder-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.placeholder-text {
+  text-align: center;
+  color: #999;
+  font-size: 14px;
+}
+
+.tabs {
+  display: flex;
+  border-bottom: 1px solid #f0f0f0;
+  margin: 0 20px 16px 20px;
+}
+
+.tab-item {
+  padding: 12px 24px;
+  cursor: pointer;
+  color: #666;
+  border-bottom: 3px solid transparent;
+  transition: all 0.3s;
+
+  &.active {
+    color: #338fe5;
+    border-bottom-color: #338fe5;
+    font-weight: 500;
+  }
+
+  &:hover {
+    color: #338fe5;
+  }
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #fff;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #b2b2b2;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #999;
+}

@@ -1,0 +1,16 @@
+{
+  "pageKey": "design_verification_plan",
+  "bindings": [
+    {
+      "field": "verifier.name",
+      "type": "text",
+      "target": "B1:P1"
+    },
+    {
+      "field": "verifier.date",
+      "type": "date",
+      "target": "Q1",
+      "format": "yyyy-MM-dd"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "pageKey": "mass_production_material_list",
+  "bindings": [
+    {
+      "field": "footer.fileCodeVersion",
+      "type": "text",
+      "target": "A2"
+    },
+    {
+      "field": "footer.retentionYears",
+      "type": "text",
+      "target": "F53"
+    }
+  ]
+}

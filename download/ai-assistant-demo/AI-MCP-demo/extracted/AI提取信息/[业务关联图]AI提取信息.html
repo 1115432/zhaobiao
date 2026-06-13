@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>业务关联图 - AI提取信息</title>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Microsoft YaHei', 'SimHei', Arial, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 1600px; margin: 0 auto; background: white; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); padding: 30px; }
+        .header { text-align: center; margin-bottom: 30px; border-bottom: 3px solid #667eea; padding-bottom: 20px; }
+        .header h1 { color: #333; font-size: 32px; margin-bottom: 10px; }
+        .header p { color: #666; font-size: 16px; }
+        .controls { display: flex; justify-content: center; gap: 15px; margin-bottom: 20px; flex-wrap: wrap; }
+        .btn { padding: 10px 20px; background: #667eea; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; transition: all 0.3s; }
+        .btn:hover { background: #5568d3; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4); }
+        .btn.active { background: #764ba2; }
+        #chart { width: 100%; height: 800px; min-height: 700px; }
+        .legend { margin-top: 20px; padding: 20px; background: #f8f9fa; border-radius: 8px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .legend-item { display: flex; align-items: center; gap: 10px; }
+        .legend-color { width: 20px; height: 20px; border-radius: 4px; }
+        .info-panel { position: fixed; top: 20px; right: 20px; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); max-width: 300px; display: none; z-index: 1000; }
+        .info-panel.show { display: block; }
+        .info-panel h3 { color: #667eea; margin-bottom: 10px; font-size: 18px; }
+        .info-panel p { color: #666; font-size: 14px; line-height: 1.6; margin-bottom: 8px; }
+        .info-panel .close { position: absolute; top: 10px; right: 10px; cursor: pointer; font-size: 20px; color: #999; }
+        .info-panel .close:hover { color: #333; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>AI提取信息 - 业务关联图</h1>
+            <p>展示AI文档分析系统各业务领域与实体之间的关联关系</p>
+        </div>
+        <div class="controls">
+            <button class="btn active" onclick="switchView('all')">全部视图</button>
+            <button class="btn" onclick="switchView('domain')">业务域视图</button>
+            <button class="btn" onclick="switchView('entity')">实体关系视图</button>
+            <button class="btn" onclick="resetZoom()">重置缩放</button>
+        </div>
+        <div id="chart"></div>
+        <div class="legend">
+            <div class="legend-item"><div class="legend-color" style="background: #1976D2;"></div><span>文件上传域</span></div>
+            <div class="legend-item"><div class="legend-color" style="background: #48bb78;"></div><span>AI分析域</span></div>
+            <div class="legend-item"><div class="legend-color" style="background: #ed8936;"></div><span>对话交互域</span></div>
+            <div class="legend-item"><div class="legend-color" style="background: #9f7aea;"></div><span>数据持久化域</span></div>
+            <div class="legend-item"><div class="legend-color" style="background: #f56565;"></div><span>外部服务域</span></div>
+        </div>
+    </div>
+    <div class="info-panel" id="infoPanel">
+        <span class="close" onclick="closeInfoPanel()">&times;</span>
+        <h3 id="infoTitle"></h3>
+        <div id="infoContent"></div>
+    </div>
+    <script>
+        const businessDomains = [
+            {
+                id: 'upload_domain',
+                name: '文件上传域',
+                desc: '管理Word文档的上传、格式校验、文件存储，支持拖拽和点击两种上传方式',
+                color: '#1976D2',
+                entities: ['UploadController', 'DocParser', 'DocInfo', 'UploadArea', 'FileInfoBar']
+            },
+            {
+                id: 'analysis_domain',
+                name: 'AI分析域',
+                desc: '调用DeepSeek AI对文档内容进行智能分析，提取摘要和关键信息，输出结构化结果',
+                color: '#48bb78',
+                entities: ['AnalysisService', 'SystemPromptBuilder', 'AnalysisResult', 'ResultTable', 'SummaryBlock']
+            },
+            {
+                id: 'chat_domain',
+                name: '对话交互域',
+                desc: '基于文档内容的多轮对话问答，用户可追问细节，AI基于上下文回答',
+                color: '#ed8936',
+                entities: ['ChatService', 'ChatController', 'ChatMessage', 'ChatInput', 'MsgList', 'TypingIndicator']
+            },
+            {
+                id: 'persistence_domain',
+                name: '数据持久化域',
+                desc: '将分析结果写入doc_analysis_result表，对话记录写入chat_history表',
+                color: '#9f7aea',
+                entities: ['DatabaseService', 'DocAnalysisResult', 'ChatHistory', 'DbPreviewModal', 'OutputDbController']
+            },
+            {
+                id: 'external_domain',
+                name: '外部服务域',
+                desc: 'DeepSeek AI API调用、本地文件存储、MySQL数据库连接',
+                color: '#f56565',
+                entities: ['DeepSeekClient', 'LocalStorage', 'MySQL']
+            }
+        ];
+        const entities = [
+            { id: 'UploadController', name: '文件上传接口', domain: 'upload_domain', type: 'core', desc: 'POST /api/upload，接收.docx文件，调用DocParser解析后返回文档信息' },
+            { id: 'DocParser', name: '文档解析器', domain: 'upload_domain', type: 'core', desc: '基于Apache POI解析.docx文件，提取全部段落文本合并为完整文档内容' },
+            { id: 'DocInfo', name: '文档信息实体', domain: 'upload_domain', type: 'core', desc: '存储文档ID、文件名、大小、全文内容、上传路径等基本信息' },
+            { id: 'UploadArea', name: '上传区组件', domain: 'upload_domain', type: 'support', desc: '前端拖拽/点击上传区域，支持格式校验、拖拽高亮、文件信息展示' },
+            { id: 'FileInfoBar', name: '文件信息条', domain: 'upload_domain', type: 'support', desc: '上传成功后显示文件名和大小的信息条，支持移除重新上传' },
+            { id: 'AnalysisService', name: 'AI分析服务', domain: 'analysis_domain', type: 'core', desc: '构建System Prompt注入文档全文，调用DeepSeek分析，解析返回的结构化JSON' },
+            { id: 'SystemPromptBuilder', name: '提示词构建器', domain: 'analysis_domain', type: 'support', desc: '将文档全文与分析指令组装为System Prompt，要求AI输出摘要+关键信息JSON' },
+            { id: 'AnalysisResult', name: '分析结果实体', domain: 'analysis_domain', type: 'core', desc: 'AI返回的结构化结果，包含文档摘要和关键信息列表（类别/内容/置信度）' },
+            { id: 'ResultTable', name: '结果表格组件', domain: 'analysis_domain', type: 'support', desc: '前端渲染关键信息表格，显示序号、类别、提取内容、置信度标签' },
+            { id: 'SummaryBlock', name: '摘要展示组件', domain: 'analysis_domain', type: 'support', desc: '前端渲染文档摘要文本，以对话消息形式展示' },
+            { id: 'ChatService', name: '对话服务', domain: 'chat_domain', type: 'core', desc: '管理多轮对话上下文，将文档内容+历史消息+追问发送给DeepSeek' },
+            { id: 'ChatController', name: '对话接口', domain: 'chat_domain', type: 'core', desc: 'POST /api/chat，接收用户消息和历史上下文，返回AI回答' },
+            { id: 'ChatMessage', name: '对话消息实体', domain: 'chat_domain', type: 'core', desc: '每轮对话的消息记录，包含角色(user/assistant/system)、内容、时间' },
+            { id: 'ChatInput', name: '输入框组件', domain: 'chat_domain', type: 'support', desc: '底部输入区，支持Enter发送、Shift+Enter换行' },
+            { id: 'MsgList', name: '消息列表组件', domain: 'chat_domain', type: 'support', desc: '对话消息滚动列表，渲染系统消息、AI结果、用户追问' },
+            { id: 'TypingIndicator', name: '打字指示器', domain: 'chat_domain', type: 'support', desc: 'AI思考时显示的动画指示器，三个圆点跳动' },
+            { id: 'DatabaseService', name: '数据库服务', domain: 'persistence_domain', type: 'core', desc: '封装doc_analysis_result和chat_history表的写入操作' },
+            { id: 'DocAnalysisResult', name: '分析结果表(新增)', domain: 'persistence_domain', type: 'core', desc: 'MySQL表doc_analysis_result，存储文档ID、类别、提取内容、置信度' },
+            { id: 'ChatHistory', name: '对话历史表(新增)', domain: 'persistence_domain', type: 'core', desc: 'MySQL表chat_history，存储会话ID、角色、消息内容、时间' },
+            { id: 'DbPreviewModal', name: '入库预览弹窗', domain: 'persistence_domain', type: 'support', desc: '点击"输出到数据库"后弹出的预览弹窗，展示即将入库的数据表格' },
+            { id: 'OutputDbController', name: '入库接口', domain: 'persistence_domain', type: 'core', desc: 'POST /api/output-db写入分析结果，POST /api/save-chat保存对话记录' },
+            { id: 'DeepSeekClient', name: 'DeepSeek客户端', domain: 'external_domain', type: 'core', desc: '封装DeepSeek AI API调用，支持普通对话和tool_call循环' },
+            { id: 'LocalStorage', name: '本地文件存储', domain: 'external_domain', type: 'support', desc: 'uploads/目录，存储上传的.docx文件原始文件' },
+            { id: 'MySQL', name: 'MySQL数据库', domain: 'external_domain', type: 'core', desc: '存储doc_analysis_result和chat_history两张表的数据' }
+        ];
+        const relations = [
+            { source: 'UploadController', target: 'DocParser', type: 'calls', label: '调用解析' },
+            { source: 'DocParser', target: 'DocInfo', type: 'creates', label: '生成文档信息' },
+            { source: 'UploadArea', target: 'UploadController', type: 'triggers', label: '触发上传' },
+            { source: 'FileInfoBar', target: 'DocInfo', type: 'displays', label: '展示文件信息' },
+            { source: 'AnalysisService', target: 'SystemPromptBuilder', type: 'uses', label: '构建提示词' },
+            { source: 'AnalysisService', target: 'DeepSeekClient', type: 'calls', label: '调用AI分析' },
+            { source: 'AnalysisService', target: 'AnalysisResult', type: 'creates', label: '生成分析结果' },
+            { source: 'DocInfo', target: 'SystemPromptBuilder', type: 'provides', label: '提供文档全文' },
+            { source: 'ResultTable', target: 'AnalysisResult', type: 'renders', label: '渲染信息表格' },
+            { source: 'SummaryBlock', target: 'AnalysisResult', type: 'renders', label: '渲染摘要' },
+            { source: 'ChatService', target: 'ChatController', type: 'serves', label: '提供服务' },
+            { source: 'ChatController', target: 'DeepSeekClient', type: 'calls', label: '调用AI对话' },
+            { source: 'ChatInput', target: 'ChatMessage', type: 'creates', label: '创建用户消息' },
+            { source: 'MsgList', target: 'ChatMessage', type: 'renders', label: '渲染消息列表' },
+            { source: 'DocInfo', target: 'ChatService', type: 'provides', label: '提供文档上下文' },
+            { source: 'OutputDbController', target: 'DatabaseService', type: 'calls', label: '调用入库' },
+            { source: 'DatabaseService', target: 'DocAnalysisResult', type: 'writes', label: '写入分析结果' },
+            { source: 'DatabaseService', target: 'ChatHistory', type: 'writes', label: '写入对话记录' },
+            { source: 'DbPreviewModal', target: 'AnalysisResult', type: 'previews', label: '预览入库数据' },
+            { source: 'AnalysisResult', target: 'DocAnalysisResult', type: 'maps', label: '映射入库字段' },
+            { source: 'ChatMessage', target: 'ChatHistory', type: 'maps', label: '映射入库字段' },
+            { source: 'DeepSeekClient', target: 'MySQL', type: 'connects', label: '无直接关联' },
+            { source: 'UploadController', target: 'LocalStorage', type: 'saves', label: '保存文件' },
+            { source: 'DatabaseService', target: 'MySQL', type: 'connects', label: '数据库连接' }
+        ];
+        let chart;
+        let currentView = 'all';
+        function initChart() {
+            const chartDom = document.getElementById('chart');
+            chart = echarts.init(chartDom);
+            updateChart('all');
+            chart.on('click', function(params) {
+                if (params.dataType === 'node') {
+                    showInfoPanel(params.data);
+                }
+            });
+            window.addEventListener('resize', function() {
+                chart.resize();
+            });
+        }
+        function updateChart(view) {
+            currentView = view;
+            let nodes = [];
+            let links = [];
+            if (view === 'domain') {
+                businessDomains.forEach(domain => {
+                    nodes.push({
+                        id: domain.id, name: domain.name, category: 'domain',
+                        symbolSize: 80, itemStyle: { color: domain.color },
+                        label: { show: true, fontSize: 14, fontWeight: 'bold' },
+                        desc: domain.desc, type: 'domain'
+                    });
+                });
+            } else if (view === 'entity') {
+                entities.forEach(entity => {
+                    nodes.push({
+                        id: entity.id, name: entity.name, category: entity.type,
+                        symbolSize: getEntitySize(entity.type),
+                        itemStyle: { color: getEntityColor(entity.type) },
+                        label: { show: true, fontSize: 12 },
+                        desc: entity.desc, type: 'entity', domain: entity.domain
+                    });
+                });
+                relations.forEach(rel => {
+                    links.push({
+                        source: rel.source, target: rel.target,
+                        label: { show: true, formatter: rel.label, fontSize: 10 },
+                        lineStyle: { color: '#999', width: 1.5 }
+                    });
+                });
+            } else {
+                businessDomains.forEach(domain => {
+                    nodes.push({
+                        id: domain.id, name: domain.name, category: 'domain',
+                        symbolSize: 100, itemStyle: { color: domain.color },
+                        label: { show: true, fontSize: 16, fontWeight: 'bold' },
+                        desc: domain.desc, type: 'domain'
+                    });
+                });
+                entities.forEach(entity => {
+                    const domain = businessDomains.find(d => d.id === entity.domain);
+                    nodes.push({
+                        id: entity.id, name: entity.name, category: entity.type,
+                        symbolSize: getEntitySize(entity.type),
+                        itemStyle: { color: getEntityColor(entity.type) },
+                        label: { show: true, fontSize: 11 },
+                        desc: entity.desc, type: 'entity', domain: entity.domain
+                    });
+                    links.push({
+                        source: entity.domain, target: entity.id,
+                        label: { show: false },
+                        lineStyle: { color: domain ? domain.color : '#ccc', width: 1, opacity: 0.3, type: 'dashed' }
+                    });
+                });
+                relations.forEach(rel => {
+                    links.push({
+                        source: rel.source, target: rel.target,
+                        label: { show: true, formatter: rel.label, fontSize: 9 },
+                        lineStyle: { color: '#666', width: 1.5 }
+                    });
+                });
+            }
+            const option = {
+                title: { text: getViewTitle(view), left: 'center', top: 10, textStyle: { fontSize: 20, color: '#333' } },
+                tooltip: {
+                    trigger: 'item',
+                    formatter: function(params) {
+                        if (params.dataType === 'node') {
+                            return '<div style="padding:10px;"><strong>' + params.data.name + '</strong><br/>' + (params.data.desc || '') + '</div>';
+                        }
+                        return params.data.source + ' → ' + params.data.target;
+                    }
+                },
+                series: [{
+                    type: 'graph', layout: 'force', data: nodes, links: links,
+                    roam: true, focusNodeAdjacency: true,
+                    label: { show: true, position: 'right', formatter: '{b}' },
+                    labelLayout: { hideOverlap: true },
+                    lineStyle: { color: 'source', curveness: 0.3 },
+                    emphasis: { focus: 'adjacency', lineStyle: { width: 4 } },
+                    force: { repulsion: 1000, gravity: 0.1, edgeLength: 150, layoutAnimation: true },
+                    categories: [
+                        { name: 'domain', itemStyle: { color: '#667eea' } },
+                        { name: 'core', itemStyle: { color: '#48bb78' } },
+                        { name: 'relation', itemStyle: { color: '#ed8936' } },
+                        { name: 'support', itemStyle: { color: '#9f7aea' } }
+                    ]
+                }]
+            };
+            chart.setOption(option, true);
+        }
+        function getViewTitle(view) {
+            const titles = { 'all': 'AI提取信息 - 全部视图', 'domain': 'AI提取信息 - 业务域视图', 'entity': 'AI提取信息 - 实体关系视图' };
+            return titles[view] || titles['all'];
+        }
+        function getEntitySize(type) { return { 'core': 50, 'relation': 35, 'support': 40 }[type] || 40; }
+        function getEntityColor(type) { return { 'core': '#48bb78', 'relation': '#ed8936', 'support': '#9f7aea' }[type] || '#999'; }
+        function switchView(view) {
+            updateChart(view);
+            document.querySelectorAll('.btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+        function resetZoom() { chart.dispatchAction({ type: 'restore' }); }
+        function showInfoPanel(data) {
+            const panel = document.getElementById('infoPanel');
+            const title = document.getElementById('infoTitle');
+            const content = document.getElementById('infoContent');
+            title.textContent = data.name;
+            let html = '<p><strong>类型：</strong>' + (data.category === 'domain' ? '业务领域' : '业务实体') + '</p>';
+            if (data.desc) html += '<p><strong>描述：</strong>' + data.desc + '</p>';
+            if (data.domain) {
+                const domain = businessDomains.find(d => d.id === data.domain);
+                if (domain) html += '<p><strong>所属领域：</strong>' + domain.name + '</p>';
+            }
+            content.innerHTML = html;
+            panel.classList.add('show');
+        }
+        function closeInfoPanel() { document.getElementById('infoPanel').classList.remove('show'); }
+        initChart();
+    </script>
+</body>
+</html>

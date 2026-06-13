@@ -1,0 +1,58 @@
+{
+  "pageKey": "initial_material_list",
+  "bindings": [
+    {
+      "field": "docNo",
+      "type": "text",
+      "target": "A6"
+    },
+    {
+      "field": "version",
+      "type": "text",
+      "target": "A6"
+    },
+    {
+      "field": "draftDept",
+      "type": "text",
+      "target": "A6"
+    },
+    {
+      "field": "productName",
+      "type": "text",
+      "target": "A6"
+    },
+    {
+      "field": "customerName",
+      "type": "text",
+      "target": "A6"
+    },
+    {
+      "field": "productModel",
+      "type": "text",
+      "target": "A6"
+    },
+    {
+      "field": "reviewTable",
+      "type": "table",
+      "target": "E9:H9",
+      "columns": [
+        "seq",
+        "item",
+        "yes",
+        "no"
+      ],
+      "maxRows": 1
+    },
+    {
+      "field": "drafter.name",
+      "type": "text",
+      "target": "G22:J22"
+    },
+    {
+      "field": "drafter.date",
+      "type": "date",
+      "target": "K22",
+      "format": "yyyy-MM-dd"
+    }
+  ]
+}

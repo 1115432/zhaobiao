@@ -1,0 +1,27 @@
+{
+  "pageKey": "change_management_checklist",
+  "bindings": [
+    {
+      "field": "noteContent",
+      "type": "text",
+      "target": "A6"
+    },
+    {
+      "field": "revisionDate",
+      "type": "date",
+      "target": "B19:H19",
+      "format": "yyyy-MM-dd"
+    },
+    {
+      "field": "drafter.name",
+      "type": "text",
+      "target": "H20"
+    },
+    {
+      "field": "drafter.date",
+      "type": "date",
+      "target": "H20",
+      "format": "yyyy-MM-dd"
+    }
+  ]
+}

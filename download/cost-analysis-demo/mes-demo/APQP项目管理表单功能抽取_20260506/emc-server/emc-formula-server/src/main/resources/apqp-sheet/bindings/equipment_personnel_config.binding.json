@@ -1,0 +1,21 @@
+{
+  "pageKey": "equipment_personnel_config",
+  "bindings": [
+    {
+      "field": "productName",
+      "type": "text",
+      "target": "I5"
+    },
+    {
+      "field": "productModel",
+      "type": "text",
+      "target": "I5"
+    },
+    {
+      "field": "compileDate",
+      "type": "date",
+      "target": "I5",
+      "format": "yyyy-MM-dd"
+    }
+  ]
+}

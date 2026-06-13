@@ -1,0 +1,20 @@
+{
+  "pageKey": "storage_life_transport",
+  "bindings": [
+    {
+      "field": "storageLife",
+      "type": "text",
+      "target": "A15"
+    },
+    {
+      "field": "workLife",
+      "type": "text",
+      "target": "A15"
+    },
+    {
+      "field": "transportRequirement",
+      "type": "text",
+      "target": "A15"
+    }
+  ]
+}

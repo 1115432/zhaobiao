@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.matai.formula.dao.ProjectCategoryStageFormRefMapper">
+
+    <!-- 根据阶段配置ID查询表单模板列表 -->
+    <select id="selectByStageConfigId" resultType="com.matai.formula.pojo.entity.ProjectCategoryStageFormRef">
+        SELECT id, stage_config_id, form_tpl_id, form_order, sequence_number,
+               create_time, update_time, create_by, update_by, deleted
+        FROM apqp_project_category_stage_form_ref
+        WHERE stage_config_id = #{stageConfigId}
+          AND deleted = 0
+        ORDER BY form_order ASC
+    </select>
+
+    <!-- 根据阶段配置ID列表批量查询表单模板 -->
+    <select id="selectByStageConfigIds" resultType="com.matai.formula.pojo.entity.ProjectCategoryStageFormRef">
+        SELECT id, stage_config_id, form_tpl_id, form_order, sequence_number,
+               create_time, update_time, create_by, update_by, deleted
+        FROM apqp_project_category_stage_form_ref
+        WHERE stage_config_id IN
+        <foreach collection="stageConfigIds" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+          AND deleted = 0
+        ORDER BY stage_config_id ASC, form_order ASC
+    </select>
+
+    <!-- 根据阶段配置ID和表单模板ID查询关联记录 -->
+    <select id="selectByStageAndForm" resultType="com.matai.formula.pojo.entity.ProjectCategoryStageFormRef">
+        SELECT id, stage_config_id, form_tpl_id, form_order, sequence_number,
+               create_time, update_time, create_by, update_by, deleted
+        FROM apqp_project_category_stage_form_ref
+        WHERE stage_config_id = #{stageConfigId}
+          AND form_tpl_id = #{formTplId}
+          AND deleted = 0
+        LIMIT 1
+    </select>
+
+    <!-- 统计阶段下的表单模板数量 -->
+    <select id="countByStageConfigId" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM apqp_project_category_stage_form_ref
+        WHERE stage_config_id = #{stageConfigId}
+          AND deleted = 0
+    </select>
+
+    <!-- 统计项目分类下的表单模板总数 -->
+    <select id="countByProjectCategoryId" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM apqp_project_category_stage_form_ref ref
+        INNER JOIN apqp_project_category_stage_config cfg 
+            ON ref.stage_config_id = cfg.id AND cfg.deleted = 0
+        WHERE cfg.project_category_id = #{projectCategoryId}
+          AND ref.deleted = 0
+    </select>
+
+    <!-- 查询阶段下的最大排序值 -->
+    <select id="selectMaxFormOrder" resultType="java.lang.Integer">
+        SELECT COALESCE(MAX(form_order), 0)
+        FROM apqp_project_category_stage_form_ref
+        WHERE stage_config_id = #{stageConfigId}
+          AND deleted = 0
+    </select>
+
+    <!-- 批量更新序号 -->
+    <update id="batchUpdateSequenceNumber">
+        <foreach collection="refs" item="ref" separator=";">
+            UPDATE apqp_project_category_stage_form_ref
+            SET sequence_number = #{ref.sequenceNumber},
+                update_time = NOW()
+            WHERE id = #{ref.id}
+        </foreach>
+    </update>
+
+</mapper>

@@ -1,0 +1,36 @@
+{
+  "pageKey": "part_submission_warrant",
+  "bindings": [
+    {
+      "field": "partInfo",
+      "type": "text",
+      "target": "K13:N13"
+    },
+    {
+      "field": "submitReason",
+      "type": "text",
+      "target": "K13:N13"
+    },
+    {
+      "field": "submitLevel",
+      "type": "text",
+      "target": "K13:N13"
+    },
+    {
+      "field": "declaration",
+      "type": "text",
+      "target": "K13:N13"
+    },
+    {
+      "field": "approver.name",
+      "type": "text",
+      "target": "I41:P41"
+    },
+    {
+      "field": "approver.date",
+      "type": "date",
+      "target": "Q41",
+      "format": "yyyy-MM-dd"
+    }
+  ]
+}

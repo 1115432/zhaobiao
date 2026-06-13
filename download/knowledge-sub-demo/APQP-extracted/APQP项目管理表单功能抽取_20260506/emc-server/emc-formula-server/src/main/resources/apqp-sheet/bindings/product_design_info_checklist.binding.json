@@ -1,0 +1,21 @@
+{
+  "pageKey": "product_design_info_checklist",
+  "bindings": [
+    {
+      "field": "projectName",
+      "type": "text",
+      "target": "A5:C5"
+    },
+    {
+      "field": "partNumber",
+      "type": "text",
+      "target": "A5:C5"
+    },
+    {
+      "field": "compileDate",
+      "type": "date",
+      "target": "A5:C5",
+      "format": "yyyy-MM-dd"
+    }
+  ]
+}

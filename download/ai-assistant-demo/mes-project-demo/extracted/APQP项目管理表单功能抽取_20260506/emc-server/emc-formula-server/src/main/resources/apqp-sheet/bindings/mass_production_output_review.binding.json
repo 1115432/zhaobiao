@@ -1,0 +1,15 @@
+{
+  "pageKey": "mass_production_output_review",
+  "bindings": [
+    {
+      "field": "prepContent",
+      "type": "text",
+      "target": "C7"
+    },
+    {
+      "field": "footer.retentionYears",
+      "type": "text",
+      "target": "F38"
+    }
+  ]
+}

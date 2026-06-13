@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.matai.formula.dao.EquipmentMapper">
+
+    <!-- 结果映射 -->
+    <resultMap id="BaseResultMap" type="com.matai.formula.pojo.entity.Equipment">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="equipment_name" property="equipmentName" jdbcType="VARCHAR"/>
+        <result column="equipment_code" property="equipmentCode" jdbcType="VARCHAR"/>
+        <result column="equipment_type" property="equipmentType" jdbcType="INTEGER"/>
+        <result column="equipment_status" property="equipmentStatus" jdbcType="INTEGER"/>
+        <result column="workstation_id" property="workstationId" jdbcType="BIGINT"/>
+        <result column="department_id" property="departmentId" jdbcType="BIGINT"/>
+        <result column="equipment_manager_id" property="equipmentManagerId" jdbcType="BIGINT"/>
+        <result column="equipment_responsible_id" property="equipmentResponsibleId" jdbcType="BIGINT"/>
+        <result column="json" property="extraInfo" jdbcType="VARCHAR"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
+        <result column="update_time" property="updateTime" jdbcType="TIMESTAMP"/>
+        <result column="create_by" property="createBy" jdbcType="VARCHAR"/>
+        <result column="update_by" property="updateBy" jdbcType="VARCHAR"/>
+        <result column="deleted" property="deleted" jdbcType="INTEGER"/>
+    </resultMap>
+
+    <!-- 基础字段 -->
+    <sql id="Base_Column_List">
+        id, equipment_name, equipment_code, equipment_type, equipment_status, workstation_id, 
+        department_id, equipment_manager_id, equipment_responsible_id, json, create_time, update_time, 
+        create_by, update_by, deleted
+    </sql>
+
+    <!-- 根据查询条件查询设备列表 -->
+    <select id="listByQuery" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM `emc_equipment`
+        <where>
+            deleted = 0
+            <if test="query.equipmentName != null and query.equipmentName != ''">
+                AND equipment_name LIKE CONCAT('%', #{query.equipmentName}, '%')
+            </if>
+            <if test="query.equipmentCode != null and query.equipmentCode != ''">
+                AND equipment_code LIKE CONCAT('%', #{query.equipmentCode}, '%')
+            </if>
+            <if test="query.equipmentType != null">
+                AND equipment_type = #{query.equipmentType.code}
+            </if>
+            <if test="query.equipmentStatus != null">
+                AND equipment_status = #{query.equipmentStatus.code}
+            </if>
+            <if test="query.workstationId != null">
+                AND workbench_id = #{query.workstationId}
+            </if>
+            <if test="query.departmentId != null">
+                AND department_id = #{query.departmentId}
+            </if>
+            <if test="query.equipmentManagerId != null">
+                AND admin_id = #{query.equipmentManagerId}
+            </if>
+            <if test="query.equipmentResponsibleId != null">
+                AND responsible_person_id = #{query.equipmentResponsibleId}
+            </if>
+        </where>
+        ORDER BY create_time DESC
+    </select>
+
+    <!-- 根据设备编号查询设备（精确匹配） -->
+    <select id="getByEquipmentCode" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM `emc_equipment`
+        WHERE deleted = 0
+        AND equipment_code = #{equipmentCode}
+        LIMIT 1
+    </select>
+
+    <!-- 根据ID列表查询设备列表 -->
+    <select id="listByIdList" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM `emc_equipment`
+        WHERE deleted = 0
+        <if test="idList != null and idList.size() > 0">
+            AND id IN
+            <foreach collection="idList" item="id" open="(" separator="," close=")">
+                #{id}
+            </foreach>
+        </if>
+        ORDER BY create_time DESC
+    </select>
+
+</mapper>

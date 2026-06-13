@@ -1,0 +1,53 @@
+flowchart TD
+    Start([开始]) --> Upload[上传招标文件]
+
+    subgraph parse [招标文件解析]
+        Upload --> FileValidate[文件格式校验\nPDF/DOCX/最大100MB]
+        FileValidate -- 格式不支持 --> ErrorTip[返回错误提示]
+        FileValidate -- 格式正确 --> AIparse[AI解析引擎]
+        AIparse --> Extract[提取结构化信息\n项目名称/预算/工期/资质要求]
+        AIparse --> Risk[识别高风险条款\n标注预警]
+        AIparse --> Comply[招标文件合规性审查]
+        AIparse --> Compare[与历史项目对比分析]
+        Extract & Risk & Comply & Compare --> ParseResult[解析结果入库\n关联项目]
+        ParseResult --> UserConfirm[用户确认/修正解析条目]
+    end
+
+    UserConfirm --> Decision{参标决策}
+    Decision -- 放弃参标 --> Archive[项目归档\n记录放弃原因]
+    Decision -- 决定参标 --> RecommTpl
+
+    subgraph generate [投标文件生成]
+        RecommTpl[模板智能推荐\n按行业类型匹配] --> SelectTpl[用户选择模板]
+        SelectTpl --> LoadParse[加载解析结果\nbid_doc_parse_item]
+        LoadParse --> KBRecommend[知识库推荐匹配\nbid_knowledge_item]
+        KBRecommend --> UserAdopt[用户采纳/排除推荐资料]
+        UserAdopt --> AIGen[AI逐章生成内容]
+        AIGen --> TechPlan[技术方案辅助生成]
+        AIGen --> BizResp[商务响应条款自动匹配]
+        AIGen --> QualFill[资质文件智能填充]
+        AIGen --> DevTable[偏离表自动生成]
+        TechPlan & BizResp & QualFill & DevTable --> SectionConfirm[用户逐章编辑确认]
+        SectionConfirm -- 需修改 --> AIGen
+        SectionConfirm -- 全部确认 --> MergeDoc[合并文档+创建版本快照\nbid_doc_version]
+    end
+
+    MergeDoc --> AICheck
+
+    subgraph check [文件智能检查]
+        AICheck[AI五维检查] --> CheckQual[资质响应完整性]
+        AICheck --> CheckScore[评分项覆盖率]
+        AICheck --> CheckFormat[格式规范性]
+        AICheck --> CheckConsist[内容一致性]
+        AICheck --> CheckOmit[遗漏项检测]
+        CheckQual & CheckScore & CheckFormat & CheckConsist & CheckOmit --> Report[生成检查报告\n问题列表+严重级别+修改建议]
+    end
+
+    Report --> CheckDecision{是否存在严重问题}
+    CheckDecision -- 有严重问题 --> FixIssue[按建议修复→重新生成/编辑]
+    FixIssue --> MergeDoc
+    CheckDecision -- 无严重问题 --> Submit[提交内部审批\n复用bid_approval_flow]
+    Submit --> End([协同与审批模块])
+
+    ErrorTip --> End
+    Archive --> End

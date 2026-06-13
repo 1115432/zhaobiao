@@ -1,0 +1,20 @@
+{
+  "pageKey": "phase_review_report_2",
+  "bindings": [
+    {
+      "field": "reviewSummary",
+      "type": "text",
+      "target": "B5:H5"
+    },
+    {
+      "field": "issues",
+      "type": "text",
+      "target": "B5:H5"
+    },
+    {
+      "field": "conclusion",
+      "type": "text",
+      "target": "B5:H5"
+    }
+  ]
+}

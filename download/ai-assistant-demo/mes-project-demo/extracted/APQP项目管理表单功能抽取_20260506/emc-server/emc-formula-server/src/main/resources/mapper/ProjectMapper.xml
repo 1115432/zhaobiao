@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.matai.formula.dao.ProjectMapper">
+
+    <!-- 分页查询项目列表 -->
+    <select id="listByQuery" resultType="com.matai.formula.pojo.vo.ProjectListVo">
+        SELECT
+            p.id,
+            p.project_name AS projectName,
+            p.project_code AS projectCode,
+            p.product_category_id AS productCategoryId,
+            pc.category_name AS productCategoryName,
+            p.project_type AS projectType,
+            p.product_group AS productGroup,
+            p.customer_id AS customerId,
+            c.name AS customerName,
+            p.product_model AS productModel,
+            p.material_code AS materialCode,
+            p.plan_start_date AS planStartDate,
+            p.plan_end_date AS planEndDate,
+            p.status,
+            p.current_stage_name AS currentStageName,
+            p.current_stage_deadline AS currentStageDeadline,
+            p.owner_id AS ownerId,
+            p.owner_name AS ownerName,
+            p.create_time AS createTime,
+            p.update_time AS updateTime,
+            p.creator_name AS creatorName
+        FROM apqp_project p
+        LEFT JOIN apqp_product_category pc ON p.product_category_id = pc.id AND pc.deleted = 0
+        LEFT JOIN apqp_customer c ON p.customer_id = c.id AND c.deleted = 0
+        <where>
+            p.deleted = 0
+            <if test="query.projectType != null and query.projectType != ''">
+                AND p.project_type = #{query.projectType}
+            </if>
+            <if test="query.projectName != null and query.projectName != ''">
+                AND p.project_name LIKE CONCAT('%', #{query.projectName}, '%')
+            </if>
+            <if test="query.projectCode != null and query.projectCode != ''">
+                AND p.project_code LIKE CONCAT('%', #{query.projectCode}, '%')
+            </if>
+            <if test="query.productCategoryId != null">
+                AND p.product_category_id = #{query.productCategoryId}
+            </if>
+            <if test="query.customerId != null">
+                AND p.customer_id = #{query.customerId}
+            </if>
+            <if test="query.customerKeyword != null and query.customerKeyword != ''">
+                AND (c.code LIKE CONCAT('%', #{query.customerKeyword}, '%') OR c.name LIKE CONCAT('%', #{query.customerKeyword}, '%'))
+            </if>
+            <if test="query.status != null and query.status != ''">
+                AND p.status = #{query.status}
+            </if>
+            <if test="query.planStartMonth != null and query.planStartMonth != '' and query.planEndMonth != null and query.planEndMonth != ''">
+                AND (
+                    (p.plan_start_date &lt;= CONCAT(#{query.planEndMonth}, '-01') AND p.plan_end_date &gt;= CONCAT(#{query.planStartMonth}, '-01'))
+                    OR (p.plan_start_date IS NULL AND p.plan_end_date IS NULL)
+                )
+            </if>
+        </where>
+        ORDER BY p.create_time DESC
+    </select>
+
+    <!-- 统计同项目编号记录数量 -->
+    <select id="countByProjectCode" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM apqp_project
+        WHERE project_code = #{projectCode}
+          AND deleted = 0
+    </select>
+
+    <!-- 统计排除自身后的同项目编号记录数量 -->
+    <select id="countByProjectCodeExcludeId" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM apqp_project
+        WHERE project_code = #{projectCode}
+          AND id != #{excludeId}
+          AND deleted = 0
+    </select>
+
+    <!-- 查询指定前缀的最大编号序号（带行锁防并发） -->
+    <select id="getMaxCodeSequenceByPrefix" resultType="java.lang.Integer">
+        SELECT MAX(CAST(SUBSTRING_INDEX(project_code, '-', -1) AS UNSIGNED))
+        FROM apqp_project
+        WHERE project_code LIKE CONCAT(#{prefix}, '%')
+          AND deleted = 0
+        FOR UPDATE
+    </select>
+
+</mapper>

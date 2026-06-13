@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI智能招投标成本核控综合管理平台 - 原型架构</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Microsoft YaHei", "SimHei", "PingFang SC", sans-serif;
+      font-size: 13px;
+      background: #f5f6f8;
+      color: #333;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* ========== 顶部区域 ========== */
+    .top-header {
+      background: #1c3a6e;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      flex-shrink: 0;
+      border-bottom: 2px solid #0f2550;
+    }
+
+    .logo {
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      margin-right: 40px;
+      white-space: nowrap;
+    }
+
+    .logo span {
+      color: #7eb8f7;
+    }
+
+    .top-user {
+      margin-left: auto;
+      color: #c0d4f0;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .top-user a {
+      color: #c0d4f0;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .top-user a:hover {
+      color: #ffffff;
+    }
+
+    /* ========== 一级导航菜单 ========== */
+    .nav-bar {
+      background: #ffffff;
+      border-bottom: 1px solid #dce3ef;
+      height: 42px;
+      display: flex;
+      align-items: stretch;
+      flex-shrink: 0;
+      padding: 0 0;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      padding: 0 22px;
+      font-size: 13px;
+      color: #555;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: all 0.15s;
+      white-space: nowrap;
+      position: relative;
+    }
+
+    .nav-item:hover {
+      color: #1c3a6e;
+      background: #f0f4fc;
+    }
+
+    .nav-item.active {
+      color: #1c3a6e;
+      font-weight: bold;
+      border-bottom: 3px solid #1c3a6e;
+      background: #f0f4fc;
+    }
+
+    /* ========== 主体布局 ========== */
+    .main-layout {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    /* ========== 左侧菜单 ========== */
+    .sidebar {
+      width: 200px;
+      background: #ffffff;
+      border-right: 1px solid #dce3ef;
+      overflow-y: auto;
+      flex-shrink: 0;
+    }
+
+    .sidebar-section {
+      padding: 0;
+    }
+
+    .sidebar-group-title {
+      font-size: 11px;
+      color: #999;
+      padding: 12px 16px 4px 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-top: 1px solid #f0f0f0;
+    }
+
+    .sidebar-group-title:first-child {
+      border-top: none;
+    }
+
+    /* 二级菜单 */
+    .menu-l2 {
+      list-style: none;
+    }
+
+    .menu-l2 > li {
+      position: relative;
+    }
+
+    .menu-l2 > li > .menu-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 16px;
+      color: #444;
+      cursor: pointer;
+      font-size: 13px;
+      transition: background 0.12s;
+      border-left: 3px solid transparent;
+    }
+
+    .menu-l2 > li > .menu-link:hover {
+      background: #f0f4fc;
+      color: #1c3a6e;
+    }
+
+    .menu-l2 > li > .menu-link.active {
+      background: #eaf0fc;
+      color: #1c3a6e;
+      font-weight: bold;
+      border-left: 3px solid #1c3a6e;
+    }
+
+    .menu-l2 > li > .menu-link.has-child {
+      font-weight: 600;
+      color: #333;
+    }
+
+    .arrow {
+      font-size: 10px;
+      color: #aaa;
+      transition: transform 0.2s;
+    }
+
+    .arrow.open {
+      transform: rotate(90deg);
+    }
+
+    /* 三级菜单 */
+    .menu-l3 {
+      list-style: none;
+      background: #f8f9fc;
+      border-left: none;
+      display: none;
+    }
+
+    .menu-l3.open {
+      display: block;
+    }
+
+    .menu-l3 > li > .menu-link {
+      display: block;
+      padding: 7px 16px 7px 32px;
+      color: #555;
+      cursor: pointer;
+      font-size: 12px;
+      border-left: 3px solid transparent;
+      transition: background 0.12s;
+    }
+
+    .menu-l3 > li > .menu-link:hover {
+      background: #e6edf8;
+      color: #1c3a6e;
+    }
+
+    .menu-l3 > li > .menu-link.active {
+      background: #dde7f7;
+      color: #1c3a6e;
+      font-weight: bold;
+      border-left: 3px solid #4a7fc1;
+    }
+
+    /* ========== 内容区 ========== */
+    .content-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* 面包屑 */
+    .breadcrumb-bar {
+      background: #ffffff;
+      border-bottom: 1px solid #e8edf5;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      font-size: 12px;
+      color: #888;
+    }
+
+    .breadcrumb-bar span {
+      color: #1c3a6e;
+      font-weight: 500;
+    }
+
+    .breadcrumb-bar .sep {
+      margin: 0 6px;
+      color: #ccc;
+    }
+
+    /* 主内容区 */
+    .content-area {
+      flex: 1;
+      overflow: hidden;
+      position: relative;
+    }
+    #inlineContent {
+      height: 100%;
+      overflow-y: auto;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    /* 页面标题 */
+    .page-header {
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .page-title {
+      font-size: 16px;
+      font-weight: bold;
+      color: #1c3a6e;
+      border-left: 4px solid #1c3a6e;
+      padding-left: 10px;
+    }
+
+    /* 工具栏 */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      background: #fff;
+      border: 1px solid #e0e6f0;
+      border-radius: 3px;
+      padding: 10px 14px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 5px 14px;
+      font-size: 12px;
+      border-radius: 2px;
+      cursor: pointer;
+      border: 1px solid;
+      transition: all 0.12s;
+    }
+
+    .btn-primary {
+      background: #1c3a6e;
+      color: #fff;
+      border-color: #1c3a6e;
+    }
+
+    .btn-primary:hover {
+      background: #254d91;
+    }
+
+    .btn-default {
+      background: #fff;
+      color: #555;
+      border-color: #ccc;
+    }
+
+    .btn-default:hover {
+      background: #f5f5f5;
+    }
+
+    .search-input {
+      border: 1px solid #ccc;
+      border-radius: 2px;
+      padding: 4px 10px;
+      font-size: 12px;
+      width: 180px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: #4a7fc1;
+    }
+
+    /* 内容卡片 */
+    .content-card {
+      background: #ffffff;
+      border: 1px solid #e0e6f0;
+      border-radius: 3px;
+    }
+
+    /* 占位提示 */
+    .placeholder-box {
+      padding: 60px 20px;
+      text-align: center;
+      color: #bbb;
+    }
+
+    .placeholder-box .ph-icon {
+      font-size: 40px;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .placeholder-box .ph-text {
+      font-size: 13px;
+      color: #bbb;
+    }
+
+    /* ========== 菜单架构展示区（默认首页） ========== */
+    .module-overview {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      padding: 4px 0;
+    }
+
+    .module-block {
+      background: #fff;
+      border: 1px solid #dce3ef;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .module-block .mb-header {
+      background: #1c3a6e;
+      color: #fff;
+      font-size: 13px;
+      font-weight: bold;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .module-block .mb-body {
+      padding: 10px 14px;
+    }
+
+    .module-block .mb-item {
+      display: flex;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px dashed #eee;
+      font-size: 12px;
+      color: #444;
+      gap: 6px;
+    }
+
+    .module-block .mb-item:last-child {
+      border-bottom: none;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #4a7fc1;
+      flex-shrink: 0;
+    }
+
+    /* 颜色方案 */
+    .mb-header.c1 { background: #4a7fc1; }
+    .mb-header.c2 { background: #3aad6e; }
+    .mb-header.c3 { background: #e07b3a; }
+    .mb-header.c4 { background: #8a5fc8; }
+    .mb-header.c5 { background: #25aac4; }
+    .mb-header.c6 { background: #c4a825; }
+    .mb-header.c7 { background: #c45757; }
+
+    .dot.c1 { background: #4a7fc1; }
+    .dot.c2 { background: #3aad6e; }
+    .dot.c3 { background: #e07b3a; }
+    .dot.c4 { background: #8a5fc8; }
+    .dot.c5 { background: #25aac4; }
+    .dot.c6 { background: #c4a825; }
+    .dot.c7 { background: #c45757; }
+
+    .mb-header.c8 { background: #5a7a8e; }
+    .dot.c8 { background: #5a7a8e; }
+
+    .mb-header.c9 { background: #2eaa62; }
+    .dot.c9 { background: #2eaa62; }
+
+    /* 隐藏滚动条样式（但仍可滚动） */
+    .sidebar::-webkit-scrollbar { width: 4px; }
+    .sidebar::-webkit-scrollbar-thumb { background: #ccc; border-radius: 2px; }
+    .content-area::-webkit-scrollbar { width: 6px; }
+    .content-area::-webkit-scrollbar-thumb { background: #ccc; border-radius: 3px; }
+  </style>
+</head>
+<body>
+
+  <!-- 顶部 Header -->
+  <div class="top-header">
+    <div class="logo">AI智能招投标<span>成本核控综合管理平台</span></div>
+    <div class="top-user">
+      <a style="cursor:pointer" onclick="navigateTo('workbench','wb-msg')">消息</a>
+      <a>帮助</a>
+      <a>张三（管理员）</a>
+      <a>退出</a>
+    </div>
+  </div>
+
+  <!-- 一级导航 -->
+  <div class="nav-bar" id="navBar">
+    <div class="nav-item active" data-module="workbench" onclick="switchModule(this,'workbench')">工作台</div>
+    <div class="nav-item" data-module="project" onclick="switchModule(this,'project')">招投标项目管理</div>
+    <div class="nav-item" data-module="ai" onclick="switchModule(this,'ai')">AI 智能助手</div>
+    <div class="nav-item" data-module="knowledge" onclick="switchModule(this,'knowledge')">知识库与成本管理</div>
+    <div class="nav-item" data-module="collab" onclick="switchModule(this,'collab')">协同与审批</div>
+    <div class="nav-item" data-module="stats" onclick="switchModule(this,'stats')">数据统计</div>
+    <div class="nav-item" data-module="sysadmin" onclick="switchModule(this,'sysadmin')">系统管理</div>
+    <div class="nav-item" data-module="aiext" onclick="switchModule(this,'aiext')" style="opacity:0.75;">AI 能力扩展</div>
+  </div>
+
+  <!-- 主体 -->
+  <div class="main-layout">
+
+    <!-- 左侧菜单 -->
+    <div class="sidebar" id="sidebar">
+      <!-- 由JS动态渲染 -->
+    </div>
+
+    <!-- 内容区 -->
+    <div class="content-wrap">
+      <!-- 面包屑 -->
+      <div class="breadcrumb-bar" id="breadcrumb">
+        <span>首页</span>
+        <span class="sep">›</span>
+        <span id="bc-module">工作台</span>
+        <span class="sep bc-sep" id="bc-sep2" style="display:none">›</span>
+        <span id="bc-page" style="display:none"></span>
+      </div>
+
+      <!-- 主内容 -->
+      <div class="content-area" id="contentArea">
+        <iframe id="contentFrame" style="display:none;width:100%;height:100%;border:none;"></iframe>
+        <div id="inlineContent">
+        <!-- 默认：菜单架构总览 -->
+        <div class="page-header">
+          <div class="page-title">菜单架构总览</div>
+        </div>
+        <div class="module-overview">
+
+          <div class="module-block">
+            <div class="mb-header c1">工作台</div>
+            <div class="mb-body">
+              <div class="mb-item"><span class="dot c1"></span>个人工作台</div>
+              <div class="mb-item"><span class="dot c1"></span>消息与待办</div>
+            </div>
+          </div>
+
+          <div class="module-block">
+            <div class="mb-header c2">招投标项目管理</div>
+            <div class="mb-body">
+              <div class="mb-item"><span class="dot c2"></span>项目看板</div>
+              <div class="mb-item"><span class="dot c2"></span>我的项目</div>
+            </div>
+          </div>
+
+          <div class="module-block">
+            <div class="mb-header c3">AI 智能助手</div>
+            <div class="mb-body">
+              <div class="mb-item"><span class="dot c3"></span>招标文件解析</div>
+              <div class="mb-item"><span class="dot c3"></span>投标文件生成</div>
+              <div class="mb-item"><span class="dot c3"></span>文件智能检查</div>
+            </div>
+          </div>
+
+          <div class="module-block">
+            <div class="mb-header c4">知识库与成本管理</div>
+            <div class="mb-body">
+              <div class="mb-item"><span class="dot c4"></span>RAG知识库</div>
+              <div class="mb-item"><span class="dot c4"></span>知识子库（历史项目档案 / 案例库 / 竞争对手库 / 行业标准库 / 素材库）</div>
+              <div class="mb-item"><span class="dot c4"></span>模板库</div>
+              <div class="mb-item"><span class="dot c4"></span>成本分析（工程量清单 / 历史成本库 / 成本对比分析 / 成本报告）</div>
+              <div class="mb-item"><span class="dot c4"></span>项目知识挂载</div>
+            </div>
+          </div>
+
+          <div class="module-block">
+            <div class="mb-header c5">协同与审批</div>
+            <div class="mb-body">
+              <div class="mb-item"><span class="dot c5"></span>协同编辑</div>
+              <div class="mb-item"><span class="dot c5"></span>版本管理</div>
+              <div class="mb-item"><span class="dot c5"></span>审批流程</div>
+            </div>
+          </div>
+
+          <div class="module-block">
+            <div class="mb-header c6">数据统计</div>
+            <div class="mb-body">
+              <div class="mb-item"><span class="dot c6"></span>统计报表</div>
+            </div>
+          </div>
+
+          <div class="module-block">
+            <div class="mb-header c7">系统管理</div>
+            <div class="mb-body">
+              <div class="mb-item"><span class="dot c7"></span>用户账号管理</div>
+              <div class="mb-item"><span class="dot c7"></span>角色管理</div>
+              <div class="mb-item"><span class="dot c7"></span>组织架构</div>
+              <div class="mb-item"><span class="dot c7"></span>企业基本信息</div>
+              <div class="mb-item"><span class="dot c7"></span>项目人员信息库</div>
+              <div class="mb-item"><span class="dot c7"></span>企业证书管理</div>
+              <div class="mb-item"><span class="dot c7"></span>企业业绩档案</div>
+              <div class="mb-item"><span class="dot c7"></span>财务信息维护</div>
+            </div>
+          </div>
+
+          <div class="module-block">
+            <div class="mb-header c8">AI 能力扩展 <span style="font-size:10px;font-weight:normal;opacity:0.9;">第二阶段</span></div>
+            <div class="mb-body">
+              <div class="mb-item"><span class="dot c8"></span>自学习模型训练</div>
+              <div class="mb-item"><span class="dot c8"></span>个性化推荐引擎</div>
+              <div class="mb-item"><span class="dot c8"></span>智能问答助手</div>
+              <div class="mb-item"><span class="dot c8"></span>行业知识图谱</div>
+            </div>
+          </div>
+
+        </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // 菜单数据
+    var menuData = {
+      workbench: {
+        label: '工作台',
+        menus: [
+          { id: 'wb-personal', label: '个人工作台', page: './工作台PC端/售前原型-个人工作台.html', children: [] },
+          { id: 'wb-msg',      label: '消息与待办',  page: './工作台PC端/售前原型-消息与待办.html', children: [] }
+        ]
+      },
+      project: {
+        label: '招投标项目管理',
+        menus: [
+          { id: 'prj-board',  label: '项目看板', page: './招投标项目管理/售前原型-项目看板.html', children: [] },
+          { id: 'prj-mine',   label: '我的项目', page: './招投标项目管理/售前原型-我的项目.html', children: [] }
+        ]
+      },
+      ai: {
+        label: 'AI 智能助手',
+        menus: [
+          { id: 'ai-parse',    label: '招标文件解析', page: './AI智能助手PC端/售前原型-招标文件解析.html', children: [] },
+          { id: 'ai-generate', label: '投标文件生成', page: './AI智能助手PC端/售前原型-投标文件生成.html', children: [] },
+          { id: 'ai-check',    label: '文件智能检查', page: './AI智能助手PC端/售前原型-文件智能检查.html', children: [] }
+        ]
+      },
+      knowledge: {
+        label: '知识库与成本管理',
+        menus: [
+          { id: 'kb-rag',       label: 'RAG知识库',   page: './知识库与成本管理/RAG知识库/售前原型-RAG知识库.html', children: [] },
+          { id: 'kb-sub',       label: '知识子库',    page: null, children: [
+            { id: 'kb-sub-archive',     label: '历史项目档案', page: './知识库与成本管理/售前原型-历史项目档案.html' },
+            { id: 'kb-sub-case',        label: '案例库',       page: './知识库与成本管理/售前原型-案例库.html' },
+            { id: 'kb-sub-competitor',  label: '竞争对手库',   page: './知识库与成本管理/售前原型-竞争对手库.html' },
+            { id: 'kb-sub-standard',    label: '行业标准库',   page: './知识库与成本管理/售前原型-行业标准库.html' },
+            { id: 'kb-sub-material',    label: '素材库',       page: './知识库与成本管理/售前原型-素材库.html' }
+          ]},
+          { id: 'kb-template',  label: '模板库',      page: './知识库与成本管理/售前原型-模板库.html', children: [] },
+          { id: 'kb-cost',      label: '成本分析',    page: null, children: [
+            { id: 'kb-cost-bom',      label: '工程量清单',   page: './知识库与成本管理/成本分析/售前原型-工程量清单.html' },
+            { id: 'kb-cost-history',  label: '历史成本库',   page: './知识库与成本管理/成本分析/售前原型-历史成本库.html' },
+            { id: 'kb-cost-compare',  label: '成本对比分析', page: './知识库与成本管理/成本分析/售前原型-成本对比分析.html' },
+            { id: 'kb-cost-report',   label: '成本报告',     page: './知识库与成本管理/成本分析/售前原型-成本报告.html' }
+          ]},
+          { id: 'kb-mount',     label: '项目知识挂载', page: './知识库与成本管理/售前原型-项目知识挂载.html', children: [] }
+        ]
+      },
+      collab: {
+        label: '协同与审批',
+        menus: [
+          { id: 'col-edit',     label: '协同编辑', page: './协同与审批PC端/售前原型-协同编辑.html', children: [] },
+          { id: 'col-version',  label: '版本管理', page: './协同与审批PC端/售前原型-版本管理.html', children: [] },
+          { id: 'col-approval', label: '审批流程', page: './协同与审批PC端/售前原型-审批流程.html', children: [] }
+        ]
+      },
+      stats: {
+        label: '数据统计',
+        menus: [
+          { id: 'stat-report', label: '统计报表', page: './数据统计PC端/售前原型-统计报表.html', children: [] }
+        ]
+      },
+      sysadmin: {
+        label: '系统管理',
+        menus: [
+          { id: 'sys-user-group', label: '用户与角色', children: [
+            { id: 'sys-user-mgmt', label: '用户账号管理', page: './系统管理PC端/售前原型-用户账号管理.html' },
+            { id: 'sys-role-mgmt', label: '角色管理', page: './系统管理PC端/售前原型-角色管理.html' }
+          ]},
+          { id: 'sys-org', label: '组织架构', page: './系统管理PC端/售前原型-组织架构.html', children: [] },
+          { id: 'sys-info-group', label: '企业信息', children: [
+            { id: 'sys-ent-basic',  label: '企业基本信息',   page: './系统管理PC端/售前原型-企业基本信息.html' },
+            { id: 'sys-ent-person', label: '项目人员信息库', page: './系统管理PC端/售前原型-项目人员信息库.html' },
+            { id: 'sys-ent-cert',   label: '企业证书管理',   page: './系统管理PC端/售前原型-企业证书管理.html' },
+            { id: 'sys-ent-perf',   label: '企业业绩档案',   page: './系统管理PC端/售前原型-企业业绩档案.html' },
+            { id: 'sys-ent-fin',    label: '财务信息维护',   page: './系统管理PC端/售前原型-财务信息维护.html' }
+          ]}
+        ]
+      },
+      aiext: {
+        label: 'AI 能力扩展',
+        menus: [
+          { id: 'aiext-train',  label: '自学习模型训练', page: null, children: [] },
+          { id: 'aiext-rec',    label: '个性化推荐引擎', page: null, children: [] },
+          { id: 'aiext-qa',     label: '智能问答助手',   page: null, children: [] },
+          { id: 'aiext-graph',  label: '行业知识图谱',   page: null, children: [] }
+        ]
+      }
+    };
+
+    var currentModule = 'workbench';
+    var currentMenu = null;
+
+    function renderSidebar(moduleKey) {
+      var data = menuData[moduleKey];
+      var sidebar = document.getElementById('sidebar');
+      var html = '<div class="sidebar-section">';
+
+      data.menus.forEach(function(item) {
+        var hasChild = item.children && item.children.length > 0;
+        html += '<ul class="menu-l2"><li>';
+        if (hasChild) {
+          html += '<div class="menu-link has-child" onclick="toggleL2(this, \'' + item.id + '\')">'
+                + item.label
+                + '<span class="arrow open">&#9654;</span></div>';
+          html += '<ul class="menu-l3 open" id="l3-' + item.id + '">';
+          item.children.forEach(function(child) {
+            html += '<li><div class="menu-link" onclick="selectMenu(this, \'' + moduleKey + '\', \'' + child.id + '\', \'' + item.label + '\', \'' + child.label + '\')">'
+                  + child.label + '</div></li>';
+          });
+          html += '</ul>';
+        } else {
+          html += '<div class="menu-link" onclick="selectMenu(this, \'' + moduleKey + '\', \'' + item.id + '\', \'' + item.label + '\', null)">'
+                + item.label + '</div>';
+        }
+        html += '</li></ul>';
+      });
+
+      html += '</div>';
+      sidebar.innerHTML = html;
+
+      // 默认选中第一个
+      var firstLink = sidebar.querySelector('.menu-link');
+      if (firstLink) {
+        firstLink.click();
+      }
+    }
+
+    function toggleL2(el, id) {
+      var arrow = el.querySelector('.arrow');
+      var sub = document.getElementById('l3-' + id);
+      if (sub) {
+        if (sub.classList.contains('open')) {
+          sub.classList.remove('open');
+          arrow.classList.remove('open');
+        } else {
+          sub.classList.add('open');
+          arrow.classList.add('open');
+        }
+      }
+    }
+
+    function selectMenu(el, moduleKey, itemId, parentLabel, childLabel) {
+      // 清除所有active
+      var allLinks = document.querySelectorAll('.menu-link');
+      allLinks.forEach(function(l) { l.classList.remove('active'); });
+      el.classList.add('active');
+
+      // 面包屑
+      var bcModule = document.getElementById('bc-module');
+      var bcPage   = document.getElementById('bc-page');
+      var bcSep2   = document.getElementById('bc-sep2');
+      bcModule.textContent = menuData[moduleKey].label;
+
+      if (childLabel) {
+        bcSep2.style.display = '';
+        bcPage.style.display = '';
+        bcPage.textContent = parentLabel + ' / ' + childLabel;
+      } else {
+        bcSep2.style.display = 'none';
+        bcPage.style.display = 'none';
+        bcPage.textContent = parentLabel;
+      }
+
+      // 查找页面URL
+      var pageUrl = null;
+      var menus = menuData[moduleKey].menus;
+      for (var i = 0; i < menus.length; i++) {
+        if (menus[i].id === itemId) { pageUrl = menus[i].page || null; break; }
+        if (menus[i].children) {
+          for (var j = 0; j < menus[i].children.length; j++) {
+            if (menus[i].children[j].id === itemId) { pageUrl = menus[i].children[j].page || null; break; }
+          }
+        }
+      }
+      // 渲染内容区
+      renderContent(parentLabel, childLabel, pageUrl);
+    }
+
+    function renderContent(parent, child, pageUrl) {
+      var inlineContent = document.getElementById('inlineContent');
+      var frame = document.getElementById('contentFrame');
+
+      if (pageUrl) {
+        inlineContent.style.display = 'none';
+        frame.style.display = '';
+        frame.src = pageUrl;
+      } else {
+        frame.style.display = 'none';
+        inlineContent.style.display = '';
+        var title = child ? child : parent;
+        var html = '<div class="page-header"><div class="page-title">' + title + '</div></div>';
+        html += '<div class="toolbar">'
+              + '<button class="btn btn-primary">新增</button>'
+              + '<button class="btn btn-default">刷新</button>'
+              + '<input class="search-input" type="text" placeholder="请输入关键字搜索...">'
+              + '<button class="btn btn-default">查询</button>'
+              + '<button class="btn btn-default">重置</button>'
+              + '</div>';
+        html += '<div class="content-card">'
+              + '<div class="placeholder-box">'
+              + '<span class="ph-icon">&#9776;</span>'
+              + '<div class="ph-text">【' + title + '】</div>'
+              + '</div></div>';
+        inlineContent.innerHTML = html;
+      }
+    }
+
+    function switchModule(el, moduleKey) {
+      // 切换一级导航
+      var navItems = document.querySelectorAll('.nav-item');
+      navItems.forEach(function(n) { n.classList.remove('active'); });
+      el.classList.add('active');
+
+      currentModule = moduleKey;
+
+      // 更新面包屑模块名
+      document.getElementById('bc-module').textContent = menuData[moduleKey].label;
+      document.getElementById('bc-sep2').style.display = 'none';
+      document.getElementById('bc-page').style.display = 'none';
+
+      // 渲染侧边菜单
+      renderSidebar(moduleKey);
+    }
+
+    // 跨模块导航辅助函数（供 iframe 子页面通过 window.parent.navigateTo 调用）
+    function navigateTo(moduleKey, menuId) {
+      var navItems = document.querySelectorAll('.nav-item');
+      navItems.forEach(function(n) {
+        if (n.getAttribute('data-module') === moduleKey) {
+          switchModule(n, moduleKey);
+        }
+      });
+      setTimeout(function() {
+        var sidebar = document.getElementById('sidebar');
+        if (!sidebar) return;
+        var links = sidebar.querySelectorAll('.menu-link');
+        links.forEach(function(link) {
+          var oc = link.getAttribute('onclick') || '';
+          if (oc.indexOf("'" + menuId + "'") !== -1) {
+            link.click();
+          }
+        });
+      }, 30);
+    }
+
+    // 初始化：渲染默认工作台侧边栏
+    renderSidebar('workbench');
+  </script>
+
+</body>
+</html>

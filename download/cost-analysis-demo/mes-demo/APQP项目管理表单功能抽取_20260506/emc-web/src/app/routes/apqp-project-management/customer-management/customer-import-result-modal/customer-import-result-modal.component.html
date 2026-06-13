@@ -1,0 +1,7 @@
+<div>
+  <div>导入成功：{{ result.successCount }} 条</div>
+  <div>导入失败：{{ result.failCount }} 条</div>
+  <div *ngIf="result.failCount > 0" style="margin-top: 12px;">
+    <a (click)="downloadFail()">下载失败明细.xlsx</a>
+  </div>
+</div>

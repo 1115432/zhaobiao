@@ -1,0 +1,15 @@
+{
+  "pageKey": "initial_process_capability_plan",
+  "bindings": [
+    {
+      "field": "projectName",
+      "type": "text",
+      "target": "B5:J5"
+    },
+    {
+      "field": "conclusion",
+      "type": "text",
+      "target": "A7"
+    }
+  ]
+}

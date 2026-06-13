@@ -1,0 +1,10 @@
+{
+  "pageKey": "msa_analysis_plan",
+  "bindings": [
+    {
+      "field": "conclusion",
+      "type": "text",
+      "target": "A4"
+    }
+  ]
+}

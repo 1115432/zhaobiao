@@ -1,0 +1,20 @@
+{
+  "pageKey": "design_review_record",
+  "bindings": [
+    {
+      "field": "reviewSummary",
+      "type": "text",
+      "target": "B7:G7"
+    },
+    {
+      "field": "issues",
+      "type": "text",
+      "target": "B7:G7"
+    },
+    {
+      "field": "conclusion",
+      "type": "text",
+      "target": "B7:G7"
+    }
+  ]
+}

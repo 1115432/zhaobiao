@@ -1,0 +1,64 @@
+<div class="production-record-list" [class.production-record-list--empty]="total === 0">
+  <!-- 列表统计 -->
+  <div class="record-count">
+    共找到 <span class="mat-color-primary">{{ total }}</span> 条生产记录
+  </div>
+
+  <!-- 数据表格 -->
+  <nz-table
+    #basicTable
+    [nzData]="dataSet"
+    [nzLoading]="loading"
+    [nzPageSize]="pageSize"
+    [nzFrontPagination]="false"
+    [nzPageIndex]="pageNum"
+    [nzTotal]="total"
+    [nzShowTotal]="totalTpl"
+    [nzShowPagination]="true"
+    [nzShowSizeChanger]="true"
+    [nzPageSizeOptions]="[10, 20, 50, 100]"
+    [nzScroll]="tableScroll"
+    [nzNoResult]="emptyTableTpl"
+    (nzPageIndexChange)="onPageIndexChange($event)"
+    (nzPageSizeChange)="onPageSizeChange($event)">
+    <thead>
+      <tr>
+        <th nzWidth="150px">生产批号</th>
+        <th nzWidth="150px">下单时间</th>
+        <th nzWidth="80px">生产状态</th>
+        <th nzWidth="100px">操作人</th>
+        <th nzWidth="100px" nzRight>操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let data of basicTable.data">
+        <td>{{ data.batchNo }}</td>
+        <td>{{ data.createTime }}</td>
+        <td>
+          <nz-tag [nzColor]="getStatusColor(data.status)">
+            {{ getStatusText(data.status) }}
+          </nz-tag>
+        </td>
+        <td>{{ data.createByName }}</td>
+        <td nzRight>
+          <a (click)="viewDetail(data)">详情</a>
+        </td>
+      </tr>
+    </tbody>
+  </nz-table>
+
+  <!-- 翻页模板 -->
+  <ng-template #totalTpl let-total let-range="range">
+    <span class="mci-table-total">
+      共<span class="mat-color-primary">&nbsp;{{total}}&nbsp;</span>条记录
+      &nbsp;第&nbsp;{{range[0]}}&nbsp;/&nbsp;{{range[1]}}&nbsp;页
+    </span>
+  </ng-template>
+
+  <!-- 空列表：在表格滚动区域内水平、垂直居中 -->
+  <ng-template #emptyTableTpl>
+    <div class="production-record-table-empty">
+      <nz-empty nzNotFoundImage="simple" nzNotFoundContent="暂无数据"></nz-empty>
+    </div>
+  </ng-template>
+</div>

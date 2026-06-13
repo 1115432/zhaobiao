@@ -1,0 +1,95 @@
+classDiagram
+    class DocInfo {
+        -Long id 文档ID
+        -String fileName 文件名称
+        -Long fileSize 文件大小
+        -String content 文档全文内容
+        -String uploadPath 上传存储路径
+        -LocalDateTime createdAt 上传时间
+        +getFileName() String
+        +getContent() String
+        +getFileSize() Long
+    }
+
+    class DocAnalysisResult {
+        -Long id 结果ID
+        -Long docId 文档ID
+        -String category 信息类别
+        -String content 提取内容
+        -String confidence 置信度
+        -LocalDateTime createdAt 提取时间
+        +getCategory() String
+        +getContent() String
+        +getConfidence() String
+    }
+
+    class ChatHistory {
+        -Long id 记录ID
+        -String sessionId 会话ID
+        -String role 角色
+        -String content 消息内容
+        -LocalDateTime createdAt 消息时间
+        +getRole() String
+        +getContent() String
+    }
+
+    class DocParser {
+        -ApachePOI poi 解析引擎
+        +parse(InputStream stream) DocInfo
+        +extractText(XWPFDocument doc) String
+    }
+
+    class AnalysisService {
+        -DeepSeekClient deepSeekClient AI客户端
+        -String systemPrompt 系统提示词
+        +analyzeDocument(DocInfo doc) List~DocAnalysisResult~
+        +buildSystemPrompt(String docContent) String
+        +parseAnalysisResult(String json) List~DocAnalysisResult~
+    }
+
+    class ChatService {
+        -DeepSeekClient deepSeekClient AI客户端
+        +chat(List~Message~ messages) Message
+        +buildContext(DocInfo doc, List~ChatHistory~ history) List~Message~
+    }
+
+    class DatabaseService {
+        -JdbcTemplate jdbcTemplate 数据库操作
+        +saveAnalysisResults(Long docId, List~DocAnalysisResult~ results) int
+        +saveChatHistory(String sessionId, List~ChatHistory~ records) int
+        +getAnalysisResults(Long docId) List~DocAnalysisResult~
+    }
+
+    class UploadController {
+        +upload(MultipartFile file) Result~DocInfo~
+    }
+
+    class ChatController {
+        +chat(ChatRequest request) Result~Message~
+    }
+
+    class OutputDbController {
+        +outputToDb(Long docId, List~DocAnalysisResult~ results) Result~Integer~
+        +saveChat(String sessionId, List~ChatHistory~ records) Result~Integer~
+    }
+
+    class DeepSeekClient {
+        -String apiKey API密钥
+        -String baseUrl API地址
+        -String model 模型名称
+        +call(List~Message~ messages) String
+        +callWithTools(List~Message~ messages, List~ToolDef~ tools) String
+    }
+
+    DocInfo "1" --> "*" DocAnalysisResult : 包含
+    DocInfo "1" --> "*" ChatHistory : 包含
+    DocParser --> DocInfo : 解析生成
+    AnalysisService --> DocAnalysisResult : 分析生成
+    AnalysisService --> DeepSeekClient : 调用AI
+    ChatService --> DeepSeekClient : 调用AI
+    DatabaseService --> DocAnalysisResult : 持久化
+    DatabaseService --> ChatHistory : 持久化
+    UploadController --> DocParser : 调用解析
+    UploadController --> DocInfo : 返回
+    ChatController --> ChatService : 调用对话
+    OutputDbController --> DatabaseService : 调用入库

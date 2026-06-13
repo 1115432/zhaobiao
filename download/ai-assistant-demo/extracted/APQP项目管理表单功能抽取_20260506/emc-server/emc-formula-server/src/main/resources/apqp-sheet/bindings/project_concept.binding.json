@@ -1,0 +1,26 @@
+{
+  "pageKey": "project_concept",
+  "bindings": [
+    {
+      "field": "evalNote",
+      "type": "text",
+      "target": "A6:H6"
+    },
+    {
+      "field": "mgmtTable",
+      "type": "table",
+      "target": "F10:G22",
+      "columns": [
+        "item",
+        "acceptable",
+        "pending"
+      ],
+      "maxRows": 13
+    },
+    {
+      "field": "expNote",
+      "type": "text",
+      "target": "D23:G23"
+    }
+  ]
+}

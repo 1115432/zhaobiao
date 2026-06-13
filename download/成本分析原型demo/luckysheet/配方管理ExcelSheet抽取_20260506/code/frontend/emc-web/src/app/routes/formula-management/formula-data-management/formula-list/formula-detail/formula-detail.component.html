@@ -1,0 +1,185 @@
+<div class="formula-detail-container" style="height: calc(90vh - 55px); overflow-y: auto; padding: 20px;">
+  <!-- 加载状态 -->
+  <div *ngIf="loading" style="text-align: center; padding: 40px 0;">
+    <nz-spin nzSize="large"></nz-spin>
+    <div style="margin-top: 16px; color: #666;">加载中...</div>
+  </div>
+
+  <!-- 详情内容 -->
+  <div *ngIf="!loading && formulaData">
+    <!-- 头部信息 -->
+    <div class="detail-header">
+      <div class="header-left">
+        <h3 style="margin: 0; color: #262626;">{{ formulaData.formulaName }}</h3>
+        <div class="header-meta">
+          <span class="meta-item">
+            <i nz-icon nzType="code"></i>
+            编码：{{ formulaData.formulaCode }}
+          </span>
+          <span class="meta-item" *ngIf="formulaData.formulaVersion">
+            <i nz-icon nzType="tag"></i>
+            版本：{{ formulaData.formulaVersion }}
+          </span>
+          <span class="meta-item">
+            <i nz-icon nzType="flag"></i>
+            状态：<nz-tag [nzColor]="getStatusColor(formulaData.status)">{{ getStatusText(formulaData.status) }}</nz-tag>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab导航 -->
+    <div class="tab-navigation">
+      <div class="tab-list">
+        <div
+          *ngFor="let tab of tabs"
+          class="tab-item"
+          [class.active]="tab.active"
+          (click)="switchTab(tab.key)">
+          {{ tab.title }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab内容 -->
+    <div class="tab-content">
+      <!-- 基本信息 -->
+      <div *ngIf="activeTab === 'basic'" class="tab-pane">
+        <div class="info-section">
+          <h4 class="section-title">配方信息</h4>
+          <div class="info-grid">
+            <div class="info-item">
+              <label>产品名称</label>
+              <span>{{ formulaData.formulaName }}</span>
+            </div>
+            <!-- <div class="info-item">
+              <label>配方编码：</label>
+              <span>{{ formulaData.formulaCode }}</span>
+            </div> -->
+            <div class="info-item">
+              <label>版本号：</label>
+              <span>{{ formulaData.formulaVersion || '-' }}</span>
+            </div>
+            <div class="info-item">
+              <label>状态：</label>
+              <span>
+                <nz-tag [nzColor]="getStatusColor(formulaData.status)">{{ getStatusText(formulaData.status) }}</nz-tag>
+              </span>
+            </div>
+            <div class="info-item" *ngIf="formulaData.baseFormulaId">
+              <label>基础配方ID：</label>
+              <span>{{ formulaData.baseFormulaId }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 原料配比 -->
+      <div *ngIf="activeTab === 'materials'" class="tab-pane">
+        <div class="materials-section">
+          <h4 class="section-title">原料配比</h4>
+
+          <nz-table #materialTable [nzData]="formulaData.proportions" [nzShowPagination]="false"
+                    [nzSize]="'small'" *ngIf="formulaData.proportions && formulaData.proportions.length > 0">
+            <thead>
+              <tr>
+                <th nzWidth="200px">原材料名称</th>
+                <th nzWidth="150px">原料ID</th>
+                <th nzWidth="120px">占比</th>
+                <th>备注</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of formulaData.proportions; trackBy: trackByFn">
+                <td>
+                  <span class="material-name">{{ item.materialName || '-' }}</span>
+                </td>
+                <td>
+                  <span class="material-id">{{ item.materialId }}</span>
+                </td>
+                <td>
+                  <span class="proportion-value">{{ item.proportion }}</span>
+                </td>
+                <td>
+                  <span class="remark">{{ item.remark || '-' }}</span>
+                </td>
+              </tr>
+            </tbody>
+          </nz-table>
+
+          <div *ngIf="!formulaData.proportions || formulaData.proportions.length === 0"
+               class="empty-state">
+            <i nz-icon nzType="inbox" style="font-size: 24px; margin-bottom: 8px;"></i>
+            <div>暂无原料配比数据</div>
+          </div>
+
+          <!-- 占比总和提示 -->
+          <div *ngIf="formulaData.proportions && formulaData.proportions.length > 0"
+               class="proportion-summary">
+            <span class="total-proportion">
+              总占比: {{ getTotalProportion() }}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 粒度分布 -->
+      <div *ngIf="activeTab === 'psd'" class="tab-pane">
+        <div class="psd-section">
+          <h4 class="section-title">粒度分布</h4>
+
+          <div *ngIf="formulaData.psd && formulaData.psd.datas && formulaData.psd.datas.length > 0">
+            <nz-table #psdTable [nzData]="formulaData.psd.datas" [nzShowPagination]="false" [nzSize]="'small'">
+              <thead>
+                <tr>
+                  <th>参数名称</th>
+                  <th>数值</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of formulaData.psd.datas">
+                  <td>{{ item.name }}</td>
+                  <td>{{ item.value }}</td>
+                </tr>
+              </tbody>
+            </nz-table>
+          </div>
+
+          <div *ngIf="!formulaData.psd || !formulaData.psd.datas || formulaData.psd.datas.length === 0"
+               class="empty-state">
+            <i nz-icon nzType="bar-chart" style="font-size: 24px; margin-bottom: 8px;"></i>
+            <div>暂无粒度分布数据</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 版本历史 -->
+      <div *ngIf="activeTab === 'history'" class="tab-pane">
+        <div class="history-section">
+          <h4 class="section-title">版本历史</h4>
+          <div class="empty-state">
+            <i nz-icon nzType="history" style="font-size: 24px; margin-bottom: 8px;"></i>
+            <div>版本历史功能待实现</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 生产记录 -->
+      <div *ngIf="activeTab === 'production'" class="tab-pane">
+        <div class="production-section">
+          <h4 class="section-title">生产记录</h4>
+          <div class="empty-state">
+            <i nz-icon nzType="reconciliation" style="font-size: 24px; margin-bottom: 8px;"></i>
+            <div>生产记录功能待实现</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 错误状态 -->
+  <div *ngIf="!loading && !formulaData" class="empty-state">
+    <i nz-icon nzType="exclamation-circle" style="font-size: 24px; margin-bottom: 8px; color: #ff4d4f;"></i>
+    <div>配方数据加载失败</div>
+  </div>
+</div>

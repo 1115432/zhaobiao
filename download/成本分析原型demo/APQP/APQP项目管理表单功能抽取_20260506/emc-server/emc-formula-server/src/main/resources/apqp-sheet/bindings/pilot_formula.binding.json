@@ -1,0 +1,50 @@
+{
+  "pageKey": "pilot_formula",
+  "bindings": [
+    {
+      "field": "productName",
+      "type": "text",
+      "target": "B3:D3"
+    },
+    {
+      "field": "customerName",
+      "type": "text",
+      "target": "F3:G3"
+    },
+    {
+      "field": "productModel",
+      "type": "text",
+      "target": "C4:D4"
+    },
+    {
+      "field": "date",
+      "type": "date",
+      "target": "G4:I4",
+      "format": "yyyy-MM-dd"
+    },
+    {
+      "field": "formulaTable",
+      "type": "table",
+      "target": "A6:D6",
+      "columns": [
+        "seq",
+        "materialName",
+        "spec",
+        "ratio",
+        "remark"
+      ],
+      "maxRows": 1
+    },
+    {
+      "field": "reviewer.name",
+      "type": "text",
+      "target": "E19:H19"
+    },
+    {
+      "field": "reviewer.date",
+      "type": "date",
+      "target": "I19",
+      "format": "yyyy-MM-dd"
+    }
+  ]
+}

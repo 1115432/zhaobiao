@@ -1,0 +1,41 @@
+{
+  "pageKey": "pilot_meeting_minutes_phase4",
+  "bindings": [
+    {
+      "field": "meetingPlace",
+      "type": "text",
+      "target": "B4"
+    },
+    {
+      "field": "agenda",
+      "type": "text",
+      "target": "A6"
+    },
+    {
+      "field": "discussion",
+      "type": "text",
+      "target": "A6"
+    },
+    {
+      "field": "decisions",
+      "type": "text",
+      "target": "A7"
+    },
+    {
+      "field": "actionItems",
+      "type": "text",
+      "target": "A6"
+    },
+    {
+      "field": "reviewer.name",
+      "type": "text",
+      "target": "B15"
+    },
+    {
+      "field": "reviewer.date",
+      "type": "date",
+      "target": "B15",
+      "format": "yyyy-MM-dd"
+    }
+  ]
+}

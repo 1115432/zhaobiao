@@ -1,0 +1,647 @@
+@primary-color: #338fe5;
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.form-field-renderer {
+  padding: 16px;
+  background: #fff;
+}
+
+.form-section {
+  margin-bottom: 24px;
+
+  .section-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: rgba(0, 0, 0, 0.85);
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+}
+
+.section-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.section-fields-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.form-field {
+  margin-bottom: 0;
+
+  .form-field-label {
+    display: block;
+    font-size: 13px;
+    color: rgba(0, 0, 0, 0.65);
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+
+  .required-mark {
+    color: #ff4d4f;
+    margin-right: 4px;
+  }
+
+  .form-field-input,
+  .form-field-textarea,
+  .form-field-select {
+    width: 100%;
+  }
+}
+
+.richtext-placeholder {
+  border: 1px dashed #d9d9d9;
+  border-radius: 4px;
+  padding: 12px;
+  color: rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fafafa;
+}
+
+.static-text {
+  font-size: 13px;
+  color: rgba(0, 0, 0, 0.65);
+  line-height: 1.6;
+  padding: 4px 0;
+}
+
+.attachment-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  .attachment-hint {
+    color: rgba(0, 0, 0, 0.45);
+    font-size: 12px;
+  }
+}
+
+.signoff-content {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+
+  .signoff-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .signoff-sub-label {
+    font-size: 13px;
+    color: rgba(0, 0, 0, 0.65);
+    white-space: nowrap;
+  }
+
+  .signoff-input {
+    width: 150px;
+  }
+
+  .signoff-date {
+    width: 150px;
+  }
+
+  .signoff-date-readonly {
+    width: 150px;
+  }
+}
+
+.table-header-cell {
+  text-align: center;
+  background: #fafafa;
+}
+
+.table-cell-placeholder {
+  color: rgba(0, 0, 0, 0.25);
+  font-size: 12px;
+}
+
+.table-mode-hint {
+  margin-top: 8px;
+
+  &.info {
+    color: rgba(0, 0, 0, 0.45);
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+}
+
+/* 新产品制造可行性报告 · 六、开发经验（对齐 Excel 标准页） */
+.dev-experience-field {
+  margin-bottom: 0;
+}
+
+.dev-experience-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-family: 'Microsoft YaHei', '微软雅黑', SimSun, '宋体', STSong, sans-serif;
+  font-size: 11pt;
+  line-height: 1.35;
+  color: #000;
+  background: #fff;
+  border: 1px solid #000;
+
+  /* 与标准页 A–I 九列视觉分段大致对应：约 2+2+5 列宽 */
+  .dev-exp-col-w1 {
+    width: 22.22%;
+  }
+
+  .dev-exp-col-w2 {
+    width: 22.22%;
+  }
+
+  .dev-exp-col-w3 {
+    width: 55.56%;
+  }
+
+  td {
+    border: 1px solid #000;
+    padding: 6px 8px;
+    vertical-align: middle;
+    box-sizing: border-box;
+  }
+
+  .dev-exp-title-cell {
+    text-align: left;
+    font-weight: normal;
+    white-space: normal;
+  }
+
+  .dev-exp-td-label {
+    text-align: center;
+  }
+
+  .dev-exp-td-options {
+    text-align: center;
+  }
+
+  .dev-exp-option {
+    display: inline-block;
+    margin: 0 20px;
+    white-space: nowrap;
+  }
+
+  .dev-exp-mark {
+    display: inline-block;
+    margin-right: 4px;
+    font-family: 'Segoe UI Symbol', 'Microsoft YaHei', sans-serif;
+  }
+
+  .dev-exp-radio-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+  }
+
+  .dev-exp-td-center {
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  .dev-exp-td-diagonal {
+    position: relative;
+    padding: 0;
+    vertical-align: middle;
+    /* 勿 hidden：会裁切「现有产品」等贴顶/贴边的绝对定位文案 */
+    overflow: visible;
+    background: #fff;
+    min-height: 64px;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      z-index: 0;
+      background: linear-gradient(
+        to top right,
+        transparent calc(50% - 0.5px),
+        #000 50%,
+        transparent calc(50% + 0.5px)
+      );
+      pointer-events: none;
+    }
+  }
+
+  .dev-exp-diag-wrap {
+    position: relative;
+    z-index: 1;
+    min-height: 64px;
+    box-sizing: border-box;
+    /* 给对角两字留出上边距，避免与表头顶线视觉重叠或被裁切 */
+    padding: 10px 8px 10px 8px;
+  }
+
+  .dev-exp-diag-tr {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+
+  .dev-exp-diag-bl {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+
+  .dev-exp-td-item-label {
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  .dev-exp-td-item-check {
+    text-align: center;
+    vertical-align: middle;
+    width: 20%;
+  }
+
+  .dev-exp-td-item-desc {
+    text-align: left;
+    vertical-align: middle;
+    white-space: pre-wrap;
+    word-break: break-word;
+    line-height: 1.5;
+  }
+
+  textarea[nz-input],
+  input[nz-input] {
+    font-family: 'Microsoft YaHei', '微软雅黑', SimSun, '宋体', sans-serif;
+    font-size: 11pt;
+  }
+
+  .placeholder {
+    color: rgba(0, 0, 0, 0.35);
+  }
+}
+
+.char-count {
+  display: block;
+  text-align: right;
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.45);
+  margin-top: 2px;
+}
+
+.form-footer {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #f0f0f0;
+
+  .footer-meta-inline {
+    display: flex;
+    gap: 32px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+
+    .footer-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: rgba(0, 0, 0, 0.65);
+
+      .footer-label {
+        font-weight: 500;
+        white-space: nowrap;
+      }
+
+      .footer-value {
+        white-space: nowrap;
+      }
+
+      .retention-input {
+        width: 80px;
+      }
+
+      .footer-unit {
+        white-space: nowrap;
+      }
+    }
+  }
+
+  .footer-meta-row {
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: rgba(0, 0, 0, 0.65);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    .footer-label {
+      font-weight: 500;
+    }
+  }
+
+  .footer-signoff {
+    margin: 16px 0;
+
+    .signoff-field {
+      margin-bottom: 12px;
+
+      .signoff-label {
+        display: block;
+        font-size: 13px;
+        font-weight: 500;
+        color: rgba(0, 0, 0, 0.65);
+        margin-bottom: 6px;
+      }
+    }
+  }
+
+  .footer-remark {
+    font-size: 12px;
+    color: rgba(0, 0, 0, 0.45);
+    margin-top: 12px;
+    line-height: 1.6;
+  }
+}
+
+/* ========== doc/pages 标准页：与静态 HTML 中 .sheet-content / table 一致 ========== */
+@apqp-sheet-border: #ccc;
+@apqp-sheet-font: SimSun, '宋体', STSong, serif;
+
+.form-field-renderer--apqp-sheet.form-field-renderer--sheet-embed {
+  padding: 0;
+}
+
+.form-field-renderer--apqp-sheet {
+  padding: 12px;
+  font-family: @apqp-sheet-font;
+  font-size: 11pt;
+  line-height: 1.2;
+  color: #222;
+  background: #fff;
+  box-sizing: border-box;
+
+  .sheet-form-title {
+    text-align: center;
+    font-size: 18pt;
+    font-weight: bold;
+    font-family: @apqp-sheet-font;
+    padding: 4px 8px 8px;
+    margin: 0 0 0;
+    border: 1px solid @apqp-sheet-border;
+    border-bottom: none;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .form-section--apqp-sheet {
+    margin-bottom: 0;
+
+    .section-title {
+      font-size: 11pt;
+      font-weight: bold;
+      text-align: center;
+      margin: 0;
+      padding: 4px 8px;
+      border: 1px solid @apqp-sheet-border;
+      border-top: none;
+      border-bottom: none;
+      color: #222;
+      background: #fff;
+    }
+
+    &:first-of-type .section-title {
+      border-top: 1px solid @apqp-sheet-border;
+    }
+
+    &:last-of-type .section-title:not(:only-child) {
+      border-bottom: none;
+    }
+  }
+
+  .section-fields,
+  .section-fields-grid {
+    margin: 0;
+  }
+
+  /* Grid：与 Excel 一样用线网分割 */
+  .section-fields-grid {
+    gap: 0;
+    border: 1px solid @apqp-sheet-border;
+    border-top: none;
+  }
+
+  .sheet-form-title + .form-section .section-fields-grid {
+    border-top: 1px solid @apqp-sheet-border;
+  }
+
+  .form-section--apqp-sheet .section-title + .section-fields-grid {
+    border-top: 1px solid @apqp-sheet-border;
+  }
+
+  .form-section--apqp-sheet:first-of-type .section-fields-grid:first-child {
+    border-top: 1px solid @apqp-sheet-border;
+  }
+
+  .section-fields-grid > div {
+    min-width: 0;
+  }
+
+  .form-field--sheet-compact {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding: 4px 8px;
+    min-height: 25px;
+    border-right: 1px solid @apqp-sheet-border;
+    border-bottom: 1px solid @apqp-sheet-border;
+    margin: 0;
+    box-sizing: border-box;
+
+    .form-field-label {
+      flex: 0 0 auto;
+      max-width: 45%;
+      margin-bottom: 0;
+      font-size: 11pt;
+      font-weight: normal;
+      color: #222;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .form-field-input,
+    .form-field-select,
+    .form-field-textarea,
+    nz-date-picker,
+    nz-input-number {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .char-count {
+      display: none;
+    }
+
+    nz-switch,
+    nz-radio-group {
+      flex: 1 1 auto;
+    }
+  }
+
+  .form-field--sheet-grid-block {
+    padding: 4px 8px;
+    min-height: 25px;
+    border-right: 1px solid @apqp-sheet-border;
+    border-bottom: 1px solid @apqp-sheet-border;
+    margin: 0;
+    box-sizing: border-box;
+
+    .form-field-label {
+      font-size: 11pt;
+      font-weight: normal;
+      color: #222;
+      margin-bottom: 4px;
+    }
+
+    .char-count {
+      display: none;
+    }
+  }
+
+  .form-field--sheet-vertical {
+    padding: 4px 8px;
+    min-height: 25px;
+    margin: 0;
+    border-bottom: 1px solid @apqp-sheet-border;
+    box-sizing: border-box;
+
+    .form-field-label {
+      font-size: 11pt;
+      font-weight: normal;
+      color: #222;
+      margin-bottom: 4px;
+    }
+
+    .char-count {
+      display: none;
+    }
+  }
+
+  .form-section--apqp-sheet .section-fields {
+    border: 1px solid @apqp-sheet-border;
+    border-top: none;
+  }
+
+  .form-section--apqp-sheet .section-title + .section-fields {
+    border-top: 1px solid @apqp-sheet-border;
+  }
+
+  .sheet-form-title + .form-section .section-fields {
+    border-top: 1px solid @apqp-sheet-border;
+  }
+
+  .form-section--apqp-sheet .section-fields .form-field--sheet-vertical:last-child {
+    border-bottom: none;
+  }
+
+  /* 单元格内控件：弱化边框，由外格线承担 */
+  .form-field-input,
+  .form-field-textarea,
+  .form-field-select {
+    border-radius: 0;
+    font-family: inherit;
+    font-size: 11pt;
+    line-height: 1.2;
+  }
+
+  .form-field--sheet-compact .form-field-input,
+  .form-field--sheet-compact .form-field-select,
+  .form-field--sheet-compact nz-date-picker .ant-picker,
+  .form-field--sheet-compact nz-input-number .ant-input-number {
+    border-color: transparent;
+    box-shadow: none;
+    background: transparent;
+  }
+
+  .form-field--sheet-compact .form-field-input:focus,
+  .form-field--sheet-compact .ant-picker-focused .ant-picker-selector {
+    border-color: #338fe5 !important;
+    box-shadow: 0 0 0 1px rgba(51, 143, 229, 0.35) !important;
+  }
+
+  .richtext-placeholder {
+    border-radius: 0;
+    border-color: @apqp-sheet-border;
+    font-size: 11pt;
+  }
+
+  .signoff-content {
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+
+  .form-footer--apqp-sheet {
+    margin-top: 0;
+    padding: 8px 4px 0;
+    border-top: none;
+    font-family: @apqp-sheet-font;
+    font-size: 11pt;
+    color: #222;
+
+    .footer-meta-inline {
+      gap: 24px;
+      margin-bottom: 8px;
+    }
+
+    .footer-signoff .signoff-label {
+      font-size: 11pt;
+    }
+
+    .footer-remark {
+      font-size: 11pt;
+      color: #c00;
+    }
+  }
+
+  /* 表格字段：贴近标准页 nz-table → 线框表 */
+  ::ng-deep .ant-table {
+    font-family: @apqp-sheet-font;
+    font-size: 11pt;
+  }
+
+  ::ng-deep .ant-table.ant-table-bordered .ant-table-container {
+    border-color: @apqp-sheet-border;
+  }
+
+  ::ng-deep .ant-table.ant-table-bordered .ant-table-thead > tr > th,
+  ::ng-deep .ant-table.ant-table-bordered .ant-table-tbody > tr > td {
+    border-color: @apqp-sheet-border;
+    padding: 4px 8px;
+  }
+
+  ::ng-deep .ant-table-thead > tr > th {
+    background: #fff;
+    font-weight: normal;
+  }
+
+  .dev-experience-field {
+    margin-top: -1px;
+  }
+
+  .dev-experience-table {
+    font-family: @apqp-sheet-font;
+  }
+}

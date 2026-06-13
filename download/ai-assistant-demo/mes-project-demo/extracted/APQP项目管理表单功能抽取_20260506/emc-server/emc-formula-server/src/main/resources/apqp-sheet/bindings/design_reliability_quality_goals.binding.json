@@ -1,0 +1,56 @@
+{
+  "pageKey": "design_reliability_quality_goals",
+  "bindings": [
+    {
+      "field": "docNo",
+      "type": "text",
+      "target": "E5:I5"
+    },
+    {
+      "field": "version",
+      "type": "text",
+      "target": "E5:I5"
+    },
+    {
+      "field": "projectName",
+      "type": "text",
+      "target": "E5:I5"
+    },
+    {
+      "field": "customerName",
+      "type": "text",
+      "target": "E5:I5"
+    },
+    {
+      "field": "productModel",
+      "type": "text",
+      "target": "E5:I5"
+    },
+    {
+      "field": "devRequirementContent",
+      "type": "text",
+      "target": "A8:I8"
+    },
+    {
+      "field": "goalNote",
+      "type": "text",
+      "target": "A9"
+    },
+    {
+      "field": "otherContent",
+      "type": "text",
+      "target": "B17"
+    },
+    {
+      "field": "drafter.name",
+      "type": "text",
+      "target": "E5:H5"
+    },
+    {
+      "field": "drafter.date",
+      "type": "date",
+      "target": "I5",
+      "format": "yyyy-MM-dd"
+    }
+  ]
+}

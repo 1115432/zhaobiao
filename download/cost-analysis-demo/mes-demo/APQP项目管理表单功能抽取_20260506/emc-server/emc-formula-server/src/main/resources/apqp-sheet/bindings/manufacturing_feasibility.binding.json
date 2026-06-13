@@ -1,0 +1,22 @@
+{
+  "pageKey": "manufacturing_feasibility",
+  "bindings": [
+    { "field": "_sheet_headerLine", "type": "text", "target": "A2:I2" },
+    { "field": "productName", "type": "text", "target": "C3:E3" },
+    { "field": "compileDate", "type": "date", "target": "I3", "format": "yyyy-MM-dd" },
+    { "field": "productModel", "type": "text", "target": "C4:F4" },
+    { "field": "customerName", "type": "text", "target": "H4:I4" },
+    { "field": "devPurpose", "type": "richTextBlock", "target": "A6:I6" },
+    { "field": "_sheet_standardsBlock", "type": "richTextBlock", "target": "A9:I11" },
+    { "field": "techAnalysisContent", "type": "richTextBlock", "target": "A13:I13" },
+    { "field": "riskAnalysisContent", "type": "richTextBlock", "target": "A15:I15" },
+    { "field": "techIndicatorsContent", "type": "richTextBlock", "target": "A17:I24" },
+    { "field": "_sheet_devExperienceSummary", "type": "richTextBlock", "target": "A26:I31" },
+    { "field": "salesChannelContent", "type": "richTextBlock", "target": "A33:I34" },
+    { "field": "conclusionContent", "type": "richTextBlock", "target": "A36:I36" },
+    { "field": "evaluationResult", "type": "richTextBlock", "target": "B37:I37" },
+    { "field": "_sheet_signoffSummary", "type": "richTextBlock", "target": "B38:I38" },
+    { "field": "footer.fileCodeVersion", "type": "footerValue", "target": "B39" },
+    { "field": "footer.retentionYears", "type": "footerValue", "target": "F39" }
+  ]
+}

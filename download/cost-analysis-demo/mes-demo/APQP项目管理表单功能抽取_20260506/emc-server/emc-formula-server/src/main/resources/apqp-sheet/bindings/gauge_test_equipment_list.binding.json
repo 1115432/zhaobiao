@@ -1,0 +1,10 @@
+{
+  "pageKey": "gauge_test_equipment_list",
+  "bindings": [
+    {
+      "field": "productName",
+      "type": "text",
+      "target": "I3"
+    }
+  ]
+}

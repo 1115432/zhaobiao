@@ -1,0 +1,66 @@
+server:
+  home: ${SERVER_HOME:/opt/emc-formula}
+  domain: ${SERVER_DOMAIN:http://localhost}
+  port: ${SERVER_PORT:8080}
+
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/emc_formula?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&rewriteBatchedStatements=true}
+    username: ${DB_USERNAME:emc_formula}
+    password: ${DB_PASSWORD:change-me}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 30
+  flyway:
+    out-of-order: true
+    baseline-on-migrate: true
+    baseline-version: 0.0.0
+    locations: classpath:db/migration
+  web:
+    resources:
+      static-locations: classpath:/static/
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  configuration:
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: auto
+      column-format: "`%s`"
+      table-format: "`%s`"
+
+pagehelper:
+  helper-dialect: mysql
+  support-methods-arguments: true
+  params: count=countSql
+
+sso:
+  server:
+    domain: ${SSO_DOMAIN:http://sso.example.local}
+    private-domain: ${SSO_PRIVATE_DOMAIN:${sso.server.domain}}
+    login-path: /passport/login.html
+    personal-path: /personal/account
+  service:
+    key: ${SSO_SERVICE_KEY:change-me}
+    secret: ${SSO_SERVICE_SECRET:change-me}
+  event-hook-url: ${server.domain}/api/v1/public/event/consume-event
+  event-hook-token: ${SSO_EVENT_HOOK_TOKEN:change-me}
+  event-timeout:
+    backup: 3600
+
+id-generator:
+  worker-id: ${ID_WORKER_ID:0}
+  worker-id-bit-length: 10
+
+matai:
+  cloud:
+    file:
+      api:
+        service-name: gateway
+        path-prefix: /file-service
+
+minio:
+  storage-bucket-name: ${MINIO_BUCKET:formula}
+

@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>23. A-1设计FMEA检查表</title>
+  <style>
+
+  :root {
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: #f7f7f7;
+    color: #222;
+  }
+
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 20px;
+    background: #ffffff;
+    border-bottom: 1px solid #ccc;
+  }
+
+  .toolbar-left {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .page-title {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.2;
+    word-break: break-word;
+  }
+
+  .page-subtitle {
+    color: #666;
+    font-size: 12px;
+  }
+
+  .toolbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .toolbar-actions a,
+  .toolbar-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 8px 16px;
+    background: #4CAF50;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    text-decoration: none;
+  }
+
+  .toolbar-actions a:hover,
+  .toolbar-actions button:hover {
+    background: #45a049;
+  }
+
+  .container {
+    padding: 20px;
+  }
+
+  .meta-card {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .meta-item {
+    padding: 12px 14px;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+
+  .meta-label {
+    margin-bottom: 6px;
+    color: #666;
+    font-size: 12px;
+  }
+
+  .meta-value {
+    word-break: break-word;
+  }
+
+  .sheet-wrapper {
+    overflow: auto;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+
+  .sheet-content {
+    min-height: 600px;
+    padding: 12px;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    background: #fff;
+  }
+
+  td,
+  th {
+    border: 1px solid #ccc;
+    padding: 4px 8px;
+    min-width: 80px;
+    height: 25px;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .merged-cell {
+    text-align: center;
+    font-weight: bold;
+  }
+
+  .missing-sheet {
+    padding: 24px;
+    background: #fffdf2;
+    border: 1px solid #e3d8a3;
+    border-radius: 4px;
+    line-height: 1.7;
+  }
+
+  .missing-sheet h2 {
+    margin: 0 0 12px;
+    font-size: 18px;
+  }
+
+  .missing-sheet p {
+    margin: 0 0 10px;
+  }
+
+  .index-table td,
+  .index-table th {
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .status-ok {
+    color: #1f7a1f;
+    font-weight: bold;
+  }
+
+  .status-missing {
+    color: #9a6a00;
+    font-weight: bold;
+  }
+
+  @media (max-width: 720px) {
+    .toolbar {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .container {
+      padding: 12px;
+    }
+
+    .sheet-content {
+      padding: 8px;
+    }
+  }
+
+    body {
+      background: #fff;
+    }
+
+    .page-sheet {
+      overflow: auto;
+      padding: 0;
+    }
+
+    .page-sheet .sheet-content {
+      min-height: 0;
+      padding: 0;
+    }
+
+    .page-sheet .missing-sheet {
+      margin: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-sheet">
+    <div class="sheet-content" id="sheetContent"></div>
+  </div>
+
+  <script>
+    const PAGE_PAYLOAD = {"entry":{"no":"23","stage":"第一阶段计划和确定项目","fileNumber":"ZL-CX-06B-19","content":"A-1设计FMEA检查表","note":"","categories":["车规品全新开发"]},"sheetName":"A-1设计FMEA检查表","sheetData":{"data":[[{"value":"A-1 设计FMEA检查表","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":16,"bold":true,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":"center","vertical":"center","wrapText":null,"textRotation":0},"border":{"left":null,"right":"thin","top":null,"bottom":null},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":11,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":null,"vertical":null,"wrapText":null,"textRotation":0},"border":{"left":null,"right":null,"top":null,"bottom":null},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":11,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":null,"vertical":null,"wrapText":null,"textRotation":0},"border":{"left":null,"right":null,"top":null,"bottom":null},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":11,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":null,"vertical":null,"wrapText":null,"textRotation":0},"border":{"left":null,"right":null,"top":null,"bottom":null},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":11,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":null,"vertical":null,"wrapText":null,"textRotation":0},"border":{"left":null,"right":null,"top":null,"bottom":null},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":11,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":null,"vertical":null,"wrapText":null,"textRotation":0},"border":{"left":null,"right":null,"top":null,"bottom":null},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":11,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":null,"vertical":null,"wrapText":null,"textRotation":0},"border":{"left":null,"right":"thin","top":null,"bottom":null},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":11,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":null,"vertical":null,"wrapText":null,"textRotation":0},"border":{"left":null,"right":null,"top":null,"bottom":null},"number_format":"General"}],[{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":"center","vertical":"center","wrapText":null,"textRotation":0},"border":{"left":null,"right":null,"top":null,"bottom":"thin"},"number_format":"General"},{"value":"顾客或内部零件编号  EMG-900-LS","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":true,"textRotation":0},"border":{"left":null,"right":null,"top":null,"bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":"center","vertical":"center","wrapText":null,"textRotation":0},"border":{"left":null,"right":null,"top":null,"bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":"center","vertical":"center","wrapText":null,"textRotation":0},"border":{"left":null,"right":null,"top":null,"bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":"center","vertical":"center","wrapText":null,"textRotation":0},"border":{"left":null,"right":null,"top":null,"bottom":"thin"},"number_format":"General"},{"value":"修订级别","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":"left","vertical":"center","wrapText":null,"textRotation":0},"border":{"left":null,"right":null,"top":null,"bottom":"thin"},"number_format":"General"},{"value":"配方ID","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":"center","vertical":"center","wrapText":null,"textRotation":0},"border":{"left":null,"right":null,"top":null,"bottom":"thin"},"number_format":"General"},{"value":"图纸的版本号,配方版本号","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":12,"bold":false,"italic":false,"underline":null,"color":"FFFF0000"},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":null,"right":null,"top":null,"bottom":null},"number_format":"General"}],[{"value":"问题","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":11,"bold":true,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":"center","vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":11,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":null,"vertical":null,"wrapText":null,"textRotation":0},"border":{"left":null,"right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":"是","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":11,"bold":true,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":"center","vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":"否*","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":11,"bold":true,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":"center","vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":"意见/需要采取的措施","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":11,"bold":true,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":"center","vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":"责任人","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":11,"bold":true,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":"center","vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":"完成日期","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":11,"bold":true,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":"center","vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":11,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":null,"vertical":null,"wrapText":null,"textRotation":0},"border":{"left":null,"right":null,"top":null,"bottom":null},"number_format":"General"}],[{"value":1,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":"center","vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":"DFMEA是根据顾客的当前要求编制的吗？","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":true,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":"是","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":"center","vertical":"center","wrapText":true,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":11,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":null,"vertical":null,"wrapText":null,"textRotation":0},"border":{"left":null,"right":null,"top":null,"bottom":null},"number_format":"General"}],[{"value":2,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":"center","vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":"是否评审了历史活动和保修数据？","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":true,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":"是","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":"center","vertical":"center","wrapText":true,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":11,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":null,"vertical":null,"wrapText":null,"textRotation":0},"border":{"left":null,"right":null,"top":null,"bottom":null},"number_format":"General"}],[{"value":3,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":"center","vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":"是否考虑了从类似零件DFMEA中吸取的最佳实践和经验教训？","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":true,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":"是","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":"center","vertical":"center","wrapText":true,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":11,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":null,"vertical":null,"wrapText":null,"textRotation":0},"border":{"left":null,"right":null,"top":null,"bottom":null},"number_format":"General"}],[{"value":4,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":"center","vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":"是否在所有适用地点的最佳实践、经验教训评审和横向展开使用了公司数据库？","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":true,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":"是","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":"center","vertical":"center","wrapText":true,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":11,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":null,"vertical":null,"wrapText":null,"textRotation":0},"border":{"left":null,"right":null,"top":null,"bottom":null},"number_format":"General"}],[{"value":5,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":"center","vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":"DFMEA是否识别所有特殊和关键特性，包括失效模式？","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":true,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":"是","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":"center","vertical":"center","wrapText":true,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":11,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":null,"vertical":null,"wrapText":null,"textRotation":0},"border":{"left":null,"right":null,"top":null,"bottom":null},"number_format":"General"}],[{"value":6,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":"center","vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":"是否和受影响的供应商一起识别并评审了传递特性（术语表），以确保FMEA达成共识以及在供应商端的适当控制？","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":true,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":"是","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":"center","vertical":"center","wrapText":true,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":11,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":null,"vertical":null,"wrapText":null,"textRotation":0},"border":{"left":null,"right":null,"top":null,"bottom":null},"number_format":"General"}],[{"value":7,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":"center","vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":"是否与受影响的供应商一起评审了顾客或组织指定的特殊特性，以确保FMEA一致？","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":true,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":"是","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":"center","vertical":"center","wrapText":true,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":11,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":null,"vertical":null,"wrapText":null,"textRotation":0},"border":{"left":null,"right":null,"top":null,"bottom":null},"number_format":"General"}],[{"value":8,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":"center","vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":"是否已确定影响高风险优先失效模式的设计特性？","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":true,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":"是","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":"center","vertical":"center","wrapText":true,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":11,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":null,"vertical":null,"wrapText":null,"textRotation":0},"border":{"left":null,"right":null,"top":null,"bottom":null},"number_format":"General"}],[{"value":9,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":"center","vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":"是否已为高风险优先级编号分配了适当的纠正措施？","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":true,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":"是","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":"center","vertical":"center","wrapText":true,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":11,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":null,"vertical":null,"wrapText":null,"textRotation":0},"border":{"left":null,"right":null,"top":null,"bottom":null},"number_format":"General"}],[{"value":10,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":"center","vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":"是否对高严重度编号分配了适当的纠正措施？","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":true,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":"是","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":"center","vertical":"center","wrapText":true,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":11,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":null,"vertical":null,"wrapText":null,"textRotation":0},"border":{"left":null,"right":null,"top":null,"bottom":null},"number_format":"General"}],[{"value":11,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":"center","vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":"是否与跨职能团队一起评审了适当的纠正措施？","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":true,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":"是","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":"center","vertical":"center","wrapText":true,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":11,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":null,"vertical":null,"wrapText":null,"textRotation":0},"border":{"left":null,"right":null,"top":null,"bottom":null},"number_format":"General"}],[{"value":12,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":"center","vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":"当纠正措施完成并验证后，风险优先级是否已修改？","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":true,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":"是","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":"center","vertical":"center","wrapText":true,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":11,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":null,"vertical":null,"wrapText":null,"textRotation":0},"border":{"left":null,"right":null,"top":null,"bottom":null},"number_format":"General"}],[{"value":13,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":"center","vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":"如果顾客工程要求，FMEA是否经过评审和批准？","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":true,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":"是","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":"center","vertical":"center","wrapText":true,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":null,"vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":11,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":null,"vertical":null,"wrapText":null,"textRotation":0},"border":{"left":null,"right":null,"top":null,"bottom":null},"number_format":"General"}],[{"value":"每个“否”项目都必须有批准的行动计划                                                                                     修订日期：","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":10,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":"left","vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":"thin","bottom":null},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":11,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":null,"vertical":null,"wrapText":null,"textRotation":0},"border":{"left":null,"right":null,"top":"thin","bottom":null},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":11,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":null,"vertical":null,"wrapText":null,"textRotation":0},"border":{"left":null,"right":null,"top":"thin","bottom":null},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":11,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":null,"vertical":null,"wrapText":null,"textRotation":0},"border":{"left":null,"right":null,"top":"thin","bottom":null},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":11,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":null,"vertical":null,"wrapText":null,"textRotation":0},"border":{"left":null,"right":null,"top":"thin","bottom":null},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":11,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":null,"vertical":null,"wrapText":null,"textRotation":0},"border":{"left":null,"right":null,"top":"thin","bottom":null},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":11,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":null,"vertical":null,"wrapText":null,"textRotation":0},"border":{"left":null,"right":"thin","top":"thin","bottom":null},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":11,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":null,"vertical":null,"wrapText":null,"textRotation":0},"border":{"left":null,"right":null,"top":null,"bottom":null},"number_format":"General"}],[{"value":"                                                                                         编制人：   ","formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":12,"bold":false,"italic":false,"underline":null,"color":null},"alignment":{"horizontal":"center","vertical":"center","wrapText":null,"textRotation":0},"border":{"left":"thin","right":"thin","top":null,"bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":11,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":null,"vertical":null,"wrapText":null,"textRotation":0},"border":{"left":null,"right":null,"top":null,"bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":11,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":null,"vertical":null,"wrapText":null,"textRotation":0},"border":{"left":null,"right":null,"top":null,"bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":11,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":null,"vertical":null,"wrapText":null,"textRotation":0},"border":{"left":null,"right":null,"top":null,"bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":11,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":null,"vertical":null,"wrapText":null,"textRotation":0},"border":{"left":null,"right":null,"top":null,"bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":11,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":null,"vertical":null,"wrapText":null,"textRotation":0},"border":{"left":null,"right":null,"top":null,"bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":11,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":null,"vertical":null,"wrapText":null,"textRotation":0},"border":{"left":null,"right":"thin","top":null,"bottom":"thin"},"number_format":"General"},{"value":null,"formula":null,"fill":{"fgColor":"00000000","bgColor":"00000000","patternType":null},"font":{"name":"宋体","size":11,"bold":false,"italic":false,"underline":null,"color":"Values must be of type <class 'str'>"},"alignment":{"horizontal":null,"vertical":null,"wrapText":null,"textRotation":0},"border":{"left":null,"right":null,"top":null,"bottom":null},"number_format":"General"}]],"merged_cells":[{"range":"A4:B4","start_row":3,"start_col":1,"end_row":3,"end_col":2},{"range":"A19:G19","start_row":18,"start_col":1,"end_row":18,"end_col":7},{"range":"A2:G2","start_row":1,"start_col":1,"end_row":1,"end_col":7},{"range":"A18:G18","start_row":17,"start_col":1,"end_row":17,"end_col":7}],"max_row":18,"max_col":8}};
+
+    function applyFontStyles(cellElement, cellData) {
+      if (!cellData.font) {
+        return;
+      }
+
+      if (cellData.font.name) {
+        cellElement.style.fontFamily = cellData.font.name;
+      }
+      if (cellData.font.size) {
+        cellElement.style.fontSize = cellData.font.size + 'pt';
+      }
+      if (cellData.font.bold) {
+        cellElement.style.fontWeight = 'bold';
+      }
+      if (cellData.font.italic) {
+        cellElement.style.fontStyle = 'italic';
+      }
+      if (cellData.font.underline) {
+        cellElement.style.textDecoration = 'underline';
+      }
+      if (/^[0-9a-fA-F]{6,8}$/.test(cellData.font.color || '')) {
+        cellElement.style.color = '#' + cellData.font.color;
+      }
+    }
+
+    function applyFillStyles(cellElement, cellData) {
+      if (/^[0-9a-fA-F]{6,8}$/.test(cellData.fill && cellData.fill.fgColor || '')) {
+        cellElement.style.backgroundColor = '#' + cellData.fill.fgColor;
+      }
+    }
+
+    function applyAlignmentStyles(cellElement, cellData) {
+      if (!cellData.alignment) {
+        return;
+      }
+
+      if (cellData.alignment.horizontal === 'center') {
+        cellElement.style.textAlign = 'center';
+      } else if (cellData.alignment.horizontal === 'right') {
+        cellElement.style.textAlign = 'right';
+      } else if (cellData.alignment.horizontal === 'left') {
+        cellElement.style.textAlign = 'left';
+      }
+
+      if (cellData.alignment.vertical === 'center') {
+        cellElement.style.verticalAlign = 'middle';
+      } else if (cellData.alignment.vertical === 'top') {
+        cellElement.style.verticalAlign = 'top';
+      } else if (cellData.alignment.vertical === 'bottom') {
+        cellElement.style.verticalAlign = 'bottom';
+      }
+
+      if (cellData.alignment.wrapText) {
+        cellElement.style.whiteSpace = 'pre-wrap';
+      }
+    }
+
+    function applyBorderStyles(cellElement, cellData) {
+      if (!cellData.border) {
+        return;
+      }
+
+      if (cellData.border.left && cellData.border.left !== 'None') {
+        cellElement.style.borderLeft = '1px solid #000';
+      }
+      if (cellData.border.right && cellData.border.right !== 'None') {
+        cellElement.style.borderRight = '1px solid #000';
+      }
+      if (cellData.border.top && cellData.border.top !== 'None') {
+        cellElement.style.borderTop = '1px solid #000';
+      }
+      if (cellData.border.bottom && cellData.border.bottom !== 'None') {
+        cellElement.style.borderBottom = '1px solid #000';
+      }
+    }
+
+    function renderMissingState() {
+      const container = document.getElementById('sheetContent');
+      container.innerHTML = '';
+
+      const panel = document.createElement('div');
+      panel.className = 'missing-sheet';
+      panel.innerHTML = [
+        '<h2>未找到独立工作表</h2>',
+        '<p>当前条目来自“新产品开发流程分类-”，但工作簿中没有找到可直接拆分的原始工作表。</p>',
+        PAGE_PAYLOAD.entry.note ? '<p>备注：' + PAGE_PAYLOAD.entry.note + '</p>' : '',
+        '<p>此页面保留了条目标题、阶段、文件编号和适用分类，方便单独查阅。</p>'
+      ].join('');
+
+      container.appendChild(panel);
+    }
+
+    function renderSheet() {
+      const container = document.getElementById('sheetContent');
+      container.innerHTML = '';
+
+      if (!PAGE_PAYLOAD.sheetData) {
+        renderMissingState();
+        return;
+      }
+
+      const table = document.createElement('table');
+      const sheetData = PAGE_PAYLOAD.sheetData;
+
+      for (let rowIndex = 0; rowIndex < sheetData.max_row; rowIndex += 1) {
+        const row = document.createElement('tr');
+
+        for (let colIndex = 0; colIndex < sheetData.max_col; colIndex += 1) {
+          const cell = document.createElement('td');
+          const cellData = sheetData.data[rowIndex] && sheetData.data[rowIndex][colIndex];
+
+          if (cellData) {
+            cell.textContent = cellData.value == null ? '' : String(cellData.value);
+            applyFontStyles(cell, cellData);
+            applyFillStyles(cell, cellData);
+            applyAlignmentStyles(cell, cellData);
+            applyBorderStyles(cell, cellData);
+          }
+
+          row.appendChild(cell);
+        }
+
+        table.appendChild(row);
+      }
+
+      if (Array.isArray(sheetData.merged_cells)) {
+        sheetData.merged_cells.forEach((merge) => {
+          const startRow = merge.start_row - 1;
+          const startCol = merge.start_col - 1;
+          const rowSpan = merge.end_row - merge.start_row + 1;
+          const colSpan = merge.end_col - merge.start_col + 1;
+          const targetCell = table.rows[startRow] && table.rows[startRow].cells[startCol];
+
+          if (!targetCell) {
+            return;
+          }
+
+          targetCell.rowSpan = rowSpan;
+          targetCell.colSpan = colSpan;
+          targetCell.classList.add('merged-cell');
+
+          for (let rowIndex = startRow; rowIndex < startRow + rowSpan; rowIndex += 1) {
+            for (let colIndex = startCol; colIndex < startCol + colSpan; colIndex += 1) {
+              if (rowIndex === startRow && colIndex === startCol) {
+                continue;
+              }
+
+              const hiddenCell = table.rows[rowIndex] && table.rows[rowIndex].cells[colIndex];
+              if (hiddenCell) {
+                hiddenCell.style.display = 'none';
+              }
+            }
+          }
+        });
+      }
+
+      container.appendChild(table);
+    }
+
+    renderSheet();
+  </script>
+</body>
+</html>

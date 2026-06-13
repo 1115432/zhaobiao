@@ -1,0 +1,52 @@
+{
+  "entry": {
+    "no": "76",
+    "stage": "第四阶段产品和过程的确认",
+    "fileNumber": "/",
+    "content": "MSA分析报告",
+    "note": "",
+    "categories": [
+      "车规品全新开发"
+    ]
+  },
+  "sheetName": "MSA分析报告",
+  "sheetData": {
+    "data": [
+      [
+        {
+          "value": "报告根据《研发部MSA设备清单及计划》，提示用户，上传数量",
+          "formula": null,
+          "fill": {
+            "fgColor": "00000000",
+            "bgColor": "00000000",
+            "patternType": null
+          },
+          "font": {
+            "name": "宋体",
+            "size": 11,
+            "bold": false,
+            "italic": false,
+            "underline": null,
+            "color": "Values must be of type <class 'str'>"
+          },
+          "alignment": {
+            "horizontal": null,
+            "vertical": "center",
+            "wrapText": null,
+            "textRotation": 0
+          },
+          "border": {
+            "left": null,
+            "right": null,
+            "top": null,
+            "bottom": null
+          },
+          "number_format": "General"
+        }
+      ]
+    ],
+    "merged_cells": [],
+    "max_row": 1,
+    "max_col": 1
+  }
+}

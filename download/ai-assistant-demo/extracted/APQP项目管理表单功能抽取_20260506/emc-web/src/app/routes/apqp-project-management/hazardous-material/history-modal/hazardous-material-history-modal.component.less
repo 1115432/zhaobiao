@@ -1,0 +1,93 @@
+:host ::ng-deep {
+  .history-header {
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    background-color: #fafafa;
+    border-radius: 4px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    
+    .header-item {
+      display: flex;
+      align-items: center;
+      
+      .label {
+        font-weight: 500;
+        color: rgba(0, 0, 0, 0.85);
+        margin-right: 8px;
+        white-space: nowrap;
+      }
+      
+      .value {
+        color: rgba(0, 0, 0, 0.65);
+      }
+    }
+  }
+
+  .ant-table-thead > tr > th {
+    background: #fafafa;
+    font-weight: 500;
+  }
+
+  .ant-table-tbody > tr > td {
+    padding: 10px 16px;
+  }
+
+  .status-badge {
+    display: inline-block;
+    padding: 0 10px;
+    height: 20px;
+    line-height: 20px;
+    border-radius: 10px;
+    font-size: 12px;
+    white-space: nowrap;
+
+    &.status-current {
+      background-color: #52c41a;
+      color: #fff;
+    }
+
+    &.status-history {
+      background-color: #d9d9d9;
+      color: #666;
+    }
+  }
+
+  .history-table {
+    .ant-table,
+    .ant-table * {
+      transition: none !important;
+    }
+
+    .ant-table table {
+      table-layout: fixed;
+    }
+
+    .ant-table-body {
+      overflow-y: scroll;
+      scrollbar-gutter: stable;
+    }
+    
+    .file-name,
+    .description {
+      display: inline-block;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    
+    .download-link {
+      color: #1890ff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>案例库</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei","SimHei","PingFang SC",sans-serif;font-size:13px;background:#f5f6f8;color:#333;height:100vh;overflow:hidden}
+.page-wrap{display:flex;flex-direction:column;height:100vh}
+.page-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background:#fff;border-bottom:1px solid #e0e6f0;flex-shrink:0}
+.page-title{font-size:16px;font-weight:bold;color:#1c3a6e;border-left:4px solid #1c3a6e;padding-left:10px}
+.btn{display:inline-flex;align-items:center;gap:4px;padding:6px 16px;font-size:12px;border-radius:3px;cursor:pointer;border:1px solid;transition:all .12s}
+.btn-primary{background:#1c3a6e;color:#fff;border-color:#1c3a6e}
+.btn-primary:hover{background:#254d91}
+.btn-default{background:#fff;color:#555;border-color:#ccc}
+.btn-default:hover{background:#f5f5f5}
+.btn-success{background:#2e7d32;color:#fff;border-color:#2e7d32}
+.btn-success:hover{background:#388e3c}
+.toolbar{display:flex;align-items:center;gap:8px;padding:10px 20px;background:#fff;border-bottom:1px solid #e0e6f0;flex-shrink:0;flex-wrap:wrap}
+.search-input{border:1px solid #ccc;border-radius:3px;padding:5px 10px;font-size:12px;width:200px;outline:none}
+.search-input:focus{border-color:#4a7fc1}
+.select-input{border:1px solid #ccc;border-radius:3px;padding:5px 8px;font-size:12px;outline:none;background:#fff;min-width:100px}
+.content-area{flex:1;overflow-y:auto;padding:16px 20px}
+.case-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+.case-card{background:#fff;border:1px solid #e0e6f0;border-radius:6px;padding:16px;transition:box-shadow .2s;cursor:pointer;position:relative}
+.case-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.08);border-color:#c0d4f0}
+.case-card-header{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
+.case-icon{width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.case-icon.c1{background:#e8f0fe;color:#1c3a6e}
+.case-icon.c2{background:#e8f5e9;color:#2e7d32}
+.case-icon.c3{background:#fff3e0;color:#e65100}
+.case-icon.c4{background:#f3e5f5;color:#7b1fa2}
+.case-icon.c5{background:#e0f2f1;color:#00695c}
+.case-card-title{font-size:14px;font-weight:600;color:#1a1a1a;margin-bottom:4px;line-height:1.4}
+.case-card-industry{font-size:12px;color:#888}
+.case-card-highlight{font-size:12px;color:#555;line-height:1.6;margin:10px 0;padding:8px 10px;background:#f8f9fc;border-radius:4px;border-left:3px solid #4a7fc1}
+.case-card-meta{display:flex;gap:16px;margin-top:10px;padding-top:10px;border-top:1px solid #f0f2f5}
+.meta-item{text-align:center;flex:1}
+.meta-val{font-size:15px;font-weight:600;color:#333}
+.meta-key{font-size:11px;color:#aaa;margin-top:2px}
+.case-card-footer{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.case-card-time{font-size:11px;color:#bbb}
+.case-card-actions{display:flex;gap:6px}
+.action-link{color:#4a7fc1;cursor:pointer;font-size:12px;text-decoration:none}
+.action-link:hover{text-decoration:underline;color:#1c3a6e}
+.action-link.success{color:#2e7d32}
+.tag{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:500}
+.tag-blue{background:#e8f0fe;color:#1c3a6e}
+.tag-green{background:#e8f5e9;color:#2e7d32}
+.tag-orange{background:#fff3e0;color:#e65100}
+
+/* 弹窗 */
+.modal-mask{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:1000;display:none;align-items:center;justify-content:center}
+.modal-mask.show{display:flex}
+.modal-box{background:#fff;border-radius:6px;width:700px;max-height:85vh;display:flex;flex-direction:column;box-shadow:0 8px 30px rgba(0,0,0,.15)}
+.modal-header{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid #e0e6f0}
+.modal-header h3{font-size:15px;color:#1c3a6e;margin:0}
+.modal-close{cursor:pointer;font-size:18px;color:#999;line-height:1}
+.modal-close:hover{color:#333}
+.modal-body{padding:20px;overflow-y:auto;flex:1}
+.modal-footer{display:flex;justify-content:flex-end;gap:8px;padding:12px 20px;border-top:1px solid #e0e6f0}
+.form-group{margin-bottom:14px}
+.form-label{display:block;font-size:12px;color:#555;margin-bottom:4px;font-weight:500}
+.form-input{width:100%;border:1px solid #ccc;border-radius:3px;padding:6px 10px;font-size:12px;outline:none}
+.form-input:focus{border-color:#4a7fc1}
+.form-textarea{width:100%;border:1px solid #ccc;border-radius:3px;padding:6px 10px;font-size:12px;outline:none;resize:vertical;min-height:80px}
+.form-select{width:100%;border:1px solid #ccc;border-radius:3px;padding:6px 10px;font-size:12px;outline:none;background:#fff}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.detail-item{padding:8px 12px;background:#f8f9fc;border-radius:3px}
+.detail-item .dl{font-size:11px;color:#999;margin-bottom:2px}
+.detail-item .dv{font-size:13px;color:#333;font-weight:500}
+.highlight-box{padding:12px;background:#f0f4fc;border:1px solid #d0e0f8;border-radius:4px;font-size:13px;color:#333;line-height:1.6;margin:12px 0}
+.file-item{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed #eee;font-size:12px;color:#444}
+.file-icon{width:20px;height:20px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.file-icon.pdf{background:#fce4ec;color:#c62828}
+.file-icon.doc{background:#e3f2fd;color:#1565c0}
+.file-icon.xls{background:#e8f5e9;color:#2e7d32}
+.file-icon.ppt{background:#fff3e0;color:#e65100}
+
+/* 语义检索条 */
+.search-bar{display:flex;align-items:center;gap:8px;padding:10px 20px;background:#f0f4fc;border-bottom:1px solid #d0e0f8;flex-shrink:0}
+.search-bar .rag-label{font-size:12px;color:#1c3a6e;font-weight:600;white-space:nowrap}
+.search-bar .rag-input{flex:1;border:1px solid #b0c4de;border-radius:3px;padding:6px 12px;font-size:12px;outline:none;background:#fff}
+.search-bar .rag-input:focus{border-color:#4a7fc1;box-shadow:0 0 0 2px rgba(74,127,193,.15)}
+</style>
+</head>
+<body>
+<div class="page-wrap">
+  <div class="page-header">
+    <div class="page-title">案例库</div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-default" onclick="location.reload()">刷新</button>
+    </div>
+  </div>
+  <div class="search-bar">
+    <span class="rag-label">RAG语义检索</span>
+    <input class="rag-input" id="ragSearch" type="text" placeholder="输入自然语言描述，智能检索相关案例...">
+    <button class="btn btn-primary" onclick="doRagSearch()">语义搜索</button>
+  </div>
+  <div class="toolbar">
+    <input class="search-input" id="searchName" type="text" placeholder="案例名称">
+    <select class="select-input" id="filterIndustry">
+      <option value="">行业类型</option>
+      <option value="安保服务">安保服务</option>
+      <option value="教育信息化">教育信息化</option>
+      <option value="能源">能源</option>
+      <option value="钢铁冶金">钢铁冶金</option>
+      <option value="政务服务">政务服务</option>
+    </select>
+    <button class="btn btn-primary" onclick="doSearch()">查询</button>
+    <button class="btn btn-default" onclick="resetSearch()">重置</button>
+  </div>
+  <div class="content-area">
+    <div class="case-grid" id="caseGrid"></div>
+  </div>
+</div>
+
+<!-- 详情弹窗 -->
+<div class="modal-mask" id="detailModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="detailTitle">案例详情</h3>
+      <span class="modal-close" onclick="closeModal('detailModal')">&times;</span>
+    </div>
+    <div class="modal-body" id="detailBody"></div>
+    <div class="modal-footer">
+      <button class="btn btn-default" onclick="closeModal('detailModal')">关闭</button>
+      <button class="btn btn-success" id="btnTemplate" onclick="extractTemplate()">提炼为案例模板</button>
+    </div>
+  </div>
+</div>
+
+<!-- 提炼模板弹窗 -->
+<div class="modal-mask" id="templateModal">
+  <div class="modal-box" style="width:520px">
+    <div class="modal-header">
+      <h3>提炼为案例模板</h3>
+      <span class="modal-close" onclick="closeModal('templateModal')">&times;</span>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">模板名称</label>
+        <input class="form-input" id="tplName" placeholder="请输入模板名称">
+      </div>
+      <div class="form-group">
+        <label class="form-label">分类</label>
+        <select class="form-select" id="tplCategory">
+          <option value="技术方案">技术方案</option>
+          <option value="商务报价">商务报价</option>
+          <option value="项目管理">项目管理</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">行业</label>
+        <input class="form-input" id="tplIndustry" placeholder="适用行业">
+      </div>
+      <div class="form-group">
+        <label class="form-label">模板说明</label>
+        <textarea class="form-textarea" id="tplDesc" rows="3" placeholder="模板适用场景及核心要素"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-default" onclick="closeModal('templateModal')">取消</button>
+      <button class="btn btn-primary" onclick="submitTemplate()">确认提炼</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var iconClasses=['c1','c2','c3','c4','c5'];
+var icons=['🏆','📋','⭐','🎯','💎'];
+var mockData=[
+  {id:'C001',name:'中融安保集团消防设施采购案例',industry:'安保服务',source:'P2026-001',amount:1280,person:'王建国',time:'2026-04-20',highlight:'采用分项报价策略，技术方案突出3年维保承诺，商务标以性价比优势胜出。创新点：引入物联网消防监测平台作为增值服务。',files:[{name:'投标文件.pdf',type:'pdf'},{name:'工程量清单.xlsx',type:'xls'}]},
+  {id:'C002',name:'金证科技智慧校园信息化建设案例',industry:'教育信息化',source:'P2026-002',amount:2350,person:'李明华',time:'2026-04-05',highlight:'以"平台+应用+运维"一体化方案中标。技术亮点：微服务架构、统一身份认证、数据中台。评分策略：技术标满分，商务标排名第二。',files:[{name:'技术方案.doc',type:'doc'},{name:'报价明细.xlsx',type:'xls'}]},
+  {id:'C003',name:'西南油气田管道检测服务案例',industry:'能源',source:'P2026-005',amount:3200,person:'刘强',time:'2026-02-10',highlight:'凭借独家智能检测专利技术中标。创新点：AI管道缺陷识别算法，检测精度达99.2%。商务策略：检测+评估+建议一体化报价。',files:[{name:'检测方案.doc',type:'doc'},{name:'资质证明.pdf',type:'pdf'}]},
+  {id:'C004',name:'攀钢集团环保监测系统升级案例',industry:'钢铁冶金',source:'P2025-047',amount:980,person:'李明华',time:'2025-12-15',highlight:'以"国产化替代+智能预警"方案中标。技术亮点：国产化传感器替代进口，成本降低40%同时精度提升。',files:[{name:'技术方案.ppt',type:'ppt'},{name:'报价明细.xlsx',type:'xls'}]},
+  {id:'C005',name:'四川省图书馆数字化平台案例',industry:'文化教育',source:'P2025-046',amount:1560,person:'陈静',time:'2025-11-28',highlight:'以"读者体验优先"设计理念中标。创新点：AI智能推荐引擎、人脸识别借阅、大数据阅读分析看板。',files:[{name:'需求响应.doc',type:'doc'},{name:'系统演示.ppt',type:'ppt'}]}
+];
+
+var filtered=mockData.slice();
+var currentDetailIdx=-1;
+
+function renderGrid(){
+  var html='';
+  filtered.forEach(function(d,i){
+    var ic=icons[i%icons.length];
+    var cc=iconClasses[i%iconClasses.length];
+    html+='<div class="case-card" onclick="showDetail('+i+')">';
+    html+='<div class="case-card-header"><div class="case-icon '+cc+'">'+ic+'</div><div><div class="case-card-title">'+d.name+'</div><div class="case-card-industry">'+d.industry+'</div></div></div>';
+    html+='<div class="case-card-highlight">'+d.highlight.substring(0,60)+'...</div>';
+    html+='<div class="case-card-meta"><div class="meta-item"><div class="meta-val">'+d.amount.toLocaleString()+'</div><div class="meta-key">金额（万元）</div></div><div class="meta-item"><div class="meta-val">'+d.files.length+'</div><div class="meta-key">关联文件</div></div></div>';
+    html+='<div class="case-card-footer"><span class="case-card-time">'+d.time+'</span><div class="case-card-actions"><a class="action-link" onclick="event.stopPropagation();showDetail('+i+')">详情</a><a class="action-link success" onclick="event.stopPropagation();openTemplateModal('+i+')">提炼模板</a></div></div>';
+    html+='</div>';
+  });
+  if(filtered.length===0) html='<div style="text-align:center;padding:60px;color:#bbb;font-size:14px">暂无案例数据</div>';
+  document.getElementById('caseGrid').innerHTML=html;
+}
+
+function showDetail(idx){
+  currentDetailIdx=idx;
+  var d=filtered[idx];
+  document.getElementById('detailTitle').textContent=d.name;
+  var html='<div class="detail-grid">';
+  html+='<div class="detail-item"><div class="dl">案例编号</div><div class="dv">'+d.id+'</div></div>';
+  html+='<div class="detail-item"><div class="dl">行业</div><div class="dv">'+d.industry+'</div></div>';
+  html+='<div class="detail-item"><div class="dl">来源项目</div><div class="dv">'+d.source+'</div></div>';
+  html+='<div class="detail-item"><div class="dl">金额（万元）</div><div class="dv">'+d.amount.toLocaleString()+'</div></div>';
+  html+='<div class="detail-item"><div class="dl">入库人</div><div class="dv">'+d.person+'</div></div>';
+  html+='<div class="detail-item"><div class="dl">入库时间</div><div class="dv">'+d.time+'</div></div>';
+  html+='</div>';
+  html+='<div style="font-size:13px;font-weight:600;color:#1c3a6e;margin:14px 0 6px">案例亮点</div>';
+  html+='<div class="highlight-box">'+d.highlight+'</div>';
+  html+='<div style="font-size:13px;font-weight:600;color:#1c3a6e;margin:14px 0 6px">关联文件</div>';
+  d.files.forEach(function(f){
+    html+='<div class="file-item"><span class="file-icon '+f.type+'">'+f.type.toUpperCase()+'</span><span>'+f.name+'</span><a class="action-link" style="margin-left:auto">下载</a></div>';
+  });
+  document.getElementById('detailBody').innerHTML=html;
+  openModal('detailModal');
+}
+
+function openTemplateModal(idx){
+  currentDetailIdx=idx;
+  var d=filtered[idx];
+  document.getElementById('tplName').value=d.name.replace('案例','模板');
+  document.getElementById('tplIndustry').value=d.industry;
+  document.getElementById('tplDesc').value='';
+  closeModal('detailModal');
+  openModal('templateModal');
+}
+
+function submitTemplate(){
+  var n=document.getElementById('tplName').value.trim();
+  if(!n){alert('请输入模板名称');return;}
+  closeModal('templateModal');
+  alert('案例模板已提炼完成，可在模板库中查看');
+}
+
+function doSearch(){
+  var name=document.getElementById('searchName').value.trim().toLowerCase();
+  var industry=document.getElementById('filterIndustry').value;
+  filtered=mockData.filter(function(d){
+    if(name && d.name.toLowerCase().indexOf(name)<0) return false;
+    if(industry && d.industry!==industry) return false;
+    return true;
+  });
+  renderGrid();
+}
+
+function doRagSearch(){
+  var kw=document.getElementById('ragSearch').value.trim();
+  if(!kw){alert('请输入检索内容');return;}
+  filtered=mockData.filter(function(d){
+    return d.highlight.indexOf(kw)>=0 || d.name.indexOf(kw)>=0 || d.industry.indexOf(kw)>=0;
+  });
+  renderGrid();
+}
+
+function resetSearch(){
+  document.getElementById('searchName').value='';
+  document.getElementById('filterIndustry').value='';
+  document.getElementById('ragSearch').value='';
+  filtered=mockData.slice();
+  renderGrid();
+}
+
+function openModal(id){document.getElementById(id).classList.add('show')}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+document.querySelectorAll('.modal-mask').forEach(function(m){m.addEventListener('click',function(e){if(e.target===m)m.classList.remove('show')})});
+
+renderGrid();
+</script>
+</body>
+</html>

@@ -1,0 +1,561 @@
+<div class="form-field-renderer" *ngIf="formMeta && formMeta.sections"
+     [class.form-field-renderer--apqp-sheet]="sheetPageStyle"
+     [class.form-field-renderer--sheet-embed]="sheetPageStyle && !sheetTitleVisible">
+  <div class="sheet-form-title"
+       *ngIf="sheetPageStyle && sheetTitleVisible && formMeta.formName">{{ formMeta.formName }}</div>
+  <ng-container *ngFor="let section of formMeta.sections; trackBy: trackBySection">
+    <div class="form-section" [class.form-section--apqp-sheet]="sheetPageStyle">
+      <h4 class="section-title" *ngIf="!hideSectionChrome && !shouldHideSectionTitle(section)">
+        <span *ngIf="section.prefix">{{ section.prefix }}.</span>
+        {{ section.title }}
+      </h4>
+
+      <!-- 垂直布局（默认） -->
+      <div class="section-fields" *ngIf="!isGridLayout(section)">
+        <ng-container *ngFor="let field of section.fields; trackBy: trackByField">
+          <ng-container *ngTemplateOutlet="fieldTemplate; context: { $implicit: field, section: section }"></ng-container>
+        </ng-container>
+      </div>
+
+      <!-- Grid布局 -->
+      <div class="section-fields-grid" *ngIf="isGridLayout(section)"
+           [style.grid-template-columns]="'repeat(' + getGridColumns(section) + ', 1fr)'">
+        <ng-container *ngFor="let field of section.fields; trackBy: trackByField">
+          <div [style.grid-column]="'span ' + getFieldColSpan(field, section)">
+            <ng-container *ngTemplateOutlet="fieldTemplate; context: { $implicit: field, section: section }"></ng-container>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- ==================== 统一字段渲染模板 ==================== -->
+  <ng-template #fieldTemplate let-field let-section="section">
+
+    <!-- 文本输入 -->
+    <div class="form-field" *ngIf="field.type === 'text'" [ngClass]="sheetFieldClassMap(field, section)">
+      <label class="form-field-label">
+        <span *ngIf="field.required" class="required-mark">*</span>
+        {{ field.label }}
+      </label>
+      <input nz-input class="form-field-input"
+        [ngModel]="formValues[field.key]"
+        (ngModelChange)="setFieldValue(field.key, $event)"
+        [disabled]="isDisabled || field.readonly"
+        [readonly]="isFieldReadonly(field)"
+        [maxLength]="field.maxLength || null"
+        [placeholder]="getFieldPlaceholder(field)" />
+      <span class="char-count" *ngIf="field.maxLength && !isPreview && !isFieldReadonly(field)">
+        {{ getCharCount(field.key) }}/{{ field.maxLength }}
+      </span>
+    </div>
+
+    <!-- 多行文本 -->
+    <div class="form-field" *ngIf="field.type === 'textarea'" [ngClass]="sheetFieldClassMap(field, section)">
+      <label class="form-field-label">
+        <span *ngIf="field.required" class="required-mark">*</span>
+        {{ field.label }}
+      </label>
+      <textarea nz-input class="form-field-textarea"
+        [ngModel]="formValues[field.key]"
+        (ngModelChange)="setFieldValue(field.key, $event)"
+        [disabled]="isDisabled"
+        [readonly]="isFieldReadonly(field)"
+        [maxLength]="field.maxLength || null"
+        [nzAutosize]="{ minRows: getTextareaRows(field), maxRows: 10 }"
+        [placeholder]="getFieldPlaceholder(field)">
+      </textarea>
+      <span class="char-count" *ngIf="field.maxLength && !isPreview && !isFieldReadonly(field)">
+        {{ getCharCount(field.key) }}/{{ field.maxLength }}
+      </span>
+    </div>
+
+    <!-- 富文本 -->
+    <div class="form-field" *ngIf="field.type === 'richtext'" [ngClass]="sheetFieldClassMap(field, section)">
+      <label class="form-field-label" *ngIf="field.label">
+        <span *ngIf="field.required" class="required-mark">*</span>
+        {{ field.label }}
+      </label>
+      <div class="richtext-placeholder" *ngIf="isPreview"
+           [style.min-height.px]="getTextareaRows(field) * 24">
+        （富文本编辑区域）
+      </div>
+      <textarea *ngIf="!isPreview" nz-input class="form-field-textarea"
+        [ngModel]="formValues[field.key]"
+        (ngModelChange)="setFieldValue(field.key, $event)"
+        [readonly]="isFieldReadonly(field)"
+        [maxLength]="field.maxLength || null"
+        [nzAutosize]="{ minRows: getTextareaRows(field), maxRows: 10 }"
+        [placeholder]="field.placeholder || '请输入'">
+      </textarea>
+      <span class="char-count" *ngIf="field.maxLength && !isPreview && !isFieldReadonly(field)">
+        {{ getCharCount(field.key) }}/{{ field.maxLength }}
+      </span>
+    </div>
+
+    <!-- 日期选择 -->
+    <div class="form-field" *ngIf="field.type === 'date'" [ngClass]="sheetFieldClassMap(field, section)">
+      <label class="form-field-label">
+        <span *ngIf="field.required" class="required-mark">*</span>
+        {{ field.label }}
+      </label>
+      <nz-date-picker class="form-field-input"
+        [ngModel]="formValues[field.key]"
+        (ngModelChange)="setFieldValue(field.key, $event)"
+        [nzDisabled]="isDisabled"
+        [nzPlaceHolder]="getDatePlaceholder(field)"
+        style="width: 100%;">
+      </nz-date-picker>
+    </div>
+
+    <!-- 下拉选择 -->
+    <div class="form-field" *ngIf="field.type === 'select'" [ngClass]="sheetFieldClassMap(field, section)">
+      <label class="form-field-label">
+        <span *ngIf="field.required" class="required-mark">*</span>
+        {{ field.label }}
+      </label>
+      <nz-select class="form-field-select"
+        [ngModel]="formValues[field.key]"
+        (ngModelChange)="setFieldValue(field.key, $event)"
+        [nzDisabled]="isDisabled"
+        [nzPlaceHolder]="isPreview ? '（请选择）' : '请选择'"
+        style="width: 100%;">
+        <nz-option *ngFor="let opt of field.options" [nzValue]="opt.value" [nzLabel]="opt.label"></nz-option>
+      </nz-select>
+    </div>
+
+    <!-- 数字输入 -->
+    <div class="form-field" *ngIf="field.type === 'number'" [ngClass]="sheetFieldClassMap(field, section)">
+      <label class="form-field-label">
+        <span *ngIf="field.required" class="required-mark">*</span>
+        {{ field.label }}
+      </label>
+      <nz-input-number class="form-field-input"
+        [ngModel]="formValues[field.key]"
+        (ngModelChange)="setFieldValue(field.key, $event)"
+        [nzDisabled]="isDisabled"
+        [nzPlaceHolder]="isPreview ? '（数值）' : '请输入'"
+        style="width: 100%;">
+      </nz-input-number>
+    </div>
+
+    <!-- 部门字段 -->
+    <div class="form-field" *ngIf="field.type === 'department'" [ngClass]="sheetFieldClassMap(field, section)">
+      <label class="form-field-label">
+        <span *ngIf="field.required" class="required-mark">*</span>
+        {{ field.label }}
+      </label>
+      <input nz-input class="form-field-input"
+        [ngModel]="formValues[field.key]"
+        (ngModelChange)="setFieldValue(field.key, $event)"
+        [disabled]="isDisabled"
+        [readonly]="isReadonly"
+        [placeholder]="getFieldPlaceholder(field)" />
+    </div>
+
+    <!-- 人员字段 -->
+    <div class="form-field" *ngIf="field.type === 'user'" [ngClass]="sheetFieldClassMap(field, section)">
+      <label class="form-field-label">
+        <span *ngIf="field.required" class="required-mark">*</span>
+        {{ field.label }}
+      </label>
+      <input nz-input class="form-field-input"
+        [ngModel]="formValues[field.key]"
+        (ngModelChange)="setFieldValue(field.key, $event)"
+        [disabled]="isDisabled"
+        [readonly]="isReadonly"
+        [placeholder]="getFieldPlaceholder(field)" />
+    </div>
+
+    <!-- 布尔字段 -->
+    <div class="form-field" *ngIf="field.type === 'boolean'" [ngClass]="sheetFieldClassMap(field, section)">
+      <label class="form-field-label">
+        <span *ngIf="field.required" class="required-mark">*</span>
+        {{ field.label }}
+      </label>
+      <nz-switch
+        [ngModel]="formValues[field.key]"
+        (ngModelChange)="setFieldValue(field.key, $event)"
+        [nzDisabled]="isDisabled">
+      </nz-switch>
+    </div>
+
+    <!-- 三态选择（是/否/N/A） -->
+    <div class="form-field" *ngIf="field.type === 'tristate'" [ngClass]="sheetFieldClassMap(field, section)">
+      <label class="form-field-label">
+        <span *ngIf="field.required" class="required-mark">*</span>
+        {{ field.label }}
+      </label>
+      <nz-radio-group
+        [ngModel]="formValues[field.key]"
+        (ngModelChange)="setFieldValue(field.key, $event)"
+        [nzDisabled]="isDisabled"
+        [nzButtonStyle]="'solid'">
+        <label nz-radio-button nzValue="yes">{{ field.tristate?.yesLabel || '是' }}</label>
+        <label nz-radio-button nzValue="no">{{ field.tristate?.noLabel || '否' }}</label>
+        <label nz-radio-button nzValue="na">{{ field.tristate?.naLabel || 'N/A' }}</label>
+      </nz-radio-group>
+    </div>
+
+    <!-- 附件字段 -->
+    <div class="form-field" *ngIf="field.type === 'attachment'" [ngClass]="sheetFieldClassMap(field, section)">
+      <label class="form-field-label">
+        <span *ngIf="field.required" class="required-mark">*</span>
+        {{ field.label }}
+      </label>
+      <div class="attachment-content">
+        <button nz-button nzSize="small" [disabled]="isDisabled">
+          <i nz-icon nzType="upload"></i> 上传附件
+        </button>
+        <span class="attachment-hint" *ngIf="formValues[field.key]">{{ formValues[field.key] }}</span>
+      </div>
+    </div>
+
+    <!-- 签核字段 -->
+    <div class="form-field" *ngIf="field.type === 'signoff'" [ngClass]="sheetFieldClassMap(field, section)">
+      <label class="form-field-label">
+        <span *ngIf="field.required" class="required-mark">*</span>
+        {{ field.label }}{{ field.signoffRole ? '（' + field.signoffRole + '）' : '' }}
+      </label>
+      <div class="signoff-content">
+        <div class="signoff-item">
+          <span class="signoff-sub-label">人员：</span>
+          <input nz-input class="signoff-input"
+            [ngModel]="formValues[field.key + '_name']"
+            (ngModelChange)="setFieldValue(field.key + '_name', $event)"
+            [disabled]="isDisabled || field.readonly"
+            [readonly]="isFieldReadonly(field)"
+            [placeholder]="isPreview ? '（签名）' : '姓名'" />
+        </div>
+        <div class="signoff-item">
+          <span class="signoff-sub-label">日期：</span>
+          <ng-container *ngIf="isFieldReadonly(field) && formValues[field.key + '_date']; else signoffDatePicker">
+            <input nz-input class="signoff-date-readonly"
+              [value]="formValues[field.key + '_date']"
+              [disabled]="true" />
+          </ng-container>
+          <ng-template #signoffDatePicker>
+            <nz-date-picker class="signoff-date"
+              [ngModel]="formValues[field.key + '_date']"
+              (ngModelChange)="setFieldValue(field.key + '_date', $event)"
+              [nzDisabled]="isFieldDisabled(field)"
+              [nzPlaceHolder]="isPreview ? '____-__-__' : '请选择日期'">
+            </nz-date-picker>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+
+    <!-- 静态文本 -->
+    <div class="form-field" *ngIf="field.type === 'static_text'" [ngClass]="sheetFieldClassMap(field, section)">
+      <div class="static-text">{{ field.label }}</div>
+    </div>
+
+    <!-- 表格字段 -->
+    <div class="form-field" *ngIf="field.type === 'table' && field.table" [ngClass]="sheetFieldClassMap(field, section)">
+      <label class="form-field-label">
+        <span *ngIf="field.required" class="required-mark">*</span>
+        {{ field.label }}
+      </label>
+      <nz-table
+        [nzData]="getTableRows(field)"
+        [nzShowPagination]="false"
+        nzBordered
+        nzSize="small"
+        [nzScroll]="field.table.scrollX ? { x: field.table.scrollX + 'px' } : {}"
+        [nzFrontPagination]="false">
+        <thead>
+          <ng-container *ngIf="hasMultiHeaderRows(field); else singleHeader">
+            <tr *ngFor="let headerRow of field.table.headerRows">
+              <th *ngFor="let cell of headerRow.cells"
+                  [attr.colspan]="cell.colSpan || null"
+                  [attr.rowspan]="cell.rowSpan || null"
+                  [nzWidth]="cell.width ? cell.width + 'px' : null"
+                  class="table-header-cell">
+                <span class="required-mark" *ngIf="cell.required">*</span>
+                {{ cell.label }}
+              </th>
+            </tr>
+          </ng-container>
+          <ng-template #singleHeader>
+            <tr>
+              <th *ngFor="let col of field.table.columns" [nzWidth]="col.width ? col.width + 'px' : null">
+                <span class="required-mark" *ngIf="col.required">*</span>
+                {{ col.label }}
+              </th>
+            </tr>
+          </ng-template>
+        </thead>
+        <tbody>
+          <tr *ngFor="let _ of getTableRows(field); let i = index">
+            <td *ngFor="let col of field.table.columns; let j = index">
+              <ng-container *ngIf="isSequenceColumn(col); else editableCell">
+                <span>{{ i + 1 }}</span>
+              </ng-container>
+              <ng-template #editableCell>
+                <!-- rowItems预设行内容 -->
+                <ng-container *ngIf="field.rowItems && field.rowItems.length > 0 && j === getRowItemColumnIndex(field)">
+                  <span [ngStyle]="getRowItemStyle(getRowItem(field, i)!)">
+                    {{ getRowItemText(getRowItem(field, i)!) }}
+                  </span>
+                </ng-container>
+                <!-- 可编辑单元格 -->
+                <ng-container *ngIf="!(field.rowItems && field.rowItems.length > 0 && j === getRowItemColumnIndex(field))">
+                  <ng-container *ngIf="isPreview; else editableCellContent">
+                    <!-- preview模式：显示占位文字或三态选择 -->
+                    <ng-container *ngIf="col.type === 'tristate'; else previewPlaceholder">
+                      <nz-radio-group disabled nzSize="small">
+                        <label nz-radio nzValue="yes">是</label>
+                        <label nz-radio nzValue="no">否</label>
+                        <label nz-radio nzValue="na">N/A</label>
+                      </nz-radio-group>
+                    </ng-container>
+                    <ng-template #previewPlaceholder>
+                      <span class="table-cell-placeholder">（{{ getFieldTypeLabel(col.type) }}）</span>
+                    </ng-template>
+                  </ng-container>
+                  <ng-template #editableCellContent>
+                    <!-- edit/view模式：真实可编辑控件 -->
+                    <ng-container [ngSwitch]="col.type">
+                      <nz-radio-group *ngSwitchCase="'tristate'"
+                        [ngModel]="getTableCellValue(field.key, i, col.key)"
+                        (ngModelChange)="setTableCellValue(field.key, i, col.key, $event)"
+                        [nzDisabled]="isDisabled"
+                        nzSize="small">
+                        <label nz-radio nzValue="yes">是</label>
+                        <label nz-radio nzValue="no">否</label>
+                        <label nz-radio nzValue="na">N/A</label>
+                      </nz-radio-group>
+                      <nz-date-picker *ngSwitchCase="'date'"
+                        [ngModel]="getTableCellValue(field.key, i, col.key)"
+                        (ngModelChange)="setTableCellValue(field.key, i, col.key, $event)"
+                        [nzDisabled]="isDisabled"
+                        style="width: 100%;">
+                      </nz-date-picker>
+                      <nz-input-number *ngSwitchCase="'number'"
+                        [ngModel]="getTableCellValue(field.key, i, col.key)"
+                        (ngModelChange)="setTableCellValue(field.key, i, col.key, $event)"
+                        [nzDisabled]="isDisabled"
+                        style="width: 100%;">
+                      </nz-input-number>
+                      <input *ngSwitchDefault nz-input nzSize="small"
+                        [ngModel]="getTableCellValue(field.key, i, col.key)"
+                        (ngModelChange)="setTableCellValue(field.key, i, col.key, $event)"
+                        [disabled]="isDisabled"
+                        [readonly]="isReadonly" />
+                    </ng-container>
+                  </ng-template>
+                </ng-container>
+              </ng-template>
+            </td>
+          </tr>
+        </tbody>
+      </nz-table>
+      <div class="table-mode-hint" *ngIf="field.table.rowMode === 'repeatable' && isEditable">
+        <button nz-button nzSize="small" nzType="dashed" (click)="addTableRow(field)">
+          <i nz-icon nzType="plus"></i> 添加行
+        </button>
+      </div>
+      <div class="table-mode-hint info" *ngIf="field.table.rowMode === 'repeatable' && isPreview">
+        <i nz-icon nzType="info-circle"></i> 可添加多行
+      </div>
+    </div>
+
+    <!-- 开发经验表格（与 Excel 标准页一致：黑框线、三列表头含对角线、✓/☐） -->
+    <div class="form-field dev-experience-field" *ngIf="field.type === 'dev_experience'"
+         [ngClass]="sheetFieldClassMap(field, section)">
+      <label class="form-field-label" *ngIf="field.label">
+        <span *ngIf="field.required" class="required-mark">*</span>
+        {{ field.label }}
+      </label>
+      <table class="dev-experience-table">
+        <colgroup>
+          <col class="dev-exp-col-w1" />
+          <col class="dev-exp-col-w2" />
+          <col class="dev-exp-col-w3" />
+        </colgroup>
+        <tbody>
+          <tr class="dev-exp-title-row">
+            <td colspan="3" class="dev-exp-title-cell">{{ getSectionTitle(section) }}</td>
+          </tr>
+          <tr class="dev-exp-binary-row">
+            <td class="dev-exp-td-label">{{ field.devExperience?.hasExistingTechLabel || '是否有现有技术' }}</td>
+            <td colspan="2" class="dev-exp-td-options">
+              <ng-container *ngIf="isPreview; else editDevExpTop">
+                <span class="dev-exp-option">
+                  <span class="dev-exp-mark">{{ devExpTriState(field, 'top') === true ? '✓' : '☐' }}</span>是
+                </span>
+                <span class="dev-exp-option">
+                  <span class="dev-exp-mark">{{ devExpTriState(field, 'top') === false ? '✓' : '☐' }}</span>否
+                </span>
+              </ng-container>
+              <ng-template #editDevExpTop>
+                <nz-radio-group class="dev-exp-radio-group"
+                  [ngModel]="formValues[field.key + '_hasExistingTech']"
+                  (ngModelChange)="setFieldValue(field.key + '_hasExistingTech', $event)"
+                  [nzDisabled]="isDisabled">
+                  <label nz-radio [nzValue]="true">是</label>
+                  <label nz-radio [nzValue]="false">否</label>
+                </nz-radio-group>
+              </ng-template>
+            </td>
+          </tr>
+          <tr class="dev-exp-column-header-row">
+            <td class="dev-exp-td-diagonal">
+              <div class="dev-exp-diag-wrap">
+                <span class="dev-exp-diag-tr">{{ field.devExperience?.existingProductLabel || '现有产品' }}</span>
+                <span class="dev-exp-diag-bl">{{ field.devExperience?.changePointLabel || '现有技术' }}</span>
+              </div>
+            </td>
+            <td class="dev-exp-td-center">
+              <span *ngIf="isPreview">{{ getDevExpHeaderText(field, 'product') }}</span>
+              <input *ngIf="!isPreview" nz-input
+                [ngModel]="formValues[field.key + '_product']"
+                (ngModelChange)="setFieldValue(field.key + '_product', $event)"
+                [readonly]="isReadonly"
+                [placeholder]="field.devExperience?.existingProductValue || '（填写）'" />
+            </td>
+            <td class="dev-exp-td-center">
+              <span *ngIf="isPreview">{{ getDevExpHeaderText(field, 'change') }}</span>
+              <textarea *ngIf="!isPreview" nz-input
+                [ngModel]="formValues[field.key + '_change']"
+                (ngModelChange)="setFieldValue(field.key + '_change', $event)"
+                [readonly]="isReadonly"
+                [nzAutosize]="{ minRows: 2, maxRows: 4 }"
+                [placeholder]="field.devExperience?.changePointValue || '（填写）'">
+              </textarea>
+            </td>
+          </tr>
+          <ng-container *ngIf="isPreview; else editDevExpItems">
+            <tr class="dev-exp-item-row" *ngFor="let item of getDevExperienceDisplayItems(field)">
+              <td class="dev-exp-td-item-label">
+                <span [class.placeholder]="!item.label">{{ item.label || '（填写）' }}</span>
+              </td>
+              <td class="dev-exp-td-item-check">
+                <span class="dev-exp-mark">{{ item.checked ? '✓' : '☐' }}</span>
+              </td>
+              <td class="dev-exp-td-item-desc">
+                <span [class.placeholder]="!item.description">{{ item.description || '（填写）' }}</span>
+              </td>
+            </tr>
+          </ng-container>
+          <ng-template #editDevExpItems>
+            <tr class="dev-exp-item-row" *ngFor="let item of getDevExperienceItems(field.key); let i = index">
+              <td class="dev-exp-td-item-label">
+                <input nz-input
+                  [ngModel]="item.label"
+                  (ngModelChange)="setDevExperienceItem(field.key, i, 'label', $event)"
+                  [readonly]="isReadonly"
+                  placeholder="（填写）" />
+              </td>
+              <td class="dev-exp-td-item-check">
+                <label nz-checkbox
+                  [ngModel]="item.checked"
+                  (ngModelChange)="setDevExperienceItem(field.key, i, 'checked', $event)"
+                  [nzDisabled]="isDisabled">
+                </label>
+              </td>
+              <td class="dev-exp-td-item-desc">
+                <textarea nz-input
+                  [ngModel]="item.description"
+                  (ngModelChange)="setDevExperienceItem(field.key, i, 'description', $event)"
+                  [readonly]="isReadonly"
+                  [nzAutosize]="{ minRows: 2, maxRows: 4 }"
+                  placeholder="（填写）">
+                </textarea>
+              </td>
+            </tr>
+          </ng-template>
+          <tr class="dev-exp-binary-row dev-exp-bottom-row">
+            <td class="dev-exp-td-label">{{ field.devExperience?.bottomCheckLabel || '现有设备是否能满足现在生产要求' }}</td>
+            <td colspan="2" class="dev-exp-td-options">
+              <ng-container *ngIf="isPreview; else editDevExpBottom">
+                <span class="dev-exp-option">
+                  <span class="dev-exp-mark">{{ devExpTriState(field, 'bottom') === true ? '✓' : '☐' }}</span>是
+                </span>
+                <span class="dev-exp-option">
+                  <span class="dev-exp-mark">{{ devExpTriState(field, 'bottom') === false ? '✓' : '☐' }}</span>否
+                </span>
+              </ng-container>
+              <ng-template #editDevExpBottom>
+                <nz-radio-group class="dev-exp-radio-group"
+                  [ngModel]="formValues[field.key + '_bottomCheck']"
+                  (ngModelChange)="setFieldValue(field.key + '_bottomCheck', $event)"
+                  [nzDisabled]="isDisabled">
+                  <label nz-radio [nzValue]="true">是</label>
+                  <label nz-radio [nzValue]="false">否</label>
+                </nz-radio-group>
+              </ng-template>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </ng-template>
+
+  <!-- ==================== 页脚 ==================== -->
+  <div class="form-footer" *ngIf="formMeta.footer" [class.form-footer--apqp-sheet]="sheetPageStyle">
+    <div class="footer-meta-inline" *ngIf="formMeta.fileCode || formMeta.tplVersion || formMeta.footer.retentionYears">
+      <div class="footer-meta-item" *ngIf="formMeta.fileCode || formMeta.tplVersion">
+        <span class="footer-label">表单编号/版本：</span>
+        <span class="footer-value">{{ formMeta.fileCode || '-' }}/{{ formMeta.tplVersion || '-' }}</span>
+      </div>
+      <div class="footer-meta-item" *ngIf="formMeta.footer.retentionYears != null">
+        <span class="footer-label">保存年限：</span>
+        <ng-container *ngIf="isEditable; else retentionReadonly">
+          <nz-input-number class="retention-input"
+            [ngModel]="formValues['_footer_retentionYears'] != null ? formValues['_footer_retentionYears'] : formMeta.footer.retentionYears"
+            (ngModelChange)="setFieldValue('_footer_retentionYears', $event)"
+            [nzMin]="1" [nzMax]="99" [nzStep]="1"
+            nzSize="small">
+          </nz-input-number>
+          <span class="footer-unit">年</span>
+        </ng-container>
+        <ng-template #retentionReadonly>
+          <span class="footer-value">{{ formValues['_footer_retentionYears'] != null ? formValues['_footer_retentionYears'] : formMeta.footer.retentionYears }}年</span>
+        </ng-template>
+      </div>
+    </div>
+
+    <div class="footer-signoff" *ngIf="formMeta.footer.signoffFields?.length">
+      <div class="signoff-field" *ngFor="let signoff of formMeta.footer.signoffFields">
+        <label class="signoff-label">{{ signoff.label }}:</label>
+        <div class="signoff-content">
+          <div class="signoff-item">
+            <span class="signoff-sub-label">人员：</span>
+            <input nz-input class="signoff-input"
+              [ngModel]="formValues[signoff.key + '_name']"
+              (ngModelChange)="setFieldValue(signoff.key + '_name', $event)"
+              [disabled]="isDisabled"
+              [readonly]="isReadonly"
+              [placeholder]="isPreview ? '（签名）' : '姓名'" />
+          </div>
+          <div class="signoff-item" *ngIf="signoff.showDate !== false">
+            <span class="signoff-sub-label">日期：</span>
+            <nz-date-picker class="signoff-date"
+              [ngModel]="formValues[signoff.key + '_date']"
+              (ngModelChange)="setFieldValue(signoff.key + '_date', $event)"
+              [nzDisabled]="isDisabled"
+              [nzPlaceHolder]="isPreview ? '____-__-__' : '请选择日期'">
+            </nz-date-picker>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-meta-row revision-date" *ngIf="formMeta.footer.revisionDate">
+      <span class="footer-label">修订日期：</span>
+      <nz-date-picker
+        [ngModel]="formValues['_footer_revisionDate']"
+        (ngModelChange)="setFieldValue('_footer_revisionDate', $event)"
+        [nzDisabled]="isDisabled"
+        [nzPlaceHolder]="isPreview ? '____-__-__' : '请选择日期'">
+      </nz-date-picker>
+    </div>
+
+    <div class="footer-remark" *ngIf="formMeta.footer.remark">
+      {{ formMeta.footer.remark }}
+    </div>
+  </div>
+</div>

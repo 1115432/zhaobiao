@@ -1,0 +1,16 @@
+{
+  "pageKey": "feedback_assessment_corrective",
+  "bindings": [
+    {
+      "field": "approver.name",
+      "type": "text",
+      "target": "B2:E2"
+    },
+    {
+      "field": "approver.date",
+      "type": "date",
+      "target": "F2",
+      "format": "yyyy-MM-dd"
+    }
+  ]
+}

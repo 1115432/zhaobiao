@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.matai.formula.dao.MaterialReplaceMapper">
+
+    <!-- 结果映射 -->
+    <resultMap id="BaseResultMap" type="com.matai.formula.pojo.entity.MaterialReplace">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="material_code_id" property="materialCodeId" jdbcType="BIGINT"/>
+        <result column="material_replace_code_id" property="materialReplaceCodeId" jdbcType="BIGINT"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
+        <result column="update_time" property="updateTime" jdbcType="TIMESTAMP"/>
+        <result column="create_by" property="createBy" jdbcType="VARCHAR"/>
+        <result column="update_by" property="updateBy" jdbcType="VARCHAR"/>
+        <result column="deleted" property="deleted" jdbcType="INTEGER"/>
+    </resultMap>
+
+    <!-- VO结果映射 -->
+    <resultMap id="VoResultMap" type="com.matai.formula.pojo.vo.MaterialReplaceVo">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="material_code_id" property="materialCodeId" jdbcType="BIGINT"/>
+        <result column="material_name" property="materialName" jdbcType="VARCHAR"/>
+        <result column="material_code" property="materialCode" jdbcType="VARCHAR"/>
+        <result column="material_replace_code_id" property="materialReplaceCodeId" jdbcType="BIGINT"/>
+        <result column="material_replace_name" property="materialReplaceName" jdbcType="VARCHAR"/>
+        <result column="material_replace_code" property="materialReplaceCode" jdbcType="VARCHAR"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
+        <result column="update_time" property="updateTime" jdbcType="TIMESTAMP"/>
+        <result column="create_by" property="createBy" jdbcType="VARCHAR"/>
+        <result column="update_by" property="updateBy" jdbcType="VARCHAR"/>
+        <result column="relation_ids_concat" property="relationIdsConcat" jdbcType="VARCHAR"/>
+        <result column="material_replace_code_ids_concat" property="materialReplaceCodeIdsConcat" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <!-- 基础字段 -->
+    <sql id="Base_Column_List">
+        id, material_code_id, material_replace_code_id, create_time, update_time, create_by, update_by, deleted
+    </sql>
+
+    <!-- VO查询字段 -->
+    <sql id="Vo_Column_List">
+        mr.id,
+        mr.material_code_id,
+        m1.material_name,
+        m1.material_code,
+        mr.material_replace_code_id,
+        m2.material_name as material_replace_name,
+        m2.material_code as material_replace_code,
+        mr.create_time,
+        mr.update_time,
+        mr.create_by,
+        mr.update_by
+    </sql>
+
+    <!-- 根据查询条件查询原料替代列表（带原料名称） -->
+    <select id="listByQuery" resultMap="VoResultMap">
+        SELECT
+        <include refid="Vo_Column_List"/>
+        FROM emc_material_replace mr
+        LEFT JOIN emc_material m1 ON mr.material_code_id = m1.id AND m1.deleted = 0
+        LEFT JOIN emc_material m2 ON mr.material_replace_code_id = m2.id AND m2.deleted = 0
+        <where>
+            mr.deleted = 0
+            <if test="query.materialName != null and query.materialName != ''">
+                AND (
+                    m1.material_name LIKE CONCAT('%', #{query.materialName}, '%')
+                    OR m2.material_name LIKE CONCAT('%', #{query.materialName}, '%')
+                )
+            </if>
+        </where>
+        ORDER BY mr.create_time DESC
+    </select>
+
+    <!-- 分页列表：按旧编码聚合，替代品编码顿号拼接 -->
+    <select id="listByQueryGrouped" resultMap="VoResultMap">
+        SELECT
+        MIN(mr.id) AS id,
+        mr.material_code_id,
+        m1.material_name,
+        m1.material_code,
+        NULL AS material_replace_code_id,
+        GROUP_CONCAT(m2.material_name ORDER BY m2.material_code ASC SEPARATOR '、') AS material_replace_name,
+        GROUP_CONCAT(m2.material_code ORDER BY m2.material_code ASC SEPARATOR '、') AS material_replace_code,
+        GROUP_CONCAT(mr.id ORDER BY m2.material_code ASC) AS relation_ids_concat,
+        GROUP_CONCAT(mr.material_replace_code_id ORDER BY m2.material_code ASC) AS material_replace_code_ids_concat,
+        MAX(mr.create_time) AS create_time,
+        MAX(mr.update_time) AS update_time,
+        MAX(mr.create_by) AS create_by,
+        MAX(mr.update_by) AS update_by
+        FROM emc_material_replace mr
+        LEFT JOIN emc_material m1 ON mr.material_code_id = m1.id AND m1.deleted = 0
+        LEFT JOIN emc_material m2 ON mr.material_replace_code_id = m2.id AND m2.deleted = 0
+        <where>
+            mr.deleted = 0
+            <if test="query.materialName != null and query.materialName != ''">
+                AND (
+                    m1.material_name LIKE CONCAT('%', #{query.materialName}, '%')
+                    OR m1.material_code LIKE CONCAT('%', #{query.materialName}, '%')
+                    OR m2.material_name LIKE CONCAT('%', #{query.materialName}, '%')
+                    OR m2.material_code LIKE CONCAT('%', #{query.materialName}, '%')
+                )
+            </if>
+        </where>
+        GROUP BY mr.material_code_id, m1.material_name, m1.material_code
+        ORDER BY MAX(mr.create_time) DESC
+    </select>
+
+    <!-- 根据ID查询原料替代详情（带原料名称） -->
+    <select id="getVoById" resultMap="VoResultMap">
+        SELECT
+        <include refid="Vo_Column_List"/>
+        FROM emc_material_replace mr
+        LEFT JOIN emc_material m1 ON mr.material_code_id = m1.id AND m1.deleted = 0
+        LEFT JOIN emc_material m2 ON mr.material_replace_code_id = m2.id AND m2.deleted = 0
+        WHERE mr.deleted = 0
+        AND mr.id = #{id}
+        LIMIT 1
+    </select>
+
+    <!-- 根据原材料编码ID查询替代关系 -->
+    <select id="listByMaterialCodeId" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM emc_material_replace
+        WHERE deleted = 0
+        AND material_code_id = #{materialCodeId}
+        ORDER BY create_time DESC
+    </select>
+
+    <!-- 根据替换材料编码ID查询替代关系 -->
+    <select id="listByMaterialReplaceCodeId" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM emc_material_replace
+        WHERE deleted = 0
+        AND material_replace_code_id = #{materialReplaceCodeId}
+        ORDER BY create_time DESC
+    </select>
+
+    <!-- 根据原料ID列表查询原料替换关系（带原料名称） -->
+    <select id="listByMaterialIds" resultMap="VoResultMap">
+        SELECT
+        <include refid="Vo_Column_List"/>
+        FROM emc_material_replace mr
+        LEFT JOIN emc_material m1 ON mr.material_code_id = m1.id AND m1.deleted = 0
+        LEFT JOIN emc_material m2 ON mr.material_replace_code_id = m2.id AND m2.deleted = 0
+        <where>
+            mr.deleted = 0
+            <if test="materialIds != null and materialIds.size() > 0">
+                AND mr.material_code_id IN
+                <foreach collection="materialIds" item="materialId" open="(" separator="," close=")">
+                    #{materialId}
+                </foreach>
+            </if>
+        </where>
+        ORDER BY mr.material_code_id, mr.create_time DESC
+    </select>
+
+</mapper>

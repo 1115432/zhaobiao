@@ -1,0 +1,43 @@
+{
+  "pageKey": "pilot_verification_record",
+  "bindings": [
+    {
+      "field": "projectName",
+      "type": "text",
+      "target": "F5:G5"
+    },
+    {
+      "field": "productModel",
+      "type": "text",
+      "target": "F5:G5"
+    },
+    {
+      "field": "verifyDate",
+      "type": "date",
+      "target": "F5:G5",
+      "format": "yyyy-MM-dd"
+    },
+    {
+      "field": "verifier.name",
+      "type": "text",
+      "target": "B1:F1"
+    },
+    {
+      "field": "verifier.date",
+      "type": "date",
+      "target": "G1",
+      "format": "yyyy-MM-dd"
+    },
+    {
+      "field": "reviewer.name",
+      "type": "text",
+      "target": "E14:F14"
+    },
+    {
+      "field": "reviewer.date",
+      "type": "date",
+      "target": "G14",
+      "format": "yyyy-MM-dd"
+    }
+  ]
+}

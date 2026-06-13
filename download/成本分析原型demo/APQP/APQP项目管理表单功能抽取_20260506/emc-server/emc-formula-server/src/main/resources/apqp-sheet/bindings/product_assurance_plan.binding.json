@@ -1,0 +1,15 @@
+{
+  "pageKey": "product_assurance_plan",
+  "bindings": [
+    {
+      "field": "customerName",
+      "type": "text",
+      "target": "C4:E4"
+    },
+    {
+      "field": "goalContent",
+      "type": "text",
+      "target": "C5:E5"
+    }
+  ]
+}

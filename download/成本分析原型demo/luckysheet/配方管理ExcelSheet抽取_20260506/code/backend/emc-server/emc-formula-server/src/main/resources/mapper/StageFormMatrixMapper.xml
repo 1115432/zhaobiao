@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.matai.formula.dao.StageFormMatrixMapper">
+
+    <!-- 分页查询矩阵配置列表 -->
+    <select id="listByQuery" resultType="com.matai.formula.pojo.vo.StageFormMatrixListVo">
+        SELECT
+            m.id,
+            m.product_category_id AS productCategoryId,
+            pc.category_name AS productCategoryName,
+            m.stage_tpl_id AS stageTplId,
+            st.stage_name AS stageName,
+            m.form_tpl_id AS formTplId,
+            ft.form_name AS formName,
+            ft.file_code AS fileCode,
+            m.applicable,
+            m.required,
+            m.default_role AS defaultRole,
+            m.remark,
+            m.create_time AS createTime,
+            m.update_time AS updateTime
+        FROM apqp_stage_form_matrix m
+        LEFT JOIN apqp_product_category pc ON m.product_category_id = pc.id AND pc.deleted = 0
+        LEFT JOIN apqp_stage_tpl st ON m.stage_tpl_id = st.id AND st.deleted = 0
+        LEFT JOIN apqp_form_tpl ft ON m.form_tpl_id = ft.id AND ft.deleted = 0
+        <where>
+            m.deleted = 0
+            <if test="query.productCategoryId != null">
+                AND m.product_category_id = #{query.productCategoryId}
+            </if>
+            <if test="query.stageTplId != null">
+                AND m.stage_tpl_id = #{query.stageTplId}
+            </if>
+            <if test="query.formTplId != null">
+                AND m.form_tpl_id = #{query.formTplId}
+            </if>
+        </where>
+        ORDER BY st.stage_order ASC, ft.file_code ASC
+    </select>
+
+    <!-- 查询指定产品分类的适用矩阵配置 -->
+    <select id="listApplicableByProductCategory" resultType="com.matai.formula.pojo.entity.StageFormMatrix">
+        SELECT
+            m.id,
+            m.product_category_id AS productCategoryId,
+            m.stage_tpl_id AS stageTplId,
+            m.form_tpl_id AS formTplId,
+            m.applicable,
+            m.required,
+            m.default_role AS defaultRole,
+            m.remark,
+            m.create_time AS createTime,
+            m.update_time AS updateTime,
+            m.create_by AS createBy,
+            m.update_by AS updateBy,
+            m.deleted
+        FROM apqp_stage_form_matrix m
+        WHERE m.deleted = 0
+          AND m.product_category_id = #{productCategoryId}
+          AND m.applicable = 1
+    </select>
+
+    <!-- 统计同一组合记录数量 -->
+    <select id="countByCombination" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM apqp_stage_form_matrix
+        WHERE product_category_id = #{productCategoryId}
+          AND stage_tpl_id = #{stageTplId}
+          AND form_tpl_id = #{formTplId}
+          AND deleted = 0
+    </select>
+
+    <!-- 统计排除自身后的同组合记录数量 -->
+    <select id="countByCombinationExcludeId" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM apqp_stage_form_matrix
+        WHERE product_category_id = #{productCategoryId}
+          AND stage_tpl_id = #{stageTplId}
+          AND form_tpl_id = #{formTplId}
+          AND id != #{excludeId}
+          AND deleted = 0
+    </select>
+
+</mapper>

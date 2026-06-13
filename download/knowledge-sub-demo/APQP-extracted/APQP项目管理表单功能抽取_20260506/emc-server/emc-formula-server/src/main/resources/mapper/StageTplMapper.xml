@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.matai.formula.dao.StageTplMapper">
+
+    <!-- 分页查询阶段主数据列表 -->
+    <select id="listByQuery" resultType="com.matai.formula.pojo.vo.StageTplListVo">
+        SELECT
+            id,
+            stage_name AS stageName,
+            stage_order AS stageOrder,
+            description,
+            enabled,
+            create_time AS createTime,
+            update_time AS updateTime
+        FROM apqp_stage_tpl
+        <where>
+            deleted = 0
+            <if test="query.stageName != null and query.stageName != ''">
+                AND stage_name LIKE CONCAT('%', #{query.stageName}, '%')
+            </if>
+            <if test="query.enabled != null">
+                AND enabled = #{query.enabled}
+            </if>
+        </where>
+        ORDER BY stage_order ASC, update_time DESC
+    </select>
+
+    <!-- 统计同名记录数量 -->
+    <select id="countByName" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM apqp_stage_tpl
+        WHERE stage_name = #{stageName}
+          AND deleted = 0
+    </select>
+
+    <!-- 统计排除自身后的同名记录数量 -->
+    <select id="countByNameExcludeId" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM apqp_stage_tpl
+        WHERE stage_name = #{stageName}
+          AND id != #{excludeId}
+          AND deleted = 0
+    </select>
+
+    <!-- 统计矩阵引用该阶段的数量 -->
+    <select id="countMatrixRef" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM apqp_stage_form_matrix
+        WHERE stage_tpl_id = #{stageTplId}
+          AND deleted = 0
+    </select>
+
+    <!-- 统计项目阶段实例引用该阶段的数量 -->
+    <select id="countProjectStageRef" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM apqp_project_stage
+        WHERE stage_tpl_id = #{stageTplId}
+          AND deleted = 0
+    </select>
+
+    <!-- 查询所有启用的阶段 -->
+    <select id="listEnabled" resultType="com.matai.formula.pojo.entity.StageTpl">
+        SELECT
+            id,
+            stage_name AS stageName,
+            stage_order AS stageOrder,
+            description,
+            enabled,
+            create_time AS createTime,
+            update_time AS updateTime,
+            create_by AS createBy,
+            update_by AS updateBy,
+            deleted
+        FROM apqp_stage_tpl
+        WHERE deleted = 0
+          AND enabled = 1
+        ORDER BY stage_order ASC
+    </select>
+
+</mapper>

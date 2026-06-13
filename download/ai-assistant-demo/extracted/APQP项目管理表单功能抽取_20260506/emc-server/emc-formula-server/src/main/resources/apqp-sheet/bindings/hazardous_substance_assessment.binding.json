@@ -1,0 +1,65 @@
+{
+  "pageKey": "hazardous_substance_assessment",
+  "bindings": [
+    {
+      "field": "docNo",
+      "type": "text",
+      "target": "F4:M4"
+    },
+    {
+      "field": "version",
+      "type": "text",
+      "target": "F4:M4"
+    },
+    {
+      "field": "customerName",
+      "type": "text",
+      "target": "F4:M4"
+    },
+    {
+      "field": "productModel",
+      "type": "text",
+      "target": "F4:M4"
+    },
+    {
+      "field": "materialRiskTable",
+      "type": "table",
+      "target": "F7:H7",
+      "columns": [
+        "no",
+        "materialCategory",
+        "materialName",
+        "materialCode",
+        "hsTestResult",
+        "riskHigh",
+        "riskMid",
+        "riskLow",
+        "riskLevel",
+        "controlPlan"
+      ],
+      "maxRows": 1
+    },
+    {
+      "field": "drafter.name",
+      "type": "text",
+      "target": "B33:L33"
+    },
+    {
+      "field": "drafter.date",
+      "type": "date",
+      "target": "M33",
+      "format": "yyyy-MM-dd"
+    },
+    {
+      "field": "reviewer.name",
+      "type": "text",
+      "target": "B34:L34"
+    },
+    {
+      "field": "reviewer.date",
+      "type": "date",
+      "target": "M34",
+      "format": "yyyy-MM-dd"
+    }
+  ]
+}

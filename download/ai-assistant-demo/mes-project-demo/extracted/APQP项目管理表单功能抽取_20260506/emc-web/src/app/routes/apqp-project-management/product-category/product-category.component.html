@@ -1,0 +1,56 @@
+<div class="mat-layout-shadow" style="padding: 0 20px 20px 20px;">
+  <app-page-title title="产品分类管理"></app-page-title>
+
+  <div style="margin-top: 16px; height: calc(100vh - 170px);">
+    <div style="margin-bottom: 16px; display: flex; justify-content: flex-start;">
+      <button nz-button nzType="primary" nzSize="small" (click)="add()">
+        <i nz-icon nzType="plus"></i>
+        新建分类
+      </button>
+    </div>
+
+    <nz-table #basicTable [nzData]="dataSet" [nzLoading]="loading" [nzPageSize]="page.pageSize"
+      [nzPageIndex]="page.pageNum" [nzTotal]="total" [nzShowTotal]="totalTpl" [nzFrontPagination]="false"
+      [nzShowPagination]="true" [nzShowSizeChanger]="true" [nzPageSizeOptions]="[10, 20, 50, 100]"
+      [nzScroll]="{ x: '800px', y: 'calc(100vh - 420px)' }" [nzNoResult]="noResultTpl"
+      (nzPageIndexChange)="onPageIndexChange($event)" (nzPageSizeChange)="onPageSizeChange($event)">
+      <thead>
+        <tr>
+          <th nzWidth="200px">产品分类名称</th>
+          <th>其下项目分类</th>
+          <th nzWidth="160px" nzRight>操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of dataSet; trackBy: trackByFn">
+          <td>{{ item.categoryName }}</td>
+          <td>
+            <nz-tag *ngFor="let t of item.projectCategoryNames" nzColor="blue"
+              style="margin-right: 8px; margin-bottom: 4px;">{{ t }}</nz-tag>
+          </td>
+          <td nzRight>
+            <a nz-button nzType="link" nzSize="small" (click)="edit(item)">编辑</a>
+            <nz-divider nzType="vertical"></nz-divider>
+            <ng-container *ngIf="item.canDelete !== false; else usedDeleteTpl">
+              <a nz-button nzType="link" nzSize="small" nzDanger nz-popconfirm nzPopconfirmTitle="确定删除？"
+                (nzOnConfirm)="delete(item)">
+                删除
+              </a>
+            </ng-container>
+            <ng-template #usedDeleteTpl>
+              <a nz-button nzType="link" nzSize="small" nzDanger (click)="onDeleteUsedClick()">删除</a>
+            </ng-template>
+          </td>
+        </tr>
+      </tbody>
+
+      <ng-template #totalTpl let-total>
+        <span>共&nbsp;{{total}}&nbsp;条数据&nbsp;</span>
+      </ng-template>
+
+      <ng-template #noResultTpl>
+        <span>暂无数据</span>
+      </ng-template>
+    </nz-table>
+  </div>
+</div>

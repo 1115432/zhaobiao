@@ -1,0 +1,616 @@
+<div class="process-params-modal">
+
+
+  <div class="modal-content">
+    <nz-form [formGroup]="processForm" nzLayout="horizontal">
+      
+      <!-- 基本信息 -->
+      <div class="section-title">基本信息</div>
+      <div nz-row [nzGutter]="16">
+        <div nz-col [nzSpan]="8">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="8" nzFor="productionLine" nzRequired>生产产线</nz-form-label>
+            <nz-form-control [nzSpan]="16" nzErrorTip="请选择生产产线">
+              <nz-select formControlName="productionLine" nzPlaceHolder="请选择">
+                <nz-option *ngFor="let option of productionLineOptions; trackBy: trackByFn" 
+                          [nzLabel]="option.label" [nzValue]="option.value"></nz-option>
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        
+        <div nz-col [nzSpan]="8">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="8" nzFor="maxParticleSize" nzRequired>最大颗粒度</nz-form-label>
+            <nz-form-control [nzSpan]="16">
+              <input nz-input formControlName="maxParticleSize" readonly />
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        
+        <div nz-col [nzSpan]="8">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="8" nzFor="cleaningLevel" nzRequired>清机要求</nz-form-label>
+            <nz-form-control [nzSpan]="16" nzErrorTip="请选择清机等级">
+              <div style="display: flex; align-items: center;">
+                <nz-select formControlName="cleaningLevel" nzPlaceHolder="请选择" style="flex: 1;">
+                  <nz-option *ngFor="let option of cleaningLevelOptions; trackBy: trackByFn" 
+                            [nzLabel]="option.label" [nzValue]="option.value"></nz-option>
+                </nz-select>
+                <i nz-icon nzType="question-circle" nzTheme="outline"
+                   nz-popover
+                   nzPopoverTrigger="click"
+                   [nzPopoverContent]="cleaningLevelTipContent"
+                   style="margin-left: 8px; color: #1890ff; cursor: pointer; font-size: 16px;"></i>
+              </div>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+
+      <!-- 清机要求提示内容模板 -->
+      <ng-template #cleaningLevelTipContent>
+        <div style="max-width: 450px; line-height: 1.8;">
+          <p style="margin-bottom: 8px;">产品类型分为:环保料、非环保料与小于75um等细颗粒，不同颜色的产品。</p>
+          <p style="margin-bottom: 8px;">环保料、非环保料与150、75um的产品品之间切换，清理要求如下:</p>
+          <p style="margin-bottom: 8px;"><strong>一级清理</strong>:同型转换或环保转换为非环保时，当批料放料剩余小于100g，正常使用。若放料剩余大于100g，用6-8kg D004-06清机料清机，放料剩余小于100g;</p>
+          <p style="margin-bottom: 8px;"><strong>二级清理</strong>:放出球石，放至室外用压缩空气吹至表面无灰尘，并用多元稀释剂清理，球磨内壁用多元稀释剂清理。并用除尘将内壁的多元稀释剂挥发物吸干净方可投球石。</p>
+          <p style="margin: 0;">注: 同型指: 环保型、非环保型</p>
+        </div>
+      </ng-template>
+      
+      <div nz-row [nzGutter]="16">
+        <div nz-col [nzSpan]="16">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="4" nzFor="referenceBatchNumber">参考批号</nz-form-label>
+            <nz-form-control [nzSpan]="20">
+              <nz-input-group nzCompact>
+                <nz-select formControlName="referenceBatchNumber" nzPlaceHolder="请选择可参考的历史批次" style="width: 70%"
+                  [nzLoading]="referenceBatchesLoading">
+                  <nz-option *ngFor="let batch of referenceBatches; trackBy: trackByBatchRef" 
+                            [nzLabel]="batch.createTime ? (batch.batchNo + '（' + (batch.createTime | date:'yyyy-MM-dd HH:mm') + '）') : batch.batchNo"
+                            [nzValue]="batch.batchNo"></nz-option>
+                </nz-select>
+                <button nz-button nzType="primary" nzSize="small" (click)="useReferenceBatch()" style="margin: 4px 10px">
+                  根据批号更新工艺参数
+                </button>
+              </nz-input-group>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+
+      <!-- 第一行：球磨、高搅、分散机 -->
+      <div nz-row [nzGutter]="16" class="card-row">
+        <!-- 球磨参数设置 -->
+        <div nz-col [nzSpan]="8" *ngIf="hasBallMillData()">
+          <div class="section-card">
+            <div class="section-title" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+              <span>球磨 <span class="weight-info">重量：{{ getBallMillTotalWeight() }}kg</span></span>
+              <label nz-checkbox formControlName="needBallMillExecution">需要执行</label>
+            </div>
+            <div nz-row [nzGutter]="8" *ngIf="processForm.get('needBallMillExecution')?.value">
+              <div nz-col [nzSpan]="24">
+                <nz-form-item>
+                  <nz-form-label [nzSpan]="8" nzFor="ballMillEquipmentId">球磨机编号</nz-form-label>
+                  <nz-form-control [nzSpan]="16">
+                    <nz-select formControlName="ballMillEquipmentId" nzAllowClear nzPlaceHolder="不指定">
+                      <nz-option *ngFor="let option of ballMillEquipmentOptions; trackBy: trackByEquipmentId"
+                        [nzLabel]="option.label" [nzValue]="option.value"></nz-option>
+                    </nz-select>
+                  </nz-form-control>
+                </nz-form-item>
+              </div>
+              <div nz-col [nzSpan]="24">
+                <nz-form-item>
+                  <nz-form-label [nzSpan]="8" nzFor="ballMillTime" nzRequired>球磨时间</nz-form-label>
+                  <nz-form-control [nzSpan]="16" nzErrorTip="请选择球磨时间">
+                    <nz-select formControlName="ballMillTime" nzPlaceHolder="请选择">
+                      <nz-option *ngFor="let option of ballMillTimeOptions; trackBy: trackByFn" 
+                                [nzLabel]="option.label" [nzValue]="option.value"></nz-option>
+                    </nz-select>
+                  </nz-form-control>
+                </nz-form-item>
+              </div>
+              
+              <div nz-col [nzSpan]="24">
+                <nz-form-item>
+                  <nz-form-label [nzSpan]="8" nzFor="ballMillSpeed">球磨转速</nz-form-label>
+                  <nz-form-control [nzSpan]="16">
+                    <nz-input-group nzSuffix="Hz">
+                      <input nz-input type="number" formControlName="ballMillSpeed" placeholder="18" />
+                    </nz-input-group>
+                  </nz-form-control>
+                </nz-form-item>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 高搅参数设置 -->
+        <div nz-col [nzSpan]="8">
+          <div class="section-card section-card--high-mix">
+            <div class="section-title" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+              <span>高搅 <span class="weight-info">重量：{{ getHighMixTotalWeight() }}kg</span></span>
+              <label nz-checkbox formControlName="needHighMixExecution">需要执行</label>
+            </div>
+            <div nz-row [nzGutter]="8" *ngIf="processForm.get('needHighMixExecution')?.value">
+              <div nz-col [nzSpan]="24">
+                <nz-form-item>
+                  <nz-form-label [nzSpan]="8" nzFor="highMixEquipmentId">高搅机编号</nz-form-label>
+                  <nz-form-control [nzSpan]="16">
+                    <nz-select formControlName="highMixEquipmentId" nzAllowClear nzPlaceHolder="不指定">
+                      <nz-option *ngFor="let option of highMixEquipmentOptions; trackBy: trackByEquipmentId"
+                        [nzLabel]="option.label" [nzValue]="option.value"></nz-option>
+                    </nz-select>
+                  </nz-form-control>
+                </nz-form-item>
+              </div>
+              <div nz-col [nzSpan]="24">
+                <nz-form-item>
+                  <nz-form-label [nzSpan]="8" nzFor="additionMethod" nzRequired>添加方式</nz-form-label>
+                  <nz-form-control [nzSpan]="16" nzErrorTip="请选择添加方式">
+                    <nz-select formControlName="additionMethod" nzPlaceHolder="请选择">
+                      <nz-option *ngFor="let option of additionMethodOptions; trackBy: trackByFn" 
+                                [nzLabel]="option.label" [nzValue]="option.value"></nz-option>
+                    </nz-select>
+                  </nz-form-control>
+                </nz-form-item>
+              </div>
+
+              <!-- 偶联剂添加方式（嵌套在高搅工序内） -->
+              <div nz-col [nzSpan]="24" class="high-mix-nested-coupling-col">
+                <div class="nested-process-card">
+                  <div class="nested-process-card-title">偶联剂添加方式</div>
+                  <div nz-row [nzGutter]="4">
+                    <div nz-col [nzSpan]="24">
+                      <nz-form-item>
+                        <nz-form-label [nzSpan]="8" nzFor="couplingAgentMethod" nzRequired>添加方式</nz-form-label>
+                        <nz-form-control [nzSpan]="16" nzErrorTip="请选择添加方式">
+                          <nz-select formControlName="couplingAgentMethod" nzPlaceHolder="请选择">
+                            <nz-option *ngFor="let option of couplingAgentMethodOptions; trackBy: trackByFn"
+                              [nzLabel]="option.label" [nzValue]="option.value"></nz-option>
+                          </nz-select>
+                        </nz-form-control>
+                      </nz-form-item>
+                    </div>
+
+                    <div *ngIf="processForm.get('couplingAgentMethod')?.value === 'atomization'" nz-col [nzSpan]="24">
+                      <nz-form-item>
+                        <nz-form-label [nzSpan]="8" nzFor="couplingAgentPressure1">压力</nz-form-label>
+                        <nz-form-control [nzSpan]="16">
+                          <div class="pressure-input">
+                            <input nz-input type="number" formControlName="couplingAgentPressure1" placeholder="5" style="width: 40px;" />
+                            <span style="margin: 0 4px;">±</span>
+                            <input nz-input type="number" formControlName="couplingAgentPressure2" placeholder="2" style="width: 40px;" />
+                            <span style="margin-left: 4px;">MPa</span>
+                          </div>
+                        </nz-form-control>
+                      </nz-form-item>
+
+                      <nz-form-item>
+                        <nz-form-label [nzSpan]="8" nzFor="couplingAgentAmount">多少</nz-form-label>
+                        <nz-form-control [nzSpan]="16">
+                          <nz-input-group nzSuffix="克">
+                            <input nz-input type="number" formControlName="couplingAgentAmount" placeholder="150" />
+                          </nz-input-group>
+                        </nz-form-control>
+                      </nz-form-item>
+
+                      <nz-form-item>
+                        <nz-form-label [nzSpan]="8" nzFor="couplingAgentTime">液体滴加时间</nz-form-label>
+                        <nz-form-control [nzSpan]="16">
+                          <div class="inline-label-input">
+                            <span>不少于</span>
+                            <nz-input-group nzSuffix="分钟" style="width: 80px; margin: 0 4px;">
+                              <input nz-input type="number" formControlName="couplingAgentTime" placeholder="18"/>
+                            </nz-input-group>
+                          </div>
+                        </nz-form-control>
+                      </nz-form-item>
+                    </div>
+
+                    <div *ngIf="processForm.get('couplingAgentMethod')?.value === 'funnel'" nz-col [nzSpan]="24">
+                      <nz-form-item>
+                        <nz-form-label [nzSpan]="8" nzFor="couplingAgentFlowRate">流速</nz-form-label>
+                        <nz-form-control [nzSpan]="16">
+                          <nz-select formControlName="couplingAgentFlowRate" nzPlaceHolder="请选择">
+                            <nz-option *ngFor="let option of couplingAgentFlowRateOptions; trackBy: trackByFn"
+                              [nzLabel]="option.label" [nzValue]="option.value"></nz-option>
+                          </nz-select>
+                        </nz-form-control>
+                      </nz-form-item>
+
+                      <nz-form-item>
+                        <nz-form-label [nzSpan]="8" nzFor="couplingAgentTime">液体滴加时间</nz-form-label>
+                        <nz-form-control [nzSpan]="16">
+                          <div class="inline-label-input">
+                            <span>不少于</span>
+                            <input nz-input type="number" formControlName="couplingAgentTime" placeholder="18" style="width: 40px; margin: 0 4px;" />
+                            <span>分钟</span>
+                          </div>
+                        </nz-form-control>
+                      </nz-form-item>
+                    </div>
+
+                    <div *ngIf="processForm.get('couplingAgentMethod')?.value === 'manual'" nz-col [nzSpan]="24">
+                      <nz-form-item>
+                        <nz-form-label [nzSpan]="8" nzFor="manualDropTime">滴加时间</nz-form-label>
+                        <nz-form-control [nzSpan]="16">
+                          <div class="inline-label-input">
+                            <span>≥</span>
+                            <input nz-input formControlName="manualDropTime" placeholder="120" style="width: 40px; margin: 0 4px;" maxlength="20" />
+                            <span>秒</span>
+                          </div>
+                        </nz-form-control>
+                      </nz-form-item>
+
+                      <nz-form-item>
+                        <nz-form-label [nzSpan]="8" nzFor="couplingAgentTime">液体滴加时间</nz-form-label>
+                        <nz-form-control [nzSpan]="16">
+                          <div class="inline-label-input">
+                            <span>不少于</span>
+                            <input nz-input type="number" formControlName="couplingAgentTime" placeholder="18" style="width: 40px; margin: 0 4px;" />
+                            <span>分钟</span>
+                          </div>
+                        </nz-form-control>
+                      </nz-form-item>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div nz-col [nzSpan]="24">
+                <nz-form-item>
+                  <nz-form-label [nzSpan]="8" nzFor="liquidAddTime">液体加入后混合时间</nz-form-label>
+                  <nz-form-control [nzSpan]="16">
+                    <div class="inline-label-input">
+                      <span>不少于</span>
+                      <!-- <input nz-input type="number" formControlName="liquidAddTime" placeholder="18" style="width: 50px; margin: 0 4px;" />
+                      <span>分钟</span> -->
+                      <nz-input-group nzSuffix="分钟" style="width: 80px; margin: 0 4px;">
+                        <input nz-input type="number" formControlName="liquidAddTime" placeholder="18"/>
+                      </nz-input-group>
+                    </div>
+                  </nz-form-control>
+                </nz-form-item>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 分散机设置 -->
+        <div nz-col [nzSpan]="8">
+          <div class="section-card section-card--optional-process">
+            <div class="section-title section-title-with-execute">
+              <span class="section-title-main">分散机设置</span>
+              <label nz-checkbox formControlName="needDispersion">需要执行</label>
+            </div>
+            <div *ngIf="processForm.get('needDispersion')?.value" nz-row [nzGutter]="8" class="optional-process-body">
+              <div nz-col [nzSpan]="24">
+                <nz-form-item>
+                  <nz-form-label [nzSpan]="8" nzFor="crushingPressure">粉碎压力</nz-form-label>
+                  <nz-form-control [nzSpan]="16">
+                    <input nz-input formControlName="crushingPressure" placeholder="420-460" maxlength="20" />
+                  </nz-form-control>
+                </nz-form-item>
+              </div>
+              
+              <div nz-col [nzSpan]="24">
+                <nz-form-item>
+                  <nz-form-label [nzSpan]="8" nzFor="feedingPressure">加料压力</nz-form-label>
+                  <nz-form-control [nzSpan]="16">
+                    <input nz-input formControlName="feedingPressure" placeholder="640-670" maxlength="20" />
+                  </nz-form-control>
+                </nz-form-item>
+              </div>
+              
+              <div nz-col [nzSpan]="24">
+                <nz-form-item>
+                  <nz-form-label [nzSpan]="8" nzFor="feedingSpeed">加料速度</nz-form-label>
+                  <nz-form-control [nzSpan]="16">
+                    <input nz-input formControlName="feedingSpeed" placeholder="12" maxlength="20" />
+                  </nz-form-control>
+                </nz-form-item>
+              </div>
+              
+              <div nz-col [nzSpan]="24">
+                <nz-form-item>
+                  <nz-form-label [nzSpan]="8" nzFor="airDrawFrequency">引风频率</nz-form-label>
+                  <nz-form-control [nzSpan]="16">
+                    <input nz-input formControlName="airDrawFrequency" placeholder="60" maxlength="20" />
+                  </nz-form-control>
+                </nz-form-item>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 后混设置 -->
+        <div nz-col [nzSpan]="8">
+          <div class="section-card section-card--optional-process">
+            <div class="section-title section-title-with-execute">
+              <span class="section-title-main">后混 <span class="sub-title">主要用于发货</span></span>
+              <label nz-checkbox formControlName="needPostMix">需要执行</label>
+            </div>
+            <div *ngIf="processForm.get('needPostMix')?.value" nz-row [nzGutter]="8" class="optional-process-body">
+              <div nz-col [nzSpan]="24">
+                <nz-form-item>
+                  <nz-form-label [nzSpan]="8" nzFor="postMixTime">后混时间</nz-form-label>
+                  <nz-form-control [nzSpan]="16">
+                    <nz-input-group nzSuffix="分钟">
+                      <input nz-input type="number" formControlName="postMixTime" placeholder="18" />
+                    </nz-input-group>
+                  </nz-form-control>
+                </nz-form-item>
+              </div>
+              
+              <div nz-col [nzSpan]="24">
+                <nz-form-item>
+                  <nz-form-label [nzSpan]="8" nzFor="postMixSpeed" nzRequired>后混转速</nz-form-label>
+                  <nz-form-control [nzSpan]="16" nzErrorTip="请选择后混转速">
+                    <nz-select formControlName="postMixSpeed" nzPlaceHolder="请选择">
+                      <nz-option *ngFor="let option of postMixSpeedOptions; trackBy: trackByFn" 
+                                [nzLabel]="option.label" [nzValue]="option.value"></nz-option>
+                    </nz-select>
+                  </nz-form-control>
+                </nz-form-item>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 磁选设置 -->
+        <div nz-col [nzSpan]="8">
+          <div class="section-card section-card--optional-process">
+            <div class="section-title section-title-with-execute">
+              <span class="section-title-main">磁选 <span class="sub-title">主要用于发货</span></span>
+              <label nz-checkbox formControlName="needMagneticSeparation">需要执行</label>
+            </div>
+            <div *ngIf="processForm.get('needMagneticSeparation')?.value" nz-row [nzGutter]="8" class="optional-process-body">
+              <div nz-col [nzSpan]="24">
+                <nz-form-item>
+                  <nz-form-label [nzSpan]="8" nzFor="magneticSeparationTime">磁选时间</nz-form-label>
+                  <nz-form-control [nzSpan]="16">
+                    <nz-input-group nzSuffix="分钟">
+                      <input nz-input type="number" placeholder="18" formControlName="magneticSeparationTime"/>
+                    </nz-input-group>
+                  </nz-form-control>
+                </nz-form-item>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div nz-col [nzSpan]="8">
+           <div class="section-card section-card--optional-process centrifuge-card">
+             <div class="section-title section-title-with-execute">
+               <span class="section-title-main">离心</span>
+               <label nz-checkbox formControlName="needCentrifuge">需要执行</label>
+             </div>
+             <div *ngIf="processForm.get('needCentrifuge')?.value" nz-row [nzGutter]="8" class="optional-process-body">
+               <div nz-col [nzSpan]="24">
+                 <nz-form-item>
+                   <nz-form-label [nzSpan]="8" nzFor="centrifugeHeaterCurrentHeat">高频加热机电流(预热)</nz-form-label>
+                   <nz-form-control [nzSpan]="16">
+                     <input nz-input formControlName="centrifugeHeaterCurrentHeat" placeholder="18" />
+                   </nz-form-control>
+                 </nz-form-item>
+               </div>
+
+               <div nz-col [nzSpan]="24">
+                 <nz-form-item>
+                   <nz-form-label [nzSpan]="8" nzFor="centrifugeHeaterCurrentOpen">高频加热机电流(开机)</nz-form-label>
+                   <nz-form-control [nzSpan]="16">
+                     <input nz-input formControlName="centrifugeHeaterCurrentOpen" placeholder="18" />
+                   </nz-form-control>
+                 </nz-form-item>
+               </div>
+               
+               <div nz-col [nzSpan]="24">
+                 <nz-form-item>
+                   <nz-form-label [nzSpan]="8" nzFor="centrifugeSpeed" nzRequired>离心机转速</nz-form-label>
+                   <nz-form-control [nzSpan]="16" nzErrorTip="请选择离心机转速">
+                     <nz-select formControlName="centrifugeSpeed" nzPlaceHolder="请选择">
+                       <nz-option *ngFor="let option of centrifugeSpeedOptions; trackBy: trackByFn" 
+                                 [nzLabel]="option.label" [nzValue]="option.value"></nz-option>
+                     </nz-select>
+                   </nz-form-control>
+                 </nz-form-item>
+               </div>
+               
+               <div nz-col [nzSpan]="24">
+                 <nz-form-item>
+                   <nz-form-label [nzSpan]="8" nzFor="centrifugeVibrationFreq">离心机震动频率</nz-form-label>
+                   <nz-form-control [nzSpan]="16">
+                     <nz-input-group nzSuffix="Hz">
+                       <input nz-input formControlName="centrifugeVibrationFreq" placeholder="18" />
+                     </nz-input-group>
+                   </nz-form-control>
+                 </nz-form-item>
+               </div>
+               
+               <div nz-col [nzSpan]="24">
+                 <nz-form-item>
+                   <nz-form-label [nzSpan]="8" nzFor="centrifugeCoolerTemp">冷风机设置温度</nz-form-label>
+                   <nz-form-control [nzSpan]="16">
+                     <input nz-input formControlName="centrifugeCoolerTemp" placeholder="18" />
+                   </nz-form-control>
+                 </nz-form-item>
+               </div>
+             </div>
+           </div>
+        </div>
+        <!-- 挤出设置 -->
+         <div nz-col [nzSpan]="16">
+           <div class="section-card extrusion-card">
+             <div class="section-title" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+               <span>挤出 <span class="sub-title">1区为直通冷却水</span></span>
+               <label nz-checkbox formControlName="needExtrusionExecution">需要执行</label>
+             </div>
+
+             <ng-container *ngIf="processForm.get('needExtrusionExecution')?.value">
+             <!-- 挤出区域温度设置 -->
+             <div class="extrusion-zones">
+               <div nz-row [nzGutter]="8">
+                 <div nz-col [nzSpan]="3" *ngFor="let zone of ['2区', '3区', '4区', '5区', '芯轴', '定量加料', '主机转速', '粉碎机转速', '压延片厚度']; let i = index" class="zone-item">
+                   <div class="zone-label">{{ zone }}</div>
+                   <div class="zone-input">
+                     <input nz-input 
+                            [formControlName]="getExtrusionControlName(i)" 
+                            [placeholder]="getExtrusionPlaceholder(i)"
+                            [style.width.px]="getInputWidth(i)" />
+                   </div>
+                 </div>
+               </div>
+             </div>
+             
+             <!-- 其他挤出参数 -->
+             <div nz-row [nzGutter]="16" style="margin-top: 16px;">
+               <div nz-col [nzSpan]="6">
+                <nz-form-item>
+                  <nz-form-label [nzSpan]="8" nzFor="extrusionMesh">筛网大小</nz-form-label>
+                  <nz-form-control [nzSpan]="16">
+                    <nz-select formControlName="extrusionMesh" nzPlaceHolder="请选择">
+                      <nz-option nzLabel="3mm" nzValue="3mm"></nz-option>
+                      <nz-option nzLabel="2.5mm" nzValue="2.5mm"></nz-option>
+                    </nz-select>
+                  </nz-form-control>
+                </nz-form-item>
+              </div>
+               
+               <div nz-col [nzSpan]="6">
+                 <nz-form-item>
+                   <nz-form-label [nzSpan]="8" nzFor="extrusionTimeRange1">凝胶时间</nz-form-label>
+                   <nz-form-control [nzSpan]="16">
+                     <div class="range-input">
+                       <input nz-input formControlName="extrusionTimeRange1" placeholder="2.5" style="width: 50px;" />
+                       <span style="margin: 0 4px;">~</span>
+                       <input nz-input formControlName="extrusionTimeRange2" placeholder="2.5" style="width: 50px;" />
+                       <span style="margin-left: 4px;">秒</span>
+                     </div>
+                   </nz-form-control>
+                 </nz-form-item>
+               </div>
+               
+               <div nz-col [nzSpan]="6">
+                 <nz-form-item>
+                   <nz-form-label [nzSpan]="8" nzFor="extrusionFlowLength1">流动长度</nz-form-label>
+                   <nz-form-control [nzSpan]="16">
+                     <div class="range-input">
+                       <input nz-input formControlName="extrusionFlowLength1" placeholder="下限" style="width: 50px;" />
+                       <span style="margin: 0 4px;">~</span>
+                       <input nz-input formControlName="extrusionFlowLength2" placeholder="上限" style="width: 50px;" />
+                       <span style="margin-left: 4px;">cm</span>
+                     </div>
+                   </nz-form-control>
+                 </nz-form-item>
+               </div>
+               
+               <div nz-col [nzSpan]="6">
+                 <nz-form-item>
+                   <nz-form-label [nzSpan]="12" nzFor="extrusionSolubleMesh">可溶性筛网目数</nz-form-label>
+                   <nz-form-control [nzSpan]="12">
+                     <nz-select formControlName="extrusionSolubleMesh" nzPlaceHolder="请选择">
+                       <nz-option *ngFor="let option of solubleMeshOptions; trackBy: trackByFn" 
+                                 [nzLabel]="option.label" [nzValue]="option.value"></nz-option>
+                     </nz-select>
+                   </nz-form-control>
+                 </nz-form-item>
+               </div>
+               
+               <div nz-col [nzSpan]="6">
+                 <nz-form-item>
+                   <nz-form-label [nzSpan]="8" nzFor="extrusionOutputTemp">出料温度</nz-form-label>
+                   <nz-form-control [nzSpan]="16">
+                     <nz-input-group nzSuffix="℃">
+                       <input nz-input formControlName="extrusionOutputTemp" placeholder="18" />
+                     </nz-input-group>
+                   </nz-form-control>
+                 </nz-form-item>
+               </div>
+             </div>
+             
+             <div nz-row [nzGutter]="16">
+               <div nz-col [nzSpan]="6">
+                 <nz-form-item>
+                   <nz-form-label [nzSpan]="8" nzFor="extrusionLoadWeight">需截料重量</nz-form-label>
+                   <nz-form-control [nzSpan]="16">
+                     <nz-input-group nzSuffix="kg">
+                       <input nz-input formControlName="extrusionLoadWeight" placeholder="18" />
+                     </nz-input-group>
+                   </nz-form-control>
+                 </nz-form-item>
+               </div>
+               
+               <div nz-col [nzSpan]="6">
+                 <nz-form-item>
+                   <nz-form-label [nzSpan]="8" nzFor="extrusionBladeCombination">叶片组合</nz-form-label>
+                   <nz-form-control [nzSpan]="16">
+                     <nz-select formControlName="extrusionBladeCombination" nzPlaceHolder="请选择">
+                       <nz-option *ngFor="let option of bladeCombinationOptions; trackBy: trackByFn" 
+                                 [nzLabel]="option.label" [nzValue]="option.value"></nz-option>
+                     </nz-select>
+                   </nz-form-control>
+                 </nz-form-item>
+               </div>
+               
+
+             </div>
+             </ng-container>
+           </div>
+         </div>
+      </div>
+
+      <!-- <div nz-row [nzGutter]="16" class="card-row">
+        
+       </div>
+
+       <div nz-row [nzGutter]="16" class="card-row">
+         
+       </div>
+
+       <div nz-row [nzGutter]="16" class="card-row">
+         
+
+       </div> -->
+
+       <!-- 本工艺用途和测试相关 -->
+       <div nz-row [nzGutter]="16" class="card-row">
+         <div nz-col [nzSpan]="24">
+           <div class="section-card">
+             <div nz-row [nzGutter]="16">
+               <div nz-col [nzSpan]="12">
+                 <nz-form-item>
+                   <nz-form-label [nzSpan]="4" nzFor="processUsage">本工艺用途</nz-form-label>
+                   <nz-form-control [nzSpan]="20">
+                     <textarea nz-input formControlName="processUsage" placeholder="请输入工艺用途" rows="3"></textarea>
+                   </nz-form-control>
+                 </nz-form-item>
+               </div>
+               
+               <div nz-col [nzSpan]="12">
+                 <div class="test-section">
+                   <nz-form-item>
+                     <nz-form-control>
+                       <label nz-checkbox formControlName="needPriceTest">随工测试</label>
+                     </nz-form-control>
+                   </nz-form-item>
+                   
+                   <nz-form-item>
+                     <nz-form-control>
+                       <button nz-button nzType="primary" nzSize="small" (click)="initiateTestCommission()">
+                         发起测试委托单
+                       </button>
+                     </nz-form-control>
+                   </nz-form-item>
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+       </div>
+
+    </nz-form>
+  </div>
+</div>

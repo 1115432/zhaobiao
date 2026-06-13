@@ -1,0 +1,15 @@
+{
+  "pageKey": "pfmea_update",
+  "bindings": [
+    {
+      "field": "footer.fileCodeVersion",
+      "type": "text",
+      "target": "G3"
+    },
+    {
+      "field": "footer.retentionYears",
+      "type": "text",
+      "target": "B6"
+    }
+  ]
+}

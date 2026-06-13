@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.matai.formula.dao.ProcessTaskMapper">
+
+    <select id="getNotCompletedProcessTaskOrder" resultType="com.matai.formula.pojo.dto.ProcessTaskOrderDto">
+        SELECT
+            fo.id,
+            fo.formula_id,
+            NULL as material_id,
+            fo.batch_no,
+            f.formula_name,
+            NULL as intermediate_name,
+            fo.status,
+            fo.json,
+            1 as order_type,  -- 1表示配方单
+            fo.create_by,
+            fo.production_line
+        FROM emc_formula_order fo
+                 LEFT JOIN emc_formula f ON fo.formula_id = f.id
+        WHERE fo.deleted = 0
+          AND fo.status IN (1, 2, 3)  -- PENDING, SUSPENDED, IN_PRODUCTION
+
+        UNION ALL
+
+        SELECT
+            io.id,
+            NULL as formula_id,
+            io.material_id,
+            NULL as batch_no,
+            NULL as formula_name,
+            m.material_name as intermediate_name,
+            io.status,
+            io.json,
+            2 as order_type,  -- 2表示中间体单
+            io.create_by,
+            NULL as production_line
+        FROM emc_intermediate_order io
+                 LEFT JOIN emc_material m ON io.material_id = m.id
+        WHERE io.deleted = 0
+          AND io.status IN (1, 2, 3)  -- PENDING, SUSPENDED, IN_PRODUCTION
+
+        ORDER BY id DESC;
+    </select>
+
+</mapper>

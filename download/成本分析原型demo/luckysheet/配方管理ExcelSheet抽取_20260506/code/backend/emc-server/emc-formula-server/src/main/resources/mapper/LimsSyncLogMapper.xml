@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.matai.formula.dao.LimsSyncLogMapper">
+
+    <resultMap id="SyncLogBoMap" type="com.matai.formula.pojo.bo.SyncLogBo">
+        <id column="id" property="id"/>
+        <result column="config_id" property="configId"/>
+        <result column="interface_name" property="interfaceName"/>
+        <result column="source_system" property="sourceSystem"/>
+        <result column="sync_status" property="syncStatus"/>
+        <result column="data_count" property="dataCount"/>
+        <result column="duration_ms" property="durationMs"/>
+        <result column="error_message" property="errorMessage"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+
+    <select id="selectLogPage" resultMap="SyncLogBoMap">
+        SELECT l.id, l.config_id, c.interface_name, l.source_system, l.sync_status,
+               l.data_count, l.duration_ms, l.error_message, l.create_time
+        FROM emc_lims_sync_log l
+        LEFT JOIN emc_lims_config c ON l.config_id = c.id
+        WHERE l.deleted = 0
+        <if test="query.sourceSystem != null and query.sourceSystem != ''">
+            AND l.source_system = #{query.sourceSystem}
+        </if>
+        <if test="query.syncStatus != null and query.syncStatus != ''">
+            AND l.sync_status = #{query.syncStatus}
+        </if>
+        <if test="query.startTime != null">
+            AND l.create_time &gt;= #{query.startTime}
+        </if>
+        <if test="query.endTime != null">
+            AND l.create_time &lt;= #{query.endTime}
+        </if>
+        ORDER BY l.create_time DESC
+    </select>
+</mapper>

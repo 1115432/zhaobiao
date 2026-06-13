@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.matai.formula.dao.FormAnnotationMapper">
+
+    <!-- 分页查询表单批注列表 -->
+    <select id="listByQuery" resultType="com.matai.formula.pojo.vo.FormAnnotationListVo">
+        SELECT
+            id,
+            form_tpl_id AS formTplId,
+            anchor_key AS anchorKey,
+            content,
+            sort_order AS sortOrder,
+            create_time AS createTime,
+            update_time AS updateTime
+        FROM apqp_form_annotation
+        <where>
+            deleted = 0
+            <if test="query.formTplId != null">
+                AND form_tpl_id = #{query.formTplId}
+            </if>
+            <if test="query.anchorKey != null and query.anchorKey != ''">
+                AND anchor_key LIKE CONCAT('%', #{query.anchorKey}, '%')
+            </if>
+        </where>
+        ORDER BY sort_order ASC, create_time ASC
+    </select>
+
+    <!-- 根据表单模板ID查询批注列表 -->
+    <select id="listByFormTplId" resultType="com.matai.formula.pojo.vo.FormAnnotationListVo">
+        SELECT
+            id,
+            form_tpl_id AS formTplId,
+            anchor_key AS anchorKey,
+            content,
+            sort_order AS sortOrder,
+            create_time AS createTime,
+            update_time AS updateTime
+        FROM apqp_form_annotation
+        WHERE deleted = 0
+          AND form_tpl_id = #{formTplId}
+        ORDER BY sort_order ASC, create_time ASC
+    </select>
+
+</mapper>

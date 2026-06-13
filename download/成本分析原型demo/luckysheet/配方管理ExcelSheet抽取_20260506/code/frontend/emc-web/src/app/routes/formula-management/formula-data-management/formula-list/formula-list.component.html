@@ -1,0 +1,143 @@
+<div class="mat-layout-shadow" style="padding: 0 20px 20px 20px;">
+  <div class="mat-layout-title">
+    配方单管理
+  </div>
+  <!-- 搜索表单 -->
+  <div style="margin-top: 16px;
+    height: calc(100vh - 170px);">
+    <nz-form [formGroup]="searchForm">
+      <div nz-row [nzGutter]="16">
+        <div nz-col [nzSpan]="5">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="8" nzFor="formulaName" style="text-align: right;">产品名称</nz-form-label>
+            <nz-form-control [nzSpan]="16">
+              <input nz-input placeholder="请输入" formControlName="formulaName" />
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div nz-col [nzSpan]="5">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="8" nzFor="formulaCode" style="text-align: right;">配方编码</nz-form-label>
+            <nz-form-control [nzSpan]="16">
+              <input nz-input placeholder="请输入" formControlName="formulaCode" />
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div nz-col [nzSpan]="5">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="8" nzFor="status" style="text-align: right;">状态</nz-form-label>
+            <nz-form-control [nzSpan]="16">
+              <nz-select nzPlaceHolder="请选择" formControlName="status" nzAllowClear>
+                <nz-option nzLabel="草稿" [nzValue]="0"></nz-option>
+                <nz-option nzLabel="发布" [nzValue]="1"></nz-option>
+                <nz-option nzLabel="禁用" [nzValue]="2"></nz-option>
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div nz-col [nzSpan]="5">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="8" nzFor="createDateRange" style="text-align: right;">创建日期</nz-form-label>
+            <nz-form-control [nzSpan]="16">
+              <nz-range-picker formControlName="createDateRange" [nzFormat]="'yyyy-MM-dd'"></nz-range-picker>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div nz-col [nzSpan]="4">
+          <button nz-button nzType="primary" (click)="search()">查询</button>
+          <button nz-button (click)="reset()" style="margin-left: 8px;">重置</button>
+        </div>
+      </div>
+
+    </nz-form>
+
+    <!-- 操作按钮 -->
+    <div style="margin: 16px 0;">
+      <button nz-button nzType="primary" nzSize="small" (click)="create()">
+        <i nz-icon nzType="plus"></i>
+        新建
+      </button>
+      <button nz-button nzSize="small" (click)="importFormula()" style="margin-left: 8px;">导入配方</button>
+      <button nz-button nzSize="small" nz-dropdown [nzDropdownMenu]="batchMenu" style="margin-left: 8px;">
+        批量操作
+        <i nz-icon nzType="down"></i>
+      </button>
+      <nz-dropdown-menu #batchMenu="nzDropdownMenu">
+        <ul nz-menu>
+          <li nz-menu-item (click)="batchDelete()">
+            <i nz-icon nzType="delete" style="color: red;"></i>
+            批量删除
+          </li>
+          <li nz-menu-item (click)="batchPublish()">
+            <i nz-icon nzType="check-circle"></i>
+            批量发布
+          </li>
+          <li nz-menu-item (click)="batchRecall()">
+            <i nz-icon nzType="rollback"></i>
+            批量撤回
+          </li>
+        </ul>
+      </nz-dropdown-menu>
+    </div>
+
+    <!-- 数据表格 -->
+    <nz-table #basicTable [nzData]="dataSet" [nzLoading]="loading" [nzPageSize]="page.pageSize"
+      [nzFrontPagination]="false"
+      [nzPageIndex]="page.pageNum" [nzTotal]="total" [nzShowTotal]="totalTpl" [nzShowPagination]="true"
+      [nzShowSizeChanger]="true" [nzPageSizeOptions]="[10, 20, 50, 100]" [nzScroll]="{ x: '1000px', y: 'calc(100vh - 380px)' }"
+      (nzPageIndexChange)="onPageIndexChange($event)" (nzPageSizeChange)="onPageSizeChange($event)"
+      (nzCurrentPageDataChange)="currentPageDataChange($event)">
+      <thead>
+        <tr>
+          <th nzWidth="60px" nzLeft="0">
+            <label nz-checkbox [(ngModel)]="allChecked" [nzIndeterminate]="indeterminate"
+              (ngModelChange)="checkAll($event)"></label>
+          </th>
+          <th nzWidth="150px">产品名称</th>
+          <!-- <th nzWidth="120px">配方编码</th> -->
+          <th nzWidth="100px">版本</th>
+          <th nzWidth="80px">状态</th>
+          <th nzWidth="150px">创建时间</th>
+          <th nzWidth="150px">更新时间</th>
+          <th nzWidth="200px" nzRight="0">操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of basicTable.data; trackBy: trackByFn">
+          <td nzLeft="0">
+            <label nz-checkbox [(ngModel)]="item.checked" (ngModelChange)="refreshStatus()"></label>
+          </td>
+          <td>{{ item.formulaName }}</td>
+          <!-- <td>{{ item.formulaCode }}</td> -->
+          <td>{{ item.formulaVersion }}</td>
+          <td>
+            <nz-tag [nzColor]="getStatusColor(item.status)">{{ getStatusText(item.status) }}</nz-tag>
+          </td>
+          <td>{{ item.createTime | date:'yyyy-MM-dd HH:mm:ss' }}</td>
+          <td>{{ item.updateTime | date:'yyyy-MM-dd HH:mm:ss' }}</td>
+          <td nzRight="0">
+            <a (click)="view(item)">详情</a>
+            <ng-container *ngIf="item.status === 0">
+              <nz-divider nzType="vertical"></nz-divider>
+              <a (click)="publish(item)">发布</a>
+              <nz-divider nzType="vertical"></nz-divider>
+              <a (click)="delete(item)" style="color: red;">删除</a>
+              <!-- <a (click)="checkOrder(item)">检查下单</a> -->
+            </ng-container>
+            <ng-container *ngIf="item.status === 1">
+              <nz-divider nzType="vertical"></nz-divider>
+              <a (click)="checkOrder(item)">检查下单</a>
+              <nz-divider nzType="vertical"></nz-divider>
+              <a (click)="recall(item)">撤回</a>
+            </ng-container>
+          </td>
+        </tr>
+      </tbody>
+      <ng-template #totalTpl let-total let-range="range">
+        <span class="mci-table-total">共<span
+            class="mat-color-primary">&nbsp;{{total}}&nbsp;</span>条记录&nbsp;第&nbsp;{{range[0]}}&nbsp;/&nbsp;{{range[1]}}&nbsp;页
+        </span>
+      </ng-template>
+    </nz-table>
+  </div>
+</div>

@@ -1,0 +1,57 @@
+{
+  "pageKey": "team_capability_matrix",
+  "bindings": [
+    {
+      "field": "productName",
+      "type": "text",
+      "target": "O3:R3"
+    },
+    {
+      "field": "productModel",
+      "type": "text",
+      "target": "O2:R2"
+    },
+    {
+      "field": "customerName",
+      "type": "text",
+      "target": "O2:R2"
+    },
+    {
+      "field": "teamName",
+      "type": "text",
+      "target": "O2:R2"
+    },
+    {
+      "field": "dutyList",
+      "type": "text",
+      "target": "D5:I5"
+    },
+    {
+      "field": "drafter.name",
+      "type": "text",
+      "target": "B49:Q49"
+    },
+    {
+      "field": "drafter.date",
+      "type": "date",
+      "target": "R49",
+      "format": "yyyy-MM-dd"
+    },
+    {
+      "field": "reviewer.name",
+      "type": "text",
+      "target": "B50:Q50"
+    },
+    {
+      "field": "reviewer.date",
+      "type": "date",
+      "target": "R50",
+      "format": "yyyy-MM-dd"
+    },
+    {
+      "field": "footer.retentionYears",
+      "type": "text",
+      "target": "F53"
+    }
+  ]
+}

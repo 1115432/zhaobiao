@@ -1,0 +1,272 @@
+<nz-spin [nzSpinning]="loading">
+  <div class="drawer-container">
+    <div class="drawer-info">
+      <div class="info-left">
+        <div class="info-item">
+          <span class="info-label">所属阶段</span>
+          <span class="info-value">{{ taskFormData?.stageName || '-' }}</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">计划完成时间</span>
+          <span class="info-value">{{ taskFormData?.planCompleteDate || '-' }}</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">状态</span>
+          <span class="info-value">{{ taskFormData?.status || '-' }}</span>
+        </div>
+      </div>
+      <div class="info-right" *ngIf="mode !== 'view'">
+        <button nz-button nzSize="small" [nzLoading]="saving" (click)="save()" *ngIf="mode === 'edit'">保存</button>
+        <button nz-button nzType="primary" nzSize="small" [nzLoading]="saving" (click)="submit()" *ngIf="mode === 'edit'">提交</button>
+        <button nz-button nzType="primary" nzSize="small" (click)="approve()" *ngIf="mode === 'review'">通过</button>
+        <button nz-button nzDanger nzSize="small" (click)="reject()" *ngIf="mode === 'review'">驳回</button>
+      </div>
+    </div>
+
+    <div class="form-content" *ngIf="taskFormData">
+      <div class="reference-warning-panel" *ngIf="referenceWarnings.length > 0">
+        <div class="reference-warning-item" *ngFor="let warning of referenceWarnings">{{ warning }}</div>
+      </div>
+      <div class="reference-info-panel" *ngIf="referenceWarnings.length === 0 && readonlySheetTargets.length > 0">
+        引用字段已自动同步，相关单元格当前为只读。
+      </div>
+      <div *ngIf="activeTab === 'edit' && showEditorTab" class="content-panel">
+        <ng-container *ngIf="hasSheetView && taskFormData.sheetView as sv; else metaFormEditor">
+          <!-- 089/090：无独立工作表，与 doc/pages 原型 missing-sheet 一致 -->
+          <ng-container *ngIf="isApqpMissingIndependentSheetPlaceholder(); else sheetEditNormal">
+            <div class="apqp-missing-independent-sheet-layout page-sheet">
+              <div class="apqp-missing-independent-sheet" data-testid="apqp-missing-independent-sheet">
+                <h2>未找到独立工作表</h2>
+                <p>当前条目来自「新产品开发流程分类-」，但工作簿中没有找到可直接拆分的原始工作表。</p>
+                <p *ngIf="missingIndependentSheetNote">{{ missingIndependentSheetNote }}</p>
+                <p>此页面保留了条目标题、阶段、文件编号和适用分类，方便单独查阅。</p>
+              </div>
+              <app-form-field-renderer
+                *ngIf="formMeta && formMeta.sections"
+                [formMeta]="formMeta"
+                [mode]="rendererMode"
+                [sheetPageStyle]="true"
+                [formValues]="formValues"
+                (formValuesChange)="onFormValuesChange($event)">
+              </app-form-field-renderer>
+            </div>
+          </ng-container>
+          <ng-template #sheetEditNormal>
+          <!-- 制造可行性：编辑区与标准页预览一致，中间为 HTML「开发经验」表，上下为可编辑 sheet -->
+          <ng-container *ngIf="isManufacturingFeasibilitySplitSheetPreview(); else sheetEditFull">
+            <div class="sheet-edit-panel sheet-dev-exp-split-layout">
+              <app-sheet-view-renderer
+                class="sheet-fragment sheet-fragment--top"
+                [sheetView]="sv"
+                [pageKey]="sheetPageKey"
+                [rowWindow]="{ from: 1, to: manufacturingFeasibilityDevExpRowStart - 1 }"
+                [editable]="mode === 'edit'"
+                [sheetOverrides]="formValues['_sheetOverrides'] || {}"
+                [readonlyTargets]="readonlySheetTargets"
+                (sheetOverridesChange)="onSheetOverridesChange($event)">
+              </app-sheet-view-renderer>
+              <div class="dev-exp-sheet-embed" *ngIf="devExperiencePreviewMeta as edm">
+                <app-form-field-renderer
+                  [formMeta]="edm"
+                  [mode]="rendererMode"
+                  [hideSectionChrome]="true"
+                  [sheetPageStyle]="true"
+                  [sheetTitleVisible]="false"
+                  [formValues]="formValues"
+                  (formValuesChange)="onDevExperienceFormValuesChange($event)">
+                </app-form-field-renderer>
+              </div>
+              <app-sheet-view-renderer
+                *ngIf="!devExperiencePreviewMeta && sheetMaxRow >= manufacturingFeasibilityDevExpRowEnd"
+                class="sheet-fragment sheet-fragment--mid"
+                [sheetView]="sv"
+                [pageKey]="sheetPageKey"
+                [rowWindow]="{ from: manufacturingFeasibilityDevExpRowStart, to: manufacturingFeasibilityDevExpRowEnd }"
+                [editable]="mode === 'edit'"
+                [sheetOverrides]="formValues['_sheetOverrides'] || {}"
+                [readonlyTargets]="readonlySheetTargets"
+                (sheetOverridesChange)="onSheetOverridesChange($event)">
+              </app-sheet-view-renderer>
+              <app-sheet-view-renderer
+                *ngIf="sheetMaxRow > manufacturingFeasibilityDevExpRowEnd"
+                class="sheet-fragment sheet-fragment--bottom"
+                [sheetView]="sv"
+                [pageKey]="sheetPageKey"
+                [rowWindow]="{ from: manufacturingFeasibilityDevExpRowEnd + 1, to: sheetMaxRow }"
+                [editable]="mode === 'edit'"
+                [sheetOverrides]="formValues['_sheetOverrides'] || {}"
+                [readonlyTargets]="readonlySheetTargets"
+                (sheetOverridesChange)="onSheetOverridesChange($event)">
+              </app-sheet-view-renderer>
+            </div>
+          </ng-container>
+          <ng-template #sheetEditFull>
+            <div class="sheet-edit-panel">
+              <app-sheet-view-renderer
+                [sheetView]="sv"
+                [pageKey]="sheetPageKey"
+                [editable]="mode === 'edit'"
+                [sheetOverrides]="formValues['_sheetOverrides'] || {}"
+                [readonlyTargets]="readonlySheetTargets"
+                (sheetOverridesChange)="onSheetOverridesChange($event)">
+              </app-sheet-view-renderer>
+            </div>
+          </ng-template>
+          </ng-template>
+        </ng-container>
+        <ng-template #metaFormEditor>
+        <app-form-field-renderer
+          *ngIf="formMeta && formMeta.sections"
+          [formMeta]="formMeta"
+          [mode]="rendererMode"
+          [sheetPageStyle]="true"
+          [formValues]="formValues"
+          (formValuesChange)="onFormValuesChange($event)">
+        </app-form-field-renderer>
+
+        <div *ngIf="!formMeta || !formMeta.sections" class="legacy-form">
+          <ng-container *ngFor="let field of taskFormData.formFields; trackBy: trackByField">
+            <div class="form-field" *ngIf="field.fieldType !== 'textarea'">
+              <label class="form-field-label">{{ field.fieldLabel }}</label>
+
+              <input
+                *ngIf="field.fieldType === 'input'"
+                nz-input
+                class="form-field-input"
+                [ngModel]="getFieldValue(field.fieldKey)"
+                (ngModelChange)="setFieldValue(field.fieldKey, $event)"
+                [readonly]="isReadonly(field)"
+                [placeholder]="isReadonly(field) ? '' : '请输入'" />
+
+              <nz-date-picker
+                *ngIf="field.fieldType === 'date'"
+                class="form-field-input"
+                [ngModel]="getFieldValue(field.fieldKey)"
+                (ngModelChange)="setFieldValue(field.fieldKey, $event)"
+                [nzDisabled]="isReadonly(field)">
+              </nz-date-picker>
+
+              <nz-select
+                *ngIf="field.fieldType === 'select'"
+                class="form-field-select"
+                [ngModel]="getFieldValue(field.fieldKey)"
+                (ngModelChange)="setFieldValue(field.fieldKey, $event)"
+                [nzDisabled]="isReadonly(field)"
+                nzPlaceHolder="请选择">
+                <nz-option *ngFor="let opt of field.options" [nzValue]="opt.value" [nzLabel]="opt.label"></nz-option>
+              </nz-select>
+
+              <nz-input-number
+                *ngIf="field.fieldType === 'number'"
+                class="form-field-input"
+                [ngModel]="getFieldValue(field.fieldKey)"
+                (ngModelChange)="setFieldValue(field.fieldKey, $event)"
+                [nzDisabled]="isReadonly(field)">
+              </nz-input-number>
+            </div>
+
+            <div class="form-field full" *ngIf="field.fieldType === 'textarea'">
+              <label class="form-field-label">{{ field.fieldLabel }}</label>
+              <textarea
+                nz-input
+                class="form-field-textarea"
+                [ngModel]="getFieldValue(field.fieldKey)"
+                (ngModelChange)="setFieldValue(field.fieldKey, $event)"
+                [readonly]="isReadonly(field)"
+                [nzAutosize]="{ minRows: 3, maxRows: 6 }"
+                [placeholder]="isReadonly(field) ? '' : '请输入'">
+              </textarea>
+            </div>
+          </ng-container>
+        </div>
+        </ng-template>
+      </div>
+
+      <div *ngIf="activeTab === 'preview'" class="content-panel preview-panel">
+        <ng-container *ngIf="hasSheetView && taskFormData.sheetView as sv">
+          <ng-container *ngIf="isApqpMissingIndependentSheetPlaceholder(); else sheetPreviewNormal">
+            <div class="apqp-missing-independent-sheet-layout page-sheet">
+              <div class="apqp-missing-independent-sheet" data-testid="apqp-missing-independent-sheet-preview">
+                <h2>未找到独立工作表</h2>
+                <p>当前条目来自「新产品开发流程分类-」，但工作簿中没有找到可直接拆分的原始工作表。</p>
+                <p *ngIf="missingIndependentSheetNote">{{ missingIndependentSheetNote }}</p>
+                <p>此页面保留了条目标题、阶段、文件编号和适用分类，方便单独查阅。</p>
+              </div>
+            </div>
+          </ng-container>
+          <ng-template #sheetPreviewNormal>
+          <!-- 查看页与编辑页同一套容器类名，保证制造可行性 / 立项申请等标准页样式一致 -->
+          <ng-container *ngIf="isManufacturingFeasibilitySplitSheetPreview(); else sheetPreviewFull">
+            <div class="sheet-edit-panel sheet-dev-exp-split-layout">
+              <app-sheet-view-renderer
+                class="sheet-fragment sheet-fragment--top"
+                [sheetView]="sv"
+                [pageKey]="sheetPageKey"
+                [rowWindow]="{ from: 1, to: manufacturingFeasibilityDevExpRowStart - 1 }"
+                [editable]="mode === 'edit'"
+                [sheetOverrides]="previewSheetOverrides"
+                [readonlyTargets]="readonlySheetTargets">
+              </app-sheet-view-renderer>
+              <div class="dev-exp-sheet-embed" *ngIf="devExperiencePreviewMeta as dm">
+                <app-form-field-renderer
+                  [formMeta]="dm"
+                  [mode]="rendererMode"
+                  [hideSectionChrome]="true"
+                  [sheetPageStyle]="true"
+                  [sheetTitleVisible]="false"
+                  [formValues]="formValues"
+                  (formValuesChange)="onDevExperienceFormValuesChange($event)">
+                </app-form-field-renderer>
+              </div>
+              <app-sheet-view-renderer
+                *ngIf="!devExperiencePreviewMeta && sheetMaxRow >= manufacturingFeasibilityDevExpRowEnd"
+                class="sheet-fragment sheet-fragment--mid"
+                [sheetView]="sv"
+                [pageKey]="sheetPageKey"
+                [rowWindow]="{ from: manufacturingFeasibilityDevExpRowStart, to: manufacturingFeasibilityDevExpRowEnd }"
+                [editable]="mode === 'edit'"
+                [sheetOverrides]="previewSheetOverrides"
+                [readonlyTargets]="readonlySheetTargets">
+              </app-sheet-view-renderer>
+              <app-sheet-view-renderer
+                *ngIf="sheetMaxRow > manufacturingFeasibilityDevExpRowEnd"
+                class="sheet-fragment sheet-fragment--bottom"
+                [sheetView]="sv"
+                [pageKey]="sheetPageKey"
+                [rowWindow]="{ from: manufacturingFeasibilityDevExpRowEnd + 1, to: sheetMaxRow }"
+                [editable]="mode === 'edit'"
+                [sheetOverrides]="previewSheetOverrides"
+                [readonlyTargets]="readonlySheetTargets">
+              </app-sheet-view-renderer>
+            </div>
+          </ng-container>
+          <ng-template #sheetPreviewFull>
+            <div class="sheet-edit-panel">
+              <app-sheet-view-renderer
+                [sheetView]="sv"
+                [pageKey]="sheetPageKey"
+                [editable]="mode === 'edit'"
+                [sheetOverrides]="previewSheetOverrides"
+                [readonlyTargets]="readonlySheetTargets">
+              </app-sheet-view-renderer>
+            </div>
+          </ng-template>
+          </ng-template>
+        </ng-container>
+
+        <app-form-field-renderer
+          *ngIf="!hasSheetView && formMeta && formMeta.sections"
+          [formMeta]="formMeta"
+          [mode]="rendererMode"
+          [sheetPageStyle]="true"
+          [formValues]="formValues"
+          (formValuesChange)="onFormValuesChange($event)">
+        </app-form-field-renderer>
+
+        <div *ngIf="!hasSheetView && (!formMeta || !formMeta.sections)" class="preview-empty">
+          暂无标准页预览数据
+        </div>
+      </div>
+    </div>
+  </div>
+</nz-spin>

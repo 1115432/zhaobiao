@@ -1,0 +1,94 @@
+erDiagram
+    bid_project ||--o{ bid_package : "1:N 项目包含多个包"
+    bid_project ||--|| bid_basic_info : "1:1 项目对应基础信息"
+    bid_project ||--o{ bid_essential_clause : "1:N 项目包含多条实质性条款"
+    bid_project ||--o{ bid_biz_requirement : "1:N 项目包含多条商务资质要求"
+    bid_project ||--o{ bid_score_rule : "1:N 项目包含多条评分细则"
+    bid_score_rule }o--|| bid_biz_requirement : "评分项关联资质/人员/业绩要求"
+
+    bid_project {
+        bigint id PK "项目ID"
+        bigint doc_id FK "文档ID"
+        varchar500 project_name "项目名称"
+        varchar200 budget "采购预算"
+        varchar200 purchaser "采购单位"
+        varchar200 agent "采购代理机构"
+        varchar200 deadline "磋商截止时间"
+        varchar500 deposit "磋商保证金"
+        text qualification "供应商资格要求"
+        varchar500 service_period "服务期限"
+        varchar200 eval_method "评审办法"
+        json ext_data "扩展字段"
+        datetime created_at "创建时间"
+    }
+
+    bid_package {
+        bigint id PK "包ID"
+        bigint project_id FK "项目ID"
+        varchar200 package_name "包名称"
+        varchar200 package_budget "包预算金额"
+        text service_content "服务内容摘要"
+        json ext_data "扩展字段"
+        datetime created_at "创建时间"
+    }
+
+    bid_basic_info {
+        bigint id PK "基础信息ID【新增】"
+        bigint project_id FK "项目ID【新增】"
+        varchar500 project_name "项目名称【新增】"
+        varchar200 purchaser "采购人【新增】"
+        varchar200 agent "采购代理机构【新增】"
+        varchar200 signup_time "报名时间【新增】"
+        varchar200 open_time "开标时间【新增】"
+        varchar200 budget "预算金额【新增】"
+        varchar500 period "合同期限【新增】"
+        text pay_method "付款方式【新增】"
+        text project_scope "项目概况【新增】"
+        varchar200 source_project_name "来源-项目名称【新增】"
+        varchar200 source_budget "来源-预算金额【新增】"
+        varchar200 source_pay_method "来源-付款方式【新增】"
+        datetime created_at "创建时间【新增】"
+    }
+
+    bid_essential_clause {
+        bigint id PK "条款ID【新增】"
+        bigint project_id FK "项目ID【新增】"
+        varchar32 clause_no "条款编号【新增】"
+        varchar32 clause_type "条款类型-否决性_硬性约束_实质性响应【新增】"
+        text clause_content "条款内容【新增】"
+        text require_content "响应要求【新增】"
+        varchar200 source_chapter "来源章节【新增】"
+        varchar32 source_page "来源页码【新增】"
+        text origin_text "原文片段【新增】"
+        datetime created_at "创建时间【新增】"
+    }
+
+    bid_biz_requirement {
+        bigint id PK "要求ID【新增】"
+        bigint project_id FK "项目ID【新增】"
+        varchar32 req_no "要求编号【新增】"
+        varchar32 req_category "要求类别-企业资质_人员资质_业绩_财务_商务限制【新增】"
+        text req_content "具体要求【新增】"
+        varchar200 level_desc "资质等级【新增】"
+        varchar32 rel_score_no "关联评分项编号【新增】"
+        varchar200 source_chapter "来源章节【新增】"
+        varchar32 source_page "来源页码【新增】"
+        text origin_text "原文片段【新增】"
+        datetime created_at "创建时间【新增】"
+    }
+
+    bid_score_rule {
+        bigint id PK "评分项ID【新增】"
+        bigint project_id FK "项目ID【新增】"
+        varchar32 score_no "评分项编号【新增】"
+        varchar200 score_factor "评分因素【新增】"
+        text score_content "评分内容【新增】"
+        int score_value "分值【新增】"
+        varchar200 rel_biz_no "关联资质要求编号【新增】"
+        varchar200 rel_person_no "关联人员要求编号【新增】"
+        varchar200 rel_perf_no "关联业绩要求编号【新增】"
+        varchar200 source_chapter "来源章节【新增】"
+        varchar32 source_page "来源页码【新增】"
+        text origin_text "原文片段【新增】"
+        datetime created_at "创建时间【新增】"
+    }

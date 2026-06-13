@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>素材库</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei","SimHei","PingFang SC",sans-serif;font-size:13px;background:#f5f6f8;color:#333;height:100vh;overflow:hidden}
+.page-wrap{display:flex;flex-direction:column;height:100vh}
+.page-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background:#fff;border-bottom:1px solid #e0e6f0;flex-shrink:0}
+.page-title{font-size:16px;font-weight:bold;color:#1c3a6e;border-left:4px solid #1c3a6e;padding-left:10px}
+.btn{display:inline-flex;align-items:center;gap:4px;padding:6px 16px;font-size:12px;border-radius:3px;cursor:pointer;border:1px solid;transition:all .12s}
+.btn-primary{background:#1c3a6e;color:#fff;border-color:#1c3a6e}
+.btn-primary:hover{background:#254d91}
+.btn-default{background:#fff;color:#555;border-color:#ccc}
+.btn-default:hover{background:#f5f5f5}
+.btn-warning{background:#fff;color:#e65100;border-color:#e65100}
+.btn-warning:hover{background:#fff3e0}
+.toolbar{display:flex;align-items:center;gap:8px;padding:10px 20px;background:#fff;border-bottom:1px solid #e0e6f0;flex-shrink:0;flex-wrap:wrap}
+.search-input{border:1px solid #ccc;border-radius:3px;padding:5px 10px;font-size:12px;width:180px;outline:none}
+.search-input:focus{border-color:#4a7fc1}
+.select-input{border:1px solid #ccc;border-radius:3px;padding:5px 8px;font-size:12px;outline:none;background:#fff;min-width:100px}
+
+/* 预警提示条 */
+.alert-bar{display:flex;align-items:center;gap:8px;padding:8px 20px;background:#fff7e6;border-bottom:1px solid #ffd591;flex-shrink:0;font-size:12px;color:#d48806}
+.alert-bar .alert-icon{font-size:14px}
+
+.content-area{flex:1;overflow-y:auto;padding:16px 20px}
+.table-wrap{background:#fff;border:1px solid #e0e6f0;border-radius:4px;overflow:hidden}
+table{width:100%;border-collapse:collapse}
+thead{background:#f7f8fc}
+th{padding:10px 12px;font-size:12px;font-weight:600;color:#333;text-align:left;border-bottom:1px solid #e0e6f0;white-space:nowrap}
+td{padding:10px 12px;font-size:12px;color:#444;border-bottom:1px solid #f0f2f5}
+tr:hover td{background:#f8fafd}
+.tag{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:500}
+.tag-blue{background:#e8f0fe;color:#1c3a6e}
+.tag-green{background:#e8f5e9;color:#2e7d32}
+.tag-orange{background:#fff3e0;color:#e65100}
+.tag-red{background:#fce4ec;color:#c62828}
+.tag-gray{background:#f0f0f0;color:#666}
+.tag-purple{background:#f3e5f5;color:#7b1fa2}
+.action-link{color:#4a7fc1;cursor:pointer;font-size:12px;text-decoration:none;margin-right:8px}
+.action-link:hover{text-decoration:underline;color:#1c3a6e}
+.action-link.danger{color:#e74c3c}
+.pagination{display:flex;align-items:center;justify-content:flex-end;padding:12px 16px;gap:6px;font-size:12px;color:#888}
+.pagination .pg-btn{padding:4px 10px;border:1px solid #ddd;border-radius:3px;cursor:pointer;background:#fff;font-size:12px}
+.pagination .pg-btn:hover{background:#f0f4fc;border-color:#4a7fc1;color:#1c3a6e}
+.pagination .pg-btn.active{background:#1c3a6e;color:#fff;border-color:#1c3a6e}
+.pagination .pg-info{color:#888;margin-right:8px}
+
+/* 弹窗 */
+.modal-mask{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:1000;display:none;align-items:center;justify-content:center}
+.modal-mask.show{display:flex}
+.modal-box{background:#fff;border-radius:6px;width:680px;max-height:85vh;display:flex;flex-direction:column;box-shadow:0 8px 30px rgba(0,0,0,.15)}
+.modal-header{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid #e0e6f0}
+.modal-header h3{font-size:15px;color:#1c3a6e;margin:0}
+.modal-close{cursor:pointer;font-size:18px;color:#999;line-height:1}
+.modal-close:hover{color:#333}
+.modal-body{padding:20px;overflow-y:auto;flex:1}
+.modal-footer{display:flex;justify-content:flex-end;gap:8px;padding:12px 20px;border-top:1px solid #e0e6f0}
+.form-group{margin-bottom:14px}
+.form-label{display:block;font-size:12px;color:#555;margin-bottom:4px;font-weight:500}
+.form-input{width:100%;border:1px solid #ccc;border-radius:3px;padding:6px 10px;font-size:12px;outline:none}
+.form-input:focus{border-color:#4a7fc1}
+.form-textarea{width:100%;border:1px solid #ccc;border-radius:3px;padding:6px 10px;font-size:12px;outline:none;resize:vertical;min-height:60px}
+.form-select{width:100%;border:1px solid #ccc;border-radius:3px;padding:6px 10px;font-size:12px;outline:none;background:#fff}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.detail-item{padding:8px 12px;background:#f8f9fc;border-radius:3px}
+.detail-item .dl{font-size:11px;color:#999;margin-bottom:2px}
+.detail-item .dv{font-size:13px;color:#333;font-weight:500}
+.file-item{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed #eee;font-size:12px;color:#444}
+.file-icon{width:20px;height:20px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.file-icon.pdf{background:#fce4ec;color:#c62828}
+.file-icon.doc{background:#e3f2fd;color:#1565c0}
+.file-icon.xls{background:#e8f5e9;color:#2e7d32}
+.file-icon.jpg{background:#fff3e0;color:#e65100}
+.upload-zone{border:2px dashed #d0d0d0;border-radius:6px;padding:20px;text-align:center;color:#aaa;font-size:13px;cursor:pointer;transition:all .2s;background:#fafafa}
+.upload-zone:hover{border-color:#4a7fc1;color:#4a7fc1;background:#f0f7ff}
+.expire-warn{display:inline-flex;align-items:center;gap:4px;color:#e65100;font-weight:600}
+.expire-ok{color:#2e7d32}
+.expire-danger{color:#c62828;font-weight:700}
+</style>
+</head>
+<body>
+<div class="page-wrap">
+  <div class="page-header">
+    <div class="page-title">素材库</div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-primary" onclick="openAddModal()">新增素材</button>
+      <button class="btn btn-warning" onclick="showWarningList()">到期预警</button>
+      <button class="btn btn-default" onclick="location.reload()">刷新</button>
+    </div>
+  </div>
+  <div class="alert-bar" id="alertBar">
+    <span class="alert-icon">⚠️</span>
+    <span>当前有 <strong id="alertCount">2</strong> 份证书类素材即将到期，请及时处理</span>
+    <a class="action-link" style="margin-left:auto" onclick="showWarningList()">查看详情</a>
+  </div>
+  <div class="toolbar">
+    <input class="search-input" id="searchName" type="text" placeholder="素材名称">
+    <select class="select-input" id="filterType">
+      <option value="">素材类型</option>
+      <option value="资质证书">资质证书</option>
+      <option value="业绩证明">业绩证明</option>
+      <option value="人员简历">人员简历</option>
+      <option value="其他">其他</option>
+    </select>
+    <select class="select-input" id="filterExpire">
+      <option value="">有效期状态</option>
+      <option value="正常">正常</option>
+      <option value="即将到期">即将到期</option>
+      <option value="已过期">已过期</option>
+      <option value="无期限">无期限</option>
+    </select>
+    <button class="btn btn-primary" onclick="doSearch()">查询</button>
+    <button class="btn btn-default" onclick="resetSearch()">重置</button>
+  </div>
+  <div class="content-area">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:40px"><input type="checkbox" id="checkAll" onclick="toggleAll(this)"></th>
+            <th>素材名称</th>
+            <th>类型</th>
+            <th>有效期</th>
+            <th>有效期状态</th>
+            <th>上传人</th>
+            <th>上传时间</th>
+            <th style="width:180px">操作</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+    <div class="pagination" id="pagination"></div>
+  </div>
+</div>
+
+<!-- 详情弹窗 -->
+<div class="modal-mask" id="detailModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="detailTitle">素材详情</h3>
+      <span class="modal-close" onclick="closeModal('detailModal')">&times;</span>
+    </div>
+    <div class="modal-body" id="detailBody"></div>
+    <div class="modal-footer">
+      <button class="btn btn-default" onclick="closeModal('detailModal')">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- 新增/编辑弹窗 -->
+<div class="modal-mask" id="editModal">
+  <div class="modal-box" style="width:560px">
+    <div class="modal-header">
+      <h3 id="editTitle">新增素材</h3>
+      <span class="modal-close" onclick="closeModal('editModal')">&times;</span>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">素材名称 <span style="color:#e74c3c">*</span></label>
+        <input class="form-input" id="editName" placeholder="请输入素材名称">
+      </div>
+      <div class="form-group" style="display:flex;gap:12px">
+        <div style="flex:1">
+          <label class="form-label">类型 <span style="color:#e74c3c">*</span></label>
+          <select class="form-select" id="editType">
+            <option value="">请选择类型</option>
+            <option value="资质证书">资质证书</option>
+            <option value="业绩证明">业绩证明</option>
+            <option value="人员简历">人员简历</option>
+            <option value="其他">其他</option>
+          </select>
+        </div>
+        <div style="flex:1">
+          <label class="form-label">有效期</label>
+          <input class="form-input" id="editExpire" type="date" placeholder="有效期截止日">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">素材文件</label>
+        <div class="upload-zone" onclick="document.getElementById('fileInput').click()">
+          <div style="font-size:24px;margin-bottom:6px">📎</div>
+          <div>点击选择文件或拖拽到此处</div>
+          <div style="font-size:11px;color:#bbb;margin-top:4px">支持 PDF/DOC/DOCX/JPG/PNG 格式</div>
+        </div>
+        <input type="file" id="fileInput" style="display:none" accept=".pdf,.doc,.docx,.jpg,.png">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-default" onclick="closeModal('editModal')">取消</button>
+      <button class="btn btn-primary" onclick="submitEdit()">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 预警列表弹窗 -->
+<div class="modal-mask" id="warningModal">
+  <div class="modal-box" style="width:700px">
+    <div class="modal-header">
+      <h3>到期预警</h3>
+      <span class="modal-close" onclick="closeModal('warningModal')">&times;</span>
+    </div>
+    <div class="modal-body" id="warningBody"></div>
+    <div class="modal-footer">
+      <button class="btn btn-default" onclick="closeModal('warningModal')">关闭</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var mockData=[
+  {id:1,name:'消防设施工程专业承包壹级资质',type:'资质证书',expire:'2026-07-15',expireStatus:'即将到期',person:'王建国',time:'2025-07-15',fileName:'消防资质证书.pdf',fileType:'pdf'},
+  {id:2,name:'ISO 9001质量管理体系认证',type:'资质证书',expire:'2026-08-20',expireStatus:'即将到期',person:'李明华',time:'2025-08-20',fileName:'ISO9001认证.pdf',fileType:'pdf'},
+  {id:3,name:'中融安保集团消防项目业绩证明',type:'业绩证明',expire:'2027-12-31',expireStatus:'正常',person:'王建国',time:'2026-04-20',fileName:'业绩证明函.pdf',fileType:'pdf'},
+  {id:4,name:'金证科技智慧校园项目业绩证明',type:'业绩证明',expire:'2027-12-31',expireStatus:'正常',person:'李明华',time:'2026-04-05',fileName:'智慧校园业绩.pdf',fileType:'pdf'},
+  {id:5,name:'高级工程师张伟简历',type:'人员简历',expire:'',expireStatus:'无期限',person:'陈静',time:'2026-03-10',fileName:'张伟简历.doc',fileType:'doc'},
+  {id:6,name:'注册消防工程师刘强简历',type:'人员简历',expire:'',expireStatus:'无期限',person:'陈静',time:'2026-02-28',fileName:'刘强简历.doc',fileType:'doc'},
+  {id:7,name:'环境工程专业承包贰级资质',type:'资质证书',expire:'2025-06-30',expireStatus:'已过期',person:'张伟',time:'2024-06-30',fileName:'环保资质.pdf',fileType:'pdf'},
+  {id:8,name:'安全生产许可证',type:'资质证书',expire:'2027-03-15',expireStatus:'正常',person:'王建国',time:'2025-03-15',fileName:'安全生产许可.pdf',fileType:'pdf'},
+  {id:9,name:'西南油气田管道检测业绩证明',type:'业绩证明',expire:'2027-12-31',expireStatus:'正常',person:'刘强',time:'2026-02-10',fileName:'管道检测业绩.pdf',fileType:'pdf'},
+  {id:10,name:'项目经理陈静简历',type:'人员简历',expire:'',expireStatus:'无期限',person:'陈静',time:'2026-01-15',fileName:'陈静简历.doc',fileType:'doc'}
+];
+
+var filtered=mockData.slice();
+var pageSize=10;
+var currentPage=1;
+
+function expireTag(s){
+  if(s==='正常') return '<span class="expire-ok">正常</span>';
+  if(s==='即将到期') return '<span class="expire-warn">⚠ 即将到期</span>';
+  if(s==='已过期') return '<span class="expire-danger">✕ 已过期</span>';
+  return '<span style="color:#888">无期限</span>';
+}
+
+function typeTag(t){
+  if(t==='资质证书') return '<span class="tag tag-red">'+t+'</span>';
+  if(t==='业绩证明') return '<span class="tag tag-blue">'+t+'</span>';
+  if(t==='人员简历') return '<span class="tag tag-purple">'+t+'</span>';
+  return '<span class="tag tag-gray">'+t+'</span>';
+}
+
+function renderTable(){
+  var start=(currentPage-1)*pageSize;
+  var pageData=filtered.slice(start,start+pageSize);
+  var html='';
+  pageData.forEach(function(d,i){
+    html+='<tr>';
+    html+='<td><input type="checkbox" class="row-check"></td>';
+    html+='<td style="color:#1c3a6e;cursor:pointer;font-weight:500" onclick="showDetail('+(start+i)+')">'+d.name+'</td>';
+    html+='<td>'+typeTag(d.type)+'</td>';
+    html+='<td>'+(d.expire||'—')+'</td>';
+    html+='<td>'+expireTag(d.expireStatus)+'</td>';
+    html+='<td>'+d.person+'</td>';
+    html+='<td>'+d.time+'</td>';
+    html+='<td>';
+    html+='<a class="action-link" onclick="showDetail('+(start+i)+')">详情</a>';
+    html+='<a class="action-link" onclick="openEditModal('+(start+i)+')">编辑</a>';
+    html+='<a class="action-link danger" onclick="deleteItem('+(start+i)+')">删除</a>';
+    html+='</td></tr>';
+  });
+  if(pageData.length===0) html='<tr><td colspan="8" style="text-align:center;padding:40px;color:#bbb">暂无数据</td></tr>';
+  document.getElementById('tableBody').innerHTML=html;
+  renderPagination();
+  updateAlertBar();
+}
+
+function updateAlertBar(){
+  var warnCount=mockData.filter(function(d){return d.expireStatus==='即将到期'||d.expireStatus==='已过期'}).length;
+  document.getElementById('alertCount').textContent=warnCount;
+  document.getElementById('alertBar').style.display=warnCount>0?'flex':'none';
+}
+
+function renderPagination(){
+  var total=filtered.length;
+  var pages=Math.ceil(total/pageSize)||1;
+  var html='<span class="pg-info">共 '+total+' 条</span>';
+  for(var i=1;i<=pages;i++) html+='<span class="pg-btn'+(i===currentPage?' active':'')+'" onclick="goPage('+i+')">'+i+'</span>';
+  document.getElementById('pagination').innerHTML=html;
+}
+
+function goPage(p){currentPage=p;renderTable()}
+function toggleAll(el){document.querySelectorAll('.row-check').forEach(function(c){c.checked=el.checked})}
+
+function doSearch(){
+  var name=document.getElementById('searchName').value.trim().toLowerCase();
+  var type=document.getElementById('filterType').value;
+  var expire=document.getElementById('filterExpire').value;
+  filtered=mockData.filter(function(d){
+    if(name && d.name.toLowerCase().indexOf(name)<0) return false;
+    if(type && d.type!==type) return false;
+    if(expire && d.expireStatus!==expire) return false;
+    return true;
+  });
+  currentPage=1;renderTable();
+}
+
+function resetSearch(){
+  document.getElementById('searchName').value='';
+  document.getElementById('filterType').value='';
+  document.getElementById('filterExpire').value='';
+  filtered=mockData.slice();currentPage=1;renderTable();
+}
+
+function showDetail(idx){
+  var d=filtered[idx];
+  document.getElementById('detailTitle').textContent=d.name;
+  var html='<div class="detail-grid">';
+  html+='<div class="detail-item"><div class="dl">素材名称</div><div class="dv">'+d.name+'</div></div>';
+  html+='<div class="detail-item"><div class="dl">类型</div><div class="dv">'+typeTag(d.type)+'</div></div>';
+  html+='<div class="detail-item"><div class="dl">有效期</div><div class="dv">'+(d.expire||'无期限')+'</div></div>';
+  html+='<div class="detail-item"><div class="dl">有效期状态</div><div class="dv">'+expireTag(d.expireStatus)+'</div></div>';
+  html+='<div class="detail-item"><div class="dl">上传人</div><div class="dv">'+d.person+'</div></div>';
+  html+='<div class="detail-item"><div class="dl">上传时间</div><div class="dv">'+d.time+'</div></div>';
+  html+='</div>';
+  html+='<div style="font-size:13px;font-weight:600;color:#1c3a6e;margin:14px 0 6px">素材文件</div>';
+  html+='<div class="file-item"><span class="file-icon '+d.fileType+'">'+d.fileType.toUpperCase()+'</span><span>'+d.fileName+'</span><a class="action-link" style="margin-left:auto">下载</a></div>';
+  document.getElementById('detailBody').innerHTML=html;
+  openModal('detailModal');
+}
+
+function openAddModal(){
+  document.getElementById('editTitle').textContent='新增素材';
+  document.getElementById('editName').value='';
+  document.getElementById('editType').value='';
+  document.getElementById('editExpire').value='';
+  openModal('editModal');
+}
+
+function openEditModal(idx){
+  var d=filtered[idx];
+  document.getElementById('editTitle').textContent='编辑素材';
+  document.getElementById('editName').value=d.name;
+  document.getElementById('editType').value=d.type;
+  document.getElementById('editExpire').value=d.expire;
+  openModal('editModal');
+}
+
+function submitEdit(){
+  var n=document.getElementById('editName').value.trim();
+  var t=document.getElementById('editType').value;
+  if(!n||!t){alert('请填写素材名称和类型');return;}
+  closeModal('editModal');
+  alert('保存成功');
+}
+
+function deleteItem(idx){
+  if(confirm('确定删除该素材？')) alert('删除成功');
+}
+
+function showWarningList(){
+  var warnItems=mockData.filter(function(d){return d.expireStatus==='即将到期'||d.expireStatus==='已过期'});
+  var html='<table style="width:100%;border-collapse:collapse">';
+  html+='<thead><tr><th>素材名称</th><th>类型</th><th>有效期</th><th>状态</th><th>操作</th></tr></thead><tbody>';
+  warnItems.forEach(function(d){
+    html+='<tr>';
+    html+='<td>'+d.name+'</td>';
+    html+='<td>'+typeTag(d.type)+'</td>';
+    html+='<td>'+(d.expire||'—')+'</td>';
+    html+='<td>'+expireTag(d.expireStatus)+'</td>';
+    html+='<td><a class="action-link">续期</a><a class="action-link">查看</a></td>';
+    html+='</tr>';
+  });
+  html+='</tbody></table>';
+  document.getElementById('warningBody').innerHTML=html;
+  openModal('warningModal');
+}
+
+function openModal(id){document.getElementById(id).classList.add('show')}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+document.querySelectorAll('.modal-mask').forEach(function(m){m.addEventListener('click',function(e){if(e.target===m)m.classList.remove('show')})});
+
+renderTable();
+</script>
+</body>
+</html>

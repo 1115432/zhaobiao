@@ -1,0 +1,15 @@
+{
+  "pageKey": "equipment_tooling_list",
+  "bindings": [
+    {
+      "field": "productName",
+      "type": "text",
+      "target": "F3"
+    },
+    {
+      "field": "footer.fileCodeVersion",
+      "type": "text",
+      "target": "A2"
+    }
+  ]
+}

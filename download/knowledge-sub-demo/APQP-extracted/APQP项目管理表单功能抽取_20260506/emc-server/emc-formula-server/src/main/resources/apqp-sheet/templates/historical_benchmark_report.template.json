@@ -1,0 +1,81 @@
+{
+  "entry": {
+    "no": "40",
+    "stage": "第二阶段产品设计与开发",
+    "fileNumber": "ZL-CX-06B-31",
+    "content": "引用历史对标件的检验报告",
+    "note": "",
+    "categories": [
+      "车规品全新开发",
+      "车规的配方变更/工规品的开发-引用基础DFMEA",
+      "配方变更（原料种类不变，比例）引用家族DFMEA",
+      "工艺变更（工序和参数）引用家族PFMEA",
+      "成熟产品应用"
+    ]
+  },
+  "sheetName": "引用历史对标件的检验报告",
+  "sheetData": {
+    "data": [
+      [
+        {
+          "value": "引用历史对标件的检验报告"
+        },
+        {
+          "value": null
+        },
+        {
+          "value": null
+        },
+        {
+          "value": null
+        }
+      ],
+      [
+        {
+          "value": "该标准页原始 HTML 未包含 sheetData，当前使用占位模板。"
+        },
+        {
+          "value": null
+        },
+        {
+          "value": null
+        },
+        {
+          "value": null
+        }
+      ],
+      [
+        {
+          "value": "表单编号/版本："
+        },
+        {
+          "value": "ZL-CX-06B-31-1/01"
+        },
+        {
+          "value": "保存年限："
+        },
+        {
+          "value": "16年"
+        }
+      ]
+    ],
+    "merged_cells": [
+      {
+        "range": "A1:D1",
+        "start_row": 0,
+        "start_col": 1,
+        "end_row": 0,
+        "end_col": 4
+      },
+      {
+        "range": "A2:D2",
+        "start_row": 1,
+        "start_col": 1,
+        "end_row": 1,
+        "end_col": 4
+      }
+    ],
+    "max_row": 3,
+    "max_col": 4
+  }
+}

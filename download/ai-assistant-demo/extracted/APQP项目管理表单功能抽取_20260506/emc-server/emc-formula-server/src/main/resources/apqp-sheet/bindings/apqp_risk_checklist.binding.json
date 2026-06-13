@@ -1,0 +1,20 @@
+{
+  "pageKey": "apqp_risk_checklist",
+  "bindings": [
+    {
+      "field": "riskTableB",
+      "type": "table",
+      "target": "B7:L7",
+      "columns": [
+        "seq",
+        "item",
+        "yes",
+        "no",
+        "comment",
+        "responsible",
+        "deadline"
+      ],
+      "maxRows": 1
+    }
+  ]
+}

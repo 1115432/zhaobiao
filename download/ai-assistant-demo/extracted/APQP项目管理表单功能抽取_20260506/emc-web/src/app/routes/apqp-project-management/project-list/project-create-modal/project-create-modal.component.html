@@ -1,0 +1,118 @@
+<div class="project-create-modal">
+  <form nz-form [formGroup]="form" nzLayout="vertical">
+    <div class="form-grid" [class.research-grid]="createType === 'research'">
+      <nz-form-item>
+        <nz-form-label nzRequired>项目名称</nz-form-label>
+        <nz-form-control nzErrorTip="请输入项目名称（50字内）">
+          <input nz-input formControlName="projectName" placeholder="请输入项目名称" maxlength="50" />
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label nzRequired>产品组</nz-form-label>
+        <nz-form-control nzErrorTip="请选择产品组">
+          <nz-select formControlName="productGroup" nzPlaceHolder="请选择" nzAllowClear>
+            <nz-option *ngFor="let item of productGroupOptions" [nzValue]="item.value" [nzLabel]="item.label"></nz-option>
+          </nz-select>
+        </nz-form-control>
+      </nz-form-item>
+
+      <!-- 客户类独有字段 -->
+      <ng-container *ngIf="createType === 'customer'">
+        <nz-form-item>
+          <nz-form-label nzRequired>产品型号</nz-form-label>
+          <nz-form-control nzErrorTip="请输入产品型号">
+            <input nz-input formControlName="productModel" placeholder="请输入产品型号" maxlength="30" />
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-label nzRequired>产品分类</nz-form-label>
+          <nz-form-control nzErrorTip="请选择产品分类">
+            <nz-select formControlName="productCategoryId" nzPlaceHolder="请选择" nzAllowClear
+              (ngModelChange)="onProductCategoryChange($event)">
+              <nz-option *ngFor="let item of productCategoryList" [nzValue]="item.id" [nzLabel]="item.categoryName"></nz-option>
+            </nz-select>
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-label nzRequired>项目分类</nz-form-label>
+          <nz-form-control nzErrorTip="请选择项目分类">
+            <nz-select formControlName="projectCategoryId" nzPlaceHolder="请选择" nzAllowClear>
+              <nz-option *ngFor="let item of projectCategoryList" [nzValue]="item.id" [nzLabel]="item.categoryName"></nz-option>
+            </nz-select>
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-label nzRequired>项目周期</nz-form-label>
+          <nz-form-control nzErrorTip="请选择或输入项目周期（yyyy-MM）">
+            <div class="date-range">
+              <input type="month" nz-input formControlName="planStartMonth" class="month-range-input"
+                title="支持点选或键盘输入年月" />
+              <span class="date-separator">~</span>
+              <input type="month" nz-input formControlName="planEndMonth" class="month-range-input"
+                title="支持点选或键盘输入年月" />
+            </div>
+            <div class="period-order-error" *ngIf="form.hasError('periodOrder') && (form.get('planStartMonth')?.dirty || form.get('planEndMonth')?.dirty || form.get('planStartMonth')?.touched || form.get('planEndMonth')?.touched)">
+              结束月份不能早于开始月份
+            </div>
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-label nzRequired>客户</nz-form-label>
+          <nz-form-control nzErrorTip="请选择客户">
+            <nz-select formControlName="customerId" nzPlaceHolder="输入客户编号或名称搜索" nzAllowClear nzShowSearch
+              [nzServerSearch]="true" (nzOnSearch)="onCustomerSearch($event)"
+              [nzCustomTemplate]="customerSelectedTemplate">
+              <nz-option *ngFor="let item of customerList" [nzValue]="item.id" [nzLabel]="getCustomerLabel(item)"></nz-option>
+            </nz-select>
+            <ng-template #customerSelectedTemplate let-selected>
+              {{ getSelectedCustomerCode(selected.nzValue) }}
+            </ng-template>
+          </nz-form-control>
+        </nz-form-item>
+      </ng-container>
+
+      <nz-form-item>
+        <nz-form-label nzRequired>项目负责人</nz-form-label>
+        <nz-form-control nzErrorTip="请选择项目负责人">
+          <nz-select formControlName="ownerId" nzPlaceHolder="搜索并选择人员" nzAllowClear nzShowSearch>
+            <nz-option *ngFor="let user of userList" [nzValue]="user.id" [nzLabel]="user.userName"></nz-option>
+          </nz-select>
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item class="full-width-item">
+        <nz-form-label nzRequired>产品描述</nz-form-label>
+        <nz-form-control nzErrorTip="请输入产品描述">
+          <textarea nz-input formControlName="productDescription" placeholder="请输入产品描述（200字内）"
+            [nzAutosize]="{ minRows: 2, maxRows: 4 }" maxlength="200"></textarea>
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+  </form>
+
+  <div class="upload-section">
+    <span class="upload-label">关联初始文件：</span>
+    <nz-upload [nzBeforeUpload]="beforeUpload" [nzFileList]="fileList" [nzMultiple]="true"
+      nzAccept=".doc,.docx,.pdf,.xlsx,.xls">
+      <button nz-button nzSize="small">
+        <i nz-icon nzType="upload"></i> 上传文件
+      </button>
+    </nz-upload>
+    <span style="color:#999;font-size:12px;">支持doc/pdf/xlsx等格式</span>
+  </div>
+
+  <!-- 客户类：关联基础研究项目 -->
+  <div class="upload-section" *ngIf="createType === 'customer'">
+    <span class="upload-label">关联基础研究项目：</span>
+    <nz-select style="width: 260px;" [formControl]="form.get('relatedResearchProjectId')"
+      nzPlaceHolder="请选择（可输入检索）" nzAllowClear nzShowSearch
+      [nzServerSearch]="true" (nzOnSearch)="onResearchProjectSearch($event)">
+      <nz-option *ngFor="let item of researchProjectList" [nzValue]="item.id" [nzLabel]="item.projectName"></nz-option>
+    </nz-select>
+  </div>
+</div>

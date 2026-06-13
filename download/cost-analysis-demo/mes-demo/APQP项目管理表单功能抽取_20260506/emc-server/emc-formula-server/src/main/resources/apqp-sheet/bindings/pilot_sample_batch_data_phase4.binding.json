@@ -1,0 +1,16 @@
+{
+  "pageKey": "pilot_sample_batch_data_phase4",
+  "bindings": [
+    {
+      "field": "drafter.name",
+      "type": "text",
+      "target": "D34:J34"
+    },
+    {
+      "field": "drafter.date",
+      "type": "date",
+      "target": "K34",
+      "format": "yyyy-MM-dd"
+    }
+  ]
+}

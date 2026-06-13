@@ -1,0 +1,15 @@
+{
+  "pageKey": "historical_benchmark_report",
+  "bindings": [
+    {
+      "field": "footer.fileCodeVersion",
+      "type": "text",
+      "target": "B3"
+    },
+    {
+      "field": "footer.retentionYears",
+      "type": "text",
+      "target": "D3"
+    }
+  ]
+}

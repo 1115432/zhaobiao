@@ -1,0 +1,37 @@
+{
+  "pageKey": "cake_sampling_record",
+  "bindings": [
+    {
+      "field": "productModel",
+      "type": "text",
+      "target": "H2"
+    },
+    {
+      "field": "samplingTable",
+      "type": "table",
+      "target": "A4:H8",
+      "columns": [
+        "seq",
+        "testPhase",
+        "productModel",
+        "batchNo",
+        "cakeSpec",
+        "testPurpose",
+        "feedback",
+        "remark"
+      ],
+      "maxRows": 5
+    },
+    {
+      "field": "drafter.name",
+      "type": "text",
+      "target": "B8:G8"
+    },
+    {
+      "field": "drafter.date",
+      "type": "date",
+      "target": "H8",
+      "format": "yyyy-MM-dd"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "pageKey": "customer_special_requirements",
+  "bindings": [
+    {
+      "field": "projectName",
+      "type": "text",
+      "target": "B3:D3"
+    },
+    {
+      "field": "productModel",
+      "type": "text",
+      "target": "F3:L3"
+    },
+    {
+      "field": "salesTarget",
+      "type": "text",
+      "target": "B4:D4"
+    },
+    {
+      "field": "draftDate",
+      "type": "date",
+      "target": "F4:L4",
+      "format": "yyyy-MM-dd"
+    },
+    {
+      "field": "devRequirementContent",
+      "type": "text",
+      "target": "B5:D5"
+    },
+    {
+      "field": "industryStandard",
+      "type": "text",
+      "target": "A2:F2"
+    },
+    {
+      "field": "legalRequirement",
+      "type": "text",
+      "target": "A2:F2"
+    },
+    {
+      "field": "customerOtherRequirement",
+      "type": "text",
+      "target": "A2:F2"
+    },
+    {
+      "field": "otherRequirementContent",
+      "type": "text",
+      "target": "A2:F2"
+    },
+    {
+      "field": "docNo",
+      "type": "text",
+      "target": "G2:L2"
+    },
+    {
+      "field": "retentionYears",
+      "type": "text",
+      "target": "G2:L2"
+    },
+    {
+      "field": "drafter.name",
+      "type": "text",
+      "target": "G16:K16"
+    },
+    {
+      "field": "drafter.date",
+      "type": "date",
+      "target": "L16",
+      "format": "yyyy-MM-dd"
+    },
+    {
+      "field": "reviewer.name",
+      "type": "text",
+      "target": "G2:K2"
+    },
+    {
+      "field": "reviewer.date",
+      "type": "date",
+      "target": "L2",
+      "format": "yyyy-MM-dd"
+    },
+    {
+      "field": "footer.retentionYears",
+      "type": "text",
+      "target": "F17"
+    }
+  ]
+}

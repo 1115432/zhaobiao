@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>成本对比分析</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei","SimHei",sans-serif;font-size:13px;background:#f5f6f8;color:#333;height:100vh;overflow-y:auto}
+.btn{display:inline-flex;align-items:center;padding:5px 14px;font-size:12px;border-radius:2px;cursor:pointer;border:1px solid;transition:all .12s;background:none;font-family:inherit;white-space:nowrap}
+.btn-primary{background:#8a5fc8;color:#fff;border-color:#8a5fc8}.btn-primary:hover{background:#7a4fb8}
+.btn-default{background:#fff;color:#555;border-color:#ccc}.btn-default:hover{background:#f5f5f5}
+.btn-sm{padding:3px 10px;font-size:11px}
+.lnk{background:none;border:none;color:#4a7fc1;cursor:pointer;padding:0;font-size:12px}.lnk:hover{text-decoration:underline}
+.fi,.fs{border:1px solid #d9d9d9;border-radius:2px;padding:5px 10px;font-size:12px;outline:none;font-family:inherit;transition:border-color .15s}
+.fi:focus,.fs:focus{border-color:#8a5fc8}.fs{background:#fff;cursor:pointer}
+.page-hd{background:#fff;border-bottom:1px solid #e0e6f0;padding:12px 20px;position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between}
+.page-title{font-size:15px;font-weight:bold;color:#1c3a6e;border-left:4px solid #8a5fc8;padding-left:10px}
+.content{padding:16px 20px}
+.toolbar{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.sep{width:1px;height:20px;background:#e0e6f0;margin:0 4px}
+.card{background:#fff;border:1px solid #e0e6f0;border-radius:3px;overflow:hidden;margin-bottom:14px}
+table{width:100%;border-collapse:collapse}
+thead th{background:#f5f7fc;font-size:12px;font-weight:600;color:#555;padding:9px 12px;text-align:left;border-bottom:1px solid #e0e6f0;white-space:nowrap}
+tbody td{padding:9px 12px;font-size:12px;color:#444;border-bottom:1px solid #f0f2f8;vertical-align:middle}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:#faf8ff}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;white-space:nowrap}
+.bs{background:#e8f8ef;color:#2eaa62}.bd{background:#fef0f0;color:#e05050}.bw{background:#fff8e6;color:#d97706}.bi{background:#e8f0fd;color:#4a7fc1}
+.over-limit{background:#fef0f0!important}
+.chart-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.chart-box{background:#fff;border:1px solid #e0e6f0;border-radius:3px;padding:14px}
+.chart-title{font-size:13px;font-weight:bold;color:#1c3a6e;margin-bottom:10px}
+.conclusion-box{background:#fff;border:1px solid #e0e6f0;border-radius:3px;padding:16px 20px;margin-bottom:14px}
+.conclusion-title{font-size:13px;font-weight:bold;color:#1c3a6e;margin-bottom:10px;border-left:3px solid #8a5fc8;padding-left:8px}
+.conclusion-item{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:12px;color:#444}
+.conclusion-item .ci-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.ci-red{background:#e05050}.ci-green{background:#2eaa62}.ci-yellow{background:#d97706}
+/* 推荐项目卡片 */
+.rec-cards{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.rec-card{background:#fff;border:1px solid #e0e6f0;border-radius:3px;padding:12px 16px;flex:1;min-width:180px;cursor:pointer;transition:all .15s;position:relative}
+.rec-card:hover{border-color:#8a5fc8;box-shadow:0 2px 8px rgba(138,95,200,.15)}
+.rec-card.selected{border-color:#8a5fc8;background:#f3eeff}
+.rec-card .rc-name{font-size:13px;font-weight:bold;color:#1c3a6e;margin-bottom:4px}
+.rec-card .rc-info{font-size:11px;color:#888}
+.rec-card .rc-check{position:absolute;top:8px;right:10px;width:18px;height:18px;border-radius:50%;background:#8a5fc8;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px}
+/* Modal */
+.mask{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:1000;justify-content:center;align-items:center}
+.mask.open{display:flex}
+.modal{background:#fff;border-radius:4px;display:flex;flex-direction:column;box-shadow:0 6px 24px rgba(0,0,0,.18);max-height:85vh}
+.modal-md{width:640px}
+.mh{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid #e0e6f0}
+.mh-title{font-weight:bold;font-size:14px;color:#1c3a6e}
+.mc-btn{cursor:pointer;color:#aaa;font-size:20px;line-height:1}.mc-btn:hover{color:#555}
+.mb{padding:20px;overflow-y:auto;flex:1}
+.mf{padding:12px 20px;border-top:1px solid #e0e6f0;display:flex;justify-content:flex-end;gap:8px}
+#toast{display:none;position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:rgba(30,30,30,.88);color:#fff;padding:8px 22px;border-radius:4px;font-size:13px;z-index:9999}
+</style>
+</head>
+<body>
+
+<div class="page-hd">
+  <div class="page-title">成本对比分析</div>
+</div>
+<div class="content">
+  <div class="toolbar">
+    <span style="font-size:12px;color:#666">当前清单：</span>
+    <select class="fs" style="width:240px" id="sel-bom">
+      <option value="1">杭州智慧城市-方案A（¥398.5万）</option>
+      <option value="2">杭州智慧城市-方案B（¥462万）</option>
+      <option value="3">深圳信息化采购-主清单（¥1,258万）</option>
+      <option value="4">成都医疗集成-初版（¥980万）</option>
+    </select>
+    <button class="btn btn-primary" onclick="autoMatch()">自动匹配历史项目</button>
+    <button class="btn btn-default" onclick="openSelectHist()">手动选择历史项目</button>
+    <div class="sep"></div>
+    <button class="btn btn-primary" onclick="runCompare()">生成对比分析</button>
+  </div>
+
+  <div style="font-size:12px;color:#888;margin-bottom:8px">系统推荐的历史同类项目（按行业相似度排序）：</div>
+  <div class="rec-cards" id="rec-cards"></div>
+
+  <div class="chart-row" id="chart-area" style="display:none">
+    <div class="chart-box">
+      <div class="chart-title">各成本条目对比（万元）</div>
+      <div id="chart-bar" style="height:280px"></div>
+    </div>
+    <div class="chart-box">
+      <div class="chart-title">成本构成占比</div>
+      <div id="chart-pie" style="height:280px"></div>
+    </div>
+  </div>
+
+  <div class="card" id="compare-table" style="display:none">
+    <table>
+      <thead><tr><th>成本条目</th><th>当前估算(万)</th><th>历史均价(万)</th><th>偏差(万)</th><th>偏差率</th><th>状态</th></tr></thead>
+      <tbody id="compare-body"></tbody>
+    </table>
+  </div>
+
+  <div class="conclusion-box" id="conclusion-box" style="display:none">
+    <div class="conclusion-title">对比结论</div>
+    <div id="conclusion-content"></div>
+  </div>
+
+  <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px" id="action-bar" >
+    <button class="btn btn-primary" onclick="saveCompare()">保存对比结果</button>
+    <button class="btn btn-default" onclick="showToast('对比分析数据已导出')">↓ 导出</button>
+  </div>
+</div>
+
+<!-- 手动选择历史项目弹窗 -->
+<div class="mask" id="m-selhist"><div class="modal modal-md">
+  <div class="mh"><span class="mh-title">选择历史项目</span><span class="mc-btn" onclick="closeM('m-selhist')">×</span></div>
+  <div class="mb">
+    <div style="margin-bottom:12px"><input class="fi" style="width:200px" placeholder="搜索项目名称" id="hist-search"><button class="btn btn-default" style="margin-left:6px">搜索</button></div>
+    <table>
+      <thead><tr><th style="width:40px">选择</th><th>项目名称</th><th>行业</th><th>总成本(万)</th><th>归档时间</th></tr></thead>
+      <tbody id="hist-sel-body"></tbody>
+    </table>
+  </div>
+  <div class="mf"><button class="btn btn-default" onclick="closeM('m-selhist')">取消</button><button class="btn btn-primary" onclick="confirmSelHist()">确认选择</button></div>
+</div></div>
+
+<div id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<script>
+var bomData = {
+  1:[{name:'软件开发',price:120},{name:'系统集成',price:85},{name:'硬件采购',price:68},{name:'项目管理与实施',price:72},{name:'运维服务（一年期）',price:35},{name:'培训与文档',price:18.5}],
+  2:[{name:'软件开发（含AI模块）',price:180},{name:'系统集成',price:85},{name:'硬件采购',price:72},{name:'项目管理与实施',price:65},{name:'运维服务（两年期）',price:70},{name:'培训与文档',price:15},{name:'等保测评',price:10}],
+  3:[{name:'软件开发',price:360},{name:'系统集成',price:285},{name:'硬件采购',price:210},{name:'运维服务',price:280},{name:'培训与验收',price:123}],
+  4:[{name:'软件定制化开发',price:310},{name:'硬件采购',price:195},{name:'实施服务',price:130},{name:'等保测评',price:220},{name:'培训',price:125}]
+};
+
+var histProjects = [
+  {id:1,name:'深圳市政府信息化采购项目',ind:'政府/公共服务',total:1258,time:'2025-12-15',items:[{name:'软件开发',price:360},{name:'系统集成',price:285},{name:'硬件采购',price:210},{name:'运维服务',price:280},{name:'培训与验收',price:123}]},
+  {id:2,name:'杭州智慧城市平台建设项目',ind:'政府/公共服务',total:2860,time:'2025-07-02',items:[{name:'软件开发',price:820},{name:'系统集成',price:630},{name:'运维服务',price:380},{name:'硬件采购',price:580},{name:'项目管理',price:450}]},
+  {id:3,name:'某省政务云平台项目',ind:'政府/公共服务',total:1850,time:'2024-06-20',items:[{name:'云平台建设',price:520},{name:'系统集成',price:380},{name:'安全体系',price:350},{name:'运维服务',price:420},{name:'培训',price:180}]},
+  {id:4,name:'成都医疗信息系统集成项目',ind:'医疗卫生',total:980,time:'2024-09-10',items:[{name:'软件定制化开发',price:310},{name:'硬件采购',price:195},{name:'实施服务',price:130},{name:'等保测评',price:220},{name:'培训',price:125}]},
+  {id:5,name:'某银行数据分析平台项目',ind:'金融',total:2100,time:'2025-01-22',items:[{name:'大数据平台',price:660},{name:'AI模型开发',price:480},{name:'安全合规',price:360},{name:'系统集成',price:380},{name:'运维服务',price:220}]}
+];
+
+var selectedHist = [];
+
+function autoMatch(){
+  var bomId = document.getElementById('sel-bom').value;
+  selectedHist = [];
+  // 模拟自动推荐：按行业相似度排序，取前3个
+  var recs = histProjects.slice(0,3);
+  selectedHist = recs.map(function(r){return r.id});
+  renderRecCards(recs);
+  showToast('已自动匹配3个历史同类项目');
+}
+
+function renderRecCards(recs){
+  var html='';
+  recs.forEach(function(r){
+    var sel = selectedHist.indexOf(r.id)>-1;
+    html+='<div class="rec-card'+(sel?' selected':'')+'" onclick="toggleRecCard('+r.id+',this)">'
+      +(sel?'<div class="rc-check">✓</div>':'')
+      +'<div class="rc-name">'+r.name+'</div>'
+      +'<div class="rc-info">行业：'+r.ind+' | 总成本：¥'+r.total.toLocaleString()+'万 | 归档：'+r.time+'</div>'
+      +'</div>';
+  });
+  document.getElementById('rec-cards').innerHTML=html;
+}
+
+function toggleRecCard(id,el){
+  var idx=selectedHist.indexOf(id);
+  if(idx>-1){selectedHist.splice(idx,1)}else{selectedHist.push(id)}
+  var recs=histProjects.filter(function(h){return selectedHist.indexOf(h.id)>-1});
+  renderRecCards(recs.length>0?recs:histProjects.slice(0,3));
+}
+
+function openSelectHist(){
+  var tbody=document.getElementById('hist-sel-body');
+  var html='';
+  histProjects.forEach(function(h){
+    var checked=selectedHist.indexOf(h.id)>-1;
+    html+='<tr><td><input type="checkbox" '+(checked?'checked':'')+' value="'+h.id+'" class="hist-chk"></td><td>'+h.name+'</td><td>'+h.ind+'</td><td>'+h.total.toLocaleString()+'</td><td>'+h.time+'</td></tr>';
+  });
+  tbody.innerHTML=html;
+  openM('m-selhist');
+}
+
+function confirmSelHist(){
+  var chks=document.querySelectorAll('.hist-chk:checked');
+  selectedHist=[];
+  chks.forEach(function(c){selectedHist.push(parseInt(c.value))});
+  closeM('m-selhist');
+  var recs=histProjects.filter(function(h){return selectedHist.indexOf(h.id)>-1});
+  if(recs.length>0) renderRecCards(recs);
+  showToast('已选择'+selectedHist.length+'个历史项目');
+}
+
+function runCompare(){
+  if(selectedHist.length===0){showToast('请先选择至少1个历史项目');return}
+  var bomId=document.getElementById('sel-bom').value;
+  var currItems=bomData[bomId]||[];
+  var selHists=histProjects.filter(function(h){return selectedHist.indexOf(h.id)>-1});
+
+  // 逐条匹配计算偏差
+  var compareResult=[];
+  currItems.forEach(function(ci){
+    var histPrices=[];
+    selHists.forEach(function(sh){
+      sh.items.forEach(function(hi){
+        if(hi.name.indexOf(ci.name)>-1||ci.name.indexOf(hi.name)>-1){
+          histPrices.push(hi.price);
+        }
+      });
+    });
+    if(histPrices.length>0){
+      var avg=histPrices.reduce(function(a,b){return a+b},0)/histPrices.length;
+      var diff=ci.price-avg;
+      var rate=avg>0?(diff/avg*100):0;
+      compareResult.push({name:ci.name,curr:ci.price,hist:parseFloat(avg.toFixed(1)),diff:parseFloat(diff.toFixed(1)),rate:parseFloat(rate.toFixed(1)),noMatch:false});
+    }else{
+      compareResult.push({name:ci.name,curr:ci.price,hist:null,diff:null,rate:null,noMatch:true});
+    }
+  });
+
+  // 渲染表格
+  var tbody=document.getElementById('compare-body');
+  var html='';
+  compareResult.forEach(function(r){
+    var cls=r.noMatch?'':(Math.abs(r.rate)>20?' class="over-limit"':'');
+    html+='<tr'+cls+'>'
+      +'<td>'+r.name+'</td>'
+      +'<td style="font-weight:bold">'+r.curr+'</td>'
+      +(r.noMatch?'<td colspan="3" style="color:#999;text-align:center">无历史对照</td><td><span class="badge bw">无对照</span></td>'
+      :'<td>'+r.hist+'</td><td style="color:'+(r.diff>0?'#e05050':'#2eaa62')+'">'+(r.diff>0?'+':'')+r.diff+'</td><td style="font-weight:'+(Math.abs(r.rate)>20?'bold':'normal')+';color:'+(Math.abs(r.rate)>20?'#e05050':'inherit')+'">'+(r.rate>0?'+':'')+r.rate+'%</td><td>'+(Math.abs(r.rate)>20?'<span class="badge bd">超出预警</span>':r.rate>0?'<span class="badge bw">偏高</span>':'<span class="badge bs">正常</span>')+'</td>')
+      +'</tr>';
+  });
+  tbody.innerHTML=html;
+  document.getElementById('compare-table').style.display='block';
+
+  // 渲染图表
+  document.getElementById('chart-area').style.display='grid';
+  var barChart=echarts.init(document.getElementById('chart-bar'));
+  var pieChart=echarts.init(document.getElementById('chart-pie'));
+
+  var cats=compareResult.filter(function(r){return !r.noMatch}).map(function(r){return r.name});
+  var currVals=compareResult.filter(function(r){return !r.noMatch}).map(function(r){return r.curr});
+  var histVals=compareResult.filter(function(r){return !r.noMatch}).map(function(r){return r.hist});
+
+  barChart.setOption({
+    tooltip:{trigger:'axis'},
+    legend:{data:['当前估算','历史均价'],top:0,right:0,itemWidth:12,textStyle:{fontSize:11}},
+    grid:{left:60,right:10,bottom:30,top:36},
+    xAxis:{type:'category',data:cats,axisLabel:{fontSize:10,interval:0,rotate:15}},
+    yAxis:{type:'value',name:'万元',nameTextStyle:{fontSize:11},axisLabel:{fontSize:11}},
+    series:[
+      {name:'当前估算',type:'bar',data:currVals,itemStyle:{color:function(p){return currVals[p.dataIndex]>histVals[p.dataIndex]*1.2?'#e05050':'#8a5fc8'}},barMaxWidth:32},
+      {name:'历史均价',type:'bar',data:histVals,itemStyle:{color:'#c0d4f0'},barMaxWidth:32}
+    ]
+  });
+
+  var pieData=compareResult.map(function(r){return{value:r.curr,name:r.name}});
+  var pieColors=['#8a5fc8','#4a7fc1','#3aad6e','#e05050','#e07b3a','#c4a825','#25aac4'];
+  pieChart.setOption({
+    tooltip:{trigger:'item',formatter:'{b}: {c}万 ({d}%)'},
+    legend:{orient:'vertical',right:10,top:'center',itemWidth:12,textStyle:{fontSize:11}},
+    series:[{type:'pie',radius:['35%','62%'],center:['38%','50%'],
+      data:pieData.map(function(d,i){return{value:d.value,name:d.name,itemStyle:{color:pieColors[i%pieColors.length]}}}),
+      label:{fontSize:11},emphasis:{itemStyle:{shadowBlur:10,shadowOffsetX:0,shadowColor:'rgba(0,0,0,.2)'}}
+    }]
+  });
+
+  // 对比结论
+  var highCount=compareResult.filter(function(r){return !r.noMatch&&r.rate>20}).length;
+  var lowCount=compareResult.filter(function(r){return !r.noMatch&&r.rate<-10}).length;
+  var normalCount=compareResult.filter(function(r){return !r.noMatch&&Math.abs(r.rate)<=20}).length;
+  var noMatchCount=compareResult.filter(function(r){return r.noMatch}).length;
+
+  var conHtml='';
+  conHtml+='<div class="conclusion-item"><div class="ci-dot ci-red"></div><span>偏高条目：<strong>'+highCount+'</strong> 个（偏差 > 20%），需重点关注</span></div>';
+  conHtml+='<div class="conclusion-item"><div class="ci-dot ci-green"></div><span>正常条目：<strong>'+normalCount+'</strong> 个（偏差 ≤ 20%）</span></div>';
+  if(lowCount>0) conHtml+='<div class="conclusion-item"><div class="ci-dot ci-yellow"></div><span>偏低条目：<strong>'+lowCount+'</strong> 个（偏差 < -10%），可评估是否低估</span></div>';
+  if(noMatchCount>0) conHtml+='<div class="conclusion-item"><div class="ci-dot" style="background:#999"></div><span>无历史对照：<strong>'+noMatchCount+'</strong> 个</span></div>';
+
+  var overallTrend=compareResult.filter(function(r){return !r.noMatch}).reduce(function(s,r){return s+r.rate},0)/Math.max(1,compareResult.filter(function(r){return !r.noMatch}).length);
+  conHtml+='<div class="conclusion-item" style="margin-top:8px;padding-top:8px;border-top:1px dashed #e0e6f0"><span>整体偏差趋势：<strong style="color:'+(overallTrend>10?'#e05050':overallTrend<-5?'#2eaa62':'#d97706')+'">'+(overallTrend>0?'偏高':'偏低')+'（均值偏差 '+overallTrend.toFixed(1)+'%）</strong></span></div>';
+
+  document.getElementById('conclusion-content').innerHTML=conHtml;
+  document.getElementById('conclusion-box').style.display='block';
+  showToast('对比分析完成');
+}
+
+function saveCompare(){showToast('对比结果已保存')}
+
+function openM(id){document.getElementById(id).classList.add('open')}
+function closeM(id){document.getElementById(id).classList.remove('open')}
+function showToast(msg){var t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(function(){t.style.display='none'},2500)}
+document.querySelectorAll('.mask').forEach(function(el){el.addEventListener('click',function(e){if(e.target===el)el.classList.remove('open')})});
+
+// 默认自动匹配
+autoMatch();
+</script>
+</body>
+</html>

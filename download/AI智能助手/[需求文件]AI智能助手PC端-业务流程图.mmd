@@ -1,0 +1,43 @@
+flowchart TD
+    Start([开始]) --> Upload[上传招标文件]
+
+    subgraph parse [招标文件解析]
+        Upload --> AIparse[AI解析引擎]
+        AIparse --> Extract[提取结构化信息\n项目名称 / 预算 / 工期 / 资质要求]
+        AIparse --> Risk[识别高风险条款\n标注预警]
+        AIparse --> Comply[招标文件合规性审查]
+        AIparse --> Compare[与历史项目对比分析]
+        Extract & Risk & Comply & Compare --> Result[解析结果页面展示]
+    end
+
+    Result --> Decision{参标决策}
+    Decision -- 放弃参标 --> Archive[项目归档\n记录放弃原因]
+    Decision -- 决定参标 --> RecommTpl
+
+    subgraph generate [投标文件生成]
+        RecommTpl[模板智能推荐] --> SelectTpl[用户选择模板]
+        SelectTpl --> AIGen[AI自动生成与填充]
+        AIGen --> TechPlan[技术方案辅助生成]
+        AIGen --> BizResp[商务响应条款自动匹配]
+        AIGen --> QualFill[资质文件智能填充]
+        AIGen --> DevTable[偏离表自动生成]
+        TechPlan & BizResp & QualFill & DevTable --> Draft[投标文件草稿\n智能排版与格式标准化]
+        Draft --> ManualEdit[人工审核与完善]
+    end
+
+    ManualEdit --> AICheck
+
+    subgraph check [文件智能检查]
+        AICheck[AI全面检查] --> CheckComplete[完整性检查]
+        AICheck --> CheckConsist[一致性检查]
+        AICheck --> CheckError[常见错误检测]
+        AICheck --> CheckComply[合规性审查]
+        AICheck --> CheckSensit[敏感信息检查]
+        AICheck --> CheckScore[评分点覆盖分析]
+        CheckComplete & CheckConsist & CheckError & CheckComply & CheckSensit & CheckScore --> Report[输出检查报告\n问题列表 + 修复建议]
+    end
+
+    Report --> CheckDecision{是否存在问题}
+    CheckDecision -- 存在问题 --> ManualEdit
+    CheckDecision -- 通过检查 --> Submit[提交内部审批]
+    Submit --> End([协同与审批模块])

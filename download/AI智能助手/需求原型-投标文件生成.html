@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>投标文件生成</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:"Microsoft YaHei","SimHei","PingFang SC",sans-serif;font-size:13px;background:#f5f6f8;color:#333;height:100vh;overflow:hidden;display:flex;flex-direction:column;}
+    /* 步骤条 */
+    .step-bar{background:#fff;border-bottom:1px solid #dce3ef;padding:12px 24px;display:flex;align-items:center;flex-shrink:0;}
+    .step{display:flex;align-items:center;flex:1;cursor:pointer;}
+    .step:hover .step-label{opacity:.75;}
+    .step-num{width:24px;height:24px;border-radius:50%;background:#e0e6f0;color:#999;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+    .step-label{font-size:12px;color:#999;margin-left:6px;white-space:nowrap;}
+    .step.done .step-num{background:#27a65a;color:#fff;}
+    .step.done .step-label{color:#27a65a;}
+    .step.active .step-num{background:#e07b3a;color:#fff;}
+    .step.active .step-label{color:#e07b3a;font-weight:700;}
+    .step-line{flex:1;height:2px;background:#e0e6f0;margin:0 8px;}
+    .step-line.done{background:#27a65a;}
+    /* 主体布局 */
+    .main-wrap{display:flex;flex:1;overflow:hidden;}
+    /* 左侧文档大纲 */
+    .outline-panel{width:230px;flex-shrink:0;background:#fff;border-right:1px solid #dce3ef;display:flex;flex-direction:column;overflow:hidden;}
+    .op-header{padding:11px 14px;border-bottom:1px solid #e8edf5;font-size:13px;font-weight:700;color:#1c3a6e;flex-shrink:0;}
+    .op-sub{font-size:11px;color:#aaa;font-weight:normal;margin-top:2px;}
+    .outline-list{flex:1;overflow-y:auto;}
+    .ol-item{padding:8px 14px;cursor:pointer;border-left:3px solid transparent;font-size:12px;color:#555;transition:background .12s;line-height:1.4;}
+    .ol-item:hover{background:#f7f9fc;color:#1c3a6e;}
+    .ol-item.active{background:#eaf0fc;color:#1c3a6e;font-weight:700;border-left-color:#e07b3a;}
+    .ol-item.chapter{font-size:12px;font-weight:600;color:#333;background:#f9fafb;padding:8px 14px 8px 10px;}
+    .ol-item.section{padding-left:24px;font-size:12px;color:#666;}
+    .ol-item.section.active{border-left-color:#4a7fc1;}
+    .ai-gen-badge{display:inline-block;background:#e8f6ee;color:#27a65a;font-size:10px;padding:1px 5px;border-radius:2px;margin-left:4px;font-weight:normal;}
+    .pending-badge{display:inline-block;background:#fff4e6;color:#e07b3a;font-size:10px;padding:1px 5px;border-radius:2px;margin-left:4px;font-weight:normal;}
+    /* 中间内容区 */
+    .content-area{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+    .ca-header{padding:11px 20px;background:#fff;border-bottom:1px solid #e8edf5;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+    .ca-title{font-size:14px;font-weight:700;color:#1c3a6e;}
+    .ca-meta{font-size:12px;color:#aaa;margin-left:10px;}
+    .ca-toolbar{display:flex;gap:6px;}
+    .btn{display:inline-block;padding:5px 12px;font-size:12px;border-radius:2px;cursor:pointer;border:1px solid;}
+    .btn-primary{background:#1c3a6e;color:#fff;border-color:#1c3a6e;}
+    .btn-primary:hover{background:#254d91;}
+    .btn-orange{background:#e07b3a;color:#fff;border-color:#e07b3a;}
+    .btn-orange:hover{background:#c96d30;}
+    .btn-def{background:#fff;color:#555;border-color:#ccc;}
+    .btn-def:hover{background:#f5f5f5;}
+    .btn-green{background:#27a65a;color:#fff;border-color:#27a65a;}
+    .btn-green:hover{background:#1e8f4a;}
+    .ca-body{flex:1;overflow-y:auto;padding:20px;}
+    /* 文档内容块 */
+    .doc-section{background:#fff;border:1px solid #e0e6f0;border-radius:3px;margin-bottom:14px;overflow:hidden;}
+    .ds-header{padding:10px 16px;border-bottom:1px solid #f0f0f0;display:flex;align-items:center;justify-content:space-between;}
+    .ds-title{font-size:13px;font-weight:700;color:#1c3a6e;}
+    .ds-actions{display:flex;gap:6px;}
+    .ds-body{padding:14px 16px;font-size:12px;line-height:1.8;color:#444;}
+    .ds-body p{margin-bottom:10px;}
+    .ds-body p:last-child{margin-bottom:0;}
+    .ds-body ul{padding-left:20px;margin-bottom:10px;}
+    .ds-body li{margin-bottom:4px;}
+    .ds-body table{width:100%;border-collapse:collapse;margin-bottom:10px;}
+    .ds-body th{background:#f5f7fc;padding:6px 10px;font-size:12px;border:1px solid #e8edf5;text-align:left;}
+    .ds-body td{padding:6px 10px;font-size:12px;border:1px solid #f0f0f0;}
+    .ai-tag{display:inline-flex;align-items:center;gap:4px;background:#e8f6ee;color:#27a65a;font-size:11px;padding:2px 8px;border-radius:2px;margin-bottom:8px;}
+    .edit-hint{background:#f7f9fc;border:1px dashed #4a7fc1;border-radius:3px;padding:10px 12px;font-size:12px;color:#4a7fc1;margin-top:8px;cursor:pointer;}
+    .edit-hint:hover{background:#eaf0fc;}
+    /* 底部工具栏 */
+    .bottom-bar{background:#fff;border-top:1px solid #e0e6f0;padding:11px 20px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+    .bb-info{font-size:12px;color:#888;}
+    .bb-btns{display:flex;gap:8px;}
+    /* 右侧AI助手面板 */
+    .ai-panel{width:240px;flex-shrink:0;background:#fff;border-left:1px solid #dce3ef;display:flex;flex-direction:column;overflow:hidden;}
+    .aip-header{padding:11px 14px;border-bottom:1px solid #e8edf5;display:flex;align-items:center;gap:6px;flex-shrink:0;}
+    .aip-icon{width:22px;height:22px;background:#e07b3a;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;}
+    .aip-title{font-size:13px;font-weight:700;color:#1c3a6e;}
+    .aip-body{flex:1;overflow-y:auto;padding:12px;}
+    .ai-card{background:#f7f9fc;border:1px solid #e0e6f0;border-radius:3px;padding:10px;margin-bottom:10px;}
+    .ai-card-title{font-size:12px;font-weight:600;color:#333;margin-bottom:6px;display:flex;align-items:center;gap:4px;}
+    .ai-card-title .dot{width:6px;height:6px;border-radius:50%;background:#e07b3a;flex-shrink:0;}
+    .ai-card-body{font-size:12px;color:#555;line-height:1.6;}
+    .ai-card-body ul{padding-left:16px;}
+    .ai-card-body li{margin-bottom:3px;}
+    .ai-action{background:none;border:1px solid #4a7fc1;color:#4a7fc1;padding:3px 10px;border-radius:2px;cursor:pointer;font-size:11px;margin-top:8px;display:block;width:100%;text-align:center;}
+    .ai-action:hover{background:#eaf0fc;}
+    /* 资质填充状态 */
+    .fill-item{display:flex;align-items:center;justify-content:space-between;padding:5px 0;border-bottom:1px solid #f5f5f5;font-size:12px;}
+    .fill-item:last-child{border-bottom:none;}
+    .fill-label{color:#555;flex:1;}
+    .fill-status{font-size:11px;font-weight:600;}
+    .fill-status.ok{color:#27a65a;}
+    .fill-status.warn{color:#e07b3a;}
+    .fill-status.fail{color:#c45757;}
+    /* 滚动条 */
+    .outline-list::-webkit-scrollbar,.ca-body::-webkit-scrollbar,.aip-body::-webkit-scrollbar{width:4px;}
+    .outline-list::-webkit-scrollbar-thumb,.ca-body::-webkit-scrollbar-thumb,.aip-body::-webkit-scrollbar-thumb{background:#ddd;border-radius:2px;}
+    /* 模态框 */
+    .mmask{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.4);z-index:100;align-items:center;justify-content:center;}
+    .mmask.show{display:flex;}
+    .modal{background:#fff;border-radius:4px;width:480px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.15);}
+    .mhd{background:#1c3a6e;color:#fff;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;}
+    .mhd-title{font-size:14px;font-weight:600;}
+    .mhd-close{background:none;border:none;color:#fff;cursor:pointer;font-size:20px;line-height:1;}
+    .mbd{padding:20px;}
+    .mft{padding:12px 20px;border-top:1px solid #f0f0f0;display:flex;justify-content:flex-end;gap:8px;}
+    .form-item{margin-bottom:14px;}
+    .form-label{font-size:12px;color:#555;margin-bottom:5px;display:block;}
+    .form-select,.form-input{width:100%;border:1px solid #ccc;border-radius:2px;padding:6px 10px;font-size:12px;outline:none;}
+    .form-select:focus,.form-input:focus{border-color:#4a7fc1;}
+    /* 模板卡片 */
+    .tpl-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+    .tpl-card{border:2px solid #e0e6f0;border-radius:3px;padding:12px;cursor:pointer;transition:border-color .12s;}
+    .tpl-card:hover{border-color:#4a7fc1;background:#f7f9fc;}
+    .tpl-card.selected{border-color:#e07b3a;background:#fff8f4;}
+    .tpl-name{font-size:13px;font-weight:600;color:#1c3a6e;margin-bottom:4px;}
+    .tpl-desc{font-size:11px;color:#888;line-height:1.5;}
+    .tpl-tag{display:inline-block;background:#e8f6ee;color:#27a65a;font-size:10px;padding:1px 5px;border-radius:2px;margin-top:4px;}
+    /* 步骤面板公共 */
+    .step-panel{display:none;flex:1;flex-direction:column;overflow:hidden;background:#f5f6f8;}
+    .sp-phd{padding:14px 24px;background:#fff;border-bottom:1px solid #e0e6f0;flex-shrink:0;}
+    .sp-title{font-size:15px;font-weight:700;color:#1c3a6e;margin-bottom:3px;}
+    .sp-desc{font-size:12px;color:#888;}
+    .sp-footer{padding:11px 24px;background:#fff;border-top:1px solid #e0e6f0;display:flex;justify-content:flex-end;gap:10px;flex-shrink:0;}
+    .sp-body{flex:1;overflow-y:auto;padding:20px 24px;}
+    .sp-card{background:#fff;border:1px solid #e0e6f0;border-radius:3px;padding:14px;margin-bottom:14px;}
+    .sp-card-title{font-size:13px;font-weight:700;color:#1c3a6e;margin-bottom:10px;}
+    .sp-itbl{width:100%;border-collapse:collapse;}
+    .sp-itbl td{padding:6px 8px;font-size:12px;border-bottom:1px solid #f5f5f5;}
+    .sp-itbl td:first-child{color:#888;width:110px;}
+    .sp-itbl td:last-child{color:#333;font-weight:500;}
+    .sp-itbl tr:last-child td{border-bottom:none;}
+    /* 步骤1 */
+    .sp-inner{display:flex;flex:1;overflow:hidden;}
+    .sp-left{background:#fff;border-right:1px solid #dce3ef;display:flex;flex-direction:column;overflow:hidden;flex-shrink:0;}
+    .sp-right{flex:1;overflow-y:auto;padding:20px 24px;}
+    .proj-item{padding:10px 16px;border-bottom:1px solid #f0f0f0;cursor:pointer;transition:background .12s;border-left:3px solid transparent;}
+    .proj-item:hover{background:#f7f9fc;}
+    .proj-item.sel{background:#eaf0fc;border-left-color:#e07b3a;padding-left:13px;}
+    .proj-nm{font-size:12px;font-weight:600;color:#333;margin-bottom:4px;line-height:1.4;}
+    .proj-mt{display:flex;gap:8px;font-size:11px;color:#aaa;align-items:center;flex-wrap:wrap;}
+    /* 步骤2 */
+    .tpl3-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
+    .tpl3-card{border:2px solid #e0e6f0;border-radius:3px;padding:14px;cursor:pointer;background:#fff;transition:border-color .15s;}
+    .tpl3-card:hover{border-color:#4a7fc1;background:#f7f9fc;}
+    .tpl3-card.sel{border-color:#e07b3a;background:#fff8f4;}
+    .tpl3-icon{font-size:22px;margin-bottom:8px;}
+    .tpl3-nm{font-size:13px;font-weight:700;color:#1c3a6e;margin-bottom:4px;}
+    .tpl3-desc{font-size:11px;color:#888;line-height:1.5;}
+    .tpl3-badge{display:inline-block;font-size:10px;padding:1px 6px;border-radius:2px;margin-top:5px;}
+    /* 步骤3 */
+    .gen-log{background:#fff;border:1px solid #e0e6f0;border-radius:3px;padding:10px 14px;}
+    .gli{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid #f5f5f5;font-size:12px;}
+    .gli:last-child{border-bottom:none;}
+    .gli-ico{width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;flex-shrink:0;font-weight:700;}
+    .gli-ok{background:#e8f6ee;color:#27a65a;}
+    .gli-warn{background:#fff4e6;color:#e07b3a;}
+    /* 步骤5 */
+    .stat-cards{display:flex;gap:12px;margin-bottom:16px;}
+    .sc-item{flex:1;background:#fff;border:1px solid #e0e6f0;border-radius:3px;padding:14px;text-align:center;}
+    .sc-num{font-size:22px;font-weight:700;}
+    .sc-lbl{font-size:12px;color:#888;margin-top:3px;}
+  </style>
+</head>
+<body>
+  <!-- 步骤条 -->
+  <div class="step-bar">
+    <div class="step done" data-step="1" onclick="goStep(1)">
+      <div class="step-num">✓</div>
+      <div class="step-label">选择项目</div>
+    </div>
+    <div class="step-line done"></div>
+    <div class="step done" data-step="2" onclick="goStep(2)">
+      <div class="step-num">✓</div>
+      <div class="step-label">选择模板</div>
+    </div>
+    <div class="step-line done"></div>
+    <div class="step done" data-step="3" onclick="goStep(3)">
+      <div class="step-num">✓</div>
+      <div class="step-label">AI 生成草稿</div>
+    </div>
+    <div class="step-line done"></div>
+    <div class="step active" data-step="4" onclick="goStep(4)">
+      <div class="step-num">4</div>
+      <div class="step-label">编辑完善</div>
+    </div>
+    <div class="step-line"></div>
+    <div class="step" data-step="5" onclick="goStep(5)">
+      <div class="step-num">5</div>
+      <div class="step-label">完成归档</div>
+    </div>
+  </div>
+
+  <!-- ===== 步骤1：选择项目 ===== -->
+  <div id="stepPanel1" class="step-panel">
+    <div class="sp-inner" style="flex:1;">
+      <div class="sp-left" style="width:360px;">
+        <div style="padding:11px 16px;border-bottom:1px solid #e8edf5;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;">
+          <span style="font-size:13px;font-weight:700;color:#1c3a6e;">选择招标项目</span>
+          <input type="text" placeholder="搜索项目名称..." style="border:1px solid #ccc;border-radius:2px;padding:4px 8px;font-size:12px;outline:none;width:140px;">
+        </div>
+        <div style="padding:6px 12px;border-bottom:1px solid #f0f0f0;font-size:11px;color:#aaa;flex-shrink:0;">仅显示已完成招标文件解析的项目（5个）</div>
+        <div style="flex:1;overflow-y:auto;">
+          <div class="proj-item sel" onclick="selProj(this)">
+            <div class="proj-nm">某市政道路改造工程（一期）</div>
+            <div class="proj-mt"><span>SZGC-2026-0524-001</span><span style="background:#e8f6ee;color:#27a65a;padding:1px 5px;border-radius:2px;">已解析</span><span>截止 2026-06-15</span></div>
+          </div>
+          <div class="proj-item" onclick="selProj(this)">
+            <div class="proj-nm">智慧园区综合管理系统采购项目</div>
+            <div class="proj-mt"><span>ZHYQ-2026-0522-003</span><span style="background:#e8f6ee;color:#27a65a;padding:1px 5px;border-radius:2px;">已解析</span><span>截止 2026-07-01</span></div>
+          </div>
+          <div class="proj-item" onclick="selProj(this)">
+            <div class="proj-nm">污水处理厂扩建工程项目</div>
+            <div class="proj-mt"><span>WSCL-2026-0518-008</span><span style="background:#e8f6ee;color:#27a65a;padding:1px 5px;border-radius:2px;">已解析</span><span>截止 2026-06-28</span></div>
+          </div>
+          <div class="proj-item" onclick="selProj(this)">
+            <div class="proj-nm">某工业园区综合配套工程</div>
+            <div class="proj-mt"><span>GYYQ-2026-0515-002</span><span style="background:#e8f6ee;color:#27a65a;padding:1px 5px;border-radius:2px;">已解析</span><span>截止 2026-07-10</span></div>
+          </div>
+          <div class="proj-item" onclick="selProj(this)">
+            <div class="proj-nm">某市政桥梁维修加固工程</div>
+            <div class="proj-mt"><span>QLWX-2026-0512-005</span><span style="background:#e8f6ee;color:#27a65a;padding:1px 5px;border-radius:2px;">已解析</span><span>截止 2026-07-05</span></div>
+          </div>
+        </div>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;">
+        <div class="sp-right">
+          <div style="font-size:15px;font-weight:700;color:#1c3a6e;margin-bottom:3px;">某市政道路改造工程（一期）</div>
+          <div style="font-size:12px;color:#27a65a;margin-bottom:16px;">✓ 招标文件已解析完成，可直接基于解析结果生成投标文件</div>
+          <div class="sp-card">
+            <div class="sp-card-title">项目基本信息</div>
+            <table class="sp-itbl">
+              <tr><td>项目编号</td><td>SZGC-2026-0524-001</td></tr>
+              <tr><td>招标人</td><td>某市交通运输局</td></tr>
+              <tr><td>招标控制价</td><td>¥ 3,444 万元</td></tr>
+              <tr><td>投标截止时间</td><td style="color:#e07b3a;font-weight:600">2026-06-15 14:00（剩余20天）</td></tr>
+              <tr><td>工期要求</td><td>18 个月</td></tr>
+              <tr><td>质保期</td><td>2 年（重要部位5年）</td></tr>
+            </table>
+          </div>
+          <div class="sp-card">
+            <div class="sp-card-title">解析结果摘要</div>
+            <div style="display:flex;gap:10px;">
+              <div style="flex:1;background:#fde8e8;border-radius:3px;padding:10px;text-align:center;"><div style="font-size:20px;font-weight:700;color:#c45757;">3</div><div style="font-size:11px;color:#c45757;margin-top:2px;">高风险项</div></div>
+              <div style="flex:1;background:#f5f7fc;border-radius:3px;padding:10px;text-align:center;"><div style="font-size:20px;font-weight:700;color:#1c3a6e;">8</div><div style="font-size:11px;color:#555;margin-top:2px;">废标项</div></div>
+              <div style="flex:1;background:#f5f7fc;border-radius:3px;padding:10px;text-align:center;"><div style="font-size:20px;font-weight:700;color:#1c3a6e;">7</div><div style="font-size:11px;color:#555;margin-top:2px;">评分维度</div></div>
+              <div style="flex:1;background:#f5f7fc;border-radius:3px;padding:10px;text-align:center;"><div style="font-size:20px;font-weight:700;color:#1c3a6e;">11</div><div style="font-size:11px;color:#555;margin-top:2px;">必提交文件</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="sp-footer">
+          <button class="btn btn-def" onclick="goStep(4)">跳过，直接进入编辑</button>
+          <button class="btn btn-orange" onclick="goStep(2)">确认选择，下一步：选择模板 →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 步骤2：选择模板 ===== -->
+  <div id="stepPanel2" class="step-panel">
+    <div class="sp-phd">
+      <div class="sp-title">选择投标文件模板</div>
+      <div class="sp-desc">根据项目类型自动推荐适合模板，也可选择历史文件复用或自定义配置</div>
+    </div>
+    <div class="sp-body">
+      <div style="font-size:12px;color:#888;margin-bottom:12px;">AI 推荐（基于项目类型"市政道路工程"匹配）</div>
+      <div class="tpl3-grid">
+        <div class="tpl3-card sel" onclick="selTpl(this)">
+          <div class="tpl3-icon">🏗</div>
+          <div class="tpl3-nm">市政工程标准模板</div>
+          <div class="tpl3-desc">适用于市政道路、管网、绿化等公用工程，内置标准章节结构和常用条款</div>
+          <span class="tpl3-badge" style="background:#e8f6ee;color:#27a65a;">推荐 · 匹配度 95%</span>
+        </div>
+        <div class="tpl3-card" onclick="selTpl(this)">
+          <div class="tpl3-icon">📋</div>
+          <div class="tpl3-nm">施工总承包通用模板</div>
+          <div class="tpl3-desc">适用于各类施工总承包项目，章节结构通用，适合多类型项目快速套用</div>
+          <span class="tpl3-badge" style="background:#f5f7fc;color:#4a7fc1;">通用模板</span>
+        </div>
+        <div class="tpl3-card" onclick="selTpl(this)">
+          <div class="tpl3-icon">🌊</div>
+          <div class="tpl3-nm">综合管线工程模板</div>
+          <div class="tpl3-desc">针对综合管廊、排水管网、给水管网类工程优化，含专项技术方案章节</div>
+          <span class="tpl3-badge" style="background:#f5f7fc;color:#4a7fc1;">专项模板</span>
+        </div>
+        <div class="tpl3-card" onclick="selTpl(this)">
+          <div class="tpl3-icon">♻</div>
+          <div class="tpl3-nm">历史投标文件复用</div>
+          <div class="tpl3-desc">基于本企业历史中标项目（市政道路修缮工程）的投标文件为基础进行复用修改</div>
+          <span class="tpl3-badge" style="background:#fff4e6;color:#e07b3a;">最近使用</span>
+        </div>
+        <div class="tpl3-card" onclick="selTpl(this)">
+          <div class="tpl3-icon">🏙</div>
+          <div class="tpl3-nm">智慧城市项目模板</div>
+          <div class="tpl3-desc">适用于智慧城市、智慧园区、信息化系统类项目，含IT相关响应章节</div>
+          <span class="tpl3-badge" style="background:#f5f7fc;color:#4a7fc1;">信息化类</span>
+        </div>
+        <div class="tpl3-card" onclick="selTpl(this)">
+          <div class="tpl3-icon">⚙</div>
+          <div class="tpl3-nm">自定义配置</div>
+          <div class="tpl3-desc">手动选择各章节模块，自由组合投标文件结构，适合有特殊要求的项目</div>
+          <span class="tpl3-badge" style="background:#f5f7fc;color:#666;">灵活配置</span>
+        </div>
+      </div>
+    </div>
+    <div class="sp-footer">
+      <button class="btn btn-def" onclick="goStep(1)">← 上一步</button>
+      <button class="btn btn-orange" onclick="goStep(3)">确认选择，开始 AI 生成草稿 →</button>
+    </div>
+  </div>
+
+  <!-- ===== 步骤3：AI生成草稿 ===== -->
+  <div id="stepPanel3" class="step-panel">
+    <div class="sp-phd" style="display:flex;align-items:center;justify-content:space-between;">
+      <div>
+        <div class="sp-title">AI 生成草稿</div>
+        <div class="sp-desc">AI 已完成全文生成，共 14 个章节，其中 2 个章节内容待完善</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;background:#e8f6ee;border-radius:4px;padding:8px 16px;">
+        <span style="font-size:22px;font-weight:700;color:#27a65a;">100%</span>
+        <span style="font-size:12px;color:#27a65a;">生成完成</span>
+      </div>
+    </div>
+    <div class="sp-body">
+      <div class="stat-cards">
+        <div class="sc-item"><div class="sc-num" style="color:#27a65a;">12</div><div class="sc-lbl">章节已生成</div></div>
+        <div class="sc-item"><div class="sc-num" style="color:#e07b3a;">2</div><div class="sc-lbl">章节待完善</div></div>
+        <div class="sc-item"><div class="sc-num" style="color:#1c3a6e;">3</div><div class="sc-lbl">企业信息库填充</div></div>
+        <div class="sc-item"><div class="sc-num" style="color:#1c3a6e;">约 1.2 min</div><div class="sc-lbl">生成耗时</div></div>
+      </div>
+      <div style="font-size:13px;font-weight:600;color:#1c3a6e;margin-bottom:10px;">生成日志</div>
+      <div class="gen-log">
+        <div class="gli"><span class="gli-ico gli-ok">✓</span><span>第一章 - 封面及授权声明 <span style="color:#aaa;font-size:11px;margin-left:6px;">已生成</span></span></div>
+        <div class="gli"><span class="gli-ico gli-ok">✓</span><span>第一章 - 投标函 <span style="color:#aaa;font-size:11px;margin-left:6px;">已生成</span></span></div>
+        <div class="gli"><span class="gli-ico gli-ok">✓</span><span>第二章 - 商务响应条款 <span style="color:#aaa;font-size:11px;margin-left:6px;">已生成</span></span></div>
+        <div class="gli"><span class="gli-ico gli-ok">✓</span><span>第二章 - 偏离表 <span style="color:#aaa;font-size:11px;margin-left:6px;">已生成（36项响应）</span></span></div>
+        <div class="gli"><span class="gli-ico gli-ok">✓</span><span>第三章 - 企业资质文件 <span style="color:#aaa;font-size:11px;margin-left:6px;">从企业信息库自动填充</span></span></div>
+        <div class="gli"><span class="gli-ico gli-ok">✓</span><span>第三章 - 企业业绩证明 <span style="color:#aaa;font-size:11px;margin-left:6px;">匹配到3个类似业绩</span></span></div>
+        <div class="gli"><span class="gli-ico gli-ok">✓</span><span>第三章 - 项目班子人员 <span style="color:#aaa;font-size:11px;margin-left:6px;">从人员库自动填充</span></span></div>
+        <div class="gli"><span class="gli-ico gli-ok">✓</span><span>第四章 - 技术方案总述 <span style="color:#aaa;font-size:11px;margin-left:6px;">基于历史中标项目生成</span></span></div>
+        <div class="gli"><span class="gli-ico gli-ok">✓</span><span>第四章 - 施工进度计划 <span style="color:#aaa;font-size:11px;margin-left:6px;">已生成（甘特图格式）</span></span></div>
+        <div class="gli"><span class="gli-ico gli-ok">✓</span><span>第四章 - 质量保证措施 <span style="color:#aaa;font-size:11px;margin-left:6px;">已生成</span></span></div>
+        <div class="gli"><span class="gli-ico gli-warn">!</span><span style="color:#e07b3a;">第四章 - 安全文明施工方案 <span style="font-size:11px;margin-left:6px;">内容不完整，建议人工补充</span></span></div>
+        <div class="gli"><span class="gli-ico gli-warn">!</span><span style="color:#e07b3a;">第四章 - BIM应用方案 <span style="font-size:11px;margin-left:6px;">加分项（2分），内容为空，建议填写</span></span></div>
+        <div class="gli"><span class="gli-ico gli-ok">✓</span><span>第五章 - 工程量清单及报价 <span style="color:#aaa;font-size:11px;margin-left:6px;">基于历史单价自动测算，请财务核实</span></span></div>
+      </div>
+    </div>
+    <div class="sp-footer">
+      <button class="btn btn-def" onclick="goStep(2)">← 上一步</button>
+      <button class="btn btn-orange" onclick="goStep(4)">进入编辑完善 →</button>
+    </div>
+  </div>
+
+  <!-- ===== 步骤5：完成归档 ===== -->
+  <div id="stepPanel5" class="step-panel">
+    <div class="sp-phd">
+      <div class="sp-title" style="color:#27a65a;">投标文件已通过审批，准备归档</div>
+      <div class="sp-desc">请确认最终版本后提交归档，归档后文件将锁定，不可修改</div>
+    </div>
+    <div class="sp-body">
+      <div class="stat-cards">
+        <div class="sc-item"><div class="sc-num" style="color:#27a65a;">14</div><div class="sc-lbl">章节总数</div></div>
+        <div class="sc-item"><div class="sc-num" style="color:#27a65a;">v1.4</div><div class="sc-lbl">当前版本</div></div>
+        <div class="sc-item"><div class="sc-num" style="color:#27a65a;">通过</div><div class="sc-lbl">审批状态</div></div>
+        <div class="sc-item"><div class="sc-num" style="color:#1c3a6e;">3,160万</div><div class="sc-lbl">投标总报价</div></div>
+      </div>
+      <div class="sp-card">
+        <div class="sp-card-title">文档信息</div>
+        <table class="sp-itbl">
+          <tr><td>关联项目</td><td>某市政道路改造工程（一期）SZGC-2026-0524-001</td></tr>
+          <tr><td>文件版本</td><td>v1.4（最终版）</td></tr>
+          <tr><td>最后修改</td><td>2026-05-26 15:42</td></tr>
+          <tr><td>审批人</td><td>张三（项目经理）</td></tr>
+          <tr><td>审批时间</td><td>2026-05-26 16:00</td></tr>
+          <tr><td>投标截止</td><td style="color:#e07b3a;font-weight:600">2026-06-15 14:00（剩余20天）</td></tr>
+        </table>
+      </div>
+      <div class="sp-card">
+        <div class="sp-card-title">导出 &amp; 提交</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="alert('正本已导出为Word格式，共1份。')">导出正本（Word）</button>
+          <button class="btn btn-def" onclick="alert('副本已导出为Word格式，共3份。')">导出副本×3（Word）</button>
+          <button class="btn btn-def" onclick="alert('PDF版本已导出，可用于电子标书上传。')">导出PDF版本</button>
+          <button class="btn btn-def" onclick="document.getElementById('exportModal').classList.add('show')">导出偏离表</button>
+        </div>
+        <div style="margin-top:12px;font-size:12px;color:#aaa;">导出提示：建议先导出PDF预览确认无误，再打印正式纸质版本</div>
+      </div>
+    </div>
+    <div class="sp-footer">
+      <button class="btn btn-def" onclick="goStep(4)">← 返回编辑</button>
+      <button class="btn btn-green" onclick="alert('投标文件已成功归档！文档已锁定，归档记录可在"招投标项目管理"中查看。')">确认归档</button>
+    </div>
+  </div>
+
+  <div class="main-wrap" id="stepPanel4">
+    <!-- 左侧文档大纲 -->
+    <div class="outline-panel">
+      <div class="op-header">
+        文档大纲
+        <div class="op-sub">某市政道路改造工程（一期）</div>
+      </div>
+      <div class="outline-list">
+        <div class="ol-item chapter">第一章 投标书</div>
+        <div class="ol-item section active" onclick="showSection('cover')">封面及授权声明 <span class="ai-gen-badge">已生成</span></div>
+        <div class="ol-item section" onclick="showSection('letter')">投标函 <span class="ai-gen-badge">已生成</span></div>
+        <div class="ol-item chapter">第二章 商务响应</div>
+        <div class="ol-item section" onclick="showSection('biz')">商务响应条款 <span class="ai-gen-badge">已生成</span></div>
+        <div class="ol-item section" onclick="showSection('deviation')">偏离表 <span class="ai-gen-badge">已生成</span></div>
+        <div class="ol-item chapter">第三章 资质与业绩</div>
+        <div class="ol-item section" onclick="showSection('cert')">企业资质文件 <span class="ai-gen-badge">已填充</span></div>
+        <div class="ol-item section" onclick="showSection('perf')">企业业绩证明 <span class="ai-gen-badge">已填充</span></div>
+        <div class="ol-item section" onclick="showSection('team')">项目班子人员 <span class="ai-gen-badge">已填充</span></div>
+        <div class="ol-item chapter">第四章 技术标</div>
+        <div class="ol-item section" onclick="showSection('tech')">技术方案总述 <span class="ai-gen-badge">已生成</span></div>
+        <div class="ol-item section" onclick="showSection('plan')">施工进度计划 <span class="ai-gen-badge">已生成</span></div>
+        <div class="ol-item section" onclick="showSection('quality')">质量保证措施 <span class="ai-gen-badge">已生成</span></div>
+        <div class="ol-item section" onclick="showSection('safety')">安全文明施工方案 <span class="pending-badge">待完善</span></div>
+        <div class="ol-item section" onclick="showSection('bim')">BIM应用方案 <span class="pending-badge">待填写</span></div>
+        <div class="ol-item chapter">第五章 报价文件</div>
+        <div class="ol-item section" onclick="showSection('price')">工程量清单及报价 <span class="ai-gen-badge">已生成</span></div>
+      </div>
+    </div>
+
+    <!-- 中间内容区 -->
+    <div class="content-area">
+      <div class="ca-header">
+        <div style="display:flex;align-items:center;">
+          <div class="ca-title" id="sectionTitle">封面及授权声明</div>
+          <div class="ca-meta" id="sectionMeta">第一章 / 投标书</div>
+        </div>
+        <div class="ca-toolbar">
+          <button class="btn btn-def" onclick="document.getElementById('exportModal').classList.add('show')">导出偏离表</button>
+          <button class="btn btn-def" onclick="alert('草稿已保存，版本号：v1.4')">保存草稿</button>
+          <button class="btn btn-orange" onclick="alert('已提交至审批流程，请在"协同与审批"模块跟踪审批进度。')">提交审批</button>
+        </div>
+      </div>
+
+      <div class="ca-body" id="caBody">
+        <!-- 默认显示封面及授权声明 -->
+        <div class="doc-section">
+          <div class="ds-header">
+            <div class="ds-title">投标文件封面</div>
+            <div class="ds-actions">
+              <button class="btn btn-def" style="font-size:11px;padding:3px 10px;">AI重新生成</button>
+              <button class="btn btn-def" style="font-size:11px;padding:3px 10px;">手动编辑</button>
+            </div>
+          </div>
+          <div class="ds-body">
+            <div class="ai-tag">✦ AI已生成，可直接使用或手动修改</div>
+            <p style="text-align:center;font-size:16px;font-weight:700;margin-bottom:6px;">某市政道路改造工程（一期）</p>
+            <p style="text-align:center;font-size:14px;color:#555;margin-bottom:20px;">投 标 文 件</p>
+            <table>
+              <tr><th>项目名称</th><td>某市政道路改造工程（一期）</td></tr>
+              <tr><th>项目编号</th><td>SZGC-2026-0524-001</td></tr>
+              <tr><th>投标人</th><td>某建设工程有限公司</td></tr>
+              <tr><th>法定代表人</th><td>王建国</td></tr>
+              <tr><th>授权代理人</th><td>李明</td></tr>
+              <tr><th>联系电话</th><td>135-XXXX-XXXX</td></tr>
+              <tr><th>投标日期</th><td>2026年6月15日</td></tr>
+            </table>
+            <div class="edit-hint" onclick="alert('编辑功能：您可以修改封面中的企业信息、联系人等内容。')">+ 点击此处补充或修改封面内容</div>
+          </div>
+        </div>
+        <div class="doc-section">
+          <div class="ds-header">
+            <div class="ds-title">法定代表人授权委托书</div>
+            <div class="ds-actions">
+              <button class="btn btn-def" style="font-size:11px;padding:3px 10px;">手动编辑</button>
+            </div>
+          </div>
+          <div class="ds-body">
+            <div class="ai-tag">✦ AI已生成，需核实被授权人信息并加盖公章</div>
+            <p>本授权委托书声明：我 <strong>王建国</strong>，系 <strong>某建设工程有限公司</strong>（以下简称"投标人"）的法定代表人，现委托 <strong>李明</strong> 为我公司的合法代理人，就 <strong>某市政道路改造工程（一期）</strong>（项目编号：SZGC-2026-0524-001）投标事宜，以我公司名义处理一切与之有关的事务。</p>
+            <p>代理人无转委托权。代理期限：自本授权书签署之日起至本项目投标活动结束止。</p>
+            <p style="margin-top:20px;text-align:right;">投标人（公章）：__________________</p>
+            <p style="text-align:right;">法定代表人（签字）：________________</p>
+            <p style="text-align:right;">日期：2026年6月15日</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部工具栏 -->
+      <div class="bottom-bar">
+        <div class="bb-info">当前版本：v1.4 | 最后保存：2026-05-26 15:42 | 共 14 个章节，已完成 12 个</div>
+        <div class="bb-btns">
+          <button class="btn btn-def">预览全文</button>
+          <button class="btn btn-def" onclick="document.getElementById('exportModal').classList.add('show')">导出偏离表</button>
+          <button class="btn btn-green" onclick="alert('已提交至审批流程，请在"协同与审批"模块跟踪审批进度。')">完成编辑 · 提交审批</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右侧AI助手面板 -->
+    <div class="ai-panel">
+      <div class="aip-header">
+        <div class="aip-icon">✦</div>
+        <div class="aip-title">AI 助手</div>
+      </div>
+      <div class="aip-body">
+        <div class="ai-card">
+          <div class="ai-card-title"><span class="dot"></span>资质填充状态</div>
+          <div class="ai-card-body">
+            <div class="fill-item"><span class="fill-label">市政总承包一级</span><span class="fill-status ok">已匹配</span></div>
+            <div class="fill-item"><span class="fill-label">安全生产许可证</span><span class="fill-status ok">已匹配</span></div>
+            <div class="fill-item"><span class="fill-label">类似业绩（3个）</span><span class="fill-status ok">已填充</span></div>
+            <div class="fill-item"><span class="fill-label">项目经理资质</span><span class="fill-status ok">已匹配</span></div>
+            <div class="fill-item"><span class="fill-label">社保缴纳证明</span><span class="fill-status warn">待核实</span></div>
+            <div class="fill-item"><span class="fill-label">近三年财务报告</span><span class="fill-status ok">已填充</span></div>
+          </div>
+          <button class="ai-action" onclick="alert('已跳转至企业信息维护页面，请补充社保缴纳证明。')">前往企业信息补充</button>
+        </div>
+
+        <div class="ai-card">
+          <div class="ai-card-title"><span class="dot"></span>当前章节建议</div>
+          <div class="ai-card-body">
+            <ul>
+              <li>封面企业信息已自动填充，建议核实电话及联系人姓名</li>
+              <li>授权委托书需加盖法定代表人签名及公司公章</li>
+              <li>建议使用A4纸张正式打印并装订</li>
+            </ul>
+          </div>
+          <button class="ai-action" onclick="alert('AI重新生成该章节内容...')">AI重新生成本节</button>
+        </div>
+
+        <div class="ai-card">
+          <div class="ai-card-title"><span class="dot"></span>待完善提醒</div>
+          <div class="ai-card-body">
+            <ul>
+              <li style="color:#e07b3a">安全文明施工方案（待完善）</li>
+              <li style="color:#e07b3a">BIM应用方案（待填写，2分加分项）</li>
+            </ul>
+          </div>
+          <button class="ai-action" onclick="showSection('safety')">前往完善</button>
+        </div>
+
+        <div class="ai-card">
+          <div class="ai-card-title"><span class="dot"></span>评分点覆盖分析</div>
+          <div class="ai-card-body">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+              <div style="font-size:20px;font-weight:700;color:#1c3a6e;">88<span style="font-size:12px;color:#aaa;font-weight:normal;">/100</span></div>
+              <div style="font-size:11px;color:#555;">预估得分（基于当前内容）</div>
+            </div>
+            <ul>
+              <li>商务标报价竞争力：中等</li>
+              <li>技术标内容：已覆盖主要得分项</li>
+              <li>加分项BIM未覆盖：-2分</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 导出偏离表弹窗 -->
+  <div class="mmask" id="exportModal">
+    <div class="modal">
+      <div class="mhd">
+        <div class="mhd-title">导出偏离表</div>
+        <button class="mhd-close" onclick="document.getElementById('exportModal').classList.remove('show')">×</button>
+      </div>
+      <div class="mbd">
+        <div class="form-item">
+          <label class="form-label">导出格式</label>
+          <select class="form-select">
+            <option>Excel（.xlsx）</option>
+            <option>Word（.docx）</option>
+            <option>PDF（.pdf）</option>
+          </select>
+        </div>
+        <div class="form-item">
+          <label class="form-label">偏离表版本</label>
+          <select class="form-select">
+            <option>当前版本（v1.4，2026-05-26）</option>
+            <option>历史版本（v1.3，2026-05-25）</option>
+            <option>历史版本（v1.2，2026-05-24）</option>
+          </select>
+        </div>
+        <div style="background:#f7f9fc;border:1px solid #e0e6f0;border-radius:3px;padding:12px;font-size:12px;color:#555;line-height:1.6;">
+          <strong>偏离表包含内容：</strong><br>
+          招标文件要求逐项 vs 投标文件响应情况，共 36 项，其中：完全响应 32 项、部分响应 3 项、偏离 1 项（已标注）
+        </div>
+      </div>
+      <div class="mft">
+        <button class="btn btn-def" onclick="document.getElementById('exportModal').classList.remove('show')">取消</button>
+        <button class="btn btn-primary" onclick="document.getElementById('exportModal').classList.remove('show');alert('偏离表导出成功，文件已保存至下载目录。')">确认导出</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  var sections = {
+    cover: {title:'封面及授权声明', meta:'第一章 / 投标书'},
+    letter: {title:'投标函', meta:'第一章 / 投标书'},
+    biz:   {title:'商务响应条款', meta:'第二章 / 商务响应'},
+    deviation:{title:'偏离表', meta:'第二章 / 商务响应'},
+    cert:  {title:'企业资质文件', meta:'第三章 / 资质与业绩'},
+    perf:  {title:'企业业绩证明', meta:'第三章 / 资质与业绩'},
+    team:  {title:'项目班子人员', meta:'第三章 / 资质与业绩'},
+    tech:  {title:'技术方案总述', meta:'第四章 / 技术标'},
+    plan:  {title:'施工进度计划', meta:'第四章 / 技术标'},
+    quality:{title:'质量保证措施', meta:'第四章 / 技术标'},
+    safety:{title:'安全文明施工方案', meta:'第四章 / 技术标'},
+    bim:   {title:'BIM应用方案', meta:'第四章 / 技术标'},
+    price: {title:'工程量清单及报价', meta:'第五章 / 报价文件'}
+  };
+
+  var sectionContents = {
+    letter: '<div class="doc-section"><div class="ds-header"><div class="ds-title">投标函</div><div class="ds-actions"><button class="btn btn-def" style="font-size:11px;padding:3px 10px;">手动编辑</button></div></div><div class="ds-body"><div class="ai-tag">✦ AI已生成</div><p>致：某市交通运输局（招标人）</p><p>我方已仔细研究了 <strong>某市政道路改造工程（一期）</strong>（项目编号：SZGC-2026-0524-001）的招标文件，包括修改和补充文件（如有），现按招标文件要求，提交下列文件及说明：</p><p>1. 我方愿意以 <strong>人民币（大写）叁仟壹佰陆拾万整（¥ 31,600,000.00）</strong> 的投标总报价，按合同约定完成本工程的施工、竣工，并在质量保修期内对工程缺陷负责修复。</p><p>2. 我方承诺，若我方中标，将在接到中标通知书后 5 个工作日内与你方签署合同协议书，并按规定缴纳履约保证金。</p><p>3. 本投标文件从提交截止之日起，在 90 日的投标有效期内保持有效并对我方具有约束力。</p><p style="margin-top:20px;">投标人（公章）：__________________<br>法定代表人或授权代理人（签字）：________________<br>日期：2026年6月15日</p></div></div>',
+    tech: '<div class="doc-section"><div class="ds-header"><div class="ds-title">技术方案总述</div><div class="ds-actions"><button class="btn btn-def" style="font-size:11px;padding:3px 10px;">AI重新生成</button><button class="btn btn-def" style="font-size:11px;padding:3px 10px;">手动编辑</button></div></div><div class="ds-body"><div class="ai-tag">✦ AI已生成，建议技术负责人审核补充</div><p><strong>一、工程概况</strong></p><p>本工程为某市政道路改造工程（一期），改造范围包括主干道路面翻新、排水管网升级及沿线绿化改造。施工线路全长约3.6公里，设计等级为城市次干路，道路红线宽度30米。</p><p><strong>二、主要施工方案</strong></p><ul><li>路面施工采用机械化铣刨+摊铺工艺，减少施工对交通的影响，计划分段封闭施工，每段施工区间控制在500米以内。</li><li>排水管网采用定向钻进顶管工艺，减少开挖对道路及地下设施的影响。</li><li>夜间施工为主，白天恢复通行，确保市民出行最小影响。</li><li>设置临时导流措施，配合交警部门制定交通疏导方案。</li></ul><p><strong>三、工期安排</strong></p><p>计划工期18个月，分三个阶段实施：准备及路基处理（2个月）、路面改造施工（12个月）、收尾及验收（4个月）。</p></div></div>',
+    deviation: '<div class="doc-section"><div class="ds-header"><div class="ds-title">偏离表</div><div class="ds-actions"><button class="btn btn-orange" style="font-size:11px;padding:3px 10px;" onclick="document.getElementById(\'exportModal\').classList.add(\'show\')">导出Excel</button></div></div><div class="ds-body"><div class="ai-tag">✦ AI已自动生成，共36项，请逐项确认</div><table><thead><tr><th style="width:40px">序号</th><th>招标文件要求</th><th>投标文件响应</th><th style="width:60px">偏离情况</th></tr></thead><tbody><tr><td>1</td><td>市政公用工程施工总承包一级及以上资质</td><td>持有市政公用工程施工总承包一级资质证书（编号：XXX-2023-XXXX）</td><td style="color:#27a65a;font-weight:600">完全响应</td></tr><tr><td>2</td><td>投标有效期不少于90日</td><td>投标有效期为90日，自投标截止日起算</td><td style="color:#27a65a;font-weight:600">完全响应</td></tr><tr><td>3</td><td>工期18个月</td><td>计划工期18个月，详见施工进度计划</td><td style="color:#27a65a;font-weight:600">完全响应</td></tr><tr><td>4</td><td>质量保修期2年</td><td>承诺质量保修期2年，重要部位不少于5年</td><td style="color:#e07b3a;font-weight:600">正偏离</td></tr><tr><td>5</td><td>绿色施工方案（加分项）</td><td>提供绿色施工专项方案，详见附件</td><td style="color:#27a65a;font-weight:600">完全响应</td></tr><tr><td>6</td><td>BIM应用方案（加分项）</td><td>—</td><td style="color:#c45757;font-weight:600">未响应</td></tr></tbody></table></div></div>',
+    price: '<div class="doc-section"><div class="ds-header"><div class="ds-title">工程量清单及报价汇总</div><div class="ds-actions"><button class="btn btn-def" style="font-size:11px;padding:3px 10px;">手动调整</button></div></div><div class="ds-body"><div class="ai-tag">✦ AI已生成报价结构，财务人员需核实单价</div><table><thead><tr><th>清单编号</th><th>工程项目</th><th>单位</th><th>工程量</th><th>综合单价（元）</th><th>合价（万元）</th></tr></thead><tbody><tr><td>01.01</td><td>路面铣刨</td><td>m²</td><td>42,000</td><td>28.50</td><td>119.7</td></tr><tr><td>01.02</td><td>沥青混凝土路面铺设（5cm）</td><td>m²</td><td>42,000</td><td>185.00</td><td>777.0</td></tr><tr><td>02.01</td><td>排水管网（DN600顶管）</td><td>m</td><td>3,600</td><td>1,850.00</td><td>666.0</td></tr><tr><td>03.01</td><td>绿化改造及补种</td><td>m²</td><td>8,500</td><td>120.00</td><td>102.0</td></tr><tr><td>04.01</td><td>交通标线及标志</td><td>项</td><td>1</td><td>380,000</td><td>38.0</td></tr><tr><td colspan="5" style="text-align:right;font-weight:700;padding-right:10px;">投标总报价</td><td style="font-weight:700;color:#1c3a6e">3,160 万元</td></tr></tbody></table></div></div>',
+    safety:'<div class="doc-section"><div class="ds-header"><div class="ds-title">安全文明施工方案</div><div class="ds-actions"><button class="btn btn-orange" style="font-size:11px;padding:3px 10px;" onclick="alert(\'AI正在生成安全文明施工方案...\')">AI生成本节</button></div></div><div class="ds-body" style="min-height:200px;"><div style="padding:40px;text-align:center;color:#bbb;"><div style="font-size:36px;margin-bottom:12px">📝</div><div style="margin-bottom:16px;font-size:13px;">本节内容待完善，建议使用AI生成初稿后手动修改</div><button class="btn btn-orange" onclick="alert(\'AI正在生成安全文明施工方案...\')">AI生成安全文明施工方案</button></div></div></div>',
+    bim:'<div class="doc-section"><div class="ds-header"><div class="ds-title">BIM应用方案（加分项）</div><div class="ds-actions"><button class="btn btn-orange" style="font-size:11px;padding:3px 10px;" onclick="alert(\'AI正在生成BIM应用方案...\')">AI生成本节</button></div></div><div class="ds-body" style="min-height:200px;"><div style="padding:40px;text-align:center;color:#bbb;"><div style="font-size:36px;margin-bottom:12px">🏗</div><div style="margin-bottom:8px;font-size:13px;">BIM应用方案为加分项（2分），未提交将损失2分</div><div style="margin-bottom:16px;font-size:12px;color:#e07b3a;">建议填写，提升竞标得分</div><button class="btn btn-orange" onclick="alert(\'AI正在生成BIM应用方案...\')">AI生成BIM方案草稿</button></div></div></div>'
+  };
+
+  function showSection(key) {
+    document.querySelectorAll('.ol-item').forEach(function(e){e.classList.remove('active');});
+    event.currentTarget.classList.add('active');
+    var s = sections[key];
+    if(s){
+      document.getElementById('sectionTitle').textContent = s.title;
+      document.getElementById('sectionMeta').textContent = s.meta;
+    }
+    if(sectionContents[key]){
+      document.getElementById('caBody').innerHTML = sectionContents[key];
+    }
+  }
+
+  function goStep(n) {
+    [1,2,3,5].forEach(function(i){
+      var el = document.getElementById('stepPanel'+i);
+      if(el) el.style.display = 'none';
+    });
+    var mw = document.getElementById('stepPanel4');
+    mw.style.display = (n===4) ? 'flex' : 'none';
+    if(n!==4) {
+      var p = document.getElementById('stepPanel'+n);
+      if(p) p.style.display = 'flex';
+    }
+    document.querySelectorAll('.step[data-step]').forEach(function(el){
+      var sn = parseInt(el.getAttribute('data-step'));
+      var numEl = el.querySelector('.step-num');
+      el.className = 'step';
+      if(sn < n){ el.classList.add('done'); numEl.textContent = '✓'; }
+      else if(sn === n){ el.classList.add('active'); numEl.textContent = sn; }
+      else { numEl.textContent = sn; }
+    });
+    document.querySelectorAll('.step-line').forEach(function(el,i){
+      el.className = 'step-line';
+      if(n > i+1) el.classList.add('done');
+    });
+  }
+
+  function selProj(el) {
+    document.querySelectorAll('.proj-item').forEach(function(e){ e.classList.remove('sel'); });
+    el.classList.add('sel');
+  }
+
+  function selTpl(el) {
+    document.querySelectorAll('.tpl3-card').forEach(function(e){ e.classList.remove('sel'); });
+    el.classList.add('sel');
+  }
+
+  document.getElementById('exportModal').addEventListener('click',function(e){if(e.target===this)this.classList.remove('show');});
+</script>
+</body>
+</html>

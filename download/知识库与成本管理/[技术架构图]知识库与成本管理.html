@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>技术架构图 - 知识库与成本管理</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei","SimHei",sans-serif;background:#f0f2f8;min-height:100vh;padding:30px 40px;color:#333}
+.page-title{font-size:22px;font-weight:bold;color:#1c3a6e;text-align:center;margin-bottom:6px}
+.page-sub{font-size:13px;color:#888;text-align:center;margin-bottom:28px}
+
+.arch-wrap{background:#fff;border-radius:8px;box-shadow:0 2px 12px rgba(0,0,0,.08);padding:30px 36px 36px}
+
+.layer-label{font-size:14px;font-weight:bold;color:#fff;padding:8px 18px;border-radius:4px 4px 0 0;display:inline-block;margin-bottom:0}
+.layer-box{border-radius:0 0 6px 6px;padding:18px 20px;margin-bottom:20px}
+
+.l-frontend .layer-label{background:linear-gradient(135deg,#4a7fc1,#3a6db5)}
+.l-frontend .layer-box{background:#f0f4fa;border:1px solid #d0ddef;border-top:0}
+
+.l-gateway .layer-label{background:linear-gradient(135deg,#3aad6e,#2e9a5e)}
+.l-gateway .layer-box{background:#f0faf4;border:1px solid #c0e8d0;border-top:0}
+
+.l-service .layer-label{background:linear-gradient(135deg,#8a5fc8,#7a4fb8)}
+.l-service .layer-box{background:#f8f4ff;border:1px solid #e0d4f5;border-top:0}
+
+.l-data .layer-label{background:linear-gradient(135deg,#e07b3a,#d06a2a)}
+.l-data .layer-box{background:#fff8f0;border:1px solid #f0dcc8;border-top:0}
+
+.l-infra .layer-label{background:linear-gradient(135deg,#555,#444)}
+.l-infra .layer-box{background:#f5f5f5;border:1px solid #ddd;border-top:0}
+
+.mod-grid{display:grid;gap:12px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g5{grid-template-columns:repeat(5,1fr)}
+.g6{grid-template-columns:repeat(6,1fr)}
+.g7{grid-template-columns:repeat(7,1fr)}
+
+.mod-item{background:#fff;border:1px solid #e0e6f0;border-radius:4px;padding:10px 12px;text-align:center}
+.mod-item .mi-title{font-size:12px;font-weight:bold;color:#1c3a6e;margin-bottom:3px}
+.mod-item .mi-desc{font-size:10px;color:#888;line-height:1.3}
+.mod-item .mi-badge{display:inline-block;font-size:9px;padding:2px 8px;border-radius:10px;margin-top:3px}
+
+.badge-blue{background:#e8f0fd;color:#4a7fc1}
+.badge-green{background:#e8f8ef;color:#2eaa62}
+.badge-purple{background:#f3eeff;color:#8a5fc8}
+.badge-orange{background:#fff3e0;color:#e07b3a}
+.badge-red{background:#fef0f0;color:#c45757}
+.badge-teal{background:#e0f7fa;color:#25aac4}
+.badge-gold{background:#fffde6;color:#b8860b}
+
+.table-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.table-card{background:#fff;border:1px solid #f0dcc8;border-radius:4px;padding:8px 12px}
+.table-card .tc-name{font-size:11px;font-weight:bold;color:#92400e;margin-bottom:2px;font-family:Consolas,monospace}
+.table-card .tc-desc{font-size:9px;color:#888;line-height:1.3}
+.table-card .tc-fields{font-size:8px;color:#aaa;margin-top:2px;font-family:Consolas,monospace}
+
+.api-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.api-card{background:#fff;border:1px solid #c0e8d0;border-radius:4px;padding:8px 12px}
+.api-card .ac-method{display:inline-block;font-size:9px;font-weight:bold;padding:2px 6px;border-radius:3px;margin-right:4px}
+.ac-get{background:#e8f8ef;color:#2eaa62}
+.ac-post{background:#e8f0fd;color:#4a7fc1}
+.ac-put{background:#fff3e0;color:#e07b3a}
+.ac-del{background:#fef0f0;color:#c45757}
+.api-card .ac-path{font-size:10px;font-family:Consolas,monospace;color:#333;margin-bottom:2px}
+.api-card .ac-desc{font-size:9px;color:#888}
+
+.tag-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding-top:8px;border-top:1px dashed #dce3ef;margin-top:8px}
+.tag{display:inline-flex;align-items:center;gap:4px;padding:5px 14px;border-radius:20px;font-size:11px;font-weight:bold}
+</style>
+</head>
+<body>
+
+<div class="page-title">技术架构图</div>
+<div class="page-sub">AI智能招投标成本核控综合管理平台 · 知识库与成本管理模块（RAG增强版）</div>
+
+<div class="arch-wrap">
+
+  <!-- 前端展示层 -->
+  <div class="l-frontend">
+    <div class="layer-label">🖥️ 前端展示层</div>
+    <div class="layer-box">
+      <div class="mod-grid g5">
+        <div class="mod-item">
+          <div class="mi-title">Vue 2.6</div>
+          <div class="mi-desc">MVVM框架<br>组件化开发</div>
+          <span class="mi-badge badge-blue">核心框架</span>
+        </div>
+        <div class="mod-item">
+          <div class="mi-title">Element UI 2.15</div>
+          <div class="mi-desc">UI组件库<br>表格/表单/弹窗</div>
+          <span class="mi-badge badge-blue">UI库</span>
+        </div>
+        <div class="mod-item">
+          <div class="mi-title">ECharts 5.4</div>
+          <div class="mi-desc">图表可视化<br>柱状图/环形图</div>
+          <span class="mi-badge badge-teal">可视化</span>
+        </div>
+        <div class="mod-item">
+          <div class="mi-title">Vue Router</div>
+          <div class="mi-desc">前端路由<br>页面导航管理</div>
+          <span class="mi-badge badge-green">路由</span>
+        </div>
+        <div class="mod-item">
+          <div class="mi-title">Axios</div>
+          <div class="mi-desc">HTTP请求<br>RESTful接口调用</div>
+          <span class="mi-badge badge-green">通信</span>
+        </div>
+      </div>
+      <div class="mod-grid g5" style="margin-top:12px">
+        <div class="mod-item">
+          <div class="mi-title">RAG知识库页面</div>
+          <div class="mi-desc">知识库管理<br>知识文件管理</div>
+          <span class="mi-badge badge-teal">业务页面</span>
+        </div>
+        <div class="mod-item">
+          <div class="mi-title">知识子库页面</div>
+          <div class="mi-desc">5个子Tab<br>档案/案例/对手/标准/素材</div>
+          <span class="mi-badge badge-purple">业务页面</span>
+        </div>
+        <div class="mod-item">
+          <div class="mi-title">模板库页面</div>
+          <div class="mi-desc">2个子Tab<br>模板管理/分类管理</div>
+          <span class="mi-badge badge-purple">业务页面</span>
+        </div>
+        <div class="mod-item">
+          <div class="mi-title">成本分析页面</div>
+          <div class="mi-desc">4个子Tab<br>清单/历史/对比/报告</div>
+          <span class="mi-badge badge-purple">业务页面</span>
+        </div>
+        <div class="mod-item">
+          <div class="mi-title">项目知识挂载页面</div>
+          <div class="mi-desc">挂载管理<br>可用知识库浏览</div>
+          <span class="mi-badge badge-gold">业务页面</span>
+        </div>
+      </div>
+      <div class="mod-grid g4" style="margin-top:12px">
+        <div class="mod-item">
+          <div class="mi-title">容量查询组件</div>
+          <div class="mi-desc">容量进度条<br>已用/总量展示</div>
+          <span class="mi-badge badge-teal">RAG组件</span>
+        </div>
+        <div class="mod-item">
+          <div class="mi-title">向量化状态组件</div>
+          <div class="mi-desc">解析/向量化状态<br>进度/错误展示</div>
+          <span class="mi-badge badge-teal">RAG组件</span>
+        </div>
+        <div class="mod-item">
+          <div class="mi-title">偏差标签组件</div>
+          <div class="mi-desc">DeviationTag<br>偏差等级颜色标注</div>
+          <span class="mi-badge badge-orange">复用组件</span>
+        </div>
+        <div class="mod-item">
+          <div class="mi-title">公共组件</div>
+          <div class="mi-desc">PageContainer<br>SectionSubMenu</div>
+          <span class="mi-badge badge-orange">复用组件</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 网关/接口层 -->
+  <div class="l-gateway">
+    <div class="layer-label">🔀 接口网关层</div>
+    <div class="layer-box">
+      <div class="api-grid">
+        <div class="api-card">
+          <span class="ac-method ac-post">POST</span>
+          <div class="ac-path">/api/rag/kb</div>
+          <div class="ac-desc">创建RAG知识库</div>
+        </div>
+        <div class="api-card">
+          <span class="ac-method ac-post">POST</span>
+          <div class="ac-path">/api/rag/kb/upload</div>
+          <div class="ac-desc">上传知识文件</div>
+        </div>
+        <div class="api-card">
+          <span class="ac-method ac-post">POST</span>
+          <div class="ac-path">/api/rag/kb/search</div>
+          <div class="ac-desc">语义向量检索</div>
+        </div>
+        <div class="api-card">
+          <span class="ac-method ac-get">GET</span>
+          <div class="ac-path">/api/rag/capacity</div>
+          <div class="ac-desc">查询容量配额</div>
+        </div>
+        <div class="api-card">
+          <span class="ac-method ac-get">GET</span>
+          <div class="ac-path">/api/knowledge/list</div>
+          <div class="ac-desc">知识项分页列表</div>
+        </div>
+        <div class="api-card">
+          <span class="ac-method ac-post">POST</span>
+          <div class="ac-path">/api/knowledge</div>
+          <div class="ac-desc">新增知识项</div>
+        </div>
+        <div class="api-card">
+          <span class="ac-method ac-get">GET</span>
+          <div class="ac-path">/api/template/list</div>
+          <div class="ac-desc">模板分页列表</div>
+        </div>
+        <div class="api-card">
+          <span class="ac-method ac-post">POST</span>
+          <div class="ac-path">/api/template/reference/{id}</div>
+          <div class="ac-desc">引用模板生成副本</div>
+        </div>
+        <div class="api-card">
+          <span class="ac-method ac-get">GET</span>
+          <div class="ac-path">/api/cost/bom/{projectId}</div>
+          <div class="ac-desc">获取工程量清单</div>
+        </div>
+        <div class="api-card">
+          <span class="ac-method ac-post">POST</span>
+          <div class="ac-path">/api/cost/compare</div>
+          <div class="ac-desc">成本对比分析</div>
+        </div>
+        <div class="api-card">
+          <span class="ac-method ac-get">GET</span>
+          <div class="ac-path">/api/cost/report/{projectId}</div>
+          <div class="ac-desc">生成成本报告</div>
+        </div>
+        <div class="api-card">
+          <span class="ac-method ac-post">POST</span>
+          <div class="ac-path">/api/project-kb/mount</div>
+          <div class="ac-desc">挂载知识库到项目</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 后端服务层 -->
+  <div class="l-service">
+    <div class="layer-label">⚙️ 后端服务层</div>
+    <div class="layer-box">
+      <div class="mod-grid g5" style="margin-bottom:12px">
+        <div class="mod-item">
+          <div class="mi-title">RuoYi Framework</div>
+          <div class="mi-desc">权限/用户/角色<br>菜单/字典/日志</div>
+          <span class="mi-badge badge-purple">基础框架</span>
+        </div>
+        <div class="mod-item">
+          <div class="mi-title">Spring Boot</div>
+          <div class="mi-desc">自动配置<br>依赖注入/AOP</div>
+          <span class="mi-badge badge-purple">核心容器</span>
+        </div>
+        <div class="mod-item">
+          <div class="mi-title">MyBatis</div>
+          <div class="mi-desc">ORM映射<br>动态SQL/分页</div>
+          <span class="mi-badge badge-orange">持久层</span>
+        </div>
+        <div class="mod-item">
+          <div class="mi-title">Quartz</div>
+          <div class="mi-desc">定时任务调度<br>证书到期扫描</div>
+          <span class="mi-badge badge-orange">调度</span>
+        </div>
+        <div class="mod-item">
+          <div class="mi-title">Embedding Service</div>
+          <div class="mi-desc">文本向量化<br>分块/Embedding</div>
+          <span class="mi-badge badge-teal">RAG核心</span>
+        </div>
+      </div>
+      <div class="mod-grid g5" style="margin-bottom:12px">
+        <div class="mod-item">
+          <div class="mi-title">RagKnowledgeController</div>
+          <div class="mi-desc">RAG知识库接口<br>IRagKbService → RagKbMapper</div>
+          <span class="mi-badge badge-teal">RAG知识库</span>
+        </div>
+        <div class="mod-item">
+          <div class="mi-title">RagFileController</div>
+          <div class="mi-desc">知识文件接口<br>IRagFileService → RagFileMapper</div>
+          <span class="mi-badge badge-teal">RAG文件</span>
+        </div>
+        <div class="mod-item">
+          <div class="mi-title">KnowledgeController</div>
+          <div class="mi-desc">知识子库接口<br>IKnowledgeService → KnowledgeMapper</div>
+          <span class="mi-badge badge-blue">知识子库</span>
+        </div>
+        <div class="mod-item">
+          <div class="mi-title">TemplateController</div>
+          <div class="mi-desc">模板库接口<br>ITemplateService → TemplateMapper</div>
+          <span class="mi-badge badge-green">模板库</span>
+        </div>
+        <div class="mod-item">
+          <div class="mi-title">CostController</div>
+          <div class="mi-desc">成本分析接口<br>ICostService → CostMapper</div>
+          <span class="mi-badge badge-purple">成本分析</span>
+        </div>
+      </div>
+      <div class="mod-grid g5">
+        <div class="mod-item">
+          <div class="mi-title">ProjectKbMountController</div>
+          <div class="mi-desc">项目挂载接口<br>IProjectKbMountService</div>
+          <span class="mi-badge badge-gold">项目挂载</span>
+        </div>
+        <div class="mod-item">
+          <div class="mi-title">VectorTaskService</div>
+          <div class="mi-desc">向量化任务调度<br>异步解析/向量化</div>
+          <span class="mi-badge badge-teal">RAG任务</span>
+        </div>
+        <div class="mod-item">
+          <div class="mi-title">CompetitorMapper</div>
+          <div class="mi-desc">竞争对手数据访问<br>CompetitorBidRecordMapper</div>
+          <span class="mi-badge badge-red">Mapper</span>
+        </div>
+        <div class="mod-item">
+          <div class="mi-title">CostBomMapper</div>
+          <div class="mi-desc">工程量清单数据访问<br>CostHistoryMapper</div>
+          <span class="mi-badge badge-red">Mapper</span>
+        </div>
+        <div class="mod-item">
+          <div class="mi-title">CostReportMapper</div>
+          <div class="mi-desc">成本报告数据访问<br>DeadlineWarningJob</div>
+          <span class="mi-badge badge-red">Mapper</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 数据存储层 -->
+  <div class="l-data">
+    <div class="layer-label">💾 数据存储层</div>
+    <div class="layer-box">
+      <div class="table-grid">
+        <div class="table-card">
+          <div class="tc-name">rag_knowledge_base</div>
+          <div class="tc-desc">RAG知识库主表</div>
+          <div class="tc-fields">id, name, attr, collection_name, vector_count</div>
+        </div>
+        <div class="table-card">
+          <div class="tc-name">rag_knowledge_file</div>
+          <div class="tc-desc">知识库文件表</div>
+          <div class="tc-fields">id, kb_id, parse_status, vector_status, chunks</div>
+        </div>
+        <div class="table-card">
+          <div class="tc-name">rag_capacity</div>
+          <div class="tc-desc">容量配置表</div>
+          <div class="tc-fields">id, owner_type, total_capacity, used_capacity</div>
+        </div>
+        <div class="table-card">
+          <div class="tc-name">rag_vector_task</div>
+          <div class="tc-desc">向量化任务表</div>
+          <div class="tc-fields">id, kb_id, file_id, task_type, status</div>
+        </div>
+        <div class="table-card">
+          <div class="tc-name">project_knowledge_base_mount</div>
+          <div class="tc-desc">项目知识库挂载关系</div>
+          <div class="tc-fields">id, project_id, kb_id, mount_user</div>
+        </div>
+        <div class="table-card">
+          <div class="tc-name">bid_knowledge_item</div>
+          <div class="tc-desc">知识条目表</div>
+          <div class="tc-fields">id, item_type, name, industry, status</div>
+        </div>
+        <div class="table-card">
+          <div class="tc-name">bid_template</div>
+          <div class="tc-desc">模板主表</div>
+          <div class="tc-fields">id, name, category_id, status, file_path</div>
+        </div>
+        <div class="table-card">
+          <div class="tc-name">bid_template_category</div>
+          <div class="tc-desc">模板分类表</div>
+          <div class="tc-fields">id, name, industry, description</div>
+        </div>
+        <div class="table-card">
+          <div class="tc-name">bid_cost_bom</div>
+          <div class="tc-desc">工程量清单表</div>
+          <div class="tc-fields">id, project_id, total_amount, budget_limit</div>
+        </div>
+        <div class="table-card">
+          <div class="tc-name">bid_cost_bom_item</div>
+          <div class="tc-desc">清单条目表</div>
+          <div class="tc-fields">id, bom_id, item_name, unit, quantity, unit_price</div>
+        </div>
+        <div class="table-card">
+          <div class="tc-name">bid_cost_history</div>
+          <div class="tc-desc">历史成本库</div>
+          <div class="tc-fields">id, project_id, industry, total_cost</div>
+        </div>
+        <div class="table-card">
+          <div class="tc-name">bid_cost_history_item</div>
+          <div class="tc-desc">历史成本条目</div>
+          <div class="tc-fields">id, history_id, item_name, unit, quantity, unit_price</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 基础设施层 -->
+  <div class="l-infra">
+    <div class="layer-label">🏗️ 基础设施层</div>
+    <div class="layer-box">
+      <div class="mod-grid g7">
+        <div class="mod-item">
+          <div class="mi-title">MySQL</div>
+          <div class="mi-desc">关系型数据库<br>12张业务表</div>
+        </div>
+        <div class="mod-item">
+          <div class="mi-title">Milvus</div>
+          <div class="mi-desc">向量数据库<br>语义检索/Embedding</div>
+        </div>
+        <div class="mod-item">
+          <div class="mi-title">Redis</div>
+          <div class="mi-desc">缓存/会话<br>Token管理</div>
+        </div>
+        <div class="mod-item">
+          <div class="mi-title">MinIO</div>
+          <div class="mi-desc">文件存储<br>知识文件/模板文件</div>
+        </div>
+        <div class="mod-item">
+          <div class="mi-title">Nginx</div>
+          <div class="mi-desc">反向代理<br>静态资源</div>
+        </div>
+        <div class="mod-item">
+          <div class="mi-title">JWT</div>
+          <div class="mi-desc">令牌认证<br>接口鉴权</div>
+        </div>
+        <div class="mod-item">
+          <div class="mi-title">Log</div>
+          <div class="mi-desc">操作日志<br>异常日志</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部标签 -->
+  <div class="tag-row">
+    <span class="tag badge-teal" style="background:#e0f7fa;color:#25aac4">Milvus向量检索</span>
+    <span class="tag badge-blue" style="background:#e8f0fd;color:#4a7fc1">前后端分离</span>
+    <span class="tag badge-green" style="background:#e8f8ef;color:#2eaa62">RESTful API</span>
+    <span class="tag badge-purple" style="background:#f3eeff;color:#8a5fc8">RuoYi框架</span>
+    <span class="tag badge-orange" style="background:#fff3e0;color:#e07b3a">MyBatis ORM</span>
+    <span class="tag badge-red" style="background:#fef0f0;color:#c45757">RBAC权限</span>
+    <span class="tag badge-gold" style="background:#fffde6;color:#b8860b">MCP工具集成</span>
+  </div>
+
+</div>
+
+</body>
+</html>

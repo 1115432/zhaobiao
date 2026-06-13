@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>竞争对手库</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei","SimHei","PingFang SC",sans-serif;font-size:13px;background:#f5f6f8;color:#333;height:100vh;overflow:hidden}
+.page-wrap{display:flex;flex-direction:column;height:100vh}
+.page-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background:#fff;border-bottom:1px solid #e0e6f0;flex-shrink:0}
+.page-title{font-size:16px;font-weight:bold;color:#1c3a6e;border-left:4px solid #1c3a6e;padding-left:10px}
+.btn{display:inline-flex;align-items:center;gap:4px;padding:6px 16px;font-size:12px;border-radius:3px;cursor:pointer;border:1px solid;transition:all .12s}
+.btn-primary{background:#1c3a6e;color:#fff;border-color:#1c3a6e}
+.btn-primary:hover{background:#254d91}
+.btn-default{background:#fff;color:#555;border-color:#ccc}
+.btn-default:hover{background:#f5f5f5}
+.btn-danger{background:#fff;color:#e74c3c;border-color:#e74c3c}
+.btn-danger:hover{background:#fdf0ef}
+.toolbar{display:flex;align-items:center;gap:8px;padding:10px 20px;background:#fff;border-bottom:1px solid #e0e6f0;flex-shrink:0;flex-wrap:wrap}
+.search-input{border:1px solid #ccc;border-radius:3px;padding:5px 10px;font-size:12px;width:180px;outline:none}
+.search-input:focus{border-color:#4a7fc1}
+.select-input{border:1px solid #ccc;border-radius:3px;padding:5px 8px;font-size:12px;outline:none;background:#fff;min-width:100px}
+.content-area{flex:1;overflow-y:auto;padding:16px 20px}
+.table-wrap{background:#fff;border:1px solid #e0e6f0;border-radius:4px;overflow:hidden}
+table{width:100%;border-collapse:collapse}
+thead{background:#f7f8fc}
+th{padding:10px 12px;font-size:12px;font-weight:600;color:#333;text-align:left;border-bottom:1px solid #e0e6f0;white-space:nowrap}
+td{padding:10px 12px;font-size:12px;color:#444;border-bottom:1px solid #f0f2f5}
+tr:hover td{background:#f8fafd}
+.tag{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:500}
+.tag-blue{background:#e8f0fe;color:#1c3a6e}
+.tag-green{background:#e8f5e9;color:#2e7d32}
+.tag-orange{background:#fff3e0;color:#e65100}
+.tag-red{background:#fce4ec;color:#c62828}
+.tag-gray{background:#f0f0f0;color:#666}
+.tag-purple{background:#f3e5f5;color:#7b1fa2}
+.action-link{color:#4a7fc1;cursor:pointer;font-size:12px;text-decoration:none;margin-right:8px}
+.action-link:hover{text-decoration:underline;color:#1c3a6e}
+.action-link.danger{color:#e74c3c}
+.pagination{display:flex;align-items:center;justify-content:flex-end;padding:12px 16px;gap:6px;font-size:12px;color:#888}
+.pagination .pg-btn{padding:4px 10px;border:1px solid #ddd;border-radius:3px;cursor:pointer;background:#fff;font-size:12px}
+.pagination .pg-btn:hover{background:#f0f4fc;border-color:#4a7fc1;color:#1c3a6e}
+.pagination .pg-btn.active{background:#1c3a6e;color:#fff;border-color:#1c3a6e}
+.pagination .pg-info{color:#888;margin-right:8px}
+
+/* 弹窗 */
+.modal-mask{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:1000;display:none;align-items:center;justify-content:center}
+.modal-mask.show{display:flex}
+.modal-box{background:#fff;border-radius:6px;width:680px;max-height:85vh;display:flex;flex-direction:column;box-shadow:0 8px 30px rgba(0,0,0,.15)}
+.modal-header{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid #e0e6f0}
+.modal-header h3{font-size:15px;color:#1c3a6e;margin:0}
+.modal-close{cursor:pointer;font-size:18px;color:#999;line-height:1}
+.modal-close:hover{color:#333}
+.modal-body{padding:20px;overflow-y:auto;flex:1}
+.modal-footer{display:flex;justify-content:flex-end;gap:8px;padding:12px 20px;border-top:1px solid #e0e6f0}
+.form-group{margin-bottom:14px}
+.form-label{display:block;font-size:12px;color:#555;margin-bottom:4px;font-weight:500}
+.form-input{width:100%;border:1px solid #ccc;border-radius:3px;padding:6px 10px;font-size:12px;outline:none}
+.form-input:focus{border-color:#4a7fc1}
+.form-textarea{width:100%;border:1px solid #ccc;border-radius:3px;padding:6px 10px;font-size:12px;outline:none;resize:vertical;min-height:80px}
+.form-select{width:100%;border:1px solid #ccc;border-radius:3px;padding:6px 10px;font-size:12px;outline:none;background:#fff}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.detail-item{padding:8px 12px;background:#f8f9fc;border-radius:3px}
+.detail-item .dl{font-size:11px;color:#999;margin-bottom:2px}
+.detail-item .dv{font-size:13px;color:#333;font-weight:500}
+.analyze-box{padding:12px;background:#fff7e6;border:1px solid #ffd591;border-radius:4px;font-size:13px;color:#8a6d3b;line-height:1.6;margin:12px 0}
+.strength-box{padding:12px;background:#e8f5e9;border:1px solid #c8e6c9;border-radius:4px;font-size:13px;color:#2e7d32;line-height:1.6;margin:12px 0}
+.weakness-box{padding:12px;background:#fce4ec;border:1px solid #f8bbd0;border-radius:4px;font-size:13px;color:#c62828;line-height:1.6;margin:12px 0}
+.stat-row{display:flex;gap:16px;margin:12px 0}
+.stat-card{flex:1;text-align:center;padding:12px;background:#f0f4fc;border-radius:4px}
+.stat-card .sv{font-size:20px;font-weight:700;color:#1c3a6e}
+.stat-card .sk{font-size:11px;color:#888;margin-top:4px}
+</style>
+</head>
+<body>
+<div class="page-wrap">
+  <div class="page-header">
+    <div class="page-title">竞争对手库</div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-primary" onclick="openAddModal()">新增对手档案</button>
+      <button class="btn btn-default" onclick="location.reload()">刷新</button>
+    </div>
+  </div>
+  <div class="toolbar">
+    <input class="search-input" id="searchName" type="text" placeholder="企业名称">
+    <select class="select-input" id="filterIndustry">
+      <option value="">行业</option>
+      <option value="安防">安防</option>
+      <option value="信息化">信息化</option>
+      <option value="环保">环保</option>
+      <option value="建筑">建筑</option>
+      <option value="能源">能源</option>
+    </select>
+    <button class="btn btn-primary" onclick="doSearch()">查询</button>
+    <button class="btn btn-default" onclick="resetSearch()">重置</button>
+  </div>
+  <div class="content-area">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:40px"><input type="checkbox" id="checkAll" onclick="toggleAll(this)"></th>
+            <th>企业名称</th>
+            <th>行业</th>
+            <th>竞争力评级</th>
+            <th>历史参标次数</th>
+            <th>中标次数</th>
+            <th>中标率</th>
+            <th>更新时间</th>
+            <th style="width:160px">操作</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+    <div class="pagination" id="pagination"></div>
+  </div>
+</div>
+
+<!-- 详情弹窗 -->
+<div class="modal-mask" id="detailModal">
+  <div class="modal-box" style="width:740px">
+    <div class="modal-header">
+      <h3 id="detailTitle">对手详情</h3>
+      <span class="modal-close" onclick="closeModal('detailModal')">&times;</span>
+    </div>
+    <div class="modal-body" id="detailBody"></div>
+    <div class="modal-footer">
+      <button class="btn btn-default" onclick="closeModal('detailModal')">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- 新增/编辑弹窗 -->
+<div class="modal-mask" id="editModal">
+  <div class="modal-box" style="width:560px">
+    <div class="modal-header">
+      <h3 id="editTitle">新增对手档案</h3>
+      <span class="modal-close" onclick="closeModal('editModal')">&times;</span>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">企业名称 <span style="color:#e74c3c">*</span></label>
+        <input class="form-input" id="editName" placeholder="请输入企业名称">
+      </div>
+      <div class="form-group">
+        <label class="form-label">行业 <span style="color:#e74c3c">*</span></label>
+        <select class="form-select" id="editIndustry">
+          <option value="">请选择行业</option>
+          <option value="安防">安防</option>
+          <option value="信息化">信息化</option>
+          <option value="环保">环保</option>
+          <option value="建筑">建筑</option>
+          <option value="能源">能源</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">竞争力评级</label>
+        <select class="form-select" id="editLevel">
+          <option value="强">强</option>
+          <option value="中">中</option>
+          <option value="弱">弱</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">优势分析</label>
+        <textarea class="form-textarea" id="editStrength" rows="3" placeholder="该对手的核心竞争优势"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">劣势分析</label>
+        <textarea class="form-textarea" id="editWeakness" rows="3" placeholder="该对手的薄弱环节"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-default" onclick="closeModal('editModal')">取消</button>
+      <button class="btn btn-primary" onclick="submitEdit()">保存</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var mockData=[
+  {id:1,name:'华信达安防科技有限公司',industry:'安防',level:'强',bidCount:28,winCount:12,winRate:'42.9%',time:'2026-05-10',strength:'拥有自主消防监测平台，技术方案成熟；与多家大型国企建立长期合作关系；报价策略灵活，善于以增值服务取胜。',weakness:'项目交付周期偏长，曾有延期记录；售后服务响应速度一般；中小型项目参与较少。'},
+  {id:2,name:'中科信达信息技术有限公司',industry:'信息化',level:'强',bidCount:35,winCount:15,winRate:'42.9%',time:'2026-04-28',strength:'智慧校园/政务信息化领域深耕多年，案例丰富；技术团队规模大，研发能力强；与主流硬件厂商有战略合作。',weakness:'报价偏高，中小客户竞争力不足；定制化能力有限，偏标准化交付；跨行业拓展缓慢。'},
+  {id:3,name:'绿源环保科技有限公司',industry:'环保',level:'中',bidCount:18,winCount:6,winRate:'33.3%',time:'2026-04-15',strength:'环保监测设备性价比高；区域市场覆盖好，本地化服务能力强。',weakness:'高端项目经验不足；技术方案创新性一般；品牌知名度较低。'},
+  {id:4,name:'鼎盛建筑工程集团',industry:'建筑',level:'强',bidCount:42,winCount:20,winRate:'47.6%',time:'2026-03-20',strength:'资质齐全，特级资质；大型项目施工经验丰富；资金实力雄厚，可垫资施工。',weakness:'信息化程度低，智慧工地方案弱；中小型项目成本控制不佳；跨区域项目管理能力待提升。'},
+  {id:5,name:'瑞能能源技术股份有限公司',industry:'能源',level:'中',bidCount:15,winCount:5,winRate:'33.3%',time:'2026-02-18',strength:'管道检测领域有专利技术；与中石油/中石化有合作基础。',weakness:'业务范围窄，仅限管道检测；商务报价偏高；团队规模小，大型项目承接能力有限。'},
+  {id:6,name:'博远智能系统有限公司',industry:'信息化',level:'弱',bidCount:8,winCount:2,winRate:'25.0%',time:'2026-01-10',strength:'报价低，性价比策略明确；小型项目响应速度快。',weakness:'技术实力弱，方案深度不足；缺乏大型项目案例；售后服务体系不完善。'}
+];
+
+var filtered=mockData.slice();
+var editIdx=-1;
+var pageSize=10;
+var currentPage=1;
+
+function levelTag(l){
+  if(l==='强') return '<span class="tag tag-red">强</span>';
+  if(l==='中') return '<span class="tag tag-orange">中</span>';
+  return '<span class="tag tag-green">弱</span>';
+}
+
+function renderTable(){
+  var start=(currentPage-1)*pageSize;
+  var pageData=filtered.slice(start,start+pageSize);
+  var html='';
+  pageData.forEach(function(d,i){
+    html+='<tr>';
+    html+='<td><input type="checkbox" class="row-check"></td>';
+    html+='<td style="color:#1c3a6e;cursor:pointer;font-weight:500" onclick="showDetail('+(start+i)+')">'+d.name+'</td>';
+    html+='<td>'+d.industry+'</td>';
+    html+='<td>'+levelTag(d.level)+'</td>';
+    html+='<td>'+d.bidCount+'</td>';
+    html+='<td>'+d.winCount+'</td>';
+    html+='<td style="font-weight:600">'+d.winRate+'</td>';
+    html+='<td>'+d.time+'</td>';
+    html+='<td>';
+    html+='<a class="action-link" onclick="showDetail('+(start+i)+')">详情</a>';
+    html+='<a class="action-link" onclick="openEditModal('+(start+i)+')">编辑</a>';
+    html+='<a class="action-link danger" onclick="deleteItem('+(start+i)+')">删除</a>';
+    html+='</td></tr>';
+  });
+  if(pageData.length===0) html='<tr><td colspan="9" style="text-align:center;padding:40px;color:#bbb">暂无数据</td></tr>';
+  document.getElementById('tableBody').innerHTML=html;
+  renderPagination();
+}
+
+function renderPagination(){
+  var total=filtered.length;
+  var pages=Math.ceil(total/pageSize)||1;
+  var html='<span class="pg-info">共 '+total+' 条</span>';
+  for(var i=1;i<=pages;i++) html+='<span class="pg-btn'+(i===currentPage?' active':'')+'" onclick="goPage('+i+')">'+i+'</span>';
+  document.getElementById('pagination').innerHTML=html;
+}
+
+function goPage(p){currentPage=p;renderTable()}
+function toggleAll(el){document.querySelectorAll('.row-check').forEach(function(c){c.checked=el.checked})}
+
+function doSearch(){
+  var name=document.getElementById('searchName').value.trim().toLowerCase();
+  var industry=document.getElementById('filterIndustry').value;
+  filtered=mockData.filter(function(d){
+    if(name && d.name.toLowerCase().indexOf(name)<0) return false;
+    if(industry && d.industry!==industry) return false;
+    return true;
+  });
+  currentPage=1;renderTable();
+}
+
+function resetSearch(){
+  document.getElementById('searchName').value='';
+  document.getElementById('filterIndustry').value='';
+  filtered=mockData.slice();currentPage=1;renderTable();
+}
+
+function showDetail(idx){
+  var d=filtered[idx];
+  document.getElementById('detailTitle').textContent=d.name;
+  var html='<div class="detail-grid">';
+  html+='<div class="detail-item"><div class="dl">企业名称</div><div class="dv">'+d.name+'</div></div>';
+  html+='<div class="detail-item"><div class="dl">行业</div><div class="dv">'+d.industry+'</div></div>';
+  html+='<div class="detail-item"><div class="dl">竞争力评级</div><div class="dv">'+levelTag(d.level)+'</div></div>';
+  html+='<div class="detail-item"><div class="dl">更新时间</div><div class="dv">'+d.time+'</div></div>';
+  html+='</div>';
+  html+='<div class="stat-row"><div class="stat-card"><div class="sv">'+d.bidCount+'</div><div class="sk">历史参标次数</div></div><div class="stat-card"><div class="sv">'+d.winCount+'</div><div class="sk">中标次数</div></div><div class="stat-card"><div class="sv">'+d.winRate+'</div><div class="sk">中标率</div></div></div>';
+  html+='<div style="font-size:13px;font-weight:600;color:#2e7d32;margin:10px 0 6px">优势分析</div>';
+  html+='<div class="strength-box">'+d.strength+'</div>';
+  html+='<div style="font-size:13px;font-weight:600;color:#c62828;margin:10px 0 6px">劣势分析</div>';
+  html+='<div class="weakness-box">'+d.weakness+'</div>';
+  document.getElementById('detailBody').innerHTML=html;
+  openModal('detailModal');
+}
+
+function openAddModal(){
+  editIdx=-1;
+  document.getElementById('editTitle').textContent='新增对手档案';
+  document.getElementById('editName').value='';
+  document.getElementById('editIndustry').value='';
+  document.getElementById('editLevel').value='中';
+  document.getElementById('editStrength').value='';
+  document.getElementById('editWeakness').value='';
+  openModal('editModal');
+}
+
+function openEditModal(idx){
+  editIdx=idx;
+  var d=filtered[idx];
+  document.getElementById('editTitle').textContent='编辑对手档案';
+  document.getElementById('editName').value=d.name;
+  document.getElementById('editIndustry').value=d.industry;
+  document.getElementById('editLevel').value=d.level;
+  document.getElementById('editStrength').value=d.strength;
+  document.getElementById('editWeakness').value=d.weakness;
+  openModal('editModal');
+}
+
+function submitEdit(){
+  var name=document.getElementById('editName').value.trim();
+  var industry=document.getElementById('editIndustry').value;
+  if(!name||!industry){alert('请填写企业名称和行业');return;}
+  closeModal('editModal');
+  alert('保存成功');
+}
+
+function deleteItem(idx){
+  if(confirm('确定删除该对手档案？')){
+    alert('删除成功');
+  }
+}
+
+function openModal(id){document.getElementById(id).classList.add('show')}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+document.querySelectorAll('.modal-mask').forEach(function(m){m.addEventListener('click',function(e){if(e.target===m)m.classList.remove('show')})});
+
+renderTable();
+</script>
+</body>
+</html>

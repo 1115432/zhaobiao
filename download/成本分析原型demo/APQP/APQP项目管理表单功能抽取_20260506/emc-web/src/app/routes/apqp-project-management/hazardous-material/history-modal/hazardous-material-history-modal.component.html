@@ -1,0 +1,75 @@
+<div class="history-header">
+  <div class="header-item">
+    <span class="label">客户名称:</span>
+    <span class="value">{{ customerName }}</span>
+  </div>
+  <div class="header-item">
+    <span class="label">客户代码:</span>
+    <span class="value">{{ customerCode }}</span>
+  </div>
+  <div class="header-item">
+    <span class="label">文件名称:</span>
+    <span class="value">{{ fileName }}</span>
+  </div>
+  <div class="header-item">
+    <span class="label">当前版本:</span>
+    <span class="value">
+      <nz-tag [nzColor]="'blue'">{{ currentVersion }}</nz-tag>
+    </span>
+  </div>
+</div>
+
+<nz-table
+  class="history-table"
+  [nzData]="history"
+  [nzFrontPagination]="false"
+  [nzShowPagination]="false"
+  [nzNoResult]="noResultTpl"
+  [nzScroll]="{ y: 'calc(80vh - 220px)' }"
+  [nzLoading]="historyLoading"
+  nzSize="small"
+>
+  <thead>
+    <tr>
+      <th nzWidth="250px">文件名称</th>
+      <th nzWidth="80px">版本号</th>
+      <th nzWidth="100px">状态</th>
+      <th nzWidth="160px">更新时间</th>
+      <th nzWidth="100px">更新人</th>
+      <th nzWidth="100px">文件大小</th>
+      <th>备注</th>
+      <th nzWidth="80px">操作</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let item of history">
+      <td>
+        <span class="file-name" [title]="item.fileName">{{ item.fileName }}</span>
+      </td>
+      <td>
+        <nz-tag [nzColor]="'blue'">{{ item.version }}</nz-tag>
+      </td>
+      <td>
+        <span class="status-badge" [class.status-current]="item.status === '当前版本'" [class.status-history]="item.status !== '当前版本'">
+          {{ item.status }}
+        </span>
+      </td>
+      <td>{{ item.updateTime }}</td>
+      <td>{{ item.updaterName }}</td>
+      <td>{{ item.fileSize }}</td>
+      <td>
+        <span class="description" [title]="item.description || ''">{{ item.description }}</span>
+      </td>
+      <td>
+        <a (click)="viewFile(item.fileUuid, item.fileName)" class="download-link">
+          <i nz-icon nzType="download"></i>
+          下载
+        </a>
+      </td>
+    </tr>
+  </tbody>
+
+  <ng-template #noResultTpl>
+    <nz-empty nzNotFoundContent="暂无历史记录"></nz-empty>
+  </ng-template>
+</nz-table>

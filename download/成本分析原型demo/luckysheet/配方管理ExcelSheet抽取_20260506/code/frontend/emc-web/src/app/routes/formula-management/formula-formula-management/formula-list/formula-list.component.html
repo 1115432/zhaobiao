@@ -1,0 +1,562 @@
+    <div class="mat-layout-shadow">
+        <div class="mat-layout-title">
+            <div class="title-left">
+                <span>配方管理</span>
+                <!-- 搜索表单 -->
+                <form class="title-search-form" [formGroup]="searchForm" (ngSubmit)="handleSearch()">
+                    <label class="title-search-label">配方型号</label>
+                    <input
+                        type="text"
+                        class="form-input"
+                        formControlName="formulaModel"
+                        placeholder="请输入配方型号"
+                        style="width: 200px;">
+                    <div class="admin-only" [class.show]="isAdmin">
+                        <label class="title-search-label">人员筛选</label>
+                        <select
+                            class="form-input"
+                            formControlName="createBy"
+                            style="width: 150px;">
+                            <option value="">全部</option>
+                            <option *ngFor="let user of userList" [value]="user.id">{{ user.name || user.userName }}</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-sm">
+                        <span>查询</span>
+                    </button>
+                    <button type="button" class="btn btn-sm" (click)="handleReset()">
+                        <span>重置</span>
+                    </button>
+                </form>
+            </div>
+            <div class="title-right">
+                <button type="button" class="btn btn-primary btn-sm" (click)="saveFormulaData()" [disabled]="saving">
+                    <span *ngIf="!saving">保存</span>
+                    <span *ngIf="saving">保存中...</span>
+                </button>
+                <!-- <button type="button" class="btn btn-sm" (click)="resetFormulaData()">
+                    <span>重置</span>
+                </button> -->
+                <button type="button" class="btn btn-primary btn-sm" (click)="handleCreate()">
+                    <span class="btn-icon">+</span>
+                    <span>新增配方</span>
+                </button>
+                <button type="button" class="btn btn-sm" (click)="handleImport()">
+                    <span>导入数据</span>
+                </button>
+                <button type="button" class="btn btn-primary btn-sm" (click)="openComparisonModal()">
+                    <span>数据对比</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 左右分栏布局 -->
+        <div class="main-content-layout">
+            <!-- 左侧树形结构 -->
+            <div class="tree-sidebar" #treeSidebar>
+                <!-- 树形节点 -->
+                <div *ngIf="!isLoading && treeData.length === 0" style="padding: 20px; text-align: center; color: #999;">
+                    暂无数据
+                </div>
+                <div *ngIf="!isLoading && treeData.length > 0">
+                    <!-- 管理员：显示用户节点和配方节点 -->
+                    <ng-container *ngIf="isAdmin">
+                        <div *ngFor="let userNode of treeData" class="tree-node-container">
+                            <!-- 用户节点 -->
+                            <div
+                                class="tree-node tree-node-user"
+                                [class.active]="false"
+                        [attr.data-level]="0"
+                                (click)="handleTreeNodeClick(userNode, 'user')">
+                        <div class="tree-node-content">
+                                    <span class="tree-node-icon"
+                                          [class.expanded]="isNodeExpanded(userNode.id) && hasChildren(userNode)"
+                                          [class.collapsed]="!isNodeExpanded(userNode.id) && hasChildren(userNode)"
+                                          [class.leaf]="!hasChildren(userNode)"></span>
+                                    <span class="tree-node-text">{{ userNode.name }}</span>
+                        </div>
+                                <!-- 只有管理员节点显示添加按钮 -->
+                                <button
+                                    *ngIf="userNode.name === '管理员'"
+                                    class="tree-node-add-btn"
+                                    (click)="handleAddUserFormula(userNode, $event)"
+                                    title="添加配方">
+                                    +
+                                </button>
+                            </div>
+                            <!-- 配方型号节点（用户子节点） -->
+                            <div *ngIf="isNodeExpanded(userNode.id) && userNode.children" class="tree-node-children">
+                                <div
+                                    *ngFor="let modelNode of userNode.children"
+                                    class="tree-node-wrapper">
+                                    <div
+                                        class="tree-node tree-node-model"
+                                        [attr.data-level]="1"
+                                        (contextmenu)="handleNodeContextMenu(modelNode, 'model', $event)"
+                                        (mouseenter)="onNodeMouseEnter(modelNode, 'model')"
+                                        (mouseleave)="onNodeMouseLeave(modelNode, 'model')">
+                                        <div
+                                            class="tree-node-content"
+                                            (click)="handleTreeNodeClick(modelNode, 'model'); $event.stopPropagation()">
+                                            <span class="tree-node-icon"
+                                                  [class.expanded]="isNodeExpanded(modelNode.id)"
+                                                  [class.collapsed]="!isNodeExpanded(modelNode.id)"
+                                                  (click)="handleTreeNodeClick(modelNode, 'model'); $event.stopPropagation()"></span>
+                                            <span class="tree-node-text" (click)="handleTreeNodeClick(modelNode, 'model'); $event.stopPropagation()">{{ modelNode.name }}</span>
+                                        </div>
+                                        <!-- 添加配方版本按钮 -->
+                                        <button
+                                            *ngIf="hoveredNodeId === modelNode.id && hoveredNodeType === 'model'"
+                                            class="tree-node-add-version-btn"
+                                            (click)="handleAddChildVersion(modelNode, 'model', $event)"
+                                            title="添加配方版本">
+                                            <span class="add-btn-icon">+</span>
+                                        </button>
+                                    </div>
+                                    <!-- 配方版本节点（配方型号子节点） -->
+                                    <div *ngIf="isNodeExpanded(modelNode.id) && modelNode.children" class="tree-node-children">
+                                        <div
+                                            *ngFor="let formulaNode of modelNode.children"
+                                            class="tree-node-wrapper">
+                                            <div
+                                                class="tree-node tree-node-formula"
+                                                [class.active]="selectedFormulaId === formulaNode.id"
+                                                [class.locked]="formulaNode.status === 1"
+                                                [class.editing]="formulaNode._isEditing"
+                                                [attr.data-level]="2"
+                                                [attr.data-node-id]="formulaNode.id"
+                                                (contextmenu)="handleNodeContextMenu(formulaNode, 'formula', $event)"
+                                                (dblclick)="handleNodeDoubleClick(formulaNode, 'formula', $event)"
+                                                (mouseenter)="onNodeMouseEnter(formulaNode, 'formula')"
+                                                (mouseleave)="onNodeMouseLeave(formulaNode, 'formula')">
+                                                <input
+                                                    type="checkbox"
+                                                    class="tree-node-checkbox"
+                                                    [checked]="isFormulaSelected(formulaNode.id)"
+                                                    (change)="handleFormulaCheckboxChange(formulaNode, $event)"
+                                                    (click)="$event.stopPropagation()">
+                                                <span *ngIf="formulaNode.status === 1" class="tree-node-lock-icon" title="已锁定"></span>
+                                                <div
+                                                    class="tree-node-content"
+                                                    (click)="handleTreeNodeClick(formulaNode, 'formula'); $event.stopPropagation()">
+                                                    <span class="tree-node-icon"
+                                                          [class.expanded]="isNodeExpanded(formulaNode.id) && hasChildren(formulaNode)"
+                                                          [class.collapsed]="!isNodeExpanded(formulaNode.id) && hasChildren(formulaNode)"
+                                                          [class.leaf]="!hasChildren(formulaNode)"
+                                                          (click)="handleTreeNodeClick(formulaNode, 'formula'); $event.stopPropagation()"></span>
+                                                    <!-- 普通显示状态 -->
+                                                    <span *ngIf="!formulaNode._isEditing" class="tree-node-text" (click)="handleTreeNodeClick(formulaNode, 'formula'); $event.stopPropagation()">{{ formulaNode.name }}</span>
+                                                    <!-- 编辑状态 -->
+                                                    <input
+                                                        *ngIf="formulaNode._isEditing"
+                                                        type="text"
+                                                        class="tree-node-edit-input"
+                                                        [(ngModel)]="formulaNode.name"
+                                                        (blur)="finishNodeEdit(formulaNode, $event)"
+                                                        (keydown.enter)="finishNodeEdit(formulaNode, $event)"
+                                                        (keydown.escape)="cancelNodeEdit(formulaNode, $event)"
+                                                        (click)="$event.stopPropagation()">
+                                                </div>
+                                                <!-- 添加子版本按钮 -->
+                                                <button
+                                                    *ngIf="hoveredNodeId === formulaNode.id && hoveredNodeType === 'formula' && !formulaNode._isEditing && formulaNode.status !== 3"
+                                                    class="tree-node-add-version-btn"
+                                                    (click)="handleAddChildVersion(formulaNode, 'formula', $event)"
+                                                    title="添加子版本">
+                                                    <span class="add-btn-icon">+</span>
+                                                </button>
+                                            </div>
+                                            <!-- 配方子节点（子配方，通过base_formula_id构建） -->
+                                            <div *ngIf="isNodeExpanded(formulaNode.id) && formulaNode.children" class="tree-node-children">
+                                                <div
+                                                    *ngFor="let childNode of formulaNode.children"
+                                                    class="tree-node-wrapper">
+                                                    <div
+                                                        class="tree-node tree-node-formula"
+                                                        [class.active]="selectedFormulaId === childNode.id"
+                                                        [class.locked]="childNode.status === 1"
+                                                        [class.editing]="childNode._isEditing"
+                                                        [attr.data-level]="3"
+                                                        [attr.data-node-id]="childNode.id"
+                                                        (contextmenu)="handleNodeContextMenu(childNode, 'formula', $event)"
+                                                        (dblclick)="handleNodeDoubleClick(childNode, 'formula', $event)"
+                                                        (mouseenter)="onNodeMouseEnter(childNode, 'formula')"
+                                                        (mouseleave)="onNodeMouseLeave(childNode, 'formula')">
+                                                        <input
+                                                            type="checkbox"
+                                                            class="tree-node-checkbox"
+                                                            [checked]="isFormulaSelected(childNode.id)"
+                                                            (change)="handleFormulaCheckboxChange(childNode, $event)"
+                                                            (click)="$event.stopPropagation()">
+                                                        <span *ngIf="childNode.status === 1" class="tree-node-lock-icon" title="已锁定"></span>
+                                                        <div
+                                                            class="tree-node-content"
+                                                            (click)="handleTreeNodeClick(childNode, 'formula'); $event.stopPropagation()">
+                                                            <span class="tree-node-icon"
+                                                                  [class.expanded]="isNodeExpanded(childNode.id) && hasChildren(childNode)"
+                                                                  [class.collapsed]="!isNodeExpanded(childNode.id) && hasChildren(childNode)"
+                                                                  [class.leaf]="!hasChildren(childNode)"
+                                                                  (click)="handleTreeNodeClick(childNode, 'formula'); $event.stopPropagation()"></span>
+                                                            <!-- 普通显示状态 -->
+                                                            <span *ngIf="!childNode._isEditing" class="tree-node-text" (click)="handleTreeNodeClick(childNode, 'formula'); $event.stopPropagation()">{{ childNode.name }}</span>
+                                                            <!-- 编辑状态 -->
+                                                            <input
+                                                                *ngIf="childNode._isEditing"
+                                                                type="text"
+                                                                class="tree-node-edit-input"
+                                                                [(ngModel)]="childNode.name"
+                                                                (blur)="finishNodeEdit(childNode, $event)"
+                                                                (keydown.enter)="finishNodeEdit(childNode, $event)"
+                                                                (keydown.escape)="cancelNodeEdit(childNode, $event)"
+                                                                (click)="$event.stopPropagation()">
+                                                        </div>
+                                                        <!-- 添加子版本按钮 -->
+                                                        <button
+                                                            *ngIf="hoveredNodeId === childNode.id && hoveredNodeType === 'formula' && !childNode._isEditing && childNode.status !== 3"
+                                                            class="tree-node-add-version-btn"
+                                                            (click)="handleAddChildVersion(childNode, 'formula', $event)"
+                                                            title="添加子版本">
+                                                            <span class="add-btn-icon">+</span>
+                                                        </button>
+                                                    </div>
+                                                    <!-- 递归显示子配方的子节点 -->
+                                                    <div *ngIf="isNodeExpanded(childNode.id) && childNode.children" class="tree-node-children">
+                                                        <div
+                                                            *ngFor="let grandChildNode of childNode.children"
+                                                            class="tree-node tree-node-formula"
+                                                            [class.active]="selectedFormulaId === grandChildNode.id"
+                                                            [class.locked]="grandChildNode.status === 1"
+                                                            [class.editing]="grandChildNode._isEditing"
+                                                            [attr.data-level]="4"
+                                                            [attr.data-node-id]="grandChildNode.id"
+                                                            (contextmenu)="handleNodeContextMenu(grandChildNode, 'formula', $event)"
+                                                            (dblclick)="handleNodeDoubleClick(grandChildNode, 'formula', $event)"
+                                                            (mouseenter)="onNodeMouseEnter(grandChildNode, 'formula')"
+                                                            (mouseleave)="onNodeMouseLeave(grandChildNode, 'formula')">
+                                                            <input
+                                                                type="checkbox"
+                                                                class="tree-node-checkbox"
+                                                                [checked]="isFormulaSelected(grandChildNode.id)"
+                                                                (change)="handleFormulaCheckboxChange(grandChildNode, $event)"
+                                                                (click)="$event.stopPropagation()">
+                                                            <span *ngIf="grandChildNode.status === 1" class="tree-node-lock-icon" title="已锁定"></span>
+                                                            <div
+                                                                class="tree-node-content"
+                                                                (click)="handleTreeNodeClick(grandChildNode, 'formula'); $event.stopPropagation()">
+                                                                <span class="tree-node-icon"
+                                                                      [class.expanded]="isNodeExpanded(grandChildNode.id) && hasChildren(grandChildNode)"
+                                                                      [class.collapsed]="!isNodeExpanded(grandChildNode.id) && hasChildren(grandChildNode)"
+                                                                      [class.leaf]="!hasChildren(grandChildNode)"
+                                                                      (click)="handleTreeNodeClick(grandChildNode, 'formula'); $event.stopPropagation()"></span>
+                                                                <!-- 普通显示状态 -->
+                                                                <span *ngIf="!grandChildNode._isEditing" class="tree-node-text" (click)="handleTreeNodeClick(grandChildNode, 'formula'); $event.stopPropagation()">{{ grandChildNode.name }}</span>
+                                                                <!-- 编辑状态 -->
+                                                                <input
+                                                                    *ngIf="grandChildNode._isEditing"
+                                                                    type="text"
+                                                                    class="tree-node-edit-input"
+                                                                    [(ngModel)]="grandChildNode.name"
+                                                                    (blur)="finishNodeEdit(grandChildNode, $event)"
+                                                                    (keydown.enter)="finishNodeEdit(grandChildNode, $event)"
+                                                                    (keydown.escape)="cancelNodeEdit(grandChildNode, $event)"
+                                                                    (click)="$event.stopPropagation()">
+                                                            </div>
+                                                            <!-- 添加子版本按钮 -->
+                                                            <button
+                                                                *ngIf="hoveredNodeId === grandChildNode.id && hoveredNodeType === 'formula' && !grandChildNode._isEditing && grandChildNode.status !== 3"
+                                                                class="tree-node-add-version-btn"
+                                                                (click)="handleAddChildVersion(grandChildNode, 'formula', $event)"
+                                                                title="添加子版本">
+                                                                <span class="add-btn-icon">+</span>
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </ng-container>
+                    <!-- 普通用户：显示配方型号->配方版本 -->
+                    <ng-container *ngIf="!isAdmin">
+                        <div
+                            *ngFor="let modelNode of treeData"
+                            class="tree-node-wrapper">
+                            <div
+                                class="tree-node tree-node-model"
+                                [attr.data-level]="0"
+                                (contextmenu)="handleNodeContextMenu(modelNode, 'model', $event)"
+                                (mouseenter)="onNodeMouseEnter(modelNode, 'model')"
+                                (mouseleave)="onNodeMouseLeave(modelNode, 'model')">
+                                <div
+                                    class="tree-node-content"
+                                    (click)="handleTreeNodeClick(modelNode, 'model')">
+                                    <span class="tree-node-icon"
+                                          [class.expanded]="isNodeExpanded(modelNode.id)"
+                                          [class.collapsed]="!isNodeExpanded(modelNode.id)"
+                                          (click)="handleTreeNodeClick(modelNode, 'model'); $event.stopPropagation()"></span>
+                                    <span class="tree-node-text" (click)="handleTreeNodeClick(modelNode, 'model'); $event.stopPropagation()">{{ modelNode.name }}</span>
+                                </div>
+                                <!-- 添加配方版本按钮 -->
+                                <button
+                                    *ngIf="hoveredNodeId === modelNode.id && hoveredNodeType === 'model'"
+                                    class="tree-node-add-version-btn"
+                                    (click)="handleAddChildVersion(modelNode, 'model', $event)"
+                                    title="添加配方版本">
+                                    <span class="add-btn-icon">+</span>
+                                </button>
+                            </div>
+                            <!-- 配方版本节点（配方型号子节点） -->
+                            <div *ngIf="isNodeExpanded(modelNode.id) && modelNode.children" class="tree-node-children">
+                                <div
+                                    *ngFor="let formulaNode of modelNode.children"
+                                    class="tree-node-wrapper">
+                                    <div
+                                        class="tree-node tree-node-formula"
+                                        [class.active]="selectedFormulaId === formulaNode.id"
+                                        [class.locked]="formulaNode.status === 1"
+                                        [class.editing]="formulaNode._isEditing"
+                                        [attr.data-level]="1"
+                                        [attr.data-node-id]="formulaNode.id"
+                                        (contextmenu)="handleNodeContextMenu(formulaNode, 'formula', $event)"
+                                        (dblclick)="handleNodeDoubleClick(formulaNode, 'formula', $event)"
+                                        (mouseenter)="onNodeMouseEnter(formulaNode, 'formula')"
+                                        (mouseleave)="onNodeMouseLeave(formulaNode, 'formula')">
+                                        <input
+                                            type="checkbox"
+                                            class="tree-node-checkbox"
+                                            [checked]="isFormulaSelected(formulaNode.id)"
+                                            (change)="handleFormulaCheckboxChange(formulaNode, $event)"
+                                            (click)="$event.stopPropagation()">
+                                        <span *ngIf="formulaNode.status === 1" class="tree-node-lock-icon" title="已锁定"></span>
+                                        <div
+                                            class="tree-node-content"
+                                            (click)="handleTreeNodeClick(formulaNode, 'formula'); $event.stopPropagation()">
+                                            <span class="tree-node-icon"
+                                                  [class.expanded]="isNodeExpanded(formulaNode.id) && hasChildren(formulaNode)"
+                                                  [class.collapsed]="!isNodeExpanded(formulaNode.id) && hasChildren(formulaNode)"
+                                                  [class.leaf]="!hasChildren(formulaNode)"
+                                                  (click)="handleTreeNodeClick(formulaNode, 'formula'); $event.stopPropagation()"></span>
+                                            <!-- 普通显示状态 -->
+                                            <span *ngIf="!formulaNode._isEditing" class="tree-node-text" (click)="handleTreeNodeClick(formulaNode, 'formula'); $event.stopPropagation()">{{ formulaNode.name }}</span>
+                                            <!-- 编辑状态 -->
+                                            <input
+                                                *ngIf="formulaNode._isEditing"
+                                                type="text"
+                                                class="tree-node-edit-input"
+                                                [(ngModel)]="formulaNode.name"
+                                                (blur)="finishNodeEdit(formulaNode, $event)"
+                                                (keydown.enter)="finishNodeEdit(formulaNode, $event)"
+                                                (keydown.escape)="cancelNodeEdit(formulaNode, $event)"
+                                                (click)="$event.stopPropagation()">
+                                        </div>
+                                        <!-- 添加子版本按钮 -->
+                                        <button
+                                            *ngIf="hoveredNodeId === formulaNode.id && hoveredNodeType === 'formula' && !formulaNode._isEditing && formulaNode.status !== 3"
+                                            class="tree-node-add-version-btn"
+                                            (click)="handleAddChildVersion(formulaNode, 'formula', $event)"
+                                            title="添加子版本">
+                                            <span class="add-btn-icon">+</span>
+                                        </button>
+                                    </div>
+                                    <!-- 配方子节点（子配方，通过base_formula_id构建） -->
+                                    <div *ngIf="isNodeExpanded(formulaNode.id) && formulaNode.children" class="tree-node-children">
+                                        <div
+                                            *ngFor="let childNode of formulaNode.children"
+                                            class="tree-node-wrapper">
+                                            <div
+                                                class="tree-node tree-node-formula"
+                                                [class.active]="selectedFormulaId === childNode.id"
+                                                [class.locked]="childNode.status === 1"
+                                                [class.editing]="childNode._isEditing"
+                                                [attr.data-level]="2"
+                                                [attr.data-node-id]="childNode.id"
+                                                (contextmenu)="handleNodeContextMenu(childNode, 'formula', $event)"
+                                                (dblclick)="handleNodeDoubleClick(childNode, 'formula', $event)"
+                                                (mouseenter)="onNodeMouseEnter(childNode, 'formula')"
+                                                (mouseleave)="onNodeMouseLeave(childNode, 'formula')">
+                                                <input
+                                                    type="checkbox"
+                                                    class="tree-node-checkbox"
+                                                    [checked]="isFormulaSelected(childNode.id)"
+                                                    (change)="handleFormulaCheckboxChange(childNode, $event)"
+                                                    (click)="$event.stopPropagation()">
+                                                <span *ngIf="childNode.status === 1" class="tree-node-lock-icon" title="已锁定"></span>
+                                                <div
+                                                    class="tree-node-content"
+                                                    (click)="handleTreeNodeClick(childNode, 'formula'); $event.stopPropagation()">
+                                                    <span class="tree-node-icon"
+                                                          [class.expanded]="isNodeExpanded(childNode.id) && hasChildren(childNode)"
+                                                          [class.collapsed]="!isNodeExpanded(childNode.id) && hasChildren(childNode)"
+                                                          [class.leaf]="!hasChildren(childNode)"
+                                                          (click)="handleTreeNodeClick(childNode, 'formula'); $event.stopPropagation()"></span>
+                                                    <!-- 普通显示状态 -->
+                                                    <span *ngIf="!childNode._isEditing" class="tree-node-text" (click)="handleTreeNodeClick(childNode, 'formula'); $event.stopPropagation()">{{ childNode.name }}</span>
+                                                    <!-- 编辑状态 -->
+                                                    <input
+                                                        *ngIf="childNode._isEditing"
+                                                        type="text"
+                                                        class="tree-node-edit-input"
+                                                        [(ngModel)]="childNode.name"
+                                                        (blur)="finishNodeEdit(childNode, $event)"
+                                                        (keydown.enter)="finishNodeEdit(childNode, $event)"
+                                                        (keydown.escape)="cancelNodeEdit(childNode, $event)"
+                                                        (click)="$event.stopPropagation()">
+                                                </div>
+                                                <!-- 添加子版本按钮 -->
+                                                <button
+                                                    *ngIf="hoveredNodeId === childNode.id && hoveredNodeType === 'formula' && !childNode._isEditing && childNode.status !== 3"
+                                                    class="tree-node-add-version-btn"
+                                                    (click)="handleAddChildVersion(childNode, 'formula', $event)"
+                                                    title="添加子版本">
+                                                    <span class="add-btn-icon">+</span>
+                                                </button>
+                                            </div>
+                                            <!-- 递归显示子配方的子节点 -->
+                                            <div *ngIf="isNodeExpanded(childNode.id) && childNode.children" class="tree-node-children">
+                                                <div
+                                                    *ngFor="let grandChildNode of childNode.children"
+                                                    class="tree-node tree-node-formula"
+                                                    [class.active]="selectedFormulaId === grandChildNode.id"
+                                                    [class.locked]="grandChildNode.status === 1"
+                                                    [class.editing]="grandChildNode._isEditing"
+                                                    [attr.data-level]="3"
+                                                    [attr.data-node-id]="grandChildNode.id"
+                                                    (contextmenu)="handleNodeContextMenu(grandChildNode, 'formula', $event)"
+                                                    (dblclick)="handleNodeDoubleClick(grandChildNode, 'formula', $event)"
+                                                    (mouseenter)="onNodeMouseEnter(grandChildNode, 'formula')"
+                                                    (mouseleave)="onNodeMouseLeave(grandChildNode, 'formula')">
+                                                    <input
+                                                        type="checkbox"
+                                                        class="tree-node-checkbox"
+                                                        [checked]="isFormulaSelected(grandChildNode.id)"
+                                                        (change)="handleFormulaCheckboxChange(grandChildNode, $event)"
+                                                        (click)="$event.stopPropagation()">
+                                                    <span *ngIf="grandChildNode.status === 1" class="tree-node-lock-icon" title="已锁定"></span>
+                                                    <div
+                                                        class="tree-node-content"
+                                                        (click)="handleTreeNodeClick(grandChildNode, 'formula'); $event.stopPropagation()">
+                                                        <span class="tree-node-icon"
+                                                              [class.expanded]="isNodeExpanded(grandChildNode.id) && hasChildren(grandChildNode)"
+                                                              [class.collapsed]="!isNodeExpanded(grandChildNode.id) && hasChildren(grandChildNode)"
+                                                              [class.leaf]="!hasChildren(grandChildNode)"
+                                                              (click)="handleTreeNodeClick(grandChildNode, 'formula'); $event.stopPropagation()"></span>
+                                                        <!-- 普通显示状态 -->
+                                                        <span *ngIf="!grandChildNode._isEditing" class="tree-node-text" (click)="handleTreeNodeClick(grandChildNode, 'formula'); $event.stopPropagation()">{{ grandChildNode.name }}</span>
+                                                        <!-- 编辑状态 -->
+                                                        <input
+                                                            *ngIf="grandChildNode._isEditing"
+                                                            type="text"
+                                                            class="tree-node-edit-input"
+                                                            [(ngModel)]="grandChildNode.name"
+                                                            (blur)="finishNodeEdit(grandChildNode, $event)"
+                                                            (keydown.enter)="finishNodeEdit(grandChildNode, $event)"
+                                                            (keydown.escape)="cancelNodeEdit(grandChildNode, $event)"
+                                                            (click)="$event.stopPropagation()">
+                                                    </div>
+                                                    <!-- 添加子版本按钮 -->
+                                                    <button
+                                                        *ngIf="hoveredNodeId === grandChildNode.id && hoveredNodeType === 'formula' && !grandChildNode._isEditing && grandChildNode.status !== 3"
+                                                        class="tree-node-add-version-btn"
+                                                        (click)="handleAddChildVersion(grandChildNode, 'formula', $event)"
+                                                        title="添加子版本">
+                                                        <span class="add-btn-icon">+</span>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </ng-container>
+                </div>
+            </div>
+
+            <!-- 右侧内容展示区 -->
+            <div class="content-area" #contentArea>
+                <!-- Luckysheet 容器 - 始终显示 -->
+                <div
+                    id="luckysheet"
+                    #luckysheet
+                    style="width: 100%; height: 100%;">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== 新增配方弹框开始 ========== -->
+    <div class="create-formula-modal-overlay" [class.show]="showCreateFormulaModal" (click)="closeCreateFormulaModal($event)">
+        <div class="create-formula-modal-container" (click)="$event.stopPropagation()">
+            <!-- 模态框头部 -->
+            <div class="create-formula-modal-header">
+                <h3 class="create-formula-modal-title">新增配方</h3>
+                <button class="create-formula-modal-close" (click)="closeCreateFormulaModal()">&times;</button>
+            </div>
+
+            <!-- 模态框内容 -->
+            <div class="create-formula-modal-content">
+                <div class="create-formula-form-group">
+                    <label class="create-formula-form-label">
+                        配方型号
+                        <span class="required">*</span>
+                    </label>
+                    <input
+                        type="text"
+                        class="create-formula-form-input"
+                        [(ngModel)]="createFormulaModel"
+                        [class.error]="createFormulaModelError"
+                        placeholder="请输入配方型号"
+                        maxlength="100">
+                    <div class="create-formula-error-message" *ngIf="createFormulaModelError">{{ createFormulaModelError }}</div>
+                </div>
+            </div>
+
+            <!-- 模态框底部 -->
+            <div class="create-formula-modal-footer">
+                <button class="create-formula-modal-btn" (click)="closeCreateFormulaModal()">取消</button>
+                <button class="create-formula-modal-btn create-formula-modal-btn-primary" (click)="handleCreateFormulaConfirm()">确定</button>
+            </div>
+        </div>
+    </div>
+    <!-- ========== 新增配方弹框结束 ========== -->
+
+    <!-- ========== 保存数据弹框开始 ========== -->
+    <div class="create-formula-modal-overlay" [class.show]="showSaveDataModal" (click)="closeSaveDataModal($event)">
+        <div class="create-formula-modal-container" (click)="$event.stopPropagation()">
+            <!-- 模态框头部 -->
+            <div class="create-formula-modal-header">
+                <h3 class="create-formula-modal-title">保存数据</h3>
+                <button class="create-formula-modal-close" (click)="closeSaveDataModal()">&times;</button>
+            </div>
+
+            <!-- 模态框内容 -->
+            <div class="create-formula-modal-content">
+                <div class="create-formula-form-group">
+                    <label class="create-formula-form-label">
+                        确认保存当前表格中的所有数据到数据库吗？
+                    </label>
+                    <div style="margin-top: 12px; padding: 12px; background: #f5f5f5; border-radius: 4px; font-size: 13px; color: #666; line-height: 1.6;">
+                        <div [innerHTML]="saveDataInfo"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 模态框底部 -->
+            <div class="create-formula-modal-footer">
+                <button class="create-formula-modal-btn" (click)="closeSaveDataModal()">取消</button>
+                <button class="create-formula-modal-btn create-formula-modal-btn-primary" (click)="handleSaveDataConfirm()">确定保存</button>
+            </div>
+        </div>
+    </div>
+    <!-- ========== 保存数据弹框结束 ========== -->
+
+    <!-- ========== 配方对比选择弹框开始 ========== -->
+    <app-formula-selection-modal
+        [(visible)]="showComparisonModal"
+        [formulaVersions]="comparisonFormulaVersions"
+        (selectionConfirm)="onComparisonConfirm($event)">
+    </app-formula-selection-modal>
+    <!-- ========== 配方对比选择弹框结束 ========== -->

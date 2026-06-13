@@ -1,0 +1,19 @@
+{
+  "pageKey": "market_research_report",
+  "bindings": [
+    { "field": "researchTopic", "type": "text", "target": "B3:D3" },
+    { "field": "submitDept", "type": "text", "target": "B4:D4" },
+    { "field": "compileDate", "type": "date", "target": "E4:F4", "format": "yyyy-MM-dd" },
+    { "field": "marketOverview", "type": "richTextBlock", "target": "A6:F12" },
+    { "field": "marketEntry", "type": "richTextBlock", "target": "A13:F18" },
+    { "field": "competition", "type": "richTextBlock", "target": "A19:F24" },
+    { "field": "rdSuggestion", "type": "richTextBlock", "target": "A25:F28" },
+    { "field": "drafter.name", "type": "signoffName", "target": "B28" },
+    { "field": "drafter.date", "type": "signoffDate", "target": "C28" },
+    { "field": "reviewer.name", "type": "signoffName", "target": "E28" },
+    { "field": "reviewer.date", "type": "signoffDate", "target": "F28" },
+    { "field": "footer.fileCodeVersion", "type": "footerValue", "target": "B29" },
+    { "field": "footer.retentionYears", "type": "footerValue", "target": "F29" },
+    { "field": "footer.remark", "type": "footerValue", "target": "G29" }
+  ]
+}

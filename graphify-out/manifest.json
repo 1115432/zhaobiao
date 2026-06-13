@@ -1,0 +1,3817 @@
+{
+  "D:\\code\\BIDproject\\src\\front\\babel.config.js": {
+    "mtime": 1780561822.014959,
+    "ast_hash": "c765479368488ba0d9447411735e9743",
+    "semantic_hash": "c765479368488ba0d9447411735e9743"
+  },
+  "D:\\code\\BIDproject\\src\\front\\deploy.sh": {
+    "mtime": 1780561822.0172732,
+    "ast_hash": "d817e4f6328e8b8aca83ecbb131d538e",
+    "semantic_hash": "d817e4f6328e8b8aca83ecbb131d538e"
+  },
+  "D:\\code\\BIDproject\\src\\front\\package.json": {
+    "mtime": 1780629242.4422278,
+    "ast_hash": "98f27d03cd1819d047dc45c68aab4641",
+    "semantic_hash": "98f27d03cd1819d047dc45c68aab4641"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\App.vue": {
+    "mtime": 1780561822.0202744,
+    "ast_hash": "6d6d3eca2d6bdaa593fb04c0befa0720",
+    "semantic_hash": "6d6d3eca2d6bdaa593fb04c0befa0720"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\api\\collaboration\\index.js": {
+    "mtime": 1780622332.8138168,
+    "ast_hash": "8f996c94a7758b6e7e17876e4021eaa8",
+    "semantic_hash": "8f996c94a7758b6e7e17876e4021eaa8"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\api\\knowledge\\index.js": {
+    "mtime": 1780561822.021281,
+    "ast_hash": "20d1cd52fcf716e9fd854a20b147dfd6",
+    "semantic_hash": "20d1cd52fcf716e9fd854a20b147dfd6"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\api\\login.js": {
+    "mtime": 1780561822.021281,
+    "ast_hash": "b144aebb0fedb9fe12fe23cc746fad5b",
+    "semantic_hash": "b144aebb0fedb9fe12fe23cc746fad5b"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\api\\menu.js": {
+    "mtime": 1780561822.021281,
+    "ast_hash": "eb09d7ac110f8832553783249f4b4215",
+    "semantic_hash": "eb09d7ac110f8832553783249f4b4215"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\api\\monitor\\cache.js": {
+    "mtime": 1780561822.0222733,
+    "ast_hash": "8147daad6b03d76e000eddfc45f8ba84",
+    "semantic_hash": "8147daad6b03d76e000eddfc45f8ba84"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\api\\monitor\\job.js": {
+    "mtime": 1780561822.0222733,
+    "ast_hash": "4b89bc6c8d42f7e91a6b9752ce1b4e4e",
+    "semantic_hash": "4b89bc6c8d42f7e91a6b9752ce1b4e4e"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\api\\monitor\\jobLog.js": {
+    "mtime": 1780561822.0222733,
+    "ast_hash": "b44a4844b1dc63c1d862883c46b945e8",
+    "semantic_hash": "b44a4844b1dc63c1d862883c46b945e8"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\api\\monitor\\logininfor.js": {
+    "mtime": 1780561822.0236301,
+    "ast_hash": "5179066bfbb0dec133a88a40d9885c6b",
+    "semantic_hash": "5179066bfbb0dec133a88a40d9885c6b"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\api\\monitor\\online.js": {
+    "mtime": 1780561822.0236301,
+    "ast_hash": "88fc0d202adbd157ccc17e398208bac8",
+    "semantic_hash": "88fc0d202adbd157ccc17e398208bac8"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\api\\monitor\\operlog.js": {
+    "mtime": 1780561822.0236301,
+    "ast_hash": "8a725893b8ce801a434fb187b3f54735",
+    "semantic_hash": "8a725893b8ce801a434fb187b3f54735"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\api\\monitor\\server.js": {
+    "mtime": 1780561822.0246377,
+    "ast_hash": "4c6c54d846802557eb7d32a28db02ea8",
+    "semantic_hash": "4c6c54d846802557eb7d32a28db02ea8"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\api\\project\\index.js": {
+    "mtime": 1780561822.0246377,
+    "ast_hash": "958afaa8b2ea0a51fa95ff4db22e2178",
+    "semantic_hash": "958afaa8b2ea0a51fa95ff4db22e2178"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\api\\statistics\\index.js": {
+    "mtime": 1780561822.0256393,
+    "ast_hash": "1bc6b845d3d3d304b05ec6df4b3f3c0f",
+    "semantic_hash": "1bc6b845d3d3d304b05ec6df4b3f3c0f"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\api\\system\\config.js": {
+    "mtime": 1780561822.0256393,
+    "ast_hash": "5b24733828ddcbbcee7cb340de95624f",
+    "semantic_hash": "5b24733828ddcbbcee7cb340de95624f"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\api\\system\\dept.js": {
+    "mtime": 1780561822.0266387,
+    "ast_hash": "8b3ea8dbaf3bed14d2b382887f8c16c4",
+    "semantic_hash": "8b3ea8dbaf3bed14d2b382887f8c16c4"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\api\\system\\dict\\data.js": {
+    "mtime": 1780561822.0266387,
+    "ast_hash": "3534594abad4405df4f759cf6416c605",
+    "semantic_hash": "3534594abad4405df4f759cf6416c605"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\api\\system\\dict\\type.js": {
+    "mtime": 1780561822.0266387,
+    "ast_hash": "b786083d31124077ed5a911596158ba2",
+    "semantic_hash": "b786083d31124077ed5a911596158ba2"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\api\\system\\enterprise.js": {
+    "mtime": 1780561822.0276384,
+    "ast_hash": "cb5d4cc9642bce30a7f41e364ac37269",
+    "semantic_hash": "cb5d4cc9642bce30a7f41e364ac37269"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\api\\system\\menu.js": {
+    "mtime": 1780561822.0276384,
+    "ast_hash": "93e116611667a9c03cc54c7b1159fcd8",
+    "semantic_hash": "93e116611667a9c03cc54c7b1159fcd8"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\api\\system\\notice.js": {
+    "mtime": 1780561822.0276384,
+    "ast_hash": "b3513e447f69be35af82786947006762",
+    "semantic_hash": "b3513e447f69be35af82786947006762"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\api\\system\\post.js": {
+    "mtime": 1780561822.0286386,
+    "ast_hash": "765c989108a5af873cc97b621fa7a917",
+    "semantic_hash": "765c989108a5af873cc97b621fa7a917"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\api\\system\\role.js": {
+    "mtime": 1780561822.0286386,
+    "ast_hash": "76e5f43c005c7810c3b0306e38da88af",
+    "semantic_hash": "76e5f43c005c7810c3b0306e38da88af"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\api\\system\\user.js": {
+    "mtime": 1780561822.0286386,
+    "ast_hash": "951fcdf1d24ee05df108f26b2bd23832",
+    "semantic_hash": "951fcdf1d24ee05df108f26b2bd23832"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\api\\tool\\gen.js": {
+    "mtime": 1780561822.0296407,
+    "ast_hash": "ff8c53c5ad611cbf3be1c5393748d1f3",
+    "semantic_hash": "ff8c53c5ad611cbf3be1c5393748d1f3"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\api\\workspace\\index.js": {
+    "mtime": 1780561822.0308335,
+    "ast_hash": "c2b3a876c77eced433f95edc8c9cf11c",
+    "semantic_hash": "c2b3a876c77eced433f95edc8c9cf11c"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\api\\workspace\\message.js": {
+    "mtime": 1780561822.0308335,
+    "ast_hash": "0d9707e370dfb6a42c0609f455f4f277",
+    "semantic_hash": "0d9707e370dfb6a42c0609f455f4f277"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\index.js": {
+    "mtime": 1780561822.03383,
+    "ast_hash": "67372ea50fadf97c67d482bc356432df",
+    "semantic_hash": "67372ea50fadf97c67d482bc356432df"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\components\\Breadcrumb\\index.vue": {
+    "mtime": 1780561822.0702062,
+    "ast_hash": "42396299ef80e6b434e895233c111277",
+    "semantic_hash": "42396299ef80e6b434e895233c111277"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\components\\CollabEditor\\index.vue": {
+    "mtime": 1780629970.7615888,
+    "ast_hash": "b617c1472f2b0cb57e48a86e819d7365",
+    "semantic_hash": "b617c1472f2b0cb57e48a86e819d7365"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\components\\Crontab\\day.vue": {
+    "mtime": 1780561822.071215,
+    "ast_hash": "84df968a0b627f90d1b43ea2b7249e14",
+    "semantic_hash": "84df968a0b627f90d1b43ea2b7249e14"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\components\\Crontab\\hour.vue": {
+    "mtime": 1780561822.071215,
+    "ast_hash": "ddd3f4b3bfe4589beddca5407d412402",
+    "semantic_hash": "ddd3f4b3bfe4589beddca5407d412402"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\components\\Crontab\\index.vue": {
+    "mtime": 1780561822.0722122,
+    "ast_hash": "81d1829bf6996f019e06fc5ccc292302",
+    "semantic_hash": "81d1829bf6996f019e06fc5ccc292302"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\components\\Crontab\\min.vue": {
+    "mtime": 1780561822.0722122,
+    "ast_hash": "db9eec583cd14b84aea43f03ec6b80b7",
+    "semantic_hash": "db9eec583cd14b84aea43f03ec6b80b7"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\components\\Crontab\\month.vue": {
+    "mtime": 1780561822.0722122,
+    "ast_hash": "581f256ed01a54c28cd30719cc2f8b18",
+    "semantic_hash": "581f256ed01a54c28cd30719cc2f8b18"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\components\\Crontab\\result.vue": {
+    "mtime": 1780561822.0722122,
+    "ast_hash": "3ad53fb3fcfdb8ef5dbadf23ee3db9d7",
+    "semantic_hash": "3ad53fb3fcfdb8ef5dbadf23ee3db9d7"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\components\\Crontab\\second.vue": {
+    "mtime": 1780561822.0732126,
+    "ast_hash": "255cbde6440fa20e0bea1c02fcb38d1e",
+    "semantic_hash": "255cbde6440fa20e0bea1c02fcb38d1e"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\components\\Crontab\\week.vue": {
+    "mtime": 1780561822.0732126,
+    "ast_hash": "616fa9329f1c32a513eb94c5a8232961",
+    "semantic_hash": "616fa9329f1c32a513eb94c5a8232961"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\components\\Crontab\\year.vue": {
+    "mtime": 1780561822.0742133,
+    "ast_hash": "cba5f1c9c447ef700740bb95e03eea10",
+    "semantic_hash": "cba5f1c9c447ef700740bb95e03eea10"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\components\\DictData\\index.js": {
+    "mtime": 1780561822.0742133,
+    "ast_hash": "375125f6b86d7d72416850619d319e80",
+    "semantic_hash": "375125f6b86d7d72416850619d319e80"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\components\\DictTag\\index.vue": {
+    "mtime": 1780561822.0752134,
+    "ast_hash": "f07f2f81686a25cc4847ada76d48d0eb",
+    "semantic_hash": "f07f2f81686a25cc4847ada76d48d0eb"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\components\\Editor\\index.vue": {
+    "mtime": 1780561822.0752134,
+    "ast_hash": "3ee6ca1317499d867f7ea70decee8d14",
+    "semantic_hash": "3ee6ca1317499d867f7ea70decee8d14"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\components\\ExcelImportDialog\\index.vue": {
+    "mtime": 1780561822.0762124,
+    "ast_hash": "d26d1b4c7b0e77827fb1097d1916a5c7",
+    "semantic_hash": "d26d1b4c7b0e77827fb1097d1916a5c7"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\components\\FileUpload\\index.vue": {
+    "mtime": 1780561822.0762124,
+    "ast_hash": "694d1c3e61c8639eb642969c61468e33",
+    "semantic_hash": "694d1c3e61c8639eb642969c61468e33"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\components\\Hamburger\\index.vue": {
+    "mtime": 1780561822.0772119,
+    "ast_hash": "9dcafde711081af724165eb213e14cbf",
+    "semantic_hash": "9dcafde711081af724165eb213e14cbf"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\components\\HeaderSearch\\index.vue": {
+    "mtime": 1780561822.0772119,
+    "ast_hash": "5ada093f8f156b7623a3ffa305f738f6",
+    "semantic_hash": "5ada093f8f156b7623a3ffa305f738f6"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\components\\IconSelect\\index.vue": {
+    "mtime": 1780561822.0782115,
+    "ast_hash": "114c5b963a5f12db5fa25687d4564344",
+    "semantic_hash": "114c5b963a5f12db5fa25687d4564344"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\components\\IconSelect\\requireIcons.js": {
+    "mtime": 1780561822.0782115,
+    "ast_hash": "541aa6306871ec4ce80d58a12bd29ee7",
+    "semantic_hash": "541aa6306871ec4ce80d58a12bd29ee7"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\components\\ImagePreview\\index.vue": {
+    "mtime": 1780561822.0782115,
+    "ast_hash": "ee9c59fc795ad28823e17a6d6c3e28a9",
+    "semantic_hash": "ee9c59fc795ad28823e17a6d6c3e28a9"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\components\\ImageUpload\\index.vue": {
+    "mtime": 1780561822.0792117,
+    "ast_hash": "78f6bd5f8dcd349cefce52ec3e6358a3",
+    "semantic_hash": "78f6bd5f8dcd349cefce52ec3e6358a3"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\components\\Pagination\\index.vue": {
+    "mtime": 1780561822.0792117,
+    "ast_hash": "486d3adf6d80f50ea340cd61810765f9",
+    "semantic_hash": "486d3adf6d80f50ea340cd61810765f9"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\components\\PanThumb\\index.vue": {
+    "mtime": 1780561822.0802112,
+    "ast_hash": "fb94e53747cb4934a9d51774e4e40e62",
+    "semantic_hash": "fb94e53747cb4934a9d51774e4e40e62"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\components\\ParentView\\index.vue": {
+    "mtime": 1780561822.0802112,
+    "ast_hash": "ba3c28f15984bb2bddc8780e18ac663e",
+    "semantic_hash": "ba3c28f15984bb2bddc8780e18ac663e"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\components\\RightToolbar\\index.vue": {
+    "mtime": 1780561822.0812118,
+    "ast_hash": "a9617e8c8eade2e5f4c2d283526d9976",
+    "semantic_hash": "a9617e8c8eade2e5f4c2d283526d9976"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\components\\RuoYi\\Doc\\index.vue": {
+    "mtime": 1780561822.0812118,
+    "ast_hash": "f80763333e4b216e14f2e80125525cef",
+    "semantic_hash": "f80763333e4b216e14f2e80125525cef"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\components\\RuoYi\\Git\\index.vue": {
+    "mtime": 1780561822.0822132,
+    "ast_hash": "f77d3cab15f10f38ae30159229c1ef69",
+    "semantic_hash": "f77d3cab15f10f38ae30159229c1ef69"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\components\\Screenfull\\index.vue": {
+    "mtime": 1780561822.0822132,
+    "ast_hash": "9769b704210615dc4f50342fd84754e1",
+    "semantic_hash": "9769b704210615dc4f50342fd84754e1"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\components\\SizeSelect\\index.vue": {
+    "mtime": 1780561822.0832117,
+    "ast_hash": "85f0dbb16e2768bcf775ece14166ce51",
+    "semantic_hash": "85f0dbb16e2768bcf775ece14166ce51"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\components\\SvgIcon\\index.vue": {
+    "mtime": 1780561822.0832117,
+    "ast_hash": "2a4f95edd148dc8f60743f52fa1b755a",
+    "semantic_hash": "2a4f95edd148dc8f60743f52fa1b755a"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\components\\ThemePicker\\index.vue": {
+    "mtime": 1780561822.0842135,
+    "ast_hash": "626cc61518e706344ba769fedb0333dc",
+    "semantic_hash": "626cc61518e706344ba769fedb0333dc"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\components\\TreePanel\\index.vue": {
+    "mtime": 1780561822.0842135,
+    "ast_hash": "a1fd25b3dc50ff6ede891c88a107e8b1",
+    "semantic_hash": "a1fd25b3dc50ff6ede891c88a107e8b1"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\components\\collaboration\\ApprovalRow.vue": {
+    "mtime": 1780623449.827096,
+    "ast_hash": "934a7d347839e2aa5d572ce38f46a05d",
+    "semantic_hash": "934a7d347839e2aa5d572ce38f46a05d"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\components\\collaboration\\CollabToolbar.vue": {
+    "mtime": 1780622920.8927083,
+    "ast_hash": "f5f2fcff65f47e21a30265d004bde09b",
+    "semantic_hash": "f5f2fcff65f47e21a30265d004bde09b"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\components\\collaboration\\CommentItem.vue": {
+    "mtime": 1780623064.8727016,
+    "ast_hash": "3dd6257f4fb95b82806ed6c8d5511e08",
+    "semantic_hash": "3dd6257f4fb95b82806ed6c8d5511e08"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\components\\collaboration\\FlowChart.vue": {
+    "mtime": 1780623283.36392,
+    "ast_hash": "d0cf59e26e23612b4ca36bcfc5f8fbcb",
+    "semantic_hash": "d0cf59e26e23612b4ca36bcfc5f8fbcb"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\components\\collaboration\\TaskItem.vue": {
+    "mtime": 1780623097.1168325,
+    "ast_hash": "e7d2ad21c7c145212a5f15862620875b",
+    "semantic_hash": "e7d2ad21c7c145212a5f15862620875b"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\components\\collaboration\\VersionItem.vue": {
+    "mtime": 1780622819.4670756,
+    "ast_hash": "951d6cc59f5b213845715873291279ef",
+    "semantic_hash": "951d6cc59f5b213845715873291279ef"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\components\\iFrame\\index.vue": {
+    "mtime": 1780561822.0842135,
+    "ast_hash": "fa4f669a9b3469188b630ea2b3e38a25",
+    "semantic_hash": "fa4f669a9b3469188b630ea2b3e38a25"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\constants\\project.js": {
+    "mtime": 1780561822.0855505,
+    "ast_hash": "a2d1c87da1afb963832427e05cf57e9f",
+    "semantic_hash": "a2d1c87da1afb963832427e05cf57e9f"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\directive\\dialog\\drag.js": {
+    "mtime": 1780561822.086605,
+    "ast_hash": "446ae19ae14a31aa607343cc4fe2b8fc",
+    "semantic_hash": "446ae19ae14a31aa607343cc4fe2b8fc"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\directive\\dialog\\dragHeight.js": {
+    "mtime": 1780561822.086605,
+    "ast_hash": "e6e6f18b413583d5d6cea384a4f794fd",
+    "semantic_hash": "e6e6f18b413583d5d6cea384a4f794fd"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\directive\\dialog\\dragWidth.js": {
+    "mtime": 1780561822.086605,
+    "ast_hash": "64e0f1349bf343b965a0a43ff35407c9",
+    "semantic_hash": "64e0f1349bf343b965a0a43ff35407c9"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\directive\\index.js": {
+    "mtime": 1780561822.0876062,
+    "ast_hash": "d4cd673540d773d2de018b9e27a748bb",
+    "semantic_hash": "d4cd673540d773d2de018b9e27a748bb"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\directive\\module\\clipboard.js": {
+    "mtime": 1780561822.0876062,
+    "ast_hash": "bb4bcfae86503cd75835d3868b5cbdd3",
+    "semantic_hash": "bb4bcfae86503cd75835d3868b5cbdd3"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\directive\\permission\\hasPermi.js": {
+    "mtime": 1780561822.0886075,
+    "ast_hash": "3d9c16a889af6aee5dc5eb94fd93d9fc",
+    "semantic_hash": "3d9c16a889af6aee5dc5eb94fd93d9fc"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\directive\\permission\\hasRole.js": {
+    "mtime": 1780561822.0886075,
+    "ast_hash": "1844dbf8f651af7c6dc4ac942c36f947",
+    "semantic_hash": "1844dbf8f651af7c6dc4ac942c36f947"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\layout\\components\\AppMain.vue": {
+    "mtime": 1780561822.0896056,
+    "ast_hash": "0a6857031bed40df9df4963cb39c00dd",
+    "semantic_hash": "0a6857031bed40df9df4963cb39c00dd"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\layout\\components\\Copyright\\index.vue": {
+    "mtime": 1780561822.0896056,
+    "ast_hash": "42c8beda00b76ab2f40cc7bc11b330cc",
+    "semantic_hash": "42c8beda00b76ab2f40cc7bc11b330cc"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\layout\\components\\HeaderNotice\\DetailView.vue": {
+    "mtime": 1780561822.090606,
+    "ast_hash": "5981e389c177993f3a129cc84ec61eb0",
+    "semantic_hash": "5981e389c177993f3a129cc84ec61eb0"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\layout\\components\\HeaderNotice\\index.vue": {
+    "mtime": 1780561822.090606,
+    "ast_hash": "d26d2a932f1a8f8f7b48e989531a4e5d",
+    "semantic_hash": "d26d2a932f1a8f8f7b48e989531a4e5d"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\layout\\components\\IframeToggle\\index.vue": {
+    "mtime": 1780561822.090606,
+    "ast_hash": "1cd4f2be3919b5789ac1feccb1de7f6c",
+    "semantic_hash": "1cd4f2be3919b5789ac1feccb1de7f6c"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\layout\\components\\InnerLink\\index.vue": {
+    "mtime": 1780561822.091998,
+    "ast_hash": "4f232dda7570ba252fade2ddb5e21ea7",
+    "semantic_hash": "4f232dda7570ba252fade2ddb5e21ea7"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\layout\\components\\Navbar.vue": {
+    "mtime": 1780561822.091998,
+    "ast_hash": "009ac3cdfaae65e48b25cdd554bfa70a",
+    "semantic_hash": "009ac3cdfaae65e48b25cdd554bfa70a"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\layout\\components\\Settings\\index.vue": {
+    "mtime": 1780561822.0932918,
+    "ast_hash": "bd99f2d9d35a854bccab10ff5fda4f08",
+    "semantic_hash": "bd99f2d9d35a854bccab10ff5fda4f08"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\layout\\components\\Sidebar\\FixiOSBug.js": {
+    "mtime": 1780561822.094309,
+    "ast_hash": "50627ea9f192233fddacd8928680d087",
+    "semantic_hash": "50627ea9f192233fddacd8928680d087"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\layout\\components\\Sidebar\\Item.vue": {
+    "mtime": 1780561822.094309,
+    "ast_hash": "d09e44409dd4c891673ef867e78a3534",
+    "semantic_hash": "d09e44409dd4c891673ef867e78a3534"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\layout\\components\\Sidebar\\Link.vue": {
+    "mtime": 1780561822.094309,
+    "ast_hash": "25f8a3c84700c2ec66dc449e07369688",
+    "semantic_hash": "25f8a3c84700c2ec66dc449e07369688"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\layout\\components\\Sidebar\\Logo.vue": {
+    "mtime": 1780561822.094309,
+    "ast_hash": "ed284783227805c65fc27e32883e638a",
+    "semantic_hash": "ed284783227805c65fc27e32883e638a"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\layout\\components\\Sidebar\\SidebarItem.vue": {
+    "mtime": 1780561822.095666,
+    "ast_hash": "bf3e14f136adac4d3efe4e3d601f6020",
+    "semantic_hash": "bf3e14f136adac4d3efe4e3d601f6020"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\layout\\components\\Sidebar\\index.vue": {
+    "mtime": 1780561822.095666,
+    "ast_hash": "36e1738af72b2dea602e2fc49a09e991",
+    "semantic_hash": "36e1738af72b2dea602e2fc49a09e991"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\layout\\components\\TagsView\\ScrollPane.vue": {
+    "mtime": 1780561822.095666,
+    "ast_hash": "291f82ade7cf584cafd7a5ab06e03179",
+    "semantic_hash": "291f82ade7cf584cafd7a5ab06e03179"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\layout\\components\\TagsView\\index.vue": {
+    "mtime": 1780561822.096674,
+    "ast_hash": "7f11d813fa7dfba61e85d9e2bb04e672",
+    "semantic_hash": "7f11d813fa7dfba61e85d9e2bb04e672"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\layout\\components\\TopBar\\index.vue": {
+    "mtime": 1780561822.096674,
+    "ast_hash": "f2ccd4a90a498041102ab9a430938abc",
+    "semantic_hash": "f2ccd4a90a498041102ab9a430938abc"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\layout\\components\\TopNav\\index.vue": {
+    "mtime": 1780561822.097715,
+    "ast_hash": "ef614d9a3ec7d2836829c5d77e4e795b",
+    "semantic_hash": "ef614d9a3ec7d2836829c5d77e4e795b"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\layout\\components\\index.js": {
+    "mtime": 1780561822.097715,
+    "ast_hash": "01e1b6a26c94e701ecf176a445c61947",
+    "semantic_hash": "01e1b6a26c94e701ecf176a445c61947"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\layout\\index.vue": {
+    "mtime": 1780561822.097715,
+    "ast_hash": "11d58e19f6357253ce673e138521eccd",
+    "semantic_hash": "11d58e19f6357253ce673e138521eccd"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\layout\\mixin\\ResizeHandler.js": {
+    "mtime": 1780561822.0987272,
+    "ast_hash": "b633f2bc8a43a824bba9eb94db37dbaa",
+    "semantic_hash": "b633f2bc8a43a824bba9eb94db37dbaa"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\main.js": {
+    "mtime": 1780561822.0987272,
+    "ast_hash": "1c51c35c22c00c0dddde8aa7bb197d6e",
+    "semantic_hash": "1c51c35c22c00c0dddde8aa7bb197d6e"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\mock\\knowledge.js": {
+    "mtime": 1780561822.0997298,
+    "ast_hash": "7d5fa37804feafdb7e9471275993d5c7",
+    "semantic_hash": "7d5fa37804feafdb7e9471275993d5c7"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\mock\\project.js": {
+    "mtime": 1780561822.0997298,
+    "ast_hash": "3540014e0b566ec0f411d2f6a540b14a",
+    "semantic_hash": "3540014e0b566ec0f411d2f6a540b14a"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\permission.js": {
+    "mtime": 1780561822.0997298,
+    "ast_hash": "69894cc3676060f6804bfba95fd9a526",
+    "semantic_hash": "69894cc3676060f6804bfba95fd9a526"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\plugins\\auth.js": {
+    "mtime": 1780561822.1010125,
+    "ast_hash": "12050e62d72c230d07a5d8ac50268187",
+    "semantic_hash": "12050e62d72c230d07a5d8ac50268187"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\plugins\\cache.js": {
+    "mtime": 1780561822.1010125,
+    "ast_hash": "b09ca076d3a4c12fea36a1013dd3a5db",
+    "semantic_hash": "b09ca076d3a4c12fea36a1013dd3a5db"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\plugins\\download.js": {
+    "mtime": 1780561822.1010125,
+    "ast_hash": "232e14050bb5ebbb03bddef9af831672",
+    "semantic_hash": "232e14050bb5ebbb03bddef9af831672"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\plugins\\index.js": {
+    "mtime": 1780561822.1010125,
+    "ast_hash": "65eb1830147a00c03f1d86a5c81d393d",
+    "semantic_hash": "65eb1830147a00c03f1d86a5c81d393d"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\plugins\\modal.js": {
+    "mtime": 1780561822.1010125,
+    "ast_hash": "9d5dcbef7c32b1fe523df7cd9cbd336a",
+    "semantic_hash": "9d5dcbef7c32b1fe523df7cd9cbd336a"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\plugins\\tab.js": {
+    "mtime": 1780561822.1010125,
+    "ast_hash": "65c7dfef99761fa1c873a6d9c20f41ae",
+    "semantic_hash": "65c7dfef99761fa1c873a6d9c20f41ae"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\router\\index.js": {
+    "mtime": 1780638359.0236607,
+    "ast_hash": "582ecb606599ef91b862d6907edfdbd4",
+    "semantic_hash": "582ecb606599ef91b862d6907edfdbd4"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\settings.js": {
+    "mtime": 1780561822.1024885,
+    "ast_hash": "67d266f0b498bd0e7c2706e73b08808b",
+    "semantic_hash": "67d266f0b498bd0e7c2706e73b08808b"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\store\\getters.js": {
+    "mtime": 1780561822.1024885,
+    "ast_hash": "91fee53d0587db9fc0d3b802fc0a6534",
+    "semantic_hash": "91fee53d0587db9fc0d3b802fc0a6534"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\store\\index.js": {
+    "mtime": 1780561822.1035635,
+    "ast_hash": "f24e3caf34167bc01c587ca9873f924b",
+    "semantic_hash": "f24e3caf34167bc01c587ca9873f924b"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\store\\modules\\app.js": {
+    "mtime": 1780561822.1035635,
+    "ast_hash": "277c3c29cb0e3d2d2fea28e5ea945a16",
+    "semantic_hash": "277c3c29cb0e3d2d2fea28e5ea945a16"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\store\\modules\\dict.js": {
+    "mtime": 1780561822.1035635,
+    "ast_hash": "c2529b63fa6a91c8d7a6d3b5dad2d831",
+    "semantic_hash": "c2529b63fa6a91c8d7a6d3b5dad2d831"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\store\\modules\\lock.js": {
+    "mtime": 1780561822.1035635,
+    "ast_hash": "1ce1f0637fe192ee5d93626480b43d82",
+    "semantic_hash": "1ce1f0637fe192ee5d93626480b43d82"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\store\\modules\\permission.js": {
+    "mtime": 1780561822.1048105,
+    "ast_hash": "c83c8c4484d236a786ebb98146830b3c",
+    "semantic_hash": "c83c8c4484d236a786ebb98146830b3c"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\store\\modules\\settings.js": {
+    "mtime": 1780561822.1048105,
+    "ast_hash": "b3fe1265ffb900d2d6b3cc9c9bf0adf5",
+    "semantic_hash": "b3fe1265ffb900d2d6b3cc9c9bf0adf5"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\store\\modules\\tagsView.js": {
+    "mtime": 1780561822.1048105,
+    "ast_hash": "26196ecc3e71124b7935c06deaa11b7e",
+    "semantic_hash": "26196ecc3e71124b7935c06deaa11b7e"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\store\\modules\\user.js": {
+    "mtime": 1780561822.1058183,
+    "ast_hash": "3ab45991dbb6c8d10bcac9f074dcc91f",
+    "semantic_hash": "3ab45991dbb6c8d10bcac9f074dcc91f"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\utils\\auth.js": {
+    "mtime": 1780561822.1058183,
+    "ast_hash": "2a3c084579a7d85f6ffd9470ffb642ba",
+    "semantic_hash": "2a3c084579a7d85f6ffd9470ffb642ba"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\utils\\dict\\Dict.js": {
+    "mtime": 1780561822.1068172,
+    "ast_hash": "7c95875e1957af8298de11cbe6ee9b66",
+    "semantic_hash": "7c95875e1957af8298de11cbe6ee9b66"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\utils\\dict\\DictConverter.js": {
+    "mtime": 1780561822.1068172,
+    "ast_hash": "32ece217589d7bd3116c5a12af60493f",
+    "semantic_hash": "32ece217589d7bd3116c5a12af60493f"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\utils\\dict\\DictData.js": {
+    "mtime": 1780561822.1068172,
+    "ast_hash": "d5c9ebdb66e66f7a7edd3b1575fe3b7a",
+    "semantic_hash": "d5c9ebdb66e66f7a7edd3b1575fe3b7a"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\utils\\dict\\DictMeta.js": {
+    "mtime": 1780561822.1068172,
+    "ast_hash": "908901b7d99ec558e5563b37d44adc7f",
+    "semantic_hash": "908901b7d99ec558e5563b37d44adc7f"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\utils\\dict\\DictOptions.js": {
+    "mtime": 1780561822.1068172,
+    "ast_hash": "760cd4ce68aa968971881bc3bca5ac85",
+    "semantic_hash": "760cd4ce68aa968971881bc3bca5ac85"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\utils\\dict\\index.js": {
+    "mtime": 1780561822.1078172,
+    "ast_hash": "ce57dc639d345155cb943b44d348ff5d",
+    "semantic_hash": "ce57dc639d345155cb943b44d348ff5d"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\utils\\dynamicTitle.js": {
+    "mtime": 1780561822.1078172,
+    "ast_hash": "1561ac5b3020185eeb3f0e04a67e1d08",
+    "semantic_hash": "1561ac5b3020185eeb3f0e04a67e1d08"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\utils\\errorCode.js": {
+    "mtime": 1780561822.1078172,
+    "ast_hash": "b4441df73fcfd6e71cf690e07eef6679",
+    "semantic_hash": "b4441df73fcfd6e71cf690e07eef6679"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\utils\\generator\\config.js": {
+    "mtime": 1780561822.108817,
+    "ast_hash": "a149c46cd1b979104fc6af6a539323c9",
+    "semantic_hash": "a149c46cd1b979104fc6af6a539323c9"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\utils\\generator\\css.js": {
+    "mtime": 1780561822.108817,
+    "ast_hash": "bba9de048ec5e7e4ff47dd37d5c690b0",
+    "semantic_hash": "bba9de048ec5e7e4ff47dd37d5c690b0"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\utils\\generator\\drawingDefault.js": {
+    "mtime": 1780561822.108817,
+    "ast_hash": "e220385d4a6f2e5e9006afd76896c7e6",
+    "semantic_hash": "e220385d4a6f2e5e9006afd76896c7e6"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\utils\\generator\\html.js": {
+    "mtime": 1780561822.1098795,
+    "ast_hash": "e84b7d52c90eb90fb9fd60aa9c62aace",
+    "semantic_hash": "e84b7d52c90eb90fb9fd60aa9c62aace"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\utils\\generator\\icon.json": {
+    "mtime": 1780561822.1098795,
+    "ast_hash": "1fd2e3d3fefaae98793385a3e2c39bd3",
+    "semantic_hash": "1fd2e3d3fefaae98793385a3e2c39bd3"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\utils\\generator\\js.js": {
+    "mtime": 1780561822.1098795,
+    "ast_hash": "cb73dfcfc8ba048e4f3ddcf72daaf3eb",
+    "semantic_hash": "cb73dfcfc8ba048e4f3ddcf72daaf3eb"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\utils\\generator\\render.js": {
+    "mtime": 1780561822.110883,
+    "ast_hash": "50011be8c111498572815e9fe4331511",
+    "semantic_hash": "50011be8c111498572815e9fe4331511"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\utils\\index.js": {
+    "mtime": 1780561822.110883,
+    "ast_hash": "b3bcbcf03fb0e8f4e35e96cd0b14a854",
+    "semantic_hash": "b3bcbcf03fb0e8f4e35e96cd0b14a854"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\utils\\jsencrypt.js": {
+    "mtime": 1780561822.1118834,
+    "ast_hash": "3dead5e9d6acd36c80bb2c0c6195be5f",
+    "semantic_hash": "3dead5e9d6acd36c80bb2c0c6195be5f"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\utils\\passwordRule.js": {
+    "mtime": 1780561822.1118834,
+    "ast_hash": "4611eb5c7c41160bcea7148fd5b57c71",
+    "semantic_hash": "4611eb5c7c41160bcea7148fd5b57c71"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\utils\\permission.js": {
+    "mtime": 1780561822.1118834,
+    "ast_hash": "80c93ab7dd7bc47e5166c92d23de8763",
+    "semantic_hash": "80c93ab7dd7bc47e5166c92d23de8763"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\utils\\request.js": {
+    "mtime": 1780561822.1128826,
+    "ast_hash": "8cf03228d133217ba71e37d036c9061d",
+    "semantic_hash": "8cf03228d133217ba71e37d036c9061d"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\utils\\ruoyi.js": {
+    "mtime": 1780561822.1128826,
+    "ast_hash": "643dbb88cb0ff9b18cfaf60f56f07620",
+    "semantic_hash": "643dbb88cb0ff9b18cfaf60f56f07620"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\utils\\scroll-to.js": {
+    "mtime": 1780561822.1128826,
+    "ast_hash": "7db1388f550b4779d494d323571619cd",
+    "semantic_hash": "7db1388f550b4779d494d323571619cd"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\utils\\validate.js": {
+    "mtime": 1780561822.1139185,
+    "ast_hash": "90ff62976cfd56bec0df549d50315316",
+    "semantic_hash": "90ff62976cfd56bec0df549d50315316"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\ai-assistant\\check\\index.vue": {
+    "mtime": 1780561822.1149242,
+    "ast_hash": "f9974d965f39f526d48cbdda27678fe9",
+    "semantic_hash": "f9974d965f39f526d48cbdda27678fe9"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\ai-assistant\\compliance\\index.vue": {
+    "mtime": 1780561822.1149242,
+    "ast_hash": "741a9063ca81249ea3d988e5bc41d0c1",
+    "semantic_hash": "741a9063ca81249ea3d988e5bc41d0c1"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\ai-assistant\\deviation\\index.vue": {
+    "mtime": 1780561822.1159248,
+    "ast_hash": "bed3a1ce9eba570213bf79bc88b4d018",
+    "semantic_hash": "bed3a1ce9eba570213bf79bc88b4d018"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\ai-assistant\\generate\\index.vue": {
+    "mtime": 1780561822.1159248,
+    "ast_hash": "3db1325efc1829446115cca498712ba4",
+    "semantic_hash": "3db1325efc1829446115cca498712ba4"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\ai-assistant\\parse\\index.vue": {
+    "mtime": 1780561822.116924,
+    "ast_hash": "a1793ea586625ef776843221c9d1e6d5",
+    "semantic_hash": "a1793ea586625ef776843221c9d1e6d5"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\ai-assistant\\risk\\index.vue": {
+    "mtime": 1780561822.116924,
+    "ast_hash": "9fc16be0c67d86124e4fedf86a5bdd83",
+    "semantic_hash": "9fc16be0c67d86124e4fedf86a5bdd83"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\ai-extend\\compete\\index.vue": {
+    "mtime": 1780561822.1179242,
+    "ast_hash": "7c41ffe6cddf3fffeddcae28239c1e0a",
+    "semantic_hash": "7c41ffe6cddf3fffeddcae28239c1e0a"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\ai-extend\\graph\\index.vue": {
+    "mtime": 1780561822.1179242,
+    "ast_hash": "8b406633d5c809a7b6984ff516c6ce86",
+    "semantic_hash": "8b406633d5c809a7b6984ff516c6ce86"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\ai-extend\\predict\\index.vue": {
+    "mtime": 1780561822.1189258,
+    "ast_hash": "f08ed09cdaa73f200e4cb002a567e472",
+    "semantic_hash": "f08ed09cdaa73f200e4cb002a567e472"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\ai-extend\\qa\\index.vue": {
+    "mtime": 1780561822.1189258,
+    "ast_hash": "120b537b35e8f24d8025abd99b66fe37",
+    "semantic_hash": "120b537b35e8f24d8025abd99b66fe37"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\ai-extend\\recommend\\index.vue": {
+    "mtime": 1780561822.119924,
+    "ast_hash": "ed11af8fcae1ce2a434879cc1c82b319",
+    "semantic_hash": "ed11af8fcae1ce2a434879cc1c82b319"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\ai-extend\\train\\index.vue": {
+    "mtime": 1780561822.119924,
+    "ast_hash": "c5e5802a21a3f7f13be81d234fae3083",
+    "semantic_hash": "c5e5802a21a3f7f13be81d234fae3083"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\collaboration\\approval\\index.vue": {
+    "mtime": 1780623459.2916074,
+    "ast_hash": "61c14bbc54e27fe2407b4a799e857fc1",
+    "semantic_hash": "61c14bbc54e27fe2407b4a799e857fc1"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\collaboration\\data\\mockData.js": {
+    "mtime": 1780586580.3622608,
+    "ast_hash": "f17a82303d2f3b1e44511cb372547eca",
+    "semantic_hash": "f17a82303d2f3b1e44511cb372547eca"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\collaboration\\edit\\index.vue": {
+    "mtime": 1780630003.0979943,
+    "ast_hash": "9e13b601d655894657d56485cf68c45c",
+    "semantic_hash": "9e13b601d655894657d56485cf68c45c"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\collaboration\\version\\index.vue": {
+    "mtime": 1780626061.1212904,
+    "ast_hash": "e04fd968f545b2518d379d0ab8d4a60f",
+    "semantic_hash": "e04fd968f545b2518d379d0ab8d4a60f"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\dashboard\\BarChart.vue": {
+    "mtime": 1780561822.1229265,
+    "ast_hash": "2f7c8a3ad0591174e4a50cc218ce9c59",
+    "semantic_hash": "2f7c8a3ad0591174e4a50cc218ce9c59"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\dashboard\\LineChart.vue": {
+    "mtime": 1780561822.1229265,
+    "ast_hash": "15d4801334e7487812fccf966f7a92c8",
+    "semantic_hash": "15d4801334e7487812fccf966f7a92c8"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\dashboard\\PanelGroup.vue": {
+    "mtime": 1780561822.1239252,
+    "ast_hash": "e8caab1f2863f13d9028c48a322bf6bf",
+    "semantic_hash": "e8caab1f2863f13d9028c48a322bf6bf"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\dashboard\\PieChart.vue": {
+    "mtime": 1780561822.1239252,
+    "ast_hash": "edd8bc7900061256984a0a9ed30dc09c",
+    "semantic_hash": "edd8bc7900061256984a0a9ed30dc09c"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\dashboard\\RaddarChart.vue": {
+    "mtime": 1780561822.1239252,
+    "ast_hash": "d65925df5a0ae0291413e81981320789",
+    "semantic_hash": "d65925df5a0ae0291413e81981320789"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\dashboard\\mixins\\resize.js": {
+    "mtime": 1780561822.1249247,
+    "ast_hash": "f527de6048f2239cee5899fa6599674b",
+    "semantic_hash": "f527de6048f2239cee5899fa6599674b"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\error\\401.vue": {
+    "mtime": 1780561822.1249247,
+    "ast_hash": "b10dab2938134ee81d23d5fef96e95d7",
+    "semantic_hash": "b10dab2938134ee81d23d5fef96e95d7"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\error\\404.vue": {
+    "mtime": 1780561822.1259236,
+    "ast_hash": "017cbc3992448e876cbc8bd890911e6a",
+    "semantic_hash": "017cbc3992448e876cbc8bd890911e6a"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\index.vue": {
+    "mtime": 1780561822.1259236,
+    "ast_hash": "e367bcb1eed59770923564d360e8cdf2",
+    "semantic_hash": "e367bcb1eed59770923564d360e8cdf2"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\index_v1.vue": {
+    "mtime": 1780561822.127286,
+    "ast_hash": "cf42293efb40babb6c035134374e69d1",
+    "semantic_hash": "cf42293efb40babb6c035134374e69d1"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\knowledge\\components\\PageContainer.vue": {
+    "mtime": 1780561822.127286,
+    "ast_hash": "28b8da56809bf9d0380c0146a65c25ba",
+    "semantic_hash": "28b8da56809bf9d0380c0146a65c25ba"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\knowledge\\cost\\components\\BomTab.vue": {
+    "mtime": 1780561822.1284432,
+    "ast_hash": "6ced453e53dd414a7b13f0e670ee0e88",
+    "semantic_hash": "6ced453e53dd414a7b13f0e670ee0e88"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\knowledge\\cost\\components\\CompareTab.vue": {
+    "mtime": 1780561822.1284432,
+    "ast_hash": "afe8b8fcb02e404f1fd05bfbe0859f55",
+    "semantic_hash": "afe8b8fcb02e404f1fd05bfbe0859f55"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\knowledge\\cost\\components\\HistoryCostDetailDialog.vue": {
+    "mtime": 1780561822.1284432,
+    "ast_hash": "61e1bbb5099afb62e1d5a909b7b86603",
+    "semantic_hash": "61e1bbb5099afb62e1d5a909b7b86603"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\knowledge\\cost\\components\\HistoryCostTab.vue": {
+    "mtime": 1780561822.1294427,
+    "ast_hash": "b354e67859565740040977235f5f96d1",
+    "semantic_hash": "b354e67859565740040977235f5f96d1"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\knowledge\\cost\\components\\ReportTab.vue": {
+    "mtime": 1780561822.1294427,
+    "ast_hash": "36abdc097d3e3f73730b353ff883ca56",
+    "semantic_hash": "36abdc097d3e3f73730b353ff883ca56"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\knowledge\\cost\\components\\SectionSubMenu.vue": {
+    "mtime": 1780561822.1294427,
+    "ast_hash": "2123d5a0aa07c0b7b8da52e1662a75ea",
+    "semantic_hash": "2123d5a0aa07c0b7b8da52e1662a75ea"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\knowledge\\cost\\index.vue": {
+    "mtime": 1780561822.1294427,
+    "ast_hash": "a3ed04e0966f18913756e4d3b485b90b",
+    "semantic_hash": "a3ed04e0966f18913756e4d3b485b90b"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\knowledge\\index.vue": {
+    "mtime": 1780561822.1307619,
+    "ast_hash": "4fa515c34cb3c6ae4ee7013e964ad8f3",
+    "semantic_hash": "4fa515c34cb3c6ae4ee7013e964ad8f3"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\knowledge\\knowledge\\components\\ArchiveDetailDialog.vue": {
+    "mtime": 1780561822.1307619,
+    "ast_hash": "cda7bde86ce3649113704b35c5429145",
+    "semantic_hash": "cda7bde86ce3649113704b35c5429145"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\knowledge\\knowledge\\components\\ArchiveTab.vue": {
+    "mtime": 1780561822.1307619,
+    "ast_hash": "aca20126226ee530817219d376af2941",
+    "semantic_hash": "aca20126226ee530817219d376af2941"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\knowledge\\knowledge\\components\\CaseDetailDialog.vue": {
+    "mtime": 1780561822.1320677,
+    "ast_hash": "2b86ccf02a6820bc21c1e11f28266ef8",
+    "semantic_hash": "2b86ccf02a6820bc21c1e11f28266ef8"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\knowledge\\knowledge\\components\\CaseEntryDialog.vue": {
+    "mtime": 1780561822.1320677,
+    "ast_hash": "9f52d538045e18051fa71811f9212b90",
+    "semantic_hash": "9f52d538045e18051fa71811f9212b90"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\knowledge\\knowledge\\components\\CaseTab.vue": {
+    "mtime": 1780561822.1320677,
+    "ast_hash": "14d315bd1ad71913c8d1b32e71be2abf",
+    "semantic_hash": "14d315bd1ad71913c8d1b32e71be2abf"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\knowledge\\knowledge\\components\\MaterialAddDialog.vue": {
+    "mtime": 1780561822.1320677,
+    "ast_hash": "40aebbfbd0c238d9241f5c59f0d145e6",
+    "semantic_hash": "40aebbfbd0c238d9241f5c59f0d145e6"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\knowledge\\knowledge\\components\\MaterialTab.vue": {
+    "mtime": 1780561822.1320677,
+    "ast_hash": "32f68c4ca8c45f5fc1b44ec0aa0f2ee4",
+    "semantic_hash": "32f68c4ca8c45f5fc1b44ec0aa0f2ee4"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\knowledge\\knowledge\\components\\RivalDetailDialog.vue": {
+    "mtime": 1780561822.1334803,
+    "ast_hash": "072537d89012fd4a5ad22724f3802d37",
+    "semantic_hash": "072537d89012fd4a5ad22724f3802d37"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\knowledge\\knowledge\\components\\RivalEditDialog.vue": {
+    "mtime": 1780561822.1334803,
+    "ast_hash": "20726551518b06e633802e93f499ef05",
+    "semantic_hash": "20726551518b06e633802e93f499ef05"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\knowledge\\knowledge\\components\\RivalTab.vue": {
+    "mtime": 1780561822.1334803,
+    "ast_hash": "44eba78e7a474aa64a27d42f26a54ec6",
+    "semantic_hash": "44eba78e7a474aa64a27d42f26a54ec6"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\knowledge\\knowledge\\components\\StandardTab.vue": {
+    "mtime": 1780561822.1334803,
+    "ast_hash": "e0f7bbffd83190053c2fd1119b35573e",
+    "semantic_hash": "e0f7bbffd83190053c2fd1119b35573e"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\knowledge\\knowledge\\components\\StandardUploadDialog.vue": {
+    "mtime": 1780561822.134488,
+    "ast_hash": "ccc90b7bc23a2e9f23e0c3a70ce83c53",
+    "semantic_hash": "ccc90b7bc23a2e9f23e0c3a70ce83c53"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\knowledge\\knowledge\\index.vue": {
+    "mtime": 1780561822.134488,
+    "ast_hash": "0d4880f689f3cde54d1e84152144b884",
+    "semantic_hash": "0d4880f689f3cde54d1e84152144b884"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\knowledge\\template\\components\\CategoryEditDialog.vue": {
+    "mtime": 1780561822.1354873,
+    "ast_hash": "078239736e96b846b9bbc47f3f4384ef",
+    "semantic_hash": "078239736e96b846b9bbc47f3f4384ef"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\knowledge\\template\\components\\CategoryManageTab.vue": {
+    "mtime": 1780561822.1354873,
+    "ast_hash": "4305dadc54b8ea3c6546909fce8a3e00",
+    "semantic_hash": "4305dadc54b8ea3c6546909fce8a3e00"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\knowledge\\template\\components\\TemplateDetailDialog.vue": {
+    "mtime": 1780561822.1354873,
+    "ast_hash": "51ddca492d5fdedec72840b833133a39",
+    "semantic_hash": "51ddca492d5fdedec72840b833133a39"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\knowledge\\template\\components\\TemplateEditDialog.vue": {
+    "mtime": 1780561822.1354873,
+    "ast_hash": "3c88db2dd46a73f51bffe4345f2d5cc4",
+    "semantic_hash": "3c88db2dd46a73f51bffe4345f2d5cc4"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\knowledge\\template\\components\\TemplateManageTab.vue": {
+    "mtime": 1780561822.136489,
+    "ast_hash": "896bf3fcad2b04dc7a39dde70974781b",
+    "semantic_hash": "896bf3fcad2b04dc7a39dde70974781b"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\knowledge\\template\\index.vue": {
+    "mtime": 1780561822.136489,
+    "ast_hash": "3258458767c9f7f693c86cc3d17aa1ab",
+    "semantic_hash": "3258458767c9f7f693c86cc3d17aa1ab"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\lock.vue": {
+    "mtime": 1780561822.136489,
+    "ast_hash": "ac50d2e4035de4b4e10d766e3600731d",
+    "semantic_hash": "ac50d2e4035de4b4e10d766e3600731d"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\login.vue": {
+    "mtime": 1780561822.136489,
+    "ast_hash": "dc151c454f29a62d120262231c7f0cee",
+    "semantic_hash": "dc151c454f29a62d120262231c7f0cee"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\monitor\\cache\\index.vue": {
+    "mtime": 1780561822.137921,
+    "ast_hash": "4ca885fd03de578d64aa65dd47138b66",
+    "semantic_hash": "4ca885fd03de578d64aa65dd47138b66"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\monitor\\cache\\list.vue": {
+    "mtime": 1780561822.137921,
+    "ast_hash": "db81853b48c3a35ae13fc5f40d103117",
+    "semantic_hash": "db81853b48c3a35ae13fc5f40d103117"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\monitor\\druid\\index.vue": {
+    "mtime": 1780561822.137921,
+    "ast_hash": "0a17894d16ede9af5f885591822e151f",
+    "semantic_hash": "0a17894d16ede9af5f885591822e151f"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\monitor\\job\\detail.vue": {
+    "mtime": 1780561822.1389344,
+    "ast_hash": "11dacc99d5eabd31e365f967a948419b",
+    "semantic_hash": "11dacc99d5eabd31e365f967a948419b"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\monitor\\job\\index.vue": {
+    "mtime": 1780561822.1389344,
+    "ast_hash": "bd12aa50b806b632e29862ea3d3fde0c",
+    "semantic_hash": "bd12aa50b806b632e29862ea3d3fde0c"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\monitor\\job\\log.vue": {
+    "mtime": 1780561822.1389344,
+    "ast_hash": "341150b21fd30cada25cf420f876d800",
+    "semantic_hash": "341150b21fd30cada25cf420f876d800"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\monitor\\logininfor\\index.vue": {
+    "mtime": 1780561822.139935,
+    "ast_hash": "3d8ae92d3ee7da123a9ba558a01f5f6e",
+    "semantic_hash": "3d8ae92d3ee7da123a9ba558a01f5f6e"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\monitor\\online\\index.vue": {
+    "mtime": 1780561822.139935,
+    "ast_hash": "a4d4c00f4f6c262d79fabb2d73ba4b98",
+    "semantic_hash": "a4d4c00f4f6c262d79fabb2d73ba4b98"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\monitor\\operlog\\detail.vue": {
+    "mtime": 1780561822.1409338,
+    "ast_hash": "91e7fe774822463d45f101076ac819fc",
+    "semantic_hash": "91e7fe774822463d45f101076ac819fc"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\monitor\\operlog\\index.vue": {
+    "mtime": 1780561822.1409338,
+    "ast_hash": "2461079cd53d222c912976df63900215",
+    "semantic_hash": "2461079cd53d222c912976df63900215"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\monitor\\server\\index.vue": {
+    "mtime": 1780561822.1419353,
+    "ast_hash": "9d933204347aeda2c2b3d06079bf391a",
+    "semantic_hash": "9d933204347aeda2c2b3d06079bf391a"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\project\\board\\components\\KanbanView.vue": {
+    "mtime": 1780561822.1419353,
+    "ast_hash": "bde76c43dec1602a8c43807b6bffc63e",
+    "semantic_hash": "bde76c43dec1602a8c43807b6bffc63e"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\project\\board\\components\\ListView.vue": {
+    "mtime": 1780561822.1429346,
+    "ast_hash": "0c04993dc7e66f2b997ccb11ef2f029e",
+    "semantic_hash": "0c04993dc7e66f2b997ccb11ef2f029e"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\project\\board\\components\\MilestonePanel.vue": {
+    "mtime": 1780561822.1429346,
+    "ast_hash": "8f256820e62a90ae3c7193df6ddce434",
+    "semantic_hash": "8f256820e62a90ae3c7193df6ddce434"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\project\\board\\components\\ProjectDetailDialog.vue": {
+    "mtime": 1780561822.1429346,
+    "ast_hash": "54d124774299c054f8aeea085878623a",
+    "semantic_hash": "54d124774299c054f8aeea085878623a"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\project\\board\\components\\StatCard.vue": {
+    "mtime": 1780561822.1429346,
+    "ast_hash": "a0bbb48661e706fb2dbf3e5f0fa1f433",
+    "semantic_hash": "a0bbb48661e706fb2dbf3e5f0fa1f433"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\project\\board\\components\\TimelineView.vue": {
+    "mtime": 1780561822.1443374,
+    "ast_hash": "0bfcab38b7dce7da8606cc6a4d53f20b",
+    "semantic_hash": "0bfcab38b7dce7da8606cc6a4d53f20b"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\project\\board\\index.vue": {
+    "mtime": 1780561822.1443374,
+    "ast_hash": "e930531b0cfcc7b1642c20519dafe794",
+    "semantic_hash": "e930531b0cfcc7b1642c20519dafe794"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\project\\mine\\components\\DetailDrawer.vue": {
+    "mtime": 1780561822.1453478,
+    "ast_hash": "50175c5bd7eceb00d2eee39371b3477a",
+    "semantic_hash": "50175c5bd7eceb00d2eee39371b3477a"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\project\\mine\\components\\ProjectFormDialog.vue": {
+    "mtime": 1780561822.1453478,
+    "ast_hash": "21bcc8f505c5fc1e7d0a9b2b76d55eab",
+    "semantic_hash": "21bcc8f505c5fc1e7d0a9b2b76d55eab"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\project\\mine\\components\\StatusChangeDialog.vue": {
+    "mtime": 1780561822.1453478,
+    "ast_hash": "178c13b05a0911efdd65c365e854767f",
+    "semantic_hash": "178c13b05a0911efdd65c365e854767f"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\project\\mine\\index.vue": {
+    "mtime": 1780561822.1464045,
+    "ast_hash": "17c8ae4dc57c1b9568b97aabf02b12b1",
+    "semantic_hash": "17c8ae4dc57c1b9568b97aabf02b12b1"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\redirect.vue": {
+    "mtime": 1780561822.1464045,
+    "ast_hash": "4fe7521f6c114f438d1f672d1e590981",
+    "semantic_hash": "4fe7521f6c114f438d1f672d1e590981"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\register.vue": {
+    "mtime": 1780561822.1464045,
+    "ast_hash": "e3787c89eb6e3a7d8d4fb9adf7165efa",
+    "semantic_hash": "e3787c89eb6e3a7d8d4fb9adf7165efa"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\statistics\\components\\AnalysisTab.vue": {
+    "mtime": 1780561822.1474047,
+    "ast_hash": "b3a83228a11716228305e1685eb056e1",
+    "semantic_hash": "b3a83228a11716228305e1685eb056e1"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\statistics\\components\\ChartCard.vue": {
+    "mtime": 1780561822.1484077,
+    "ast_hash": "3b02b2e308ac41ec4a3e9d8fa037b40f",
+    "semantic_hash": "3b02b2e308ac41ec4a3e9d8fa037b40f"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\statistics\\components\\ExportTab.vue": {
+    "mtime": 1780561822.1484077,
+    "ast_hash": "1b8a49b084560b98ac16526f88b3a2e9",
+    "semantic_hash": "1b8a49b084560b98ac16526f88b3a2e9"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\statistics\\components\\KpiCard.vue": {
+    "mtime": 1780561822.1484077,
+    "ast_hash": "e2d0fd79c1c7236ccd9989e6388a928c",
+    "semantic_hash": "e2d0fd79c1c7236ccd9989e6388a928c"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\statistics\\components\\PanoramaTab.vue": {
+    "mtime": 1780561822.149404,
+    "ast_hash": "54946afb91c9ccaedbfab67f431838be",
+    "semantic_hash": "54946afb91c9ccaedbfab67f431838be"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\statistics\\components\\PeriodButtons.vue": {
+    "mtime": 1780561822.149404,
+    "ast_hash": "08a0c6627213507a88f337c7d2a465f6",
+    "semantic_hash": "08a0c6627213507a88f337c7d2a465f6"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\statistics\\components\\TableCard.vue": {
+    "mtime": 1780561822.1504023,
+    "ast_hash": "ef84a62ea17baa169e0cc6d7159f4bb6",
+    "semantic_hash": "ef84a62ea17baa169e0cc6d7159f4bb6"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\statistics\\index.vue": {
+    "mtime": 1780561822.1504023,
+    "ast_hash": "0659e5e4b5300726dc3da7d23671453c",
+    "semantic_hash": "0659e5e4b5300726dc3da7d23671453c"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\system\\config\\index.vue": {
+    "mtime": 1780561822.1514027,
+    "ast_hash": "e4873ffed1ec0ff0d8255805df5beee9",
+    "semantic_hash": "e4873ffed1ec0ff0d8255805df5beee9"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\system\\dept\\index.vue": {
+    "mtime": 1780561822.1524074,
+    "ast_hash": "b93c83b56165cdc2095cddc4818d05b9",
+    "semantic_hash": "b93c83b56165cdc2095cddc4818d05b9"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\system\\dict\\data.vue": {
+    "mtime": 1780561822.1524074,
+    "ast_hash": "da72509444d09f2db59fa56b4d7c66d1",
+    "semantic_hash": "da72509444d09f2db59fa56b4d7c66d1"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\system\\dict\\detail.vue": {
+    "mtime": 1780561822.1534095,
+    "ast_hash": "f5a5a190134b1f0b47950f5a59a332f3",
+    "semantic_hash": "f5a5a190134b1f0b47950f5a59a332f3"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\system\\dict\\index.vue": {
+    "mtime": 1780561822.1534095,
+    "ast_hash": "53e654b6933e9c45a939efce29310ba7",
+    "semantic_hash": "53e654b6933e9c45a939efce29310ba7"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\system\\enterprise\\certificate\\index.vue": {
+    "mtime": 1780561822.1534095,
+    "ast_hash": "63227ee3eec5ecdf7d74b356c3b774ab",
+    "semantic_hash": "63227ee3eec5ecdf7d74b356c3b774ab"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\system\\enterprise\\components\\CertStatusTag.vue": {
+    "mtime": 1780561822.1548126,
+    "ast_hash": "126298ed75c6a6da33a2d68b34a4cadf",
+    "semantic_hash": "126298ed75c6a6da33a2d68b34a4cadf"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\system\\enterprise\\components\\CertTag.vue": {
+    "mtime": 1780561822.1548126,
+    "ast_hash": "bc6958bcfdb084b1d4514e95afb5ce28",
+    "semantic_hash": "bc6958bcfdb084b1d4514e95afb5ce28"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\system\\enterprise\\components\\EnterpriseDrawer.vue": {
+    "mtime": 1780561822.1548126,
+    "ast_hash": "09efb55ec8740738ca0de11e6bad71d9",
+    "semantic_hash": "09efb55ec8740738ca0de11e6bad71d9"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\system\\enterprise\\components\\StatsStrip.vue": {
+    "mtime": 1780561822.1548126,
+    "ast_hash": "d79752bca196e9ac07724de1b57f27c8",
+    "semantic_hash": "d79752bca196e9ac07724de1b57f27c8"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\system\\enterprise\\finance\\index.vue": {
+    "mtime": 1780561822.155986,
+    "ast_hash": "95f60c4494fc9cbe84c59f0fe1ef41ba",
+    "semantic_hash": "95f60c4494fc9cbe84c59f0fe1ef41ba"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\system\\enterprise\\info\\index.vue": {
+    "mtime": 1780561822.155986,
+    "ast_hash": "5f3b7f4a8637c869bde4b163f1f176ee",
+    "semantic_hash": "5f3b7f4a8637c869bde4b163f1f176ee"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\system\\enterprise\\mock\\index.js": {
+    "mtime": 1780561822.1569915,
+    "ast_hash": "e141f7eeda700b40cc6f774d540f928d",
+    "semantic_hash": "e141f7eeda700b40cc6f774d540f928d"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\system\\enterprise\\performance\\index.vue": {
+    "mtime": 1780561822.1569915,
+    "ast_hash": "ac819c1c31cd920b6a25a89ebfad1632",
+    "semantic_hash": "ac819c1c31cd920b6a25a89ebfad1632"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\system\\enterprise\\personnel\\index.vue": {
+    "mtime": 1780561822.1583722,
+    "ast_hash": "615a0d3ed4f484db807b3e51b78d24f0",
+    "semantic_hash": "615a0d3ed4f484db807b3e51b78d24f0"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\system\\menu\\index.vue": {
+    "mtime": 1780561822.1583722,
+    "ast_hash": "97142778035a1007568237e1a3b1b76b",
+    "semantic_hash": "97142778035a1007568237e1a3b1b76b"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\system\\notice\\ReadUsers.vue": {
+    "mtime": 1780561822.1583722,
+    "ast_hash": "e5753b62f90941fa80d6a6d42e0c9d03",
+    "semantic_hash": "e5753b62f90941fa80d6a6d42e0c9d03"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\system\\notice\\index.vue": {
+    "mtime": 1780561822.1593869,
+    "ast_hash": "154143852d129302b5cab41b80b6d36e",
+    "semantic_hash": "154143852d129302b5cab41b80b6d36e"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\system\\post\\index.vue": {
+    "mtime": 1780561822.1593869,
+    "ast_hash": "c0cfaaf20ced43c608a6f1fc94296a15",
+    "semantic_hash": "c0cfaaf20ced43c608a6f1fc94296a15"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\system\\role\\authUser.vue": {
+    "mtime": 1780561822.1607196,
+    "ast_hash": "8affae30858f857d147848c1f6966e7f",
+    "semantic_hash": "8affae30858f857d147848c1f6966e7f"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\system\\role\\index.vue": {
+    "mtime": 1780561822.1607196,
+    "ast_hash": "c0a39b76a2619450296f54cbb0775473",
+    "semantic_hash": "c0a39b76a2619450296f54cbb0775473"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\system\\role\\selectUser.vue": {
+    "mtime": 1780561822.1607196,
+    "ast_hash": "591bfd0d6fe5321b0e22b0f451a34184",
+    "semantic_hash": "591bfd0d6fe5321b0e22b0f451a34184"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\system\\user\\authRole.vue": {
+    "mtime": 1780561822.161719,
+    "ast_hash": "c7e378544fa78f05c683cfcfca4d7d2e",
+    "semantic_hash": "c7e378544fa78f05c683cfcfca4d7d2e"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\system\\user\\index.vue": {
+    "mtime": 1780561822.161719,
+    "ast_hash": "8be9aed7fc802cb87cf6c8a98d2dcf2e",
+    "semantic_hash": "8be9aed7fc802cb87cf6c8a98d2dcf2e"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\system\\user\\profile\\index.vue": {
+    "mtime": 1780561822.161719,
+    "ast_hash": "990d244dce774acff6fae02808279c92",
+    "semantic_hash": "990d244dce774acff6fae02808279c92"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\system\\user\\profile\\resetPwd.vue": {
+    "mtime": 1780561822.1627197,
+    "ast_hash": "c5fc7e7fe506ec7d2e4b5c718ec248e8",
+    "semantic_hash": "c5fc7e7fe506ec7d2e4b5c718ec248e8"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\system\\user\\profile\\userAvatar.vue": {
+    "mtime": 1780561822.1627197,
+    "ast_hash": "ad5ffcba6ff509d3809052868f182b03",
+    "semantic_hash": "ad5ffcba6ff509d3809052868f182b03"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\system\\user\\profile\\userInfo.vue": {
+    "mtime": 1780561822.1627197,
+    "ast_hash": "b784cb8eae06c928947cf137a4f2721d",
+    "semantic_hash": "b784cb8eae06c928947cf137a4f2721d"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\system\\user\\view.vue": {
+    "mtime": 1780561822.1637185,
+    "ast_hash": "3616686744d0cfaf96c8c3905681956b",
+    "semantic_hash": "3616686744d0cfaf96c8c3905681956b"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\tool\\gen\\basicInfoForm.vue": {
+    "mtime": 1780561822.166169,
+    "ast_hash": "04ddbcfe04624d4420140524fc4c150b",
+    "semantic_hash": "04ddbcfe04624d4420140524fc4c150b"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\tool\\gen\\createTable.vue": {
+    "mtime": 1780561822.166169,
+    "ast_hash": "1ed98d83da6bbde958f0391bd1f9dd79",
+    "semantic_hash": "1ed98d83da6bbde958f0391bd1f9dd79"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\tool\\gen\\editTable.vue": {
+    "mtime": 1780561822.1671724,
+    "ast_hash": "0ed8bfa795d53aa5b6983fbd12b27140",
+    "semantic_hash": "0ed8bfa795d53aa5b6983fbd12b27140"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\tool\\gen\\genInfoForm.vue": {
+    "mtime": 1780561822.1671724,
+    "ast_hash": "f108c13902a3baa26b0498ba29dc7dcb",
+    "semantic_hash": "f108c13902a3baa26b0498ba29dc7dcb"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\tool\\gen\\importTable.vue": {
+    "mtime": 1780561822.1671724,
+    "ast_hash": "291880930af66d829709d90de412b1ba",
+    "semantic_hash": "291880930af66d829709d90de412b1ba"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\tool\\gen\\index.vue": {
+    "mtime": 1780561822.1671724,
+    "ast_hash": "5b81dbf628f5ab83a35ea1c04d7ac9b3",
+    "semantic_hash": "5b81dbf628f5ab83a35ea1c04d7ac9b3"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\tool\\swagger\\index.vue": {
+    "mtime": 1780561822.168179,
+    "ast_hash": "82d2ffd0e0a61f1b0c05c973c53fd2cd",
+    "semantic_hash": "82d2ffd0e0a61f1b0c05c973c53fd2cd"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\workspace\\components\\PanelBlock.vue": {
+    "mtime": 1780561822.168179,
+    "ast_hash": "f5eb3c7bf526d22dfd4f1402496faccf",
+    "semantic_hash": "f5eb3c7bf526d22dfd4f1402496faccf"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\workspace\\dashboard\\components\\DeadlinePanel.vue": {
+    "mtime": 1780561822.1691787,
+    "ast_hash": "800876ded93ccec4077cde55a4bb7b8d",
+    "semantic_hash": "800876ded93ccec4077cde55a4bb7b8d"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\workspace\\dashboard\\components\\NewProjectDialog.vue": {
+    "mtime": 1780561822.1691787,
+    "ast_hash": "56ba9772e7e66247f4ddc91b6fd49f9f",
+    "semantic_hash": "56ba9772e7e66247f4ddc91b6fd49f9f"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\workspace\\dashboard\\components\\ProjectDetailModal.vue": {
+    "mtime": 1780561822.1691787,
+    "ast_hash": "30bf9aa06b5f4f2de05b1cb9917d10d9",
+    "semantic_hash": "30bf9aa06b5f4f2de05b1cb9917d10d9"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\workspace\\dashboard\\components\\ProjectTable.vue": {
+    "mtime": 1780561822.17018,
+    "ast_hash": "ee4d6f79ba891d0f12c6ddb5836ff78c",
+    "semantic_hash": "ee4d6f79ba891d0f12c6ddb5836ff78c"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\workspace\\dashboard\\components\\QuickEntry.vue": {
+    "mtime": 1780561822.17018,
+    "ast_hash": "12970e662fd3687918f23661921f7c9a",
+    "semantic_hash": "12970e662fd3687918f23661921f7c9a"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\workspace\\dashboard\\components\\StatCard.vue": {
+    "mtime": 1780561822.1713378,
+    "ast_hash": "ed609c0c4644ac4aeb0cde9fa2c2bd67",
+    "semantic_hash": "ed609c0c4644ac4aeb0cde9fa2c2bd67"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\workspace\\dashboard\\components\\TodoDetailModal.vue": {
+    "mtime": 1780561822.1713378,
+    "ast_hash": "052b4d4827ca2ae0d7bfec7fd6e8bbbe",
+    "semantic_hash": "052b4d4827ca2ae0d7bfec7fd6e8bbbe"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\workspace\\dashboard\\components\\TodoList.vue": {
+    "mtime": 1780561822.1723554,
+    "ast_hash": "a6c98ce2ff63c17a0d5c98ed13471698",
+    "semantic_hash": "a6c98ce2ff63c17a0d5c98ed13471698"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\workspace\\dashboard\\index.vue": {
+    "mtime": 1780561822.1723554,
+    "ast_hash": "79239f636666e0b64f852bf3ee2469c7",
+    "semantic_hash": "79239f636666e0b64f852bf3ee2469c7"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\workspace\\message\\components\\MessageDetail.vue": {
+    "mtime": 1780561822.1733527,
+    "ast_hash": "b2af30ae2ed564bfcaccba05ab370792",
+    "semantic_hash": "b2af30ae2ed564bfcaccba05ab370792"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\workspace\\message\\components\\MessageList.vue": {
+    "mtime": 1780561822.1733527,
+    "ast_hash": "dbef45f55fe0a319b5a9076da67845d1",
+    "semantic_hash": "dbef45f55fe0a319b5a9076da67845d1"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\workspace\\message\\index.vue": {
+    "mtime": 1780561822.1743827,
+    "ast_hash": "46ea1ae95f41068f0d291245916f54cb",
+    "semantic_hash": "46ea1ae95f41068f0d291245916f54cb"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\views\\workspace\\message\\messageTypes.js": {
+    "mtime": 1780561822.1743827,
+    "ast_hash": "8a4ac3c005351bba49690cffe80b783a",
+    "semantic_hash": "8a4ac3c005351bba49690cffe80b783a"
+  },
+  "D:\\code\\BIDproject\\src\\front\\vue.config.js": {
+    "mtime": 1780629630.4065561,
+    "ast_hash": "2c9d43ddc1b011441f4f694667da327d",
+    "semantic_hash": "2c9d43ddc1b011441f4f694667da327d"
+  },
+  "D:\\code\\BIDproject\\src\\server\\collab-ws-server\\package.json": {
+    "mtime": 1780629332.4897673,
+    "ast_hash": "a64733be220122b8a34e762ffd984728",
+    "semantic_hash": "a64733be220122b8a34e762ffd984728"
+  },
+  "D:\\code\\BIDproject\\src\\server\\collab-ws-server\\server.js": {
+    "mtime": 1780629829.8523438,
+    "ast_hash": "ea0a9c4314735e89f7fbd764dc344336",
+    "semantic_hash": "ea0a9c4314735e89f7fbd764dc344336"
+  },
+  "D:\\code\\BIDproject\\src\\server\\deploy.sh": {
+    "mtime": 1780561822.1773534,
+    "ast_hash": "b1dbc635837d007047cbe5857a88e75c",
+    "semantic_hash": "b1dbc635837d007047cbe5857a88e75c"
+  },
+  "D:\\code\\BIDproject\\src\\server\\doc\\collab_approval_ddl.sql": {
+    "mtime": 1780590432.3060865,
+    "ast_hash": "854de568784fa8c41e04b35164036dd0",
+    "semantic_hash": "854de568784fa8c41e04b35164036dd0"
+  },
+  "D:\\code\\BIDproject\\src\\server\\init_db.sql": {
+    "mtime": 1780561822.1811876,
+    "ast_hash": "8ff285339bb7126b5038557102e1da0a",
+    "semantic_hash": "8ff285339bb7126b5038557102e1da0a"
+  },
+  "D:\\code\\BIDproject\\src\\server\\pytest\\base_test.py": {
+    "mtime": 1780594377.2840252,
+    "ast_hash": "cddca509e4fac2fb4a35c9a7fd03f165",
+    "semantic_hash": "cddca509e4fac2fb4a35c9a7fd03f165"
+  },
+  "D:\\code\\BIDproject\\src\\server\\pytest\\conftest.py": {
+    "mtime": 1780594073.2357285,
+    "ast_hash": "4bd0282a801523851229c513f425c829",
+    "semantic_hash": "4bd0282a801523851229c513f425c829"
+  },
+  "D:\\code\\BIDproject\\src\\server\\pytest\\tests\\api\\test_collaboration_approval_flow.py": {
+    "mtime": 1780621280.071049,
+    "ast_hash": "d142eef4b032cb8a439f6e6e120c7f3d",
+    "semantic_hash": "d142eef4b032cb8a439f6e6e120c7f3d"
+  },
+  "D:\\code\\BIDproject\\src\\server\\pytest\\tests\\api\\test_collaboration_collab_edit.py": {
+    "mtime": 1780595493.7301476,
+    "ast_hash": "9e43182971333cc4847c8220b8a7c649",
+    "semantic_hash": "9e43182971333cc4847c8220b8a7c649"
+  },
+  "D:\\code\\BIDproject\\src\\server\\pytest\\tests\\api\\test_collaboration_doc_version.py": {
+    "mtime": 1780594362.3984742,
+    "ast_hash": "9886abce10819fd9bad8e407432aa9d4",
+    "semantic_hash": "9886abce10819fd9bad8e407432aa9d4"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-admin\\src\\main\\java\\com\\ruoyi\\RuoYiApplication.java": {
+    "mtime": 1780561822.182391,
+    "ast_hash": "164872630c3c0caec92c67268ef688f2",
+    "semantic_hash": "164872630c3c0caec92c67268ef688f2"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-admin\\src\\main\\java\\com\\ruoyi\\RuoYiServletInitializer.java": {
+    "mtime": 1780561822.1835172,
+    "ast_hash": "ef6208503e9ff3f01b9707d37e1e6acc",
+    "semantic_hash": "ef6208503e9ff3f01b9707d37e1e6acc"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-admin\\src\\main\\java\\com\\ruoyi\\web\\controller\\collaboration\\ApprovalFlowController.java": {
+    "mtime": 1780592751.2330236,
+    "ast_hash": "e220d21acb7cc3958eb641963c6d8680",
+    "semantic_hash": "e220d21acb7cc3958eb641963c6d8680"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-admin\\src\\main\\java\\com\\ruoyi\\web\\controller\\collaboration\\ApprovalTimeoutTask.java": {
+    "mtime": 1780592184.201151,
+    "ast_hash": "c6dfa6beae06ea3e3b58cfb3ce2c75b0",
+    "semantic_hash": "c6dfa6beae06ea3e3b58cfb3ce2c75b0"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-admin\\src\\main\\java\\com\\ruoyi\\web\\controller\\collaboration\\CollabEditController.java": {
+    "mtime": 1780629379.2202582,
+    "ast_hash": "8c4b486a4edd55182c9a3b2241f934e5",
+    "semantic_hash": "8c4b486a4edd55182c9a3b2241f934e5"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-admin\\src\\main\\java\\com\\ruoyi\\web\\controller\\collaboration\\DocVersionController.java": {
+    "mtime": 1780592736.7455206,
+    "ast_hash": "1d78685cb6c582c1fbf1805d9dfe32e9",
+    "semantic_hash": "1d78685cb6c582c1fbf1805d9dfe32e9"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-admin\\src\\main\\java\\com\\ruoyi\\web\\controller\\common\\CaptchaController.java": {
+    "mtime": 1780561822.1835172,
+    "ast_hash": "7bb8875d8146844e28a26de585cfe367",
+    "semantic_hash": "7bb8875d8146844e28a26de585cfe367"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-admin\\src\\main\\java\\com\\ruoyi\\web\\controller\\common\\CommonController.java": {
+    "mtime": 1780561822.1847196,
+    "ast_hash": "c2c28aa28598e350b550f5c03e4888a5",
+    "semantic_hash": "c2c28aa28598e350b550f5c03e4888a5"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-admin\\src\\main\\java\\com\\ruoyi\\web\\controller\\knowledge\\KnowledgeController.java": {
+    "mtime": 1780561822.1847196,
+    "ast_hash": "6aed6393b1bfdf85662a3700ba5a5b20",
+    "semantic_hash": "6aed6393b1bfdf85662a3700ba5a5b20"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-admin\\src\\main\\java\\com\\ruoyi\\web\\controller\\knowledge\\TemplateController.java": {
+    "mtime": 1780561822.1847196,
+    "ast_hash": "01853df059031c3183ed8b56a6be1460",
+    "semantic_hash": "01853df059031c3183ed8b56a6be1460"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-admin\\src\\main\\java\\com\\ruoyi\\web\\controller\\monitor\\CacheController.java": {
+    "mtime": 1780561822.1858642,
+    "ast_hash": "0f6e3bf8e6f76262cac3e3083a6edbf3",
+    "semantic_hash": "0f6e3bf8e6f76262cac3e3083a6edbf3"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-admin\\src\\main\\java\\com\\ruoyi\\web\\controller\\monitor\\ServerController.java": {
+    "mtime": 1780561822.1858642,
+    "ast_hash": "994f85e67a0de65769408a90d174e03a",
+    "semantic_hash": "994f85e67a0de65769408a90d174e03a"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-admin\\src\\main\\java\\com\\ruoyi\\web\\controller\\monitor\\SysLogininforController.java": {
+    "mtime": 1780561822.1858642,
+    "ast_hash": "c31fe137290635974a60457ab4e4b5b5",
+    "semantic_hash": "c31fe137290635974a60457ab4e4b5b5"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-admin\\src\\main\\java\\com\\ruoyi\\web\\controller\\monitor\\SysOperlogController.java": {
+    "mtime": 1780561822.1858642,
+    "ast_hash": "63aff6a87754652cf623b6f0aaa9712b",
+    "semantic_hash": "63aff6a87754652cf623b6f0aaa9712b"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-admin\\src\\main\\java\\com\\ruoyi\\web\\controller\\monitor\\SysUserOnlineController.java": {
+    "mtime": 1780561822.1870744,
+    "ast_hash": "3af640a675a35ffb91a6b52ad4410cb1",
+    "semantic_hash": "3af640a675a35ffb91a6b52ad4410cb1"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-admin\\src\\main\\java\\com\\ruoyi\\web\\controller\\project\\BidProjectController.java": {
+    "mtime": 1780561822.1870744,
+    "ast_hash": "2bbb348c5daae67ab4711fd0392f1ebe",
+    "semantic_hash": "2bbb348c5daae67ab4711fd0392f1ebe"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-admin\\src\\main\\java\\com\\ruoyi\\web\\controller\\stat\\BidStatController.java": {
+    "mtime": 1780561822.1881115,
+    "ast_hash": "ca9a851ed799949e0e4f1ccc404a7551",
+    "semantic_hash": "ca9a851ed799949e0e4f1ccc404a7551"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-admin\\src\\main\\java\\com\\ruoyi\\web\\controller\\system\\SysConfigController.java": {
+    "mtime": 1780561822.1881115,
+    "ast_hash": "050d356443822d311ffd2c098c9a6818",
+    "semantic_hash": "050d356443822d311ffd2c098c9a6818"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-admin\\src\\main\\java\\com\\ruoyi\\web\\controller\\system\\SysDeptController.java": {
+    "mtime": 1780561822.1891115,
+    "ast_hash": "9d9abe5e1ed31562ff46dd1246094ba8",
+    "semantic_hash": "9d9abe5e1ed31562ff46dd1246094ba8"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-admin\\src\\main\\java\\com\\ruoyi\\web\\controller\\system\\SysDictDataController.java": {
+    "mtime": 1780561822.1891115,
+    "ast_hash": "8508aabcd9030f2f796475b071d57788",
+    "semantic_hash": "8508aabcd9030f2f796475b071d57788"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-admin\\src\\main\\java\\com\\ruoyi\\web\\controller\\system\\SysDictTypeController.java": {
+    "mtime": 1780561822.1891115,
+    "ast_hash": "1aa6b878edb3ddb89bb76b874116467a",
+    "semantic_hash": "1aa6b878edb3ddb89bb76b874116467a"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-admin\\src\\main\\java\\com\\ruoyi\\web\\controller\\system\\SysIndexController.java": {
+    "mtime": 1780561822.1891115,
+    "ast_hash": "9438b286b6471251afeb5b6f4faf76b4",
+    "semantic_hash": "9438b286b6471251afeb5b6f4faf76b4"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-admin\\src\\main\\java\\com\\ruoyi\\web\\controller\\system\\SysLoginController.java": {
+    "mtime": 1780561822.1901126,
+    "ast_hash": "25b0653e446955638bee2b23aa7a1b65",
+    "semantic_hash": "25b0653e446955638bee2b23aa7a1b65"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-admin\\src\\main\\java\\com\\ruoyi\\web\\controller\\system\\SysMenuController.java": {
+    "mtime": 1780561822.1911118,
+    "ast_hash": "0b730fe7dbbfddfbf89194629f05a920",
+    "semantic_hash": "0b730fe7dbbfddfbf89194629f05a920"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-admin\\src\\main\\java\\com\\ruoyi\\web\\controller\\system\\SysNoticeController.java": {
+    "mtime": 1780561822.1911118,
+    "ast_hash": "1da706afb9416890eabbc96038fd6f66",
+    "semantic_hash": "1da706afb9416890eabbc96038fd6f66"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-admin\\src\\main\\java\\com\\ruoyi\\web\\controller\\system\\SysPostController.java": {
+    "mtime": 1780561822.1911118,
+    "ast_hash": "820f77a2fb88c58dcae45a8a087cbe01",
+    "semantic_hash": "820f77a2fb88c58dcae45a8a087cbe01"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-admin\\src\\main\\java\\com\\ruoyi\\web\\controller\\system\\SysProfileController.java": {
+    "mtime": 1780561822.1911118,
+    "ast_hash": "c965fd4df3cd3aec66c4ec0249eef5d7",
+    "semantic_hash": "c965fd4df3cd3aec66c4ec0249eef5d7"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-admin\\src\\main\\java\\com\\ruoyi\\web\\controller\\system\\SysRegisterController.java": {
+    "mtime": 1780561822.1921103,
+    "ast_hash": "d7169cad24709cea76049b8cbbd0c67a",
+    "semantic_hash": "d7169cad24709cea76049b8cbbd0c67a"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-admin\\src\\main\\java\\com\\ruoyi\\web\\controller\\system\\SysRoleController.java": {
+    "mtime": 1780561822.1921103,
+    "ast_hash": "67ef6b4356557411cfbde15e1d1f26bb",
+    "semantic_hash": "67ef6b4356557411cfbde15e1d1f26bb"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-admin\\src\\main\\java\\com\\ruoyi\\web\\controller\\system\\SysUserController.java": {
+    "mtime": 1780561822.1921103,
+    "ast_hash": "48d5e30c4eaba13860b6eafc4792b831",
+    "semantic_hash": "48d5e30c4eaba13860b6eafc4792b831"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-admin\\src\\main\\java\\com\\ruoyi\\web\\controller\\tool\\TestController.java": {
+    "mtime": 1780561822.1931162,
+    "ast_hash": "70d2e5944317b6b6f89d67541bbfeab4",
+    "semantic_hash": "70d2e5944317b6b6f89d67541bbfeab4"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-admin\\src\\main\\java\\com\\ruoyi\\web\\controller\\workspace\\MessageController.java": {
+    "mtime": 1780561822.1931162,
+    "ast_hash": "eae52e8516295f3a9aa34b52c10fd15c",
+    "semantic_hash": "eae52e8516295f3a9aa34b52c10fd15c"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-admin\\src\\main\\java\\com\\ruoyi\\web\\controller\\workspace\\WorkspaceController.java": {
+    "mtime": 1780561822.194117,
+    "ast_hash": "c6ca1e1324b650d2699cfa52c7d14de5",
+    "semantic_hash": "c6ca1e1324b650d2699cfa52c7d14de5"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-admin\\src\\main\\java\\com\\ruoyi\\web\\core\\config\\SwaggerConfig.java": {
+    "mtime": 1780561822.194117,
+    "ast_hash": "9a18697abecddcaf19b97b34d221e285",
+    "semantic_hash": "9a18697abecddcaf19b97b34d221e285"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\annotation\\Anonymous.java": {
+    "mtime": 1780561822.1991177,
+    "ast_hash": "357a40f8d1864f5c051b7e188289ea4f",
+    "semantic_hash": "357a40f8d1864f5c051b7e188289ea4f"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\annotation\\DataScope.java": {
+    "mtime": 1780561822.1991177,
+    "ast_hash": "e897a14758de36b3bc4074da32d0cd6d",
+    "semantic_hash": "e897a14758de36b3bc4074da32d0cd6d"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\annotation\\DataSource.java": {
+    "mtime": 1780561822.2001173,
+    "ast_hash": "b84793c8484b3d81784e6d768955adc7",
+    "semantic_hash": "b84793c8484b3d81784e6d768955adc7"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\annotation\\Excel.java": {
+    "mtime": 1780561822.2001173,
+    "ast_hash": "c7a5d9b02be8a9fed494a32bafa11650",
+    "semantic_hash": "c7a5d9b02be8a9fed494a32bafa11650"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\annotation\\Excels.java": {
+    "mtime": 1780561822.2001173,
+    "ast_hash": "c15a2ebcbd2076931fb2ae8315fd4310",
+    "semantic_hash": "c15a2ebcbd2076931fb2ae8315fd4310"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\annotation\\Log.java": {
+    "mtime": 1780561822.2011173,
+    "ast_hash": "aa633621efaa5885d5b8028b86fe7fc6",
+    "semantic_hash": "aa633621efaa5885d5b8028b86fe7fc6"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\annotation\\RateLimiter.java": {
+    "mtime": 1780561822.2011173,
+    "ast_hash": "540d10733f2edc336621582fe16ec227",
+    "semantic_hash": "540d10733f2edc336621582fe16ec227"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\annotation\\RepeatSubmit.java": {
+    "mtime": 1780561822.2011173,
+    "ast_hash": "758dc5c7401453b9e0a5abbd33fd929f",
+    "semantic_hash": "758dc5c7401453b9e0a5abbd33fd929f"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\annotation\\Sensitive.java": {
+    "mtime": 1780561822.2021203,
+    "ast_hash": "fcd497ac7979718f1fabab18bbdba110",
+    "semantic_hash": "fcd497ac7979718f1fabab18bbdba110"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\config\\RuoYiConfig.java": {
+    "mtime": 1780561822.2021203,
+    "ast_hash": "bb6d1b48483d9d8ce0f376e8d4d36b2b",
+    "semantic_hash": "bb6d1b48483d9d8ce0f376e8d4d36b2b"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\config\\serializer\\SensitiveJsonSerializer.java": {
+    "mtime": 1780561822.203118,
+    "ast_hash": "c2bc45d82a5844fdc82e5fb0b6bd811e",
+    "semantic_hash": "c2bc45d82a5844fdc82e5fb0b6bd811e"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\constant\\CacheConstants.java": {
+    "mtime": 1780561822.203118,
+    "ast_hash": "ef8330ebeb0b22975485bc556c765159",
+    "semantic_hash": "ef8330ebeb0b22975485bc556c765159"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\constant\\Constants.java": {
+    "mtime": 1780561822.203118,
+    "ast_hash": "cdf468d6b04ba60af242a0caa958d0a4",
+    "semantic_hash": "cdf468d6b04ba60af242a0caa958d0a4"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\constant\\GenConstants.java": {
+    "mtime": 1780561822.2044194,
+    "ast_hash": "8201db32399571df64f24a19c562813c",
+    "semantic_hash": "8201db32399571df64f24a19c562813c"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\constant\\HttpStatus.java": {
+    "mtime": 1780561822.2044194,
+    "ast_hash": "4e8059489d43935b13b315c457aa670e",
+    "semantic_hash": "4e8059489d43935b13b315c457aa670e"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\constant\\ScheduleConstants.java": {
+    "mtime": 1780561822.2044194,
+    "ast_hash": "fc2e2c8eea04967b8553335dad374f2e",
+    "semantic_hash": "fc2e2c8eea04967b8553335dad374f2e"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\constant\\UserConstants.java": {
+    "mtime": 1780561822.2056808,
+    "ast_hash": "43d89609720b30884a515e6d9fa06721",
+    "semantic_hash": "43d89609720b30884a515e6d9fa06721"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\core\\controller\\BaseController.java": {
+    "mtime": 1780561822.2067895,
+    "ast_hash": "56e5c8898a50de81e66ff90a9ec9ebcc",
+    "semantic_hash": "56e5c8898a50de81e66ff90a9ec9ebcc"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\core\\domain\\AjaxResult.java": {
+    "mtime": 1780561822.2067895,
+    "ast_hash": "81380f06177c5b22aa6850b97055e27e",
+    "semantic_hash": "81380f06177c5b22aa6850b97055e27e"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\core\\domain\\BaseEntity.java": {
+    "mtime": 1780561822.208183,
+    "ast_hash": "8690e88f32ed62fcc21ae7c47b94ee41",
+    "semantic_hash": "8690e88f32ed62fcc21ae7c47b94ee41"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\core\\domain\\R.java": {
+    "mtime": 1780561822.208183,
+    "ast_hash": "b73a19c1e4849aaafdf963ab707c1e03",
+    "semantic_hash": "b73a19c1e4849aaafdf963ab707c1e03"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\core\\domain\\TreeEntity.java": {
+    "mtime": 1780561822.208183,
+    "ast_hash": "fe4fd6b85f22540f293d7714119c956f",
+    "semantic_hash": "fe4fd6b85f22540f293d7714119c956f"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\core\\domain\\TreeSelect.java": {
+    "mtime": 1780561822.208183,
+    "ast_hash": "6063aad6572afaa6576f2ecc14a0c7d5",
+    "semantic_hash": "6063aad6572afaa6576f2ecc14a0c7d5"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\core\\domain\\entity\\SysDept.java": {
+    "mtime": 1780561822.2096827,
+    "ast_hash": "05c7a8356a197430b1579aff798d1d0a",
+    "semantic_hash": "05c7a8356a197430b1579aff798d1d0a"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\core\\domain\\entity\\SysDictData.java": {
+    "mtime": 1780561822.2096827,
+    "ast_hash": "09e16470083b86ee95e80ce603fc8166",
+    "semantic_hash": "09e16470083b86ee95e80ce603fc8166"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\core\\domain\\entity\\SysDictType.java": {
+    "mtime": 1780561822.2096827,
+    "ast_hash": "6b4dc0207976912327a4eb56b29c4426",
+    "semantic_hash": "6b4dc0207976912327a4eb56b29c4426"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\core\\domain\\entity\\SysMenu.java": {
+    "mtime": 1780561822.2096827,
+    "ast_hash": "a7f763d3ceef8f7accb64ed754c84fe6",
+    "semantic_hash": "a7f763d3ceef8f7accb64ed754c84fe6"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\core\\domain\\entity\\SysRole.java": {
+    "mtime": 1780561822.210692,
+    "ast_hash": "ca86a31e14e93aeea6d416c349af01b1",
+    "semantic_hash": "ca86a31e14e93aeea6d416c349af01b1"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\core\\domain\\entity\\SysUser.java": {
+    "mtime": 1780561822.210692,
+    "ast_hash": "afec281ecb79663cab913583b8beedb4",
+    "semantic_hash": "afec281ecb79663cab913583b8beedb4"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\core\\domain\\model\\LoginBody.java": {
+    "mtime": 1780561822.2116911,
+    "ast_hash": "7873add3a83c3fd67b92763a26dd3611",
+    "semantic_hash": "7873add3a83c3fd67b92763a26dd3611"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\core\\domain\\model\\LoginUser.java": {
+    "mtime": 1780561822.2116911,
+    "ast_hash": "88f15df2f5785ce853871b023ed68f80",
+    "semantic_hash": "88f15df2f5785ce853871b023ed68f80"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\core\\domain\\model\\RegisterBody.java": {
+    "mtime": 1780561822.2116911,
+    "ast_hash": "24a7a7433b359be2239353a28ac321c0",
+    "semantic_hash": "24a7a7433b359be2239353a28ac321c0"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\core\\page\\PageDomain.java": {
+    "mtime": 1780561822.212836,
+    "ast_hash": "845a54333a29ef23ed4307259a13ce98",
+    "semantic_hash": "845a54333a29ef23ed4307259a13ce98"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\core\\page\\TableDataInfo.java": {
+    "mtime": 1780561822.212836,
+    "ast_hash": "a49f2b37da0074f4c8d30b9b4f28b44f",
+    "semantic_hash": "a49f2b37da0074f4c8d30b9b4f28b44f"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\core\\page\\TableSupport.java": {
+    "mtime": 1780561822.212836,
+    "ast_hash": "2a340c1634e198c1f365ae1299edffe3",
+    "semantic_hash": "2a340c1634e198c1f365ae1299edffe3"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\core\\redis\\RedisCache.java": {
+    "mtime": 1780561822.212836,
+    "ast_hash": "ae37a7cfba5712d5ca80defbd8dc38b2",
+    "semantic_hash": "ae37a7cfba5712d5ca80defbd8dc38b2"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\core\\text\\CharsetKit.java": {
+    "mtime": 1780561822.2140634,
+    "ast_hash": "62fa4bafd410677b745cb44c3815eb30",
+    "semantic_hash": "62fa4bafd410677b745cb44c3815eb30"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\core\\text\\Convert.java": {
+    "mtime": 1780561822.2140634,
+    "ast_hash": "be42bfb3844eab94eb131a6e46c564f1",
+    "semantic_hash": "be42bfb3844eab94eb131a6e46c564f1"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\core\\text\\StrFormatter.java": {
+    "mtime": 1780561822.2140634,
+    "ast_hash": "733e6839cb108ffcd6a77040e8cd496e",
+    "semantic_hash": "733e6839cb108ffcd6a77040e8cd496e"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\enums\\BusinessStatus.java": {
+    "mtime": 1780561822.2150698,
+    "ast_hash": "db5625bc739c52dbbe5824827e9a5823",
+    "semantic_hash": "db5625bc739c52dbbe5824827e9a5823"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\enums\\BusinessType.java": {
+    "mtime": 1780561822.2150698,
+    "ast_hash": "9586012e7fa279d6d042df0476576dc2",
+    "semantic_hash": "9586012e7fa279d6d042df0476576dc2"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\enums\\DataSourceType.java": {
+    "mtime": 1780561822.2150698,
+    "ast_hash": "46bc87ee70783d2190e72e3a9a956f3a",
+    "semantic_hash": "46bc87ee70783d2190e72e3a9a956f3a"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\enums\\DesensitizedType.java": {
+    "mtime": 1780561822.2150698,
+    "ast_hash": "51706fb0522b074feab75c1ae171eb48",
+    "semantic_hash": "51706fb0522b074feab75c1ae171eb48"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\enums\\HttpMethod.java": {
+    "mtime": 1780561822.2160692,
+    "ast_hash": "22d96b7ad13483e764066356eefebf66",
+    "semantic_hash": "22d96b7ad13483e764066356eefebf66"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\enums\\LimitType.java": {
+    "mtime": 1780561822.2160692,
+    "ast_hash": "b0087ece8a0fffc6eac1c75e0a1b0250",
+    "semantic_hash": "b0087ece8a0fffc6eac1c75e0a1b0250"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\enums\\OperatorType.java": {
+    "mtime": 1780561822.2160692,
+    "ast_hash": "c69f9d45e7ac356f26471c89da9b1630",
+    "semantic_hash": "c69f9d45e7ac356f26471c89da9b1630"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\enums\\UserStatus.java": {
+    "mtime": 1780561822.2170799,
+    "ast_hash": "ff89eea5e5d9a778679a7a48852da90a",
+    "semantic_hash": "ff89eea5e5d9a778679a7a48852da90a"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\exception\\DemoModeException.java": {
+    "mtime": 1780561822.2170799,
+    "ast_hash": "edcdd202c85dadb69872bf02da2bf93a",
+    "semantic_hash": "edcdd202c85dadb69872bf02da2bf93a"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\exception\\GlobalException.java": {
+    "mtime": 1780561822.2170799,
+    "ast_hash": "98a46df433916d7f8f4731e15b596fc7",
+    "semantic_hash": "98a46df433916d7f8f4731e15b596fc7"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\exception\\ServiceException.java": {
+    "mtime": 1780561822.2180817,
+    "ast_hash": "990306d14d71b24fdef347ffa5e7e2ad",
+    "semantic_hash": "990306d14d71b24fdef347ffa5e7e2ad"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\exception\\UtilException.java": {
+    "mtime": 1780561822.2180817,
+    "ast_hash": "ca780315b2cb8fb7ea48bb31e3b8476f",
+    "semantic_hash": "ca780315b2cb8fb7ea48bb31e3b8476f"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\exception\\base\\BaseException.java": {
+    "mtime": 1780561822.2180817,
+    "ast_hash": "b564b758642ac73ec4a20d72e18ccbe8",
+    "semantic_hash": "b564b758642ac73ec4a20d72e18ccbe8"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\exception\\file\\FileException.java": {
+    "mtime": 1780561822.219082,
+    "ast_hash": "fec21535db4b074f63f637cf8ee54bd6",
+    "semantic_hash": "fec21535db4b074f63f637cf8ee54bd6"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\exception\\file\\FileNameLengthLimitExceededException.java": {
+    "mtime": 1780561822.219082,
+    "ast_hash": "30ccc0c7d4db45825d007bb729f0584e",
+    "semantic_hash": "30ccc0c7d4db45825d007bb729f0584e"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\exception\\file\\FileSizeLimitExceededException.java": {
+    "mtime": 1780561822.219082,
+    "ast_hash": "27d235186e005396dd6e7514c06e3dc5",
+    "semantic_hash": "27d235186e005396dd6e7514c06e3dc5"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\exception\\file\\FileUploadException.java": {
+    "mtime": 1780561822.2200806,
+    "ast_hash": "a1c76292a6b8e88679dd8b7929083d15",
+    "semantic_hash": "a1c76292a6b8e88679dd8b7929083d15"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\exception\\file\\InvalidExtensionException.java": {
+    "mtime": 1780561822.2200806,
+    "ast_hash": "afe9ed769955bdb7127a5d2118428f3b",
+    "semantic_hash": "afe9ed769955bdb7127a5d2118428f3b"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\exception\\job\\TaskException.java": {
+    "mtime": 1780561822.2200806,
+    "ast_hash": "36916b8c5988143a827ce837da428828",
+    "semantic_hash": "36916b8c5988143a827ce837da428828"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\exception\\user\\BlackListException.java": {
+    "mtime": 1780561822.221082,
+    "ast_hash": "b9767076e3d6981fd94679cee523e231",
+    "semantic_hash": "b9767076e3d6981fd94679cee523e231"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\exception\\user\\CaptchaException.java": {
+    "mtime": 1780561822.221082,
+    "ast_hash": "ad7a36433a078c0391217e31977879d3",
+    "semantic_hash": "ad7a36433a078c0391217e31977879d3"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\exception\\user\\CaptchaExpireException.java": {
+    "mtime": 1780561822.221082,
+    "ast_hash": "2db09d09fe010cc361d38a7e7ccb6574",
+    "semantic_hash": "2db09d09fe010cc361d38a7e7ccb6574"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\exception\\user\\UserException.java": {
+    "mtime": 1780561822.2224522,
+    "ast_hash": "1ae07970d88d6e9fe34b06c3c9b7111b",
+    "semantic_hash": "1ae07970d88d6e9fe34b06c3c9b7111b"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\exception\\user\\UserNotExistsException.java": {
+    "mtime": 1780561822.2224522,
+    "ast_hash": "9089806acd4d7142d31ee6871b031912",
+    "semantic_hash": "9089806acd4d7142d31ee6871b031912"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\exception\\user\\UserPasswordNotMatchException.java": {
+    "mtime": 1780561822.2224522,
+    "ast_hash": "a824f16305277eae29489121c7d66c2b",
+    "semantic_hash": "a824f16305277eae29489121c7d66c2b"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\exception\\user\\UserPasswordRetryLimitExceedException.java": {
+    "mtime": 1780561822.2224522,
+    "ast_hash": "22cdbabe8f7ef295830d2bf013873ef2",
+    "semantic_hash": "22cdbabe8f7ef295830d2bf013873ef2"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\filter\\PropertyPreExcludeFilter.java": {
+    "mtime": 1780561822.2234602,
+    "ast_hash": "1c9165baabf8f5555c984ec274c19176",
+    "semantic_hash": "1c9165baabf8f5555c984ec274c19176"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\filter\\RefererFilter.java": {
+    "mtime": 1780561822.2234602,
+    "ast_hash": "24fc8bf61eea4ad5036ccfa0f0b79cc7",
+    "semantic_hash": "24fc8bf61eea4ad5036ccfa0f0b79cc7"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\filter\\RepeatableFilter.java": {
+    "mtime": 1780561822.2234602,
+    "ast_hash": "7ab0675c96f9c9b5d6ffe01dd96f0620",
+    "semantic_hash": "7ab0675c96f9c9b5d6ffe01dd96f0620"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\filter\\RepeatedlyRequestWrapper.java": {
+    "mtime": 1780561822.2244601,
+    "ast_hash": "dc88309b787e75c3458db60742975cdb",
+    "semantic_hash": "dc88309b787e75c3458db60742975cdb"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\filter\\XssFilter.java": {
+    "mtime": 1780561822.2244601,
+    "ast_hash": "b2f320da960c77dfd7c7eed01ed24c28",
+    "semantic_hash": "b2f320da960c77dfd7c7eed01ed24c28"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\filter\\XssHttpServletRequestWrapper.java": {
+    "mtime": 1780561822.2244601,
+    "ast_hash": "9ec8becd1bbd5d653ef6198cfa138a71",
+    "semantic_hash": "9ec8becd1bbd5d653ef6198cfa138a71"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\utils\\Arith.java": {
+    "mtime": 1780561822.2254608,
+    "ast_hash": "f8d55eddf692f19f6d4fb4dc6991d88b",
+    "semantic_hash": "f8d55eddf692f19f6d4fb4dc6991d88b"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\utils\\DateUtils.java": {
+    "mtime": 1780561822.2254608,
+    "ast_hash": "6394d98db0c81b06c063b45ea192aa88",
+    "semantic_hash": "6394d98db0c81b06c063b45ea192aa88"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\utils\\DesensitizedUtil.java": {
+    "mtime": 1780561822.2264597,
+    "ast_hash": "2029118d965cc7f2a4be1bed5b917200",
+    "semantic_hash": "2029118d965cc7f2a4be1bed5b917200"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\utils\\DictUtils.java": {
+    "mtime": 1780561822.2264597,
+    "ast_hash": "d6dd8b68b2d4b82fd56a12314b9f8382",
+    "semantic_hash": "d6dd8b68b2d4b82fd56a12314b9f8382"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\utils\\ExceptionUtil.java": {
+    "mtime": 1780561822.2264597,
+    "ast_hash": "d6d8357d6bb9db5dae343362da314001",
+    "semantic_hash": "d6d8357d6bb9db5dae343362da314001"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\utils\\LogUtils.java": {
+    "mtime": 1780561822.22746,
+    "ast_hash": "8384b4dac92b5a6fba60cfe3b3ab3ba9",
+    "semantic_hash": "8384b4dac92b5a6fba60cfe3b3ab3ba9"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\utils\\MessageUtils.java": {
+    "mtime": 1780561822.22746,
+    "ast_hash": "e0dfe03f579efccb45d872026bbb81e7",
+    "semantic_hash": "e0dfe03f579efccb45d872026bbb81e7"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\utils\\PageUtils.java": {
+    "mtime": 1780561822.22746,
+    "ast_hash": "db5c9bf264572bfadef25fd98dc30550",
+    "semantic_hash": "db5c9bf264572bfadef25fd98dc30550"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\utils\\SecurityUtils.java": {
+    "mtime": 1780561822.22746,
+    "ast_hash": "d8ec2227b8cc9f08c67218dc6d3f8472",
+    "semantic_hash": "d8ec2227b8cc9f08c67218dc6d3f8472"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\utils\\ServletUtils.java": {
+    "mtime": 1780561822.2284603,
+    "ast_hash": "bce4e116dcd276186c9cef05da7705c5",
+    "semantic_hash": "bce4e116dcd276186c9cef05da7705c5"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\utils\\StringUtils.java": {
+    "mtime": 1780561822.2284603,
+    "ast_hash": "78f3d50c4d0fdcd1916419c4a235d618",
+    "semantic_hash": "78f3d50c4d0fdcd1916419c4a235d618"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\utils\\Threads.java": {
+    "mtime": 1780561822.2284603,
+    "ast_hash": "760bad2d9f9972140096255b93f37f77",
+    "semantic_hash": "760bad2d9f9972140096255b93f37f77"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\utils\\bean\\BeanUtils.java": {
+    "mtime": 1780561822.2294633,
+    "ast_hash": "1548f5d398e810aeb6bb12a78ea363da",
+    "semantic_hash": "1548f5d398e810aeb6bb12a78ea363da"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\utils\\bean\\BeanValidators.java": {
+    "mtime": 1780561822.2294633,
+    "ast_hash": "ee0081a919d83e3f84c7d04e15df296b",
+    "semantic_hash": "ee0081a919d83e3f84c7d04e15df296b"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\utils\\file\\FileTypeUtils.java": {
+    "mtime": 1780561822.2304602,
+    "ast_hash": "e8fc9d041f6a5486f6a18cc0b9ac1a79",
+    "semantic_hash": "e8fc9d041f6a5486f6a18cc0b9ac1a79"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\utils\\file\\FileUploadUtils.java": {
+    "mtime": 1780561822.2304602,
+    "ast_hash": "9ad65d729cc150b0f65f9a7b7a189305",
+    "semantic_hash": "9ad65d729cc150b0f65f9a7b7a189305"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\utils\\file\\FileUtils.java": {
+    "mtime": 1780561822.2304602,
+    "ast_hash": "9401fc2639c65677a42ad163e40752b9",
+    "semantic_hash": "9401fc2639c65677a42ad163e40752b9"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\utils\\file\\ImageUtils.java": {
+    "mtime": 1780561822.2314649,
+    "ast_hash": "9c9c60f1c7dafe2d293a82c68289d033",
+    "semantic_hash": "9c9c60f1c7dafe2d293a82c68289d033"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\utils\\file\\MimeTypeUtils.java": {
+    "mtime": 1780561822.2314649,
+    "ast_hash": "1c4554b1e7e2d028c1fe114ad4b27cb7",
+    "semantic_hash": "1c4554b1e7e2d028c1fe114ad4b27cb7"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\utils\\html\\EscapeUtil.java": {
+    "mtime": 1780561822.2324636,
+    "ast_hash": "7ad34b0c911b736e9eecba3f73fc75cd",
+    "semantic_hash": "7ad34b0c911b736e9eecba3f73fc75cd"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\utils\\html\\HTMLFilter.java": {
+    "mtime": 1780561822.2324636,
+    "ast_hash": "755c75d7209613db17374c8f7b03ebc7",
+    "semantic_hash": "755c75d7209613db17374c8f7b03ebc7"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\utils\\http\\HttpHelper.java": {
+    "mtime": 1780561822.2334619,
+    "ast_hash": "72a5f430c342274cb4226f67db984cd3",
+    "semantic_hash": "72a5f430c342274cb4226f67db984cd3"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\utils\\http\\HttpUtils.java": {
+    "mtime": 1780561822.2334619,
+    "ast_hash": "638f6a78b6746893d9e3c98b81dd160f",
+    "semantic_hash": "638f6a78b6746893d9e3c98b81dd160f"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\utils\\http\\UserAgentUtils.java": {
+    "mtime": 1780561822.2344632,
+    "ast_hash": "ec4d7267f6b9ff6a5888c1207bb9d6d7",
+    "semantic_hash": "ec4d7267f6b9ff6a5888c1207bb9d6d7"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\utils\\ip\\AddressUtils.java": {
+    "mtime": 1780561822.2344632,
+    "ast_hash": "349217bc68c7fdba901354af1bd3d41c",
+    "semantic_hash": "349217bc68c7fdba901354af1bd3d41c"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\utils\\ip\\IpUtils.java": {
+    "mtime": 1780561822.235459,
+    "ast_hash": "c69cf6c3cbfcda5939a396b3f7e95e4e",
+    "semantic_hash": "c69cf6c3cbfcda5939a396b3f7e95e4e"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\utils\\poi\\ExcelHandlerAdapter.java": {
+    "mtime": 1780561822.235459,
+    "ast_hash": "aa38e97d0c3943d5e4bdfc6ca554f17a",
+    "semantic_hash": "aa38e97d0c3943d5e4bdfc6ca554f17a"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\utils\\poi\\ExcelSheet.java": {
+    "mtime": 1780561822.235459,
+    "ast_hash": "47c4d8185af24228ab31c8321fee5d13",
+    "semantic_hash": "47c4d8185af24228ab31c8321fee5d13"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\utils\\poi\\ExcelUtil.java": {
+    "mtime": 1780561822.2364619,
+    "ast_hash": "9e8ba9ee31b39adcdc979dc75ac651bb",
+    "semantic_hash": "9e8ba9ee31b39adcdc979dc75ac651bb"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\utils\\reflect\\ReflectUtils.java": {
+    "mtime": 1780561822.2364619,
+    "ast_hash": "f1a6b904527d231ba71fe7f9ddbf1711",
+    "semantic_hash": "f1a6b904527d231ba71fe7f9ddbf1711"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\utils\\sign\\Base64.java": {
+    "mtime": 1780561822.2364619,
+    "ast_hash": "2b03e5f6d85e0eeb2408b76c99639aae",
+    "semantic_hash": "2b03e5f6d85e0eeb2408b76c99639aae"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\utils\\sign\\Md5Utils.java": {
+    "mtime": 1780561822.2379403,
+    "ast_hash": "dee6d1588e9665fbc88d317c1c0f9027",
+    "semantic_hash": "dee6d1588e9665fbc88d317c1c0f9027"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\utils\\spring\\SpringUtils.java": {
+    "mtime": 1780561822.2379403,
+    "ast_hash": "45f48f27a6a62de847bee195e9fcea8c",
+    "semantic_hash": "45f48f27a6a62de847bee195e9fcea8c"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\utils\\sql\\SqlUtil.java": {
+    "mtime": 1780561822.2389464,
+    "ast_hash": "c3d4aadd003d1d181a9d648f742742d2",
+    "semantic_hash": "c3d4aadd003d1d181a9d648f742742d2"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\utils\\uuid\\IdUtils.java": {
+    "mtime": 1780561822.2389464,
+    "ast_hash": "39823709c3e5fd0beb06a82089c408f3",
+    "semantic_hash": "39823709c3e5fd0beb06a82089c408f3"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\utils\\uuid\\Seq.java": {
+    "mtime": 1780561822.2389464,
+    "ast_hash": "81b967da587c093a70921c3f32a0eb3b",
+    "semantic_hash": "81b967da587c093a70921c3f32a0eb3b"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\utils\\uuid\\UUID.java": {
+    "mtime": 1780561822.2389464,
+    "ast_hash": "bd2a7119326d23c96936f12fde1c46a4",
+    "semantic_hash": "bd2a7119326d23c96936f12fde1c46a4"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\xss\\Xss.java": {
+    "mtime": 1780561822.240393,
+    "ast_hash": "8d7c26bbc041a6a99bc403f93f1c49ce",
+    "semantic_hash": "8d7c26bbc041a6a99bc403f93f1c49ce"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-common\\src\\main\\java\\com\\ruoyi\\common\\xss\\XssValidator.java": {
+    "mtime": 1780561822.240393,
+    "ast_hash": "00b91def557e6d8d8372f19f656715c9",
+    "semantic_hash": "00b91def557e6d8d8372f19f656715c9"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-framework\\src\\main\\java\\com\\ruoyi\\framework\\aspectj\\DataScopeAspect.java": {
+    "mtime": 1780561822.24264,
+    "ast_hash": "4b4339be02e86d7244b5243aed92283f",
+    "semantic_hash": "4b4339be02e86d7244b5243aed92283f"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-framework\\src\\main\\java\\com\\ruoyi\\framework\\aspectj\\DataSourceAspect.java": {
+    "mtime": 1780561822.24264,
+    "ast_hash": "895d4739edbdc3a58567db8c6b83ef01",
+    "semantic_hash": "895d4739edbdc3a58567db8c6b83ef01"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-framework\\src\\main\\java\\com\\ruoyi\\framework\\aspectj\\LogAspect.java": {
+    "mtime": 1780561822.24264,
+    "ast_hash": "bd348fc0b85d74755e7b6fb50b2ea888",
+    "semantic_hash": "bd348fc0b85d74755e7b6fb50b2ea888"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-framework\\src\\main\\java\\com\\ruoyi\\framework\\aspectj\\RateLimiterAspect.java": {
+    "mtime": 1780561822.24264,
+    "ast_hash": "8484d8bc819c9d5dd8b7b0d5bd5ffb4a",
+    "semantic_hash": "8484d8bc819c9d5dd8b7b0d5bd5ffb4a"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-framework\\src\\main\\java\\com\\ruoyi\\framework\\config\\ApplicationConfig.java": {
+    "mtime": 1780561822.243638,
+    "ast_hash": "87c661138a92d176582a81cb23c17058",
+    "semantic_hash": "87c661138a92d176582a81cb23c17058"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-framework\\src\\main\\java\\com\\ruoyi\\framework\\config\\CaptchaConfig.java": {
+    "mtime": 1780561822.243638,
+    "ast_hash": "d06ad1cf7db7cbd51c977ca3cc9d9ee0",
+    "semantic_hash": "d06ad1cf7db7cbd51c977ca3cc9d9ee0"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-framework\\src\\main\\java\\com\\ruoyi\\framework\\config\\DruidConfig.java": {
+    "mtime": 1780561822.243638,
+    "ast_hash": "0e0c8e845eb5cecebb417e5b2c4a9217",
+    "semantic_hash": "0e0c8e845eb5cecebb417e5b2c4a9217"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-framework\\src\\main\\java\\com\\ruoyi\\framework\\config\\FastJson2JsonRedisSerializer.java": {
+    "mtime": 1780561822.244972,
+    "ast_hash": "24766ba216b5cca5deda3c7555f3438f",
+    "semantic_hash": "24766ba216b5cca5deda3c7555f3438f"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-framework\\src\\main\\java\\com\\ruoyi\\framework\\config\\FilterConfig.java": {
+    "mtime": 1780561822.244972,
+    "ast_hash": "0ede114566f6ab215493d73a4674349a",
+    "semantic_hash": "0ede114566f6ab215493d73a4674349a"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-framework\\src\\main\\java\\com\\ruoyi\\framework\\config\\I18nConfig.java": {
+    "mtime": 1780561822.244972,
+    "ast_hash": "b4b626896c632f89e64e68c59933404c",
+    "semantic_hash": "b4b626896c632f89e64e68c59933404c"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-framework\\src\\main\\java\\com\\ruoyi\\framework\\config\\JacksonConfig.java": {
+    "mtime": 1780561822.2459824,
+    "ast_hash": "0530f0ba4b70a4c6b6f6375d373bb282",
+    "semantic_hash": "0530f0ba4b70a4c6b6f6375d373bb282"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-framework\\src\\main\\java\\com\\ruoyi\\framework\\config\\KaptchaTextCreator.java": {
+    "mtime": 1780561822.2459824,
+    "ast_hash": "6d3add15d500002be217a8d8f3bc4275",
+    "semantic_hash": "6d3add15d500002be217a8d8f3bc4275"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-framework\\src\\main\\java\\com\\ruoyi\\framework\\config\\MyBatisConfig.java": {
+    "mtime": 1780561822.2459824,
+    "ast_hash": "719c4e60b6f709597fd45e26311059b0",
+    "semantic_hash": "719c4e60b6f709597fd45e26311059b0"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-framework\\src\\main\\java\\com\\ruoyi\\framework\\config\\RedisConfig.java": {
+    "mtime": 1780561822.246983,
+    "ast_hash": "051483d01e2eb3ec51e301cb47022a0a",
+    "semantic_hash": "051483d01e2eb3ec51e301cb47022a0a"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-framework\\src\\main\\java\\com\\ruoyi\\framework\\config\\ResourcesConfig.java": {
+    "mtime": 1780561822.246983,
+    "ast_hash": "2be0643d6f29e64de83720e942409d08",
+    "semantic_hash": "2be0643d6f29e64de83720e942409d08"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-framework\\src\\main\\java\\com\\ruoyi\\framework\\config\\SecurityConfig.java": {
+    "mtime": 1780561822.246983,
+    "ast_hash": "a875134ab453217b872356f12004b223",
+    "semantic_hash": "a875134ab453217b872356f12004b223"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-framework\\src\\main\\java\\com\\ruoyi\\framework\\config\\ServerConfig.java": {
+    "mtime": 1780561822.2479837,
+    "ast_hash": "387787111f00d3a1d29dd04c7aceb0a2",
+    "semantic_hash": "387787111f00d3a1d29dd04c7aceb0a2"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-framework\\src\\main\\java\\com\\ruoyi\\framework\\config\\ThreadPoolConfig.java": {
+    "mtime": 1780561822.2479837,
+    "ast_hash": "01e5c7d563431433b6d48af10eaebd6e",
+    "semantic_hash": "01e5c7d563431433b6d48af10eaebd6e"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-framework\\src\\main\\java\\com\\ruoyi\\framework\\config\\properties\\DruidProperties.java": {
+    "mtime": 1780561822.2479837,
+    "ast_hash": "f4b5bd6842985f900ff1a2f64c1b2cf6",
+    "semantic_hash": "f4b5bd6842985f900ff1a2f64c1b2cf6"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-framework\\src\\main\\java\\com\\ruoyi\\framework\\config\\properties\\PermitAllUrlProperties.java": {
+    "mtime": 1780561822.248983,
+    "ast_hash": "735153740643e92182105c1bb2e75cd0",
+    "semantic_hash": "735153740643e92182105c1bb2e75cd0"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-framework\\src\\main\\java\\com\\ruoyi\\framework\\datasource\\DynamicDataSource.java": {
+    "mtime": 1780561822.248983,
+    "ast_hash": "2c999a5562cec1ea687c31193c137d3f",
+    "semantic_hash": "2c999a5562cec1ea687c31193c137d3f"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-framework\\src\\main\\java\\com\\ruoyi\\framework\\datasource\\DynamicDataSourceContextHolder.java": {
+    "mtime": 1780561822.248983,
+    "ast_hash": "b4d2796e59cf0a5db3d7c58669c25a1f",
+    "semantic_hash": "b4d2796e59cf0a5db3d7c58669c25a1f"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-framework\\src\\main\\java\\com\\ruoyi\\framework\\interceptor\\RepeatSubmitInterceptor.java": {
+    "mtime": 1780561822.2499797,
+    "ast_hash": "4f3aa9a3f42108f44f7a7fea285dc44f",
+    "semantic_hash": "4f3aa9a3f42108f44f7a7fea285dc44f"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-framework\\src\\main\\java\\com\\ruoyi\\framework\\interceptor\\impl\\SameUrlDataInterceptor.java": {
+    "mtime": 1780561822.2499797,
+    "ast_hash": "7eb129f92ede49bf6e7d43b50a3c1821",
+    "semantic_hash": "7eb129f92ede49bf6e7d43b50a3c1821"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-framework\\src\\main\\java\\com\\ruoyi\\framework\\manager\\AsyncManager.java": {
+    "mtime": 1780561822.250982,
+    "ast_hash": "250383dfbb68c060024da3b9944e93ad",
+    "semantic_hash": "250383dfbb68c060024da3b9944e93ad"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-framework\\src\\main\\java\\com\\ruoyi\\framework\\manager\\ShutdownManager.java": {
+    "mtime": 1780561822.250982,
+    "ast_hash": "c25d9ad9cc55a629bdd0d23f0595d5dd",
+    "semantic_hash": "c25d9ad9cc55a629bdd0d23f0595d5dd"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-framework\\src\\main\\java\\com\\ruoyi\\framework\\manager\\factory\\AsyncFactory.java": {
+    "mtime": 1780561822.2519882,
+    "ast_hash": "2524f4569b26cdfdb2a979665d85b5ba",
+    "semantic_hash": "2524f4569b26cdfdb2a979665d85b5ba"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-framework\\src\\main\\java\\com\\ruoyi\\framework\\security\\context\\AuthenticationContextHolder.java": {
+    "mtime": 1780561822.2519882,
+    "ast_hash": "ffe2ba1cb13286143b2a8896c18efb08",
+    "semantic_hash": "ffe2ba1cb13286143b2a8896c18efb08"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-framework\\src\\main\\java\\com\\ruoyi\\framework\\security\\context\\PermissionContextHolder.java": {
+    "mtime": 1780561822.2529874,
+    "ast_hash": "a4437b22f89839d9cf1fd14474f182f4",
+    "semantic_hash": "a4437b22f89839d9cf1fd14474f182f4"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-framework\\src\\main\\java\\com\\ruoyi\\framework\\security\\filter\\JwtAuthenticationTokenFilter.java": {
+    "mtime": 1780561822.2529874,
+    "ast_hash": "d5cdea6dab525b2ad3c7204836ab36a0",
+    "semantic_hash": "d5cdea6dab525b2ad3c7204836ab36a0"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-framework\\src\\main\\java\\com\\ruoyi\\framework\\security\\handle\\AuthenticationEntryPointImpl.java": {
+    "mtime": 1780561822.253988,
+    "ast_hash": "bc57f6b502440d4a561c62d183ad5498",
+    "semantic_hash": "bc57f6b502440d4a561c62d183ad5498"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-framework\\src\\main\\java\\com\\ruoyi\\framework\\security\\handle\\LogoutSuccessHandlerImpl.java": {
+    "mtime": 1780561822.253988,
+    "ast_hash": "09aa4f637d2d442901f4df77ad731798",
+    "semantic_hash": "09aa4f637d2d442901f4df77ad731798"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-framework\\src\\main\\java\\com\\ruoyi\\framework\\web\\domain\\Server.java": {
+    "mtime": 1780561822.2551591,
+    "ast_hash": "4badc4acd3237930231981d8d58562b4",
+    "semantic_hash": "4badc4acd3237930231981d8d58562b4"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-framework\\src\\main\\java\\com\\ruoyi\\framework\\web\\domain\\server\\Cpu.java": {
+    "mtime": 1780561822.2551591,
+    "ast_hash": "480985666ca63eac9bd4a717b2bb4a1b",
+    "semantic_hash": "480985666ca63eac9bd4a717b2bb4a1b"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-framework\\src\\main\\java\\com\\ruoyi\\framework\\web\\domain\\server\\Jvm.java": {
+    "mtime": 1780561822.2561653,
+    "ast_hash": "412765978ebb51a0b9696538fe7a23f3",
+    "semantic_hash": "412765978ebb51a0b9696538fe7a23f3"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-framework\\src\\main\\java\\com\\ruoyi\\framework\\web\\domain\\server\\Mem.java": {
+    "mtime": 1780561822.2561653,
+    "ast_hash": "0b43b3e0b90d39b82450ac9d998c594c",
+    "semantic_hash": "0b43b3e0b90d39b82450ac9d998c594c"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-framework\\src\\main\\java\\com\\ruoyi\\framework\\web\\domain\\server\\Sys.java": {
+    "mtime": 1780561822.2561653,
+    "ast_hash": "b392426dfc8c070c98c1c2b2caf45636",
+    "semantic_hash": "b392426dfc8c070c98c1c2b2caf45636"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-framework\\src\\main\\java\\com\\ruoyi\\framework\\web\\domain\\server\\SysFile.java": {
+    "mtime": 1780561822.2571654,
+    "ast_hash": "65dc7543f3b01d0496b80d2a1fced83b",
+    "semantic_hash": "65dc7543f3b01d0496b80d2a1fced83b"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-framework\\src\\main\\java\\com\\ruoyi\\framework\\web\\exception\\GlobalExceptionHandler.java": {
+    "mtime": 1780561822.2571654,
+    "ast_hash": "2df6815ce6f1257e47c9550b166a1253",
+    "semantic_hash": "2df6815ce6f1257e47c9550b166a1253"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-framework\\src\\main\\java\\com\\ruoyi\\framework\\web\\service\\PermissionService.java": {
+    "mtime": 1780561822.258165,
+    "ast_hash": "06481366996c04951d9b0dcd2c4ac8f1",
+    "semantic_hash": "06481366996c04951d9b0dcd2c4ac8f1"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-framework\\src\\main\\java\\com\\ruoyi\\framework\\web\\service\\SysLoginService.java": {
+    "mtime": 1780561822.258165,
+    "ast_hash": "46f6ba6e096ea46d2614de852cbcc73a",
+    "semantic_hash": "46f6ba6e096ea46d2614de852cbcc73a"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-framework\\src\\main\\java\\com\\ruoyi\\framework\\web\\service\\SysPasswordService.java": {
+    "mtime": 1780561822.258165,
+    "ast_hash": "1b137433c790484dd3aedd25229955ad",
+    "semantic_hash": "1b137433c790484dd3aedd25229955ad"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-framework\\src\\main\\java\\com\\ruoyi\\framework\\web\\service\\SysPermissionService.java": {
+    "mtime": 1780561822.2591648,
+    "ast_hash": "fd29a079a1229d3b95bc21ed5845d7f6",
+    "semantic_hash": "fd29a079a1229d3b95bc21ed5845d7f6"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-framework\\src\\main\\java\\com\\ruoyi\\framework\\web\\service\\SysRegisterService.java": {
+    "mtime": 1780561822.2591648,
+    "ast_hash": "c96ad267e9401e50213649ae24bb1a9e",
+    "semantic_hash": "c96ad267e9401e50213649ae24bb1a9e"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-framework\\src\\main\\java\\com\\ruoyi\\framework\\web\\service\\TokenService.java": {
+    "mtime": 1780561822.2591648,
+    "ast_hash": "5abec80bc721d2185172a408a774433b",
+    "semantic_hash": "5abec80bc721d2185172a408a774433b"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-framework\\src\\main\\java\\com\\ruoyi\\framework\\web\\service\\UserDetailsServiceImpl.java": {
+    "mtime": 1780561822.2601643,
+    "ast_hash": "d8a44ec00f8a8793224548b6c389a0cb",
+    "semantic_hash": "d8a44ec00f8a8793224548b6c389a0cb"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-generator\\src\\main\\java\\com\\ruoyi\\generator\\config\\GenConfig.java": {
+    "mtime": 1780561822.2621655,
+    "ast_hash": "cb91cc7932f00e6261ed8ff39e6b411f",
+    "semantic_hash": "cb91cc7932f00e6261ed8ff39e6b411f"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-generator\\src\\main\\java\\com\\ruoyi\\generator\\controller\\GenController.java": {
+    "mtime": 1780561822.2631655,
+    "ast_hash": "9dc3e8211c440948ca961d5bd495bb8f",
+    "semantic_hash": "9dc3e8211c440948ca961d5bd495bb8f"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-generator\\src\\main\\java\\com\\ruoyi\\generator\\domain\\GenTable.java": {
+    "mtime": 1780561822.264176,
+    "ast_hash": "23d01bd01967a3c91764be33a2f6a226",
+    "semantic_hash": "23d01bd01967a3c91764be33a2f6a226"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-generator\\src\\main\\java\\com\\ruoyi\\generator\\domain\\GenTableColumn.java": {
+    "mtime": 1780561822.2651644,
+    "ast_hash": "7842c74188cd09a5ba59a1ce39c3121d",
+    "semantic_hash": "7842c74188cd09a5ba59a1ce39c3121d"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-generator\\src\\main\\java\\com\\ruoyi\\generator\\mapper\\GenTableColumnMapper.java": {
+    "mtime": 1780561822.2651644,
+    "ast_hash": "46dc80c0f8c960edb47d9fa41a167c70",
+    "semantic_hash": "46dc80c0f8c960edb47d9fa41a167c70"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-generator\\src\\main\\java\\com\\ruoyi\\generator\\mapper\\GenTableMapper.java": {
+    "mtime": 1780561822.2651644,
+    "ast_hash": "291632c2edb00ad8fdca1e306c9aac70",
+    "semantic_hash": "291632c2edb00ad8fdca1e306c9aac70"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-generator\\src\\main\\java\\com\\ruoyi\\generator\\service\\GenTableColumnServiceImpl.java": {
+    "mtime": 1780561822.2661674,
+    "ast_hash": "4a9898b26c8042dc8631ed1d8641e9a6",
+    "semantic_hash": "4a9898b26c8042dc8631ed1d8641e9a6"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-generator\\src\\main\\java\\com\\ruoyi\\generator\\service\\GenTableServiceImpl.java": {
+    "mtime": 1780561822.2661674,
+    "ast_hash": "d12c725552c309fb19f99548e71efafc",
+    "semantic_hash": "d12c725552c309fb19f99548e71efafc"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-generator\\src\\main\\java\\com\\ruoyi\\generator\\service\\IGenTableColumnService.java": {
+    "mtime": 1780561822.2661674,
+    "ast_hash": "dffd4488d251e0559916de569f364e70",
+    "semantic_hash": "dffd4488d251e0559916de569f364e70"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-generator\\src\\main\\java\\com\\ruoyi\\generator\\service\\IGenTableService.java": {
+    "mtime": 1780561822.267439,
+    "ast_hash": "36e4196eb9ecdd4b3754dc135bc2a518",
+    "semantic_hash": "36e4196eb9ecdd4b3754dc135bc2a518"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-generator\\src\\main\\java\\com\\ruoyi\\generator\\util\\GenUtils.java": {
+    "mtime": 1780561822.267439,
+    "ast_hash": "cf06fca29be25123044515d854c50721",
+    "semantic_hash": "cf06fca29be25123044515d854c50721"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-generator\\src\\main\\java\\com\\ruoyi\\generator\\util\\VelocityInitializer.java": {
+    "mtime": 1780561822.267439,
+    "ast_hash": "d197acce3d04268b7d2987eff9b5d8ac",
+    "semantic_hash": "d197acce3d04268b7d2987eff9b5d8ac"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-generator\\src\\main\\java\\com\\ruoyi\\generator\\util\\VelocityUtils.java": {
+    "mtime": 1780561822.268689,
+    "ast_hash": "336e98fea8afea1c9d5105549ae6c0e7",
+    "semantic_hash": "336e98fea8afea1c9d5105549ae6c0e7"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-quartz\\src\\main\\java\\com\\ruoyi\\quartz\\config\\ScheduleConfig.java": {
+    "mtime": 1780561822.28067,
+    "ast_hash": "0a036cd7c1e1e99d209ab1acf7e1ff21",
+    "semantic_hash": "0a036cd7c1e1e99d209ab1acf7e1ff21"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-quartz\\src\\main\\java\\com\\ruoyi\\quartz\\controller\\SysJobController.java": {
+    "mtime": 1780561822.28067,
+    "ast_hash": "36b298e9635305fb3aad4330a3475c0d",
+    "semantic_hash": "36b298e9635305fb3aad4330a3475c0d"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-quartz\\src\\main\\java\\com\\ruoyi\\quartz\\controller\\SysJobLogController.java": {
+    "mtime": 1780561822.28067,
+    "ast_hash": "5083ca5cd083b57ea167fd8dcc4229c9",
+    "semantic_hash": "5083ca5cd083b57ea167fd8dcc4229c9"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-quartz\\src\\main\\java\\com\\ruoyi\\quartz\\domain\\SysJob.java": {
+    "mtime": 1780561822.2816687,
+    "ast_hash": "95b269ce49c04f558e7128e7357ece9e",
+    "semantic_hash": "95b269ce49c04f558e7128e7357ece9e"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-quartz\\src\\main\\java\\com\\ruoyi\\quartz\\domain\\SysJobLog.java": {
+    "mtime": 1780561822.2816687,
+    "ast_hash": "73cb186d1a4e90fd61424e3641b4cbc1",
+    "semantic_hash": "73cb186d1a4e90fd61424e3641b4cbc1"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-quartz\\src\\main\\java\\com\\ruoyi\\quartz\\mapper\\SysJobLogMapper.java": {
+    "mtime": 1780561822.2816687,
+    "ast_hash": "02862d59fc7c0c5ae4455625a1f3cc3d",
+    "semantic_hash": "02862d59fc7c0c5ae4455625a1f3cc3d"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-quartz\\src\\main\\java\\com\\ruoyi\\quartz\\mapper\\SysJobMapper.java": {
+    "mtime": 1780561822.2826705,
+    "ast_hash": "ec67c2c117c0b99d02bdd938b31d05d7",
+    "semantic_hash": "ec67c2c117c0b99d02bdd938b31d05d7"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-quartz\\src\\main\\java\\com\\ruoyi\\quartz\\service\\ISysJobLogService.java": {
+    "mtime": 1780561822.2826705,
+    "ast_hash": "0d7541f6bb36755dcc0f70b83c83af36",
+    "semantic_hash": "0d7541f6bb36755dcc0f70b83c83af36"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-quartz\\src\\main\\java\\com\\ruoyi\\quartz\\service\\ISysJobService.java": {
+    "mtime": 1780561822.2836695,
+    "ast_hash": "8bbdb5cf91e7cbd9999ad0d78c4f98a0",
+    "semantic_hash": "8bbdb5cf91e7cbd9999ad0d78c4f98a0"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-quartz\\src\\main\\java\\com\\ruoyi\\quartz\\service\\impl\\SysJobLogServiceImpl.java": {
+    "mtime": 1780561822.2836695,
+    "ast_hash": "6038681cddeb04cbe9e28a4353fa9b0a",
+    "semantic_hash": "6038681cddeb04cbe9e28a4353fa9b0a"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-quartz\\src\\main\\java\\com\\ruoyi\\quartz\\service\\impl\\SysJobServiceImpl.java": {
+    "mtime": 1780561822.2836695,
+    "ast_hash": "802b81ad21c87b3b08a55318ced9e4ad",
+    "semantic_hash": "802b81ad21c87b3b08a55318ced9e4ad"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-quartz\\src\\main\\java\\com\\ruoyi\\quartz\\task\\DeadlineWarningJob.java": {
+    "mtime": 1780561822.2846694,
+    "ast_hash": "6e9b8ca66621a4c1b69e4012e84c4e8a",
+    "semantic_hash": "6e9b8ca66621a4c1b69e4012e84c4e8a"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-quartz\\src\\main\\java\\com\\ruoyi\\quartz\\task\\RyTask.java": {
+    "mtime": 1780561822.2846694,
+    "ast_hash": "5e266473d675a2aa87b2068b794e68ba",
+    "semantic_hash": "5e266473d675a2aa87b2068b794e68ba"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-quartz\\src\\main\\java\\com\\ruoyi\\quartz\\util\\AbstractQuartzJob.java": {
+    "mtime": 1780561822.2856684,
+    "ast_hash": "9f1931e74c7d58eabb9df474645c6d75",
+    "semantic_hash": "9f1931e74c7d58eabb9df474645c6d75"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-quartz\\src\\main\\java\\com\\ruoyi\\quartz\\util\\CronUtils.java": {
+    "mtime": 1780561822.2856684,
+    "ast_hash": "95bc381baf5b18c54af488d8529cff2f",
+    "semantic_hash": "95bc381baf5b18c54af488d8529cff2f"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-quartz\\src\\main\\java\\com\\ruoyi\\quartz\\util\\JobInvokeUtil.java": {
+    "mtime": 1780561822.2856684,
+    "ast_hash": "f242995f395570c1c1f35bbbfd319caa",
+    "semantic_hash": "f242995f395570c1c1f35bbbfd319caa"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-quartz\\src\\main\\java\\com\\ruoyi\\quartz\\util\\QuartzDisallowConcurrentExecution.java": {
+    "mtime": 1780561822.286669,
+    "ast_hash": "d9bd78f2df257476d93cbeb4266eec7f",
+    "semantic_hash": "d9bd78f2df257476d93cbeb4266eec7f"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-quartz\\src\\main\\java\\com\\ruoyi\\quartz\\util\\QuartzJobExecution.java": {
+    "mtime": 1780561822.286669,
+    "ast_hash": "cd27832898e00871cd91af01603cf170",
+    "semantic_hash": "cd27832898e00871cd91af01603cf170"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-quartz\\src\\main\\java\\com\\ruoyi\\quartz\\util\\ScheduleUtils.java": {
+    "mtime": 1780561822.286669,
+    "ast_hash": "0182669edef64595cc7c9d02ba03fbae",
+    "semantic_hash": "0182669edef64595cc7c9d02ba03fbae"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\domain\\BidApprovalFlow.java": {
+    "mtime": 1780590653.4378126,
+    "ast_hash": "311ce8688f01a65080183a0a4dd2f3d9",
+    "semantic_hash": "311ce8688f01a65080183a0a4dd2f3d9"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\domain\\BidApprovalFlowTemplate.java": {
+    "mtime": 1780590584.8594139,
+    "ast_hash": "b4acfcd73b46e646276d46c3909cad56",
+    "semantic_hash": "b4acfcd73b46e646276d46c3909cad56"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\domain\\BidApprovalNodeTemplate.java": {
+    "mtime": 1780590615.283641,
+    "ast_hash": "c30c5c9e90b6a4ba20a258208ff53e3e",
+    "semantic_hash": "c30c5c9e90b6a4ba20a258208ff53e3e"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\domain\\BidApprovalRecord.java": {
+    "mtime": 1780590672.9756763,
+    "ast_hash": "f2b0276a340e2ddfe67cbe3e05b730e6",
+    "semantic_hash": "f2b0276a340e2ddfe67cbe3e05b730e6"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\domain\\BidCollabComment.java": {
+    "mtime": 1780590516.3897264,
+    "ast_hash": "8674159304c4753ecf12274e71d1c86e",
+    "semantic_hash": "8674159304c4753ecf12274e71d1c86e"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\domain\\BidCollabDocument.java": {
+    "mtime": 1780629394.4957764,
+    "ast_hash": "c11b9c86fc3001567264b74398564285",
+    "semantic_hash": "c11b9c86fc3001567264b74398564285"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\domain\\BidCollabDocumentSnapshot.java": {
+    "mtime": 1780590491.5881028,
+    "ast_hash": "c472f50300fc56ba7c4a04604174dbca",
+    "semantic_hash": "c472f50300fc56ba7c4a04604174dbca"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\domain\\BidCollabTask.java": {
+    "mtime": 1780590541.07086,
+    "ast_hash": "72c27db4bb9e6783e1af2505ae714535",
+    "semantic_hash": "72c27db4bb9e6783e1af2505ae714535"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\domain\\BidCompetitor.java": {
+    "mtime": 1780561822.289979,
+    "ast_hash": "4ccb79245b6b559ca774bcd0defe0152",
+    "semantic_hash": "4ccb79245b6b559ca774bcd0defe0152"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\domain\\BidCompetitorBidRecord.java": {
+    "mtime": 1780561822.290977,
+    "ast_hash": "b824d4e9c449ef3b1d7ffa5ade71d2c0",
+    "semantic_hash": "b824d4e9c449ef3b1d7ffa5ade71d2c0"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\domain\\BidCostBom.java": {
+    "mtime": 1780561822.290977,
+    "ast_hash": "2d470906dbc8c3357d8b838dcec3c8a9",
+    "semantic_hash": "2d470906dbc8c3357d8b838dcec3c8a9"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\domain\\BidCostHistory.java": {
+    "mtime": 1780561822.290977,
+    "ast_hash": "b2ff67f61b9ec7f3130a17e93ce95fa9",
+    "semantic_hash": "b2ff67f61b9ec7f3130a17e93ce95fa9"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\domain\\BidCostReport.java": {
+    "mtime": 1780561822.291977,
+    "ast_hash": "83c5a582cc0e7be12d2b9a25a107d276",
+    "semantic_hash": "83c5a582cc0e7be12d2b9a25a107d276"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\domain\\BidDocVersion.java": {
+    "mtime": 1780590562.3550787,
+    "ast_hash": "377169a96f88214bce646ff8c16ae730",
+    "semantic_hash": "377169a96f88214bce646ff8c16ae730"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\domain\\BidKnowledgeItem.java": {
+    "mtime": 1780561822.291977,
+    "ast_hash": "e242a93262a39a8a9d6035b3e8fefa9f",
+    "semantic_hash": "e242a93262a39a8a9d6035b3e8fefa9f"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\domain\\BidProject.java": {
+    "mtime": 1780561822.291977,
+    "ast_hash": "c6541f31c26efb461317464594abf1d5",
+    "semantic_hash": "c6541f31c26efb461317464594abf1d5"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\domain\\BidProjectMember.java": {
+    "mtime": 1780561822.292979,
+    "ast_hash": "95b2b32fcfe0d18de375ae9ec63b45cd",
+    "semantic_hash": "95b2b32fcfe0d18de375ae9ec63b45cd"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\domain\\BidProjectMilestone.java": {
+    "mtime": 1780561822.292979,
+    "ast_hash": "3b74161744cec83a53bac1db9142ab21",
+    "semantic_hash": "3b74161744cec83a53bac1db9142ab21"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\domain\\BidProjectStatusLog.java": {
+    "mtime": 1780561822.292979,
+    "ast_hash": "cfe4a0d89b57f2346aafab3d3ba64281",
+    "semantic_hash": "cfe4a0d89b57f2346aafab3d3ba64281"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\domain\\BidStatExportLog.java": {
+    "mtime": 1780561822.294429,
+    "ast_hash": "a0e48c34dd1887fc13d8ee2a44c8420a",
+    "semantic_hash": "a0e48c34dd1887fc13d8ee2a44c8420a"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\domain\\BidTemplate.java": {
+    "mtime": 1780561822.294429,
+    "ast_hash": "73f762b5036609bff266f4a3b6974416",
+    "semantic_hash": "73f762b5036609bff266f4a3b6974416"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\domain\\BidTemplateCategory.java": {
+    "mtime": 1780561822.294429,
+    "ast_hash": "a580f136ae1bcdea4812b8702f2357c4",
+    "semantic_hash": "a580f136ae1bcdea4812b8702f2357c4"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\domain\\BidTemplateCopy.java": {
+    "mtime": 1780561822.294429,
+    "ast_hash": "20a87ff76f74876d15cb2a583bd7327e",
+    "semantic_hash": "20a87ff76f74876d15cb2a583bd7327e"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\domain\\BidTodoTask.java": {
+    "mtime": 1780561822.295832,
+    "ast_hash": "a5b48df663efd38aeb59b49dcf7027db",
+    "semantic_hash": "a5b48df663efd38aeb59b49dcf7027db"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\domain\\BidUserMessage.java": {
+    "mtime": 1780561822.295832,
+    "ast_hash": "89e9dcb0d29a5e055cdf22e438364054",
+    "semantic_hash": "89e9dcb0d29a5e055cdf22e438364054"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\domain\\SysCache.java": {
+    "mtime": 1780561822.295832,
+    "ast_hash": "53f6f67feed9f09f315a094135b315c1",
+    "semantic_hash": "53f6f67feed9f09f315a094135b315c1"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\domain\\SysConfig.java": {
+    "mtime": 1780561822.2969048,
+    "ast_hash": "95591fe5d49d314df6f31d21ab39ecbf",
+    "semantic_hash": "95591fe5d49d314df6f31d21ab39ecbf"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\domain\\SysLogininfor.java": {
+    "mtime": 1780561822.2969048,
+    "ast_hash": "7ca885fa68239f590fa1b1139d926449",
+    "semantic_hash": "7ca885fa68239f590fa1b1139d926449"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\domain\\SysNotice.java": {
+    "mtime": 1780561822.2969048,
+    "ast_hash": "0b2c01de824afa79d6ba6cfbadab971d",
+    "semantic_hash": "0b2c01de824afa79d6ba6cfbadab971d"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\domain\\SysNoticeRead.java": {
+    "mtime": 1780561822.2969048,
+    "ast_hash": "c24e5bf58060f0d13c9678f074c05e49",
+    "semantic_hash": "c24e5bf58060f0d13c9678f074c05e49"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\domain\\SysOperLog.java": {
+    "mtime": 1780561822.2969048,
+    "ast_hash": "9b49f97cef138335c3940d4cc41af28c",
+    "semantic_hash": "9b49f97cef138335c3940d4cc41af28c"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\domain\\SysPost.java": {
+    "mtime": 1780561822.2981684,
+    "ast_hash": "91bfecfac7edd8f3f64a840a48d9d9f2",
+    "semantic_hash": "91bfecfac7edd8f3f64a840a48d9d9f2"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\domain\\SysRoleDept.java": {
+    "mtime": 1780561822.2981684,
+    "ast_hash": "1f901a1206ec7b2991e95643e99ec7eb",
+    "semantic_hash": "1f901a1206ec7b2991e95643e99ec7eb"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\domain\\SysRoleMenu.java": {
+    "mtime": 1780561822.2981684,
+    "ast_hash": "d83e443b035c52e88c80a44395e690ff",
+    "semantic_hash": "d83e443b035c52e88c80a44395e690ff"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\domain\\SysUserOnline.java": {
+    "mtime": 1780561822.2981684,
+    "ast_hash": "c694c23a1516acfe32dbd871106cdfd1",
+    "semantic_hash": "c694c23a1516acfe32dbd871106cdfd1"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\domain\\SysUserPost.java": {
+    "mtime": 1780561822.2993872,
+    "ast_hash": "3d47fe4c6e4746b0b2c03b7392410f16",
+    "semantic_hash": "3d47fe4c6e4746b0b2c03b7392410f16"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\domain\\SysUserRole.java": {
+    "mtime": 1780561822.2993872,
+    "ast_hash": "1ff99e4736702c1b7e442c5d6857fd42",
+    "semantic_hash": "1ff99e4736702c1b7e442c5d6857fd42"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\domain\\vo\\AddMemberRequest.java": {
+    "mtime": 1780561822.2993872,
+    "ast_hash": "b6500df5ac968a023720ebad23bc8920",
+    "semantic_hash": "b6500df5ac968a023720ebad23bc8920"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\domain\\vo\\AmountAnalysisVO.java": {
+    "mtime": 1780561822.300392,
+    "ast_hash": "6300e44d6a703211b72b45dff223d60d",
+    "semantic_hash": "6300e44d6a703211b72b45dff223d60d"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\domain\\vo\\ChangeStatusRequest.java": {
+    "mtime": 1780561822.300392,
+    "ast_hash": "d6be8eb2c5994bbc95b31a76884d817f",
+    "semantic_hash": "d6be8eb2c5994bbc95b31a76884d817f"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\domain\\vo\\DeptAnalysisVO.java": {
+    "mtime": 1780561822.300392,
+    "ast_hash": "322be1822e41adf184c07b38024d78da",
+    "semantic_hash": "322be1822e41adf184c07b38024d78da"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\domain\\vo\\ExportRequest.java": {
+    "mtime": 1780561822.300392,
+    "ast_hash": "e6679bfb247d2465529ec259a8161502",
+    "semantic_hash": "e6679bfb247d2465529ec259a8161502"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\domain\\vo\\KnowledgeReferenceRequest.java": {
+    "mtime": 1780561822.300392,
+    "ast_hash": "9df0ab70bbbd51b2b137e8c1b5357671",
+    "semantic_hash": "9df0ab70bbbd51b2b137e8c1b5357671"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\domain\\vo\\MetaVo.java": {
+    "mtime": 1780561822.3017368,
+    "ast_hash": "ce91150f914bd56aee1fc879dad8530b",
+    "semantic_hash": "ce91150f914bd56aee1fc879dad8530b"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\domain\\vo\\PanoramaVO.java": {
+    "mtime": 1780561822.3017368,
+    "ast_hash": "5c38a3443cf836beb2f30ba938f146cf",
+    "semantic_hash": "5c38a3443cf836beb2f30ba938f146cf"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\domain\\vo\\RouterVo.java": {
+    "mtime": 1780561822.3017368,
+    "ast_hash": "15ced055113d4d0d83959d0cb49e2ede",
+    "semantic_hash": "15ced055113d4d0d83959d0cb49e2ede"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\domain\\vo\\TemplateReferenceRequest.java": {
+    "mtime": 1780561822.3027432,
+    "ast_hash": "bd7ae87d760f4310b914c36bf7a121d0",
+    "semantic_hash": "bd7ae87d760f4310b914c36bf7a121d0"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\domain\\vo\\TemplateStatusRequest.java": {
+    "mtime": 1780561822.3027432,
+    "ast_hash": "455e1d2d5601e8a9fcd083ce39e9b4ee",
+    "semantic_hash": "455e1d2d5601e8a9fcd083ce39e9b4ee"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\domain\\vo\\TimeAnalysisVO.java": {
+    "mtime": 1780561822.3027432,
+    "ast_hash": "882a196246301240c5953bbc1baf2692",
+    "semantic_hash": "882a196246301240c5953bbc1baf2692"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\domain\\vo\\UpdateMemberRoleRequest.java": {
+    "mtime": 1780561822.3027432,
+    "ast_hash": "cf1864d697188fea3f41dfe389766a60",
+    "semantic_hash": "cf1864d697188fea3f41dfe389766a60"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\mapper\\BidApprovalFlowMapper.java": {
+    "mtime": 1780590819.2814322,
+    "ast_hash": "1797e077ec6247c73781c8215bd2ff83",
+    "semantic_hash": "1797e077ec6247c73781c8215bd2ff83"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\mapper\\BidApprovalFlowTemplateMapper.java": {
+    "mtime": 1780590782.9168391,
+    "ast_hash": "00293a0c84c221b4cd195f277ee1177a",
+    "semantic_hash": "00293a0c84c221b4cd195f277ee1177a"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\mapper\\BidApprovalNodeTemplateMapper.java": {
+    "mtime": 1780590789.235667,
+    "ast_hash": "a56a39c2d2012fa75d607729d3cea076",
+    "semantic_hash": "a56a39c2d2012fa75d607729d3cea076"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\mapper\\BidApprovalRecordMapper.java": {
+    "mtime": 1780590843.3347392,
+    "ast_hash": "c6b92bb14f017f1f1bd8eaa6eaf69ca3",
+    "semantic_hash": "c6b92bb14f017f1f1bd8eaa6eaf69ca3"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\mapper\\BidCollabCommentMapper.java": {
+    "mtime": 1780590763.4271126,
+    "ast_hash": "5ed030426aeefbcae376b42e3b3de5ae",
+    "semantic_hash": "5ed030426aeefbcae376b42e3b3de5ae"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\mapper\\BidCollabDocumentMapper.java": {
+    "mtime": 1780590734.8370032,
+    "ast_hash": "8070e4d23523f26474dc25a34c505084",
+    "semantic_hash": "8070e4d23523f26474dc25a34c505084"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\mapper\\BidCollabDocumentSnapshotMapper.java": {
+    "mtime": 1780590755.2220633,
+    "ast_hash": "17dafbece75118267124acb35ed3dbbd",
+    "semantic_hash": "17dafbece75118267124acb35ed3dbbd"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\mapper\\BidCollabTaskMapper.java": {
+    "mtime": 1780590768.9611795,
+    "ast_hash": "5eda6128db43bee8c043a6eb8455e682",
+    "semantic_hash": "5eda6128db43bee8c043a6eb8455e682"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\mapper\\BidCompetitorBidRecordMapper.java": {
+    "mtime": 1780561822.3037426,
+    "ast_hash": "60a6bb2c124c5602dc82901d2f83eaa7",
+    "semantic_hash": "60a6bb2c124c5602dc82901d2f83eaa7"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\mapper\\BidCompetitorMapper.java": {
+    "mtime": 1780561822.3037426,
+    "ast_hash": "72a7f5fd716e4025478c2f895d1c5fc5",
+    "semantic_hash": "72a7f5fd716e4025478c2f895d1c5fc5"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\mapper\\BidDocVersionMapper.java": {
+    "mtime": 1780590773.9136467,
+    "ast_hash": "b9f072d2a6d04239e86c35dae34b4322",
+    "semantic_hash": "b9f072d2a6d04239e86c35dae34b4322"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\mapper\\BidKnowledgeItemMapper.java": {
+    "mtime": 1780561822.3047507,
+    "ast_hash": "68ccc853cd1bf88b1996ca23f91c4a11",
+    "semantic_hash": "68ccc853cd1bf88b1996ca23f91c4a11"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\mapper\\BidProjectMapper.java": {
+    "mtime": 1780561822.3047507,
+    "ast_hash": "7bc630986e0c342a0bfb2c6123fdada2",
+    "semantic_hash": "7bc630986e0c342a0bfb2c6123fdada2"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\mapper\\BidProjectMemberMapper.java": {
+    "mtime": 1780561822.3047507,
+    "ast_hash": "fc4eea556629f9a08b787a035a0dfe79",
+    "semantic_hash": "fc4eea556629f9a08b787a035a0dfe79"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\mapper\\BidProjectMilestoneMapper.java": {
+    "mtime": 1780561822.3057513,
+    "ast_hash": "eb8158c39312372ab8e475972de63d50",
+    "semantic_hash": "eb8158c39312372ab8e475972de63d50"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\mapper\\BidProjectStatusLogMapper.java": {
+    "mtime": 1780561822.3057513,
+    "ast_hash": "6cde8361e909114cd10dcfbd6a6e48c5",
+    "semantic_hash": "6cde8361e909114cd10dcfbd6a6e48c5"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\mapper\\BidStatExportLogMapper.java": {
+    "mtime": 1780561822.3057513,
+    "ast_hash": "6a989d08f0705c682fc14d41c673ab32",
+    "semantic_hash": "6a989d08f0705c682fc14d41c673ab32"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\mapper\\BidTemplateCategoryMapper.java": {
+    "mtime": 1780561822.3057513,
+    "ast_hash": "478094f1724218fe7ae1a4ad42eb3b1a",
+    "semantic_hash": "478094f1724218fe7ae1a4ad42eb3b1a"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\mapper\\BidTemplateCopyMapper.java": {
+    "mtime": 1780561822.3067498,
+    "ast_hash": "f9cad4ccdb4700c336073d53dd5a2bf5",
+    "semantic_hash": "f9cad4ccdb4700c336073d53dd5a2bf5"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\mapper\\BidTemplateMapper.java": {
+    "mtime": 1780561822.3067498,
+    "ast_hash": "b2494772fd9f680d002ce30e3945ec13",
+    "semantic_hash": "b2494772fd9f680d002ce30e3945ec13"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\mapper\\BidTodoTaskMapper.java": {
+    "mtime": 1780561822.3067498,
+    "ast_hash": "b86a91170896761926f8d1cae51b8c63",
+    "semantic_hash": "b86a91170896761926f8d1cae51b8c63"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\mapper\\BidUserMessageMapper.java": {
+    "mtime": 1780561822.3067498,
+    "ast_hash": "1fd8d5ff01d5c4a9370ccd179aaa544a",
+    "semantic_hash": "1fd8d5ff01d5c4a9370ccd179aaa544a"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\mapper\\SysConfigMapper.java": {
+    "mtime": 1780561822.30775,
+    "ast_hash": "57431e0e24dea4a5075f7b925594ccc4",
+    "semantic_hash": "57431e0e24dea4a5075f7b925594ccc4"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\mapper\\SysDeptMapper.java": {
+    "mtime": 1780561822.30775,
+    "ast_hash": "8ace6aa16eec3727248fda81732f3d6c",
+    "semantic_hash": "8ace6aa16eec3727248fda81732f3d6c"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\mapper\\SysDictDataMapper.java": {
+    "mtime": 1780561822.30775,
+    "ast_hash": "54cdb43e107a37b603c587d51a603a89",
+    "semantic_hash": "54cdb43e107a37b603c587d51a603a89"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\mapper\\SysDictTypeMapper.java": {
+    "mtime": 1780561822.308753,
+    "ast_hash": "655c62cc40242d7bc49d701d7198c6ad",
+    "semantic_hash": "655c62cc40242d7bc49d701d7198c6ad"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\mapper\\SysLogininforMapper.java": {
+    "mtime": 1780561822.308753,
+    "ast_hash": "c1e490bb2e39a6894f6c1048545e7a33",
+    "semantic_hash": "c1e490bb2e39a6894f6c1048545e7a33"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\mapper\\SysMenuMapper.java": {
+    "mtime": 1780561822.308753,
+    "ast_hash": "fc1d6768daa30f9961afa26e525724c1",
+    "semantic_hash": "fc1d6768daa30f9961afa26e525724c1"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\mapper\\SysNoticeMapper.java": {
+    "mtime": 1780561822.308753,
+    "ast_hash": "b403e89706b05acd44a40b06326e0469",
+    "semantic_hash": "b403e89706b05acd44a40b06326e0469"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\mapper\\SysNoticeReadMapper.java": {
+    "mtime": 1780561822.30975,
+    "ast_hash": "7a42570022dc72b7c374a92a06e25251",
+    "semantic_hash": "7a42570022dc72b7c374a92a06e25251"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\mapper\\SysOperLogMapper.java": {
+    "mtime": 1780561822.30975,
+    "ast_hash": "c67c76ec92e4924b79e1c2ebd70462cf",
+    "semantic_hash": "c67c76ec92e4924b79e1c2ebd70462cf"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\mapper\\SysPostMapper.java": {
+    "mtime": 1780561822.30975,
+    "ast_hash": "ced044a18bc5c874e2743ac392ea4c6a",
+    "semantic_hash": "ced044a18bc5c874e2743ac392ea4c6a"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\mapper\\SysRoleDeptMapper.java": {
+    "mtime": 1780561822.30975,
+    "ast_hash": "a3f09112374d40a464d474a04da03cd5",
+    "semantic_hash": "a3f09112374d40a464d474a04da03cd5"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\mapper\\SysRoleMapper.java": {
+    "mtime": 1780561822.3107522,
+    "ast_hash": "26db193b8e94548f9f036aa0fa0719db",
+    "semantic_hash": "26db193b8e94548f9f036aa0fa0719db"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\mapper\\SysRoleMenuMapper.java": {
+    "mtime": 1780561822.3107522,
+    "ast_hash": "6d810973e78d4b40447dedb123705868",
+    "semantic_hash": "6d810973e78d4b40447dedb123705868"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\mapper\\SysUserMapper.java": {
+    "mtime": 1780561822.3107522,
+    "ast_hash": "bc7f2ea36c085a3625788021acb5b4fb",
+    "semantic_hash": "bc7f2ea36c085a3625788021acb5b4fb"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\mapper\\SysUserPostMapper.java": {
+    "mtime": 1780561822.3107522,
+    "ast_hash": "c828d5d696746d96139704252114ab6c",
+    "semantic_hash": "c828d5d696746d96139704252114ab6c"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\mapper\\SysUserRoleMapper.java": {
+    "mtime": 1780561822.3117504,
+    "ast_hash": "7945c4c2c16d127b9056d647daf3a75a",
+    "semantic_hash": "7945c4c2c16d127b9056d647daf3a75a"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\service\\IApprovalFlowService.java": {
+    "mtime": 1780591343.1648283,
+    "ast_hash": "0e6a0aaa35bf1a41618d9cd47e5bd988",
+    "semantic_hash": "0e6a0aaa35bf1a41618d9cd47e5bd988"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\service\\IBidMessageService.java": {
+    "mtime": 1780561822.3117504,
+    "ast_hash": "01c250acf4546c1bcb1748f7985cbc63",
+    "semantic_hash": "01c250acf4546c1bcb1748f7985cbc63"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\service\\IBidProjectService.java": {
+    "mtime": 1780561822.3117504,
+    "ast_hash": "cddc01d88eeaec3f99e4091748c52239",
+    "semantic_hash": "cddc01d88eeaec3f99e4091748c52239"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\service\\IBidStatService.java": {
+    "mtime": 1780561822.3127508,
+    "ast_hash": "1ab6457ccaede65ac9b56856aeeb6435",
+    "semantic_hash": "1ab6457ccaede65ac9b56856aeeb6435"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\service\\ICollabEditService.java": {
+    "mtime": 1780591245.1816463,
+    "ast_hash": "d1213b8bac9a1a3a8d508411fb38a2d4",
+    "semantic_hash": "d1213b8bac9a1a3a8d508411fb38a2d4"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\service\\IDocVersionService.java": {
+    "mtime": 1780591267.4597304,
+    "ast_hash": "c34f839fa3f07f4bfbe2e222f99b35a3",
+    "semantic_hash": "c34f839fa3f07f4bfbe2e222f99b35a3"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\service\\IKnowledgeService.java": {
+    "mtime": 1780561822.3127508,
+    "ast_hash": "e2d5cb27f194de53c6880a4ee9704fd6",
+    "semantic_hash": "e2d5cb27f194de53c6880a4ee9704fd6"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\service\\ISysConfigService.java": {
+    "mtime": 1780561822.3127508,
+    "ast_hash": "d8f7d7e5e4925b70a22cfd629e014a5a",
+    "semantic_hash": "d8f7d7e5e4925b70a22cfd629e014a5a"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\service\\ISysDeptService.java": {
+    "mtime": 1780561822.3137505,
+    "ast_hash": "d475a901e392402badb4692435d5f3ea",
+    "semantic_hash": "d475a901e392402badb4692435d5f3ea"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\service\\ISysDictDataService.java": {
+    "mtime": 1780561822.3137505,
+    "ast_hash": "e3211972df01679393419f0294f6a8d2",
+    "semantic_hash": "e3211972df01679393419f0294f6a8d2"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\service\\ISysDictTypeService.java": {
+    "mtime": 1780561822.3147511,
+    "ast_hash": "30cc3a6752a01d0d8eb396f65db4551e",
+    "semantic_hash": "30cc3a6752a01d0d8eb396f65db4551e"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\service\\ISysLogininforService.java": {
+    "mtime": 1780561822.3147511,
+    "ast_hash": "4d76b403f830140107f4ff12b64fee23",
+    "semantic_hash": "4d76b403f830140107f4ff12b64fee23"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\service\\ISysMenuService.java": {
+    "mtime": 1780561822.3147511,
+    "ast_hash": "ff465aa75460df0d10625a6c0741a305",
+    "semantic_hash": "ff465aa75460df0d10625a6c0741a305"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\service\\ISysNoticeReadService.java": {
+    "mtime": 1780561822.3157504,
+    "ast_hash": "ad7d35079453cd441e1004c0f5ad975f",
+    "semantic_hash": "ad7d35079453cd441e1004c0f5ad975f"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\service\\ISysNoticeService.java": {
+    "mtime": 1780561822.3157504,
+    "ast_hash": "3e02b6f4e3655b2334331b4fb6d4e9c6",
+    "semantic_hash": "3e02b6f4e3655b2334331b4fb6d4e9c6"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\service\\ISysOperLogService.java": {
+    "mtime": 1780561822.3157504,
+    "ast_hash": "e463b35c74b916342816a72fe2891be4",
+    "semantic_hash": "e463b35c74b916342816a72fe2891be4"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\service\\ISysPostService.java": {
+    "mtime": 1780561822.3157504,
+    "ast_hash": "11952aa74782846caa1ddbc971065d9a",
+    "semantic_hash": "11952aa74782846caa1ddbc971065d9a"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\service\\ISysRoleService.java": {
+    "mtime": 1780561822.316751,
+    "ast_hash": "559dd90a869e9a26eb935f2abf62a637",
+    "semantic_hash": "559dd90a869e9a26eb935f2abf62a637"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\service\\ISysUserOnlineService.java": {
+    "mtime": 1780561822.316751,
+    "ast_hash": "1ad0f5e064f8551a35ff6cea34f4ae02",
+    "semantic_hash": "1ad0f5e064f8551a35ff6cea34f4ae02"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\service\\ISysUserService.java": {
+    "mtime": 1780561822.316751,
+    "ast_hash": "ddeba47a00878d74ff88e11d5bca601b",
+    "semantic_hash": "ddeba47a00878d74ff88e11d5bca601b"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\service\\ITemplateService.java": {
+    "mtime": 1780561822.3177505,
+    "ast_hash": "a268e244698ab7294dcd96de28b16e31",
+    "semantic_hash": "a268e244698ab7294dcd96de28b16e31"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\service\\IWorkspaceService.java": {
+    "mtime": 1780561822.3177505,
+    "ast_hash": "993d552db77d937757ce9f8db4090e9e",
+    "semantic_hash": "993d552db77d937757ce9f8db4090e9e"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\service\\impl\\ApprovalFlowServiceImpl.java": {
+    "mtime": 1780593202.5458195,
+    "ast_hash": "92e69eeeda746bc687a1c58be969793b",
+    "semantic_hash": "92e69eeeda746bc687a1c58be969793b"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\service\\impl\\BidMessageServiceImpl.java": {
+    "mtime": 1780561822.3177505,
+    "ast_hash": "eba4a04f41dc2c5fb368f8f229e45d0c",
+    "semantic_hash": "eba4a04f41dc2c5fb368f8f229e45d0c"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\service\\impl\\BidProjectServiceImpl.java": {
+    "mtime": 1780561822.3187504,
+    "ast_hash": "eb269f986a0458f020cf0c42ad87e025",
+    "semantic_hash": "eb269f986a0458f020cf0c42ad87e025"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\service\\impl\\BidStatServiceImpl.java": {
+    "mtime": 1780561822.3187504,
+    "ast_hash": "41696255527a8557be4ae5ad1a884b82",
+    "semantic_hash": "41696255527a8557be4ae5ad1a884b82"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\service\\impl\\CollabEditServiceImpl.java": {
+    "mtime": 1780593191.3117206,
+    "ast_hash": "fee8a38b8a9dcd90f9eae228c4639427",
+    "semantic_hash": "fee8a38b8a9dcd90f9eae228c4639427"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\service\\impl\\DocVersionServiceImpl.java": {
+    "mtime": 1780626303.2266757,
+    "ast_hash": "198f295f8c4dabe580ded54b96f1e53e",
+    "semantic_hash": "198f295f8c4dabe580ded54b96f1e53e"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\service\\impl\\KnowledgeServiceImpl.java": {
+    "mtime": 1780561822.3197513,
+    "ast_hash": "46cb6069a7ef0a2e9e3d62e0171967d3",
+    "semantic_hash": "46cb6069a7ef0a2e9e3d62e0171967d3"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\service\\impl\\SysConfigServiceImpl.java": {
+    "mtime": 1780561822.3197513,
+    "ast_hash": "8049f3de12b6b0624d0f8513b7f0cb2a",
+    "semantic_hash": "8049f3de12b6b0624d0f8513b7f0cb2a"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\service\\impl\\SysDeptServiceImpl.java": {
+    "mtime": 1780561822.320754,
+    "ast_hash": "29d809230dbf833d02d8e9da7480d2d3",
+    "semantic_hash": "29d809230dbf833d02d8e9da7480d2d3"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\service\\impl\\SysDictDataServiceImpl.java": {
+    "mtime": 1780561822.320754,
+    "ast_hash": "03b460340bb9fc5019503c0897415ed1",
+    "semantic_hash": "03b460340bb9fc5019503c0897415ed1"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\service\\impl\\SysDictTypeServiceImpl.java": {
+    "mtime": 1780561822.320754,
+    "ast_hash": "15206b4fd304104232cc0ff6ccdde59e",
+    "semantic_hash": "15206b4fd304104232cc0ff6ccdde59e"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\service\\impl\\SysLogininforServiceImpl.java": {
+    "mtime": 1780561822.3217528,
+    "ast_hash": "48173e25cf5ba7c7158776986de46006",
+    "semantic_hash": "48173e25cf5ba7c7158776986de46006"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\service\\impl\\SysMenuServiceImpl.java": {
+    "mtime": 1780561822.3217528,
+    "ast_hash": "fcf935bc5ed162ee8a467411561b6bf9",
+    "semantic_hash": "fcf935bc5ed162ee8a467411561b6bf9"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\service\\impl\\SysNoticeReadServiceImpl.java": {
+    "mtime": 1780561822.3217528,
+    "ast_hash": "1427b82dde6601e3f2b9cc1a65912eef",
+    "semantic_hash": "1427b82dde6601e3f2b9cc1a65912eef"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\service\\impl\\SysNoticeServiceImpl.java": {
+    "mtime": 1780561822.3227496,
+    "ast_hash": "9651f3e3be8fbc3fdba7a6438ed092fb",
+    "semantic_hash": "9651f3e3be8fbc3fdba7a6438ed092fb"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\service\\impl\\SysOperLogServiceImpl.java": {
+    "mtime": 1780561822.3227496,
+    "ast_hash": "bcd0152dd3c25c690461d2628fa367f2",
+    "semantic_hash": "bcd0152dd3c25c690461d2628fa367f2"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\service\\impl\\SysPostServiceImpl.java": {
+    "mtime": 1780561822.3237514,
+    "ast_hash": "114596b419f7305a60d9ddef6f9fcb77",
+    "semantic_hash": "114596b419f7305a60d9ddef6f9fcb77"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\service\\impl\\SysRoleServiceImpl.java": {
+    "mtime": 1780561822.3237514,
+    "ast_hash": "02a5be065c43e5a99ed9028bf0c9bd3f",
+    "semantic_hash": "02a5be065c43e5a99ed9028bf0c9bd3f"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\service\\impl\\SysUserOnlineServiceImpl.java": {
+    "mtime": 1780561822.3237514,
+    "ast_hash": "2ed464a1d6f8c3db0f2279f01146eda6",
+    "semantic_hash": "2ed464a1d6f8c3db0f2279f01146eda6"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\service\\impl\\SysUserServiceImpl.java": {
+    "mtime": 1780561822.3247497,
+    "ast_hash": "c1ffce1c54da934256d3ccde8e29918f",
+    "semantic_hash": "c1ffce1c54da934256d3ccde8e29918f"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\service\\impl\\TemplateServiceImpl.java": {
+    "mtime": 1780561822.3247497,
+    "ast_hash": "e32acd43d5b3d30ba7eeedc0451ae31a",
+    "semantic_hash": "e32acd43d5b3d30ba7eeedc0451ae31a"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-system\\src\\main\\java\\com\\ruoyi\\system\\service\\impl\\WorkspaceServiceImpl.java": {
+    "mtime": 1780561822.3247497,
+    "ast_hash": "f8231c80faa9639a4f9bcc765b6f4bc2",
+    "semantic_hash": "f8231c80faa9639a4f9bcc765b6f4bc2"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ry.sh": {
+    "mtime": 1780561822.3352003,
+    "ast_hash": "1d0187bd08c2cebfaa982151b6563576",
+    "semantic_hash": "1d0187bd08c2cebfaa982151b6563576"
+  },
+  "D:\\code\\BIDproject\\src\\server\\sql\\quartz.sql": {
+    "mtime": 1780561822.3352003,
+    "ast_hash": "25300e5c72c9dc0f72152a7db3d21609",
+    "semantic_hash": "25300e5c72c9dc0f72152a7db3d21609"
+  },
+  "D:\\code\\BIDproject\\src\\server\\sql\\ry_20260417.sql": {
+    "mtime": 1780561822.336212,
+    "ast_hash": "ade5b188b31accc549e0ebe1ed75f0df",
+    "semantic_hash": "ade5b188b31accc549e0ebe1ed75f0df"
+  },
+  "D:\\code\\BIDproject\\src\\README.md": {
+    "mtime": 1780561820.3989425,
+    "ast_hash": "a8e0b589cbace1396db9f50c1e04fd41",
+    "semantic_hash": "a8e0b589cbace1396db9f50c1e04fd41"
+  },
+  "D:\\code\\BIDproject\\src\\doc\\[\u6982\u8981\u8bbe\u8ba1]AI\u667a\u80fd\u62db\u6295\u6807\u6210\u672c\u6838\u63a7\u7efc\u5408\u7ba1\u7406\u5e73\u53f0.md": {
+    "mtime": 1780566835.3747714,
+    "ast_hash": "9f485756be50565cb47ef6d4fdb5f917",
+    "semantic_hash": "9f485756be50565cb47ef6d4fdb5f917"
+  },
+  "D:\\code\\BIDproject\\src\\doc\\[\u6982\u8981\u8bbe\u8ba1]\u534f\u540c\u4e0e\u5ba1\u6279\uff08PC\u7aef\uff09.md": {
+    "mtime": 1780567262.5973186,
+    "ast_hash": "291705de69f17455b578b8d83de7de3a",
+    "semantic_hash": "291705de69f17455b578b8d83de7de3a"
+  },
+  "D:\\code\\BIDproject\\src\\front\\README.md": {
+    "mtime": 1780561822.014959,
+    "ast_hash": "5a6fa98216dee80f7afe2cb8c6b2280c",
+    "semantic_hash": "5a6fa98216dee80f7afe2cb8c6b2280c"
+  },
+  "D:\\code\\BIDproject\\src\\front\\public\\html\\ie.html": {
+    "mtime": 1780561822.0182729,
+    "ast_hash": "8862bcad34f843114bed161d004a4a18",
+    "semantic_hash": "8862bcad34f843114bed161d004a4a18"
+  },
+  "D:\\code\\BIDproject\\src\\front\\public\\index.html": {
+    "mtime": 1780561822.0182729,
+    "ast_hash": "ea648b9796262a737c733bad702cd9d9",
+    "semantic_hash": "ea648b9796262a737c733bad702cd9d9"
+  },
+  "D:\\code\\BIDproject\\src\\front\\public\\robots.txt": {
+    "mtime": 1780561822.0182729,
+    "ast_hash": "bbbcde0b15cabd06aace1df82d335978",
+    "semantic_hash": "bbbcde0b15cabd06aace1df82d335978"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svgo.yml": {
+    "mtime": 1780561822.060957,
+    "ast_hash": "fffea809fa18f9ff845d42ec4d139c32",
+    "semantic_hash": "fffea809fa18f9ff845d42ec4d139c32"
+  },
+  "D:\\code\\BIDproject\\src\\server\\.github\\FUNDING.yml": {
+    "mtime": 1780561822.1763527,
+    "ast_hash": "3026b9d3050e4420eee00762f3f63555",
+    "semantic_hash": "3026b9d3050e4420eee00762f3f63555"
+  },
+  "D:\\code\\BIDproject\\src\\server\\README.md": {
+    "mtime": 1780561822.1763527,
+    "ast_hash": "02212e0d215122f186bdcfa2fb12dee9",
+    "semantic_hash": "02212e0d215122f186bdcfa2fb12dee9"
+  },
+  "D:\\code\\BIDproject\\src\\server\\pytest\\report\\collaboration_test_report.html": {
+    "mtime": 1780621290.6764307,
+    "ast_hash": "975a11d778155546ea9e025407ed9b53",
+    "semantic_hash": "975a11d778155546ea9e025407ed9b53"
+  },
+  "D:\\code\\BIDproject\\src\\server\\pytest\\requirements.txt": {
+    "mtime": 1780594295.8276145,
+    "ast_hash": "ef2dc8188872f91798fbe304aa71280f",
+    "semantic_hash": "ef2dc8188872f91798fbe304aa71280f"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-admin\\src\\main\\resources\\application-druid.yml": {
+    "mtime": 1780562664.1413474,
+    "ast_hash": "1130c3732c4a12bec6671f82b2f37cf5",
+    "semantic_hash": "1130c3732c4a12bec6671f82b2f37cf5"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-admin\\src\\main\\resources\\application.yml": {
+    "mtime": 1780561822.195117,
+    "ast_hash": "c954bf76efdda6e9c1fa95b5c90c5281",
+    "semantic_hash": "c954bf76efdda6e9c1fa95b5c90c5281"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-admin\\src\\main\\resources\\banner.txt": {
+    "mtime": 1780561822.1961172,
+    "ast_hash": "1a50bbdf595096539876783c34e4e45f",
+    "semantic_hash": "1a50bbdf595096539876783c34e4e45f"
+  },
+  "D:\\code\\BIDproject\\src\\server\\ruoyi-generator\\src\\main\\resources\\generator.yml": {
+    "mtime": 1780561822.268689,
+    "ast_hash": "fae9d7b86786ab1a8a2185c20ed333ec",
+    "semantic_hash": "fae9d7b86786ab1a8a2185c20ed333ec"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\401_images\\401.gif": {
+    "mtime": 1780561822.031834,
+    "ast_hash": "089007e721e1f22809c0313b670a36f1",
+    "semantic_hash": "089007e721e1f22809c0313b670a36f1"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\404_images\\404.png": {
+    "mtime": 1780561822.032831,
+    "ast_hash": "a57b6f31fa77c50f14d756711dea4158",
+    "semantic_hash": "a57b6f31fa77c50f14d756711dea4158"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\404_images\\404_cloud.png": {
+    "mtime": 1780561822.03383,
+    "ast_hash": "0f4bc32b0f52f7cfb7d19305a6517724",
+    "semantic_hash": "0f4bc32b0f52f7cfb7d19305a6517724"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\404.svg": {
+    "mtime": 1780561822.034829,
+    "ast_hash": "cb2515ac0b88489f6a4a2c4e964779e9",
+    "semantic_hash": "cb2515ac0b88489f6a4a2c4e964779e9"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\bell.svg": {
+    "mtime": 1780561822.034829,
+    "ast_hash": "a49e82e43a0e1810e98e2928d35e050e",
+    "semantic_hash": "a49e82e43a0e1810e98e2928d35e050e"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\bug.svg": {
+    "mtime": 1780561822.034829,
+    "ast_hash": "f34b13282109aca89496df283add2404",
+    "semantic_hash": "f34b13282109aca89496df283add2404"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\build.svg": {
+    "mtime": 1780561822.034829,
+    "ast_hash": "afff0ba4327df26835cd20ed88dfba2d",
+    "semantic_hash": "afff0ba4327df26835cd20ed88dfba2d"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\button.svg": {
+    "mtime": 1780561822.034829,
+    "ast_hash": "43a072f1576758056c75ec7bf90ab090",
+    "semantic_hash": "43a072f1576758056c75ec7bf90ab090"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\cascader.svg": {
+    "mtime": 1780561822.0362804,
+    "ast_hash": "af4b06f59a3a3346460cfd7fc7401f3d",
+    "semantic_hash": "af4b06f59a3a3346460cfd7fc7401f3d"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\chart.svg": {
+    "mtime": 1780561822.0362804,
+    "ast_hash": "15fe45db69e363829862804aa8d15a8d",
+    "semantic_hash": "15fe45db69e363829862804aa8d15a8d"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\checkbox.svg": {
+    "mtime": 1780561822.0372865,
+    "ast_hash": "33950d05163518db28238f3f4766286c",
+    "semantic_hash": "33950d05163518db28238f3f4766286c"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\clipboard.svg": {
+    "mtime": 1780561822.0372865,
+    "ast_hash": "a754c187a5b705053db69dca00e934bf",
+    "semantic_hash": "a754c187a5b705053db69dca00e934bf"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\code.svg": {
+    "mtime": 1780561822.0372865,
+    "ast_hash": "ec69c04779647b25f0d2abad5147d022",
+    "semantic_hash": "ec69c04779647b25f0d2abad5147d022"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\color.svg": {
+    "mtime": 1780561822.0372865,
+    "ast_hash": "d6e1d0d909c02e256746b6bb6895acd3",
+    "semantic_hash": "d6e1d0d909c02e256746b6bb6895acd3"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\component.svg": {
+    "mtime": 1780561822.0372865,
+    "ast_hash": "a69885f8642d7dba78d6b94c01895e4c",
+    "semantic_hash": "a69885f8642d7dba78d6b94c01895e4c"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\dashboard.svg": {
+    "mtime": 1780561822.0372865,
+    "ast_hash": "28a2a85028544ffc423c50a869c5663d",
+    "semantic_hash": "28a2a85028544ffc423c50a869c5663d"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\date-range.svg": {
+    "mtime": 1780561822.0387046,
+    "ast_hash": "21c0ab78ae065445e733167ce320352f",
+    "semantic_hash": "21c0ab78ae065445e733167ce320352f"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\date.svg": {
+    "mtime": 1780561822.0387046,
+    "ast_hash": "43878da9a7f415e5fdb443b5599f7f86",
+    "semantic_hash": "43878da9a7f415e5fdb443b5599f7f86"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\dict.svg": {
+    "mtime": 1780561822.0387046,
+    "ast_hash": "e54d50d66786c2c8d96859dddf2a30b7",
+    "semantic_hash": "e54d50d66786c2c8d96859dddf2a30b7"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\documentation.svg": {
+    "mtime": 1780561822.0387046,
+    "ast_hash": "250402ca7740a4d56707bf3523cc2a5b",
+    "semantic_hash": "250402ca7740a4d56707bf3523cc2a5b"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\download.svg": {
+    "mtime": 1780561822.0387046,
+    "ast_hash": "5153dc2b4a289516aec3d4d9f8a5ca5f",
+    "semantic_hash": "5153dc2b4a289516aec3d4d9f8a5ca5f"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\drag.svg": {
+    "mtime": 1780561822.0402074,
+    "ast_hash": "4a19e2022c2b4b10085abe48e97cbe9b",
+    "semantic_hash": "4a19e2022c2b4b10085abe48e97cbe9b"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\druid.svg": {
+    "mtime": 1780561822.0402074,
+    "ast_hash": "09b411e5799ac3d56b755ab9c44bc3d0",
+    "semantic_hash": "09b411e5799ac3d56b755ab9c44bc3d0"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\edit.svg": {
+    "mtime": 1780561822.0402074,
+    "ast_hash": "82ad92ebab23daed414d605a39fca1fd",
+    "semantic_hash": "82ad92ebab23daed414d605a39fca1fd"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\education.svg": {
+    "mtime": 1780561822.0402074,
+    "ast_hash": "8a1447737e38dfdddd90175ec9f19caa",
+    "semantic_hash": "8a1447737e38dfdddd90175ec9f19caa"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\email.svg": {
+    "mtime": 1780561822.0402074,
+    "ast_hash": "e4742db41c8fe408279944a42804ee2c",
+    "semantic_hash": "e4742db41c8fe408279944a42804ee2c"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\enter.svg": {
+    "mtime": 1780561822.0413177,
+    "ast_hash": "99c6beea4e2f7fafcc5e286a87f825e6",
+    "semantic_hash": "99c6beea4e2f7fafcc5e286a87f825e6"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\example.svg": {
+    "mtime": 1780561822.0413177,
+    "ast_hash": "894f4689a6119311eeaffbce28550ffe",
+    "semantic_hash": "894f4689a6119311eeaffbce28550ffe"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\excel.svg": {
+    "mtime": 1780561822.0413177,
+    "ast_hash": "25efb1e4d9371330547fba5daaf6e252",
+    "semantic_hash": "25efb1e4d9371330547fba5daaf6e252"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\exit-fullscreen.svg": {
+    "mtime": 1780561822.0413177,
+    "ast_hash": "c0a0b5af8e31f1191c244acd858b08f1",
+    "semantic_hash": "c0a0b5af8e31f1191c244acd858b08f1"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\eye-open.svg": {
+    "mtime": 1780561822.0423245,
+    "ast_hash": "26bf09f4ed47b0611bd1a5026e504a60",
+    "semantic_hash": "26bf09f4ed47b0611bd1a5026e504a60"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\eye.svg": {
+    "mtime": 1780561822.0423245,
+    "ast_hash": "e4fe315c85f7cba0a4745e3ca44f24fc",
+    "semantic_hash": "e4fe315c85f7cba0a4745e3ca44f24fc"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\form.svg": {
+    "mtime": 1780561822.0423245,
+    "ast_hash": "f3ed6feed97a27f74480e1e4b525bac7",
+    "semantic_hash": "f3ed6feed97a27f74480e1e4b525bac7"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\fullscreen.svg": {
+    "mtime": 1780561822.0423245,
+    "ast_hash": "9ce971c67014b13b4a16949c64b9c858",
+    "semantic_hash": "9ce971c67014b13b4a16949c64b9c858"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\github.svg": {
+    "mtime": 1780561822.0433245,
+    "ast_hash": "a1e0a262bd7ec2428af2afdc02a32452",
+    "semantic_hash": "a1e0a262bd7ec2428af2afdc02a32452"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\guide.svg": {
+    "mtime": 1780561822.0433245,
+    "ast_hash": "fe0b5508caed28f6ca9944098c0fae30",
+    "semantic_hash": "fe0b5508caed28f6ca9944098c0fae30"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\icon.svg": {
+    "mtime": 1780561822.0433245,
+    "ast_hash": "3ab19eb257746fd07889a65bdfe65b98",
+    "semantic_hash": "3ab19eb257746fd07889a65bdfe65b98"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\input.svg": {
+    "mtime": 1780561822.0443244,
+    "ast_hash": "fd62796015995e3c8e4c2b2e92b841d7",
+    "semantic_hash": "fd62796015995e3c8e4c2b2e92b841d7"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\international.svg": {
+    "mtime": 1780561822.0443244,
+    "ast_hash": "256537bf72bb1c50af1d6ed8eca4c66d",
+    "semantic_hash": "256537bf72bb1c50af1d6ed8eca4c66d"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\job.svg": {
+    "mtime": 1780561822.0443244,
+    "ast_hash": "b6da1ffe8bf95c7af94b5cc6ab75b846",
+    "semantic_hash": "b6da1ffe8bf95c7af94b5cc6ab75b846"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\language.svg": {
+    "mtime": 1780561822.0443244,
+    "ast_hash": "a84ceaa6c35289abe552b590df85d035",
+    "semantic_hash": "a84ceaa6c35289abe552b590df85d035"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\link.svg": {
+    "mtime": 1780561822.0443244,
+    "ast_hash": "9c719b73b9023a0a595875be84e791e8",
+    "semantic_hash": "9c719b73b9023a0a595875be84e791e8"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\list.svg": {
+    "mtime": 1780561822.04573,
+    "ast_hash": "76dedeca71f9a6d0564bcbce4baf7f7b",
+    "semantic_hash": "76dedeca71f9a6d0564bcbce4baf7f7b"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\lock.svg": {
+    "mtime": 1780561822.0467374,
+    "ast_hash": "8634238d2ce27b42613c743fe1a351c4",
+    "semantic_hash": "8634238d2ce27b42613c743fe1a351c4"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\log.svg": {
+    "mtime": 1780561822.0467374,
+    "ast_hash": "7798bf599405ee19855ffc165d73dec2",
+    "semantic_hash": "7798bf599405ee19855ffc165d73dec2"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\logininfor.svg": {
+    "mtime": 1780561822.0467374,
+    "ast_hash": "182c8103d02baf699cfc0552b1932754",
+    "semantic_hash": "182c8103d02baf699cfc0552b1932754"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\message.svg": {
+    "mtime": 1780561822.0467374,
+    "ast_hash": "1fbaa15519080cf315043785eac298ff",
+    "semantic_hash": "1fbaa15519080cf315043785eac298ff"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\money.svg": {
+    "mtime": 1780561822.0477347,
+    "ast_hash": "954fffc74d90c1872bb3fcdd8353c927",
+    "semantic_hash": "954fffc74d90c1872bb3fcdd8353c927"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\monitor.svg": {
+    "mtime": 1780561822.0477347,
+    "ast_hash": "7eeb6217b6f8eeb8574d2565c4c3362b",
+    "semantic_hash": "7eeb6217b6f8eeb8574d2565c4c3362b"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\more-up.svg": {
+    "mtime": 1780561822.0477347,
+    "ast_hash": "1b69a2095dfa1a8070894e0cc41181e3",
+    "semantic_hash": "1b69a2095dfa1a8070894e0cc41181e3"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\nested.svg": {
+    "mtime": 1780561822.0489311,
+    "ast_hash": "c948fb3810ab62a38bd1f503067b3739",
+    "semantic_hash": "c948fb3810ab62a38bd1f503067b3739"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\number.svg": {
+    "mtime": 1780561822.0489311,
+    "ast_hash": "7e0faaa5c19f1039f7dbe3eb7b3c7f71",
+    "semantic_hash": "7e0faaa5c19f1039f7dbe3eb7b3c7f71"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\online.svg": {
+    "mtime": 1780561822.0489311,
+    "ast_hash": "fb93d2e79c490b684d6dc5b0c6340eae",
+    "semantic_hash": "fb93d2e79c490b684d6dc5b0c6340eae"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\pdf.svg": {
+    "mtime": 1780561822.0499365,
+    "ast_hash": "7e6ae0e3d6abf7503b487d71c6148bcc",
+    "semantic_hash": "7e6ae0e3d6abf7503b487d71c6148bcc"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\people.svg": {
+    "mtime": 1780561822.0499365,
+    "ast_hash": "665094ec135dedbd83d00a4685a43bc1",
+    "semantic_hash": "665094ec135dedbd83d00a4685a43bc1"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\peoples.svg": {
+    "mtime": 1780561822.0499365,
+    "ast_hash": "73b2be61a031640cb5215bc487bd7eb9",
+    "semantic_hash": "73b2be61a031640cb5215bc487bd7eb9"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\phone.svg": {
+    "mtime": 1780561822.0509448,
+    "ast_hash": "4ab5e783ab8b875e0ef4e0075d9be42b",
+    "semantic_hash": "4ab5e783ab8b875e0ef4e0075d9be42b"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\post.svg": {
+    "mtime": 1780561822.0509448,
+    "ast_hash": "4f1521cb835520bbd5b3b90464f19551",
+    "semantic_hash": "4f1521cb835520bbd5b3b90464f19551"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\qq.svg": {
+    "mtime": 1780561822.0509448,
+    "ast_hash": "8968a17d82001ed646ff4b5252958e9d",
+    "semantic_hash": "8968a17d82001ed646ff4b5252958e9d"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\question.svg": {
+    "mtime": 1780561822.0519493,
+    "ast_hash": "6dd93e775db84296032f4c94473a41e3",
+    "semantic_hash": "6dd93e775db84296032f4c94473a41e3"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\radio.svg": {
+    "mtime": 1780561822.0519493,
+    "ast_hash": "1db061a7ff451fa9cce470c0320be50d",
+    "semantic_hash": "1db061a7ff451fa9cce470c0320be50d"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\rate.svg": {
+    "mtime": 1780561822.0529487,
+    "ast_hash": "d8284c448561fe701e5c63949a610c29",
+    "semantic_hash": "d8284c448561fe701e5c63949a610c29"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\redis-list.svg": {
+    "mtime": 1780561822.0529487,
+    "ast_hash": "fd415b035e9fb300e38bc469f2bb675c",
+    "semantic_hash": "fd415b035e9fb300e38bc469f2bb675c"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\redis.svg": {
+    "mtime": 1780561822.0529487,
+    "ast_hash": "bfe086f43ad455bbc82a711f01d027aa",
+    "semantic_hash": "bfe086f43ad455bbc82a711f01d027aa"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\row.svg": {
+    "mtime": 1780561822.0529487,
+    "ast_hash": "88cc2b159d56700d2ded56b1d5627663",
+    "semantic_hash": "88cc2b159d56700d2ded56b1d5627663"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\search.svg": {
+    "mtime": 1780561822.0539565,
+    "ast_hash": "8b49baae066f89a2c681c0e4f85191b5",
+    "semantic_hash": "8b49baae066f89a2c681c0e4f85191b5"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\select.svg": {
+    "mtime": 1780561822.0539565,
+    "ast_hash": "be2885c0a51efa6d0d0db7b5c4471bcd",
+    "semantic_hash": "be2885c0a51efa6d0d0db7b5c4471bcd"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\server.svg": {
+    "mtime": 1780561822.0539565,
+    "ast_hash": "f13cf274d139f5584d1c0e004e51b262",
+    "semantic_hash": "f13cf274d139f5584d1c0e004e51b262"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\shopping.svg": {
+    "mtime": 1780561822.0549598,
+    "ast_hash": "232bbd1d12b7e804c2a396816db7d36c",
+    "semantic_hash": "232bbd1d12b7e804c2a396816db7d36c"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\size.svg": {
+    "mtime": 1780561822.0549598,
+    "ast_hash": "c77e5b9c08060b42f80fb758102084c2",
+    "semantic_hash": "c77e5b9c08060b42f80fb758102084c2"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\skill.svg": {
+    "mtime": 1780561822.0549598,
+    "ast_hash": "9842762c1a4eed702ca4f9e9880730b1",
+    "semantic_hash": "9842762c1a4eed702ca4f9e9880730b1"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\slider.svg": {
+    "mtime": 1780561822.0559556,
+    "ast_hash": "dca17dd69ee689fcf1788b9e932b5962",
+    "semantic_hash": "dca17dd69ee689fcf1788b9e932b5962"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\star.svg": {
+    "mtime": 1780561822.0559556,
+    "ast_hash": "91c105621589f0234ddf4954a7fe5e00",
+    "semantic_hash": "91c105621589f0234ddf4954a7fe5e00"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\swagger.svg": {
+    "mtime": 1780561822.0559556,
+    "ast_hash": "78429129d9427bd08764dc1a21731337",
+    "semantic_hash": "78429129d9427bd08764dc1a21731337"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\switch.svg": {
+    "mtime": 1780561822.0559556,
+    "ast_hash": "67ff45e524f84ea8dfc58b2c3928d673",
+    "semantic_hash": "67ff45e524f84ea8dfc58b2c3928d673"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\system.svg": {
+    "mtime": 1780561822.0569563,
+    "ast_hash": "5ba6d8fb0639383cf8b0640ecd671935",
+    "semantic_hash": "5ba6d8fb0639383cf8b0640ecd671935"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\tab.svg": {
+    "mtime": 1780561822.0569563,
+    "ast_hash": "02b3a5b88efd2a3c9e69d13df866c652",
+    "semantic_hash": "02b3a5b88efd2a3c9e69d13df866c652"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\table.svg": {
+    "mtime": 1780561822.0569563,
+    "ast_hash": "fe7671a50d4690b4ce5eb06102b68ac7",
+    "semantic_hash": "fe7671a50d4690b4ce5eb06102b68ac7"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\textarea.svg": {
+    "mtime": 1780561822.0569563,
+    "ast_hash": "6a19873e3e51bb847f149ac20ce2dd62",
+    "semantic_hash": "6a19873e3e51bb847f149ac20ce2dd62"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\theme.svg": {
+    "mtime": 1780561822.057962,
+    "ast_hash": "a8c152496964ad6a20badfd201543421",
+    "semantic_hash": "a8c152496964ad6a20badfd201543421"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\time-range.svg": {
+    "mtime": 1780561822.057962,
+    "ast_hash": "4a869bcb47179b771546158c2711f7dc",
+    "semantic_hash": "4a869bcb47179b771546158c2711f7dc"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\time.svg": {
+    "mtime": 1780561822.057962,
+    "ast_hash": "809df2f67a1da8f16197fc4f3840d3d7",
+    "semantic_hash": "809df2f67a1da8f16197fc4f3840d3d7"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\tool.svg": {
+    "mtime": 1780561822.058958,
+    "ast_hash": "c8148520636d272276cb45dd2b4b0bb6",
+    "semantic_hash": "c8148520636d272276cb45dd2b4b0bb6"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\tree-table.svg": {
+    "mtime": 1780561822.058958,
+    "ast_hash": "76f687b5d33e3d7536861037aa0fad36",
+    "semantic_hash": "76f687b5d33e3d7536861037aa0fad36"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\tree.svg": {
+    "mtime": 1780561822.058958,
+    "ast_hash": "59ecebc1f4633ac6474824097941fb94",
+    "semantic_hash": "59ecebc1f4633ac6474824097941fb94"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\upload.svg": {
+    "mtime": 1780561822.058958,
+    "ast_hash": "84d5b59823f10a91243aa2ea6ebbc839",
+    "semantic_hash": "84d5b59823f10a91243aa2ea6ebbc839"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\user.svg": {
+    "mtime": 1780561822.0599566,
+    "ast_hash": "9f469d0bfbffa276f88b28e96a919230",
+    "semantic_hash": "9f469d0bfbffa276f88b28e96a919230"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\validCode.svg": {
+    "mtime": 1780561822.0599566,
+    "ast_hash": "9e7b77844398278abe7ebde4d1f2661a",
+    "semantic_hash": "9e7b77844398278abe7ebde4d1f2661a"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\wechat.svg": {
+    "mtime": 1780561822.0599566,
+    "ast_hash": "28725df0921af00eea126086e8051454",
+    "semantic_hash": "28725df0921af00eea126086e8051454"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\icons\\svg\\zip.svg": {
+    "mtime": 1780561822.060957,
+    "ast_hash": "839d61e0376bb89e1c2bd458ecb2051b",
+    "semantic_hash": "839d61e0376bb89e1c2bd458ecb2051b"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\images\\dark.svg": {
+    "mtime": 1780561822.061972,
+    "ast_hash": "412ca67ee39f5966ea6f33bb8261b46d",
+    "semantic_hash": "412ca67ee39f5966ea6f33bb8261b46d"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\images\\light.svg": {
+    "mtime": 1780561822.0629578,
+    "ast_hash": "4183aad0f450979539478f153b816db0",
+    "semantic_hash": "4183aad0f450979539478f153b816db0"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\images\\login-background.jpg": {
+    "mtime": 1780561822.0649562,
+    "ast_hash": "f9f491385463e7ffa95af8f8c17aea2a",
+    "semantic_hash": "f9f491385463e7ffa95af8f8c17aea2a"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\images\\pay.png": {
+    "mtime": 1780561822.0662875,
+    "ast_hash": "b5dece6f493b6ff4307c5be30b3e2e00",
+    "semantic_hash": "b5dece6f493b6ff4307c5be30b3e2e00"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\images\\profile.jpg": {
+    "mtime": 1780561822.0662875,
+    "ast_hash": "473f5971bbba33f96bb34a508e0d6c63",
+    "semantic_hash": "473f5971bbba33f96bb34a508e0d6c63"
+  },
+  "D:\\code\\BIDproject\\src\\front\\src\\assets\\logo\\logo.png": {
+    "mtime": 1780561822.0676105,
+    "ast_hash": "4eeb8a8eb30b70af511dcc28c11a3216",
+    "semantic_hash": "4eeb8a8eb30b70af511dcc28c11a3216"
+  }
+}

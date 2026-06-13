@@ -1,0 +1,107 @@
+package com.matai.formula.pojo.vo;
+
+import com.matai.formula.enums.EquipmentStatusEnum;
+import com.matai.formula.enums.EquipmentTypeEnum;
+import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.Data;
+
+import java.time.LocalDateTime;
+import java.util.Map;
+
+/**
+ * 设备视图对象
+ *
+ * @author Matai
+ * @date 2025-09-03
+ */
+@Data
+@Schema(description = "设备视图对象")
+public class EquipmentVo {
+
+    /**
+     * 主键ID
+     */
+    @Schema(description = "主键ID")
+    private Long id;
+
+    /**
+     * 设备名称
+     */
+    @Schema(description = "设备名称")
+    private String equipmentName;
+
+    /**
+     * 设备编号
+     */
+    @Schema(description = "设备编号")
+    private String equipmentCode;
+
+    /**
+     * 设备类型：1-称重，2-球磨，3-高搅，4-分散，5-挤出，6-离心，7-后混，8-磁选，9-中间体生产，10-检测压机
+     */
+    @Schema(description = "设备类型")
+    private EquipmentTypeEnum equipmentType;
+
+    /**
+     * 设备状态：1-正常使用，2-保养中，3-维修中，4-故障待修，5-停用，6-已报废
+     */
+    @Schema(description = "设备状态")
+    private EquipmentStatusEnum equipmentStatus;
+
+    /**
+     * 所属工作台ID
+     */
+    @Schema(description = "所属工作台ID")
+    private Long workstationId;
+
+    @Schema(description = "所属工作台名称")
+    private String workstationName;
+
+    /**
+     * 所属部门ID
+     */
+    @Schema(description = "所属部门ID")
+    private Long departmentId;
+
+    /**
+     * 设备管理员ID
+     */
+    @Schema(description = "设备管理员ID")
+    private Long equipmentManagerId;
+
+    /**
+     * 设备负责人ID
+     */
+    @Schema(description = "设备负责人ID")
+    private Long equipmentResponsibleId;
+
+    /**
+     * 其他信息（Map对象）
+     */
+    @Schema(description = "其他信息")
+    private Map<String, Object> extraInfo;
+
+    /**
+     * 创建时间
+     */
+    @Schema(description = "创建时间")
+    private LocalDateTime createTime;
+
+    /**
+     * 更新时间
+     */
+    @Schema(description = "更新时间")
+    private LocalDateTime updateTime;
+
+    /**
+     * 创建人
+     */
+    @Schema(description = "创建人")
+    private Long createBy;
+
+    /**
+     * 更新人
+     */
+    @Schema(description = "更新人")
+    private Long updateBy;
+}

@@ -1,0 +1,53 @@
+<div class="panel-wrap">
+  <div class="panel-head">
+    <div class="meta">
+      <span class="name">{{ data.formName }}</span>
+      <span class="id">模板 ID：{{ data.formTplId }}</span>
+    </div>
+    <div class="actions">
+      <button nz-button nzType="primary" nzSize="small" (click)="openCreate()">新建规则</button>
+      <button nz-button nzSize="small" (click)="close()">关闭</button>
+    </div>
+  </div>
+  <nz-table
+    [nzData]="rules"
+    [nzLoading]="loading"
+    nzSize="middle"
+    [nzShowPagination]="false"
+    nzBordered>
+    <thead>
+      <tr>
+        <th nzWidth="140px">ruleId</th>
+        <th nzWidth="120px">类型</th>
+        <th nzWidth="72px">优先级</th>
+        <th nzWidth="64px">启用</th>
+        <th>目标摘要</th>
+        <th>来源摘要</th>
+        <th nzWidth="120px">操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let row of rules">
+        <td>{{ row.ruleId }}</td>
+        <td>{{ row.ruleType }}</td>
+        <td>{{ row.priority }}</td>
+        <td>{{ row.enabled !== false ? '是' : '否' }}</td>
+        <td nzEllipsis [nzTooltipTitle]="targetSummary(row)" nz-tooltip>{{ targetSummary(row) }}</td>
+        <td nzEllipsis [nzTooltipTitle]="sourceSummary(row)" nz-tooltip>{{ sourceSummary(row) }}</td>
+        <td>
+          <a nz-button nzType="link" nzSize="small" (click)="openEdit(row)">编辑</a>
+          <nz-divider nzType="vertical"></nz-divider>
+          <a
+            nz-button
+            nzType="link"
+            nzSize="small"
+            nzDanger
+            nz-popconfirm
+            nzPopconfirmTitle="删除后不可恢复，是否继续？"
+            (nzOnConfirm)="deleteRow(row)">删除</a>
+        </td>
+      </tr>
+    </tbody>
+  </nz-table>
+  <p class="hint">保存规则后会自动物化到 apqp_form_tpl_meta.reference_rules_json，运行时使用现有解析引擎。</p>
+</div>

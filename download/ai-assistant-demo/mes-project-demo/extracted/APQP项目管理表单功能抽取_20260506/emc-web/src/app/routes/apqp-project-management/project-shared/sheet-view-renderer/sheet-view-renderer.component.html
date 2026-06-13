@@ -1,0 +1,41 @@
+<div class="sheet-view-renderer" *ngIf="sheetView">
+  <div class="sheet-view-scroll" [style.min-width.px]="tableMinWidthPx">
+    <table
+      class="sheet-table"
+      [class.sheet-table--apqp-proportional]="useApqpProportionalLayout"
+      [style.min-width.px]="tableMinWidthPx">
+      <colgroup *ngIf="useApqpProportionalLayout">
+        <col *ngFor="let w of columnPercents" [style.width.%]="w" />
+      </colgroup>
+      <tbody>
+        <tr *ngFor="let row of rows; trackBy: trackByNumber">
+          <ng-container *ngFor="let col of cols; trackBy: trackByNumber">
+            <td *ngIf="!isCovered(row, col)"
+                [attr.rowspan]="getCell(row, col)?.rowSpan || null"
+                [attr.colspan]="getCell(row, col)?.colSpan || null"
+                [ngStyle]="getTdStyle(row, col)">
+              <!-- 只读：纯 div -->
+              <div *ngIf="!editable || isCellReadonly(row, col)"
+                   class="sheet-cell-display sheet-cell-editor sheet-cell-editor--readonly"
+                   [class.sheet-cell-editor--referenced]="isCellReadonly(row, col)">{{ getCellEditValue(row, col, getCell(row, col)) }}</div>
+              <!-- 编辑：默认 div，点击后仅当前格为 textarea（无双缓冲 NgModel×N） -->
+              <div *ngIf="editable && !isCellReadonly(row, col) && !isActiveEdit(row, col)"
+                   class="sheet-cell-display sheet-cell-editor sheet-cell-editable-shell"
+                   tabindex="0"
+                   (click)="beginCellEdit(row, col)"
+                   (keydown.enter)="beginCellEdit(row, col)">{{ getCellEditValue(row, col, getCell(row, col)) }}</div>
+              <textarea *ngIf="editable && !isCellReadonly(row, col) && isActiveEdit(row, col)"
+                nz-input
+                class="sheet-cell-editor sheet-cell-editor--editing"
+                [attr.id]="'sheet-cell-ta-' + row + '-' + col"
+                [ngModel]="getCellEditValue(row, col, getCell(row, col))"
+                (ngModelChange)="onCellEditMaybe(row, col, $event)"
+                (blur)="onEditBlur(row, col, $event)"
+                rows="4"></textarea>
+            </td>
+          </ng-container>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

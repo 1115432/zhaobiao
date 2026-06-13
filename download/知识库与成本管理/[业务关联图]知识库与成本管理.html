@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>业务关联图 - 知识库与成本管理</title>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Microsoft YaHei', 'SimHei', Arial, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 1600px; margin: 0 auto; background: white; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); padding: 30px; }
+        .header { text-align: center; margin-bottom: 30px; border-bottom: 3px solid #667eea; padding-bottom: 20px; }
+        .header h1 { color: #333; font-size: 32px; margin-bottom: 10px; }
+        .header p { color: #666; font-size: 16px; }
+        .controls { display: flex; justify-content: center; gap: 15px; margin-bottom: 20px; flex-wrap: wrap; }
+        .btn { padding: 10px 20px; background: #667eea; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; transition: all 0.3s; }
+        .btn:hover { background: #5568d3; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4); }
+        .btn.active { background: #764ba2; }
+        #chart { width: 100%; height: 900px; min-height: 800px; }
+        .legend { margin-top: 20px; padding: 20px; background: #f8f9fa; border-radius: 8px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .legend-item { display: flex; align-items: center; gap: 10px; }
+        .legend-color { width: 20px; height: 20px; border-radius: 4px; }
+        .info-panel { position: fixed; top: 20px; right: 20px; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); max-width: 300px; display: none; z-index: 1000; }
+        .info-panel.show { display: block; }
+        .info-panel h3 { color: #667eea; margin-bottom: 10px; font-size: 18px; }
+        .info-panel p { color: #666; font-size: 14px; line-height: 1.6; margin-bottom: 8px; }
+        .info-panel .close { position: absolute; top: 10px; right: 10px; cursor: pointer; font-size: 20px; color: #999; }
+        .info-panel .close:hover { color: #333; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 id="pageTitle">业务关联图 - 知识库与成本管理</h1>
+            <p id="pageDesc">AI智能招投标成本核控综合管理平台 · 知识库与成本管理模块（RAG增强版）</p>
+        </div>
+        
+        <div class="controls">
+            <button class="btn active" onclick="switchView('all')">全部视图</button>
+            <button class="btn" onclick="switchView('domain')">业务域视图</button>
+            <button class="btn" onclick="switchView('entity')">实体关系视图</button>
+            <button class="btn" onclick="resetZoom()">重置缩放</button>
+        </div>
+        
+        <div id="chart"></div>
+        
+        <div class="legend">
+            <div class="legend-item"><div class="legend-color" style="background: #25aac4;"></div><span>RAG知识库</span></div>
+            <div class="legend-item"><div class="legend-color" style="background: #4a7fc1;"></div><span>知识子库</span></div>
+            <div class="legend-item"><div class="legend-color" style="background: #3aad6e;"></div><span>模板库</span></div>
+            <div class="legend-item"><div class="legend-color" style="background: #8a5fc8;"></div><span>成本分析</span></div>
+            <div class="legend-item"><div class="legend-color" style="background: #e07b3a;"></div><span>项目知识挂载</span></div>
+            <div class="legend-item"><div class="legend-color" style="background: #48bb78;"></div><span>核心实体</span></div>
+            <div class="legend-item"><div class="legend-color" style="background: #ed8936;"></div><span>关联实体</span></div>
+            <div class="legend-item"><div class="legend-color" style="background: #9f7aea;"></div><span>支撑实体</span></div>
+        </div>
+    </div>
+    
+    <div class="info-panel" id="infoPanel">
+        <span class="close" onclick="closeInfoPanel()">&times;</span>
+        <h3 id="infoTitle"></h3>
+        <div id="infoContent"></div>
+    </div>
+    
+    <script>
+        // ================= 配置区域 =================
+        
+        // 1. 业务领域定义
+        const businessDomains = [
+            {
+                id: 'rag_kb',
+                name: 'RAG知识库',
+                desc: '语义化知识存储与智能检索，支持文件上传、向量化、语义搜索',
+                color: '#25aac4',
+                entities: ['RagKnowledgeBase', 'RagKnowledgeFile', 'VectorCollection', 'CapacityQuota']
+            },
+            {
+                id: 'knowledge_sub',
+                name: '知识子库',
+                desc: '五类结构化知识条目管理：档案、案例、竞争对手、行业标准、素材',
+                color: '#4a7fc1',
+                entities: ['HistoricalArchive', 'CaseLibrary', 'CompetitorLibrary', 'IndustryStandard', 'MaterialLibrary']
+            },
+            {
+                id: 'template_lib',
+                name: '模板库',
+                desc: '投标文件模板标准化管理，支持标准模板与案例模板',
+                color: '#3aad6e',
+                entities: ['Template', 'TemplateCategory', 'TemplateCopy']
+            },
+            {
+                id: 'cost_analysis',
+                name: '成本分析',
+                desc: '工程量清单与成本对比决策，支持偏差计算与报告生成',
+                color: '#8a5fc8',
+                entities: ['CostBom', 'CostBomItem', 'CostHistory', 'CostReport']
+            },
+            {
+                id: 'project_mount',
+                name: '项目知识挂载',
+                desc: '项目与知识库的关联管理，挂载后AI对话自动检索',
+                color: '#e07b3a',
+                entities: ['MountRelation', 'SemanticSearch']
+            }
+        ];
+        
+        // 2. 实体定义
+        const entities = [
+            // RAG知识库
+            { id: 'RagKnowledgeBase', name: '知识库', domain: 'rag_kb', type: 'core', desc: 'RAG知识库主体，含名称、描述、属性（全局/项目/个人）' },
+            { id: 'RagKnowledgeFile', name: '知识文件', domain: 'rag_kb', type: 'core', desc: '上传至知识库的文件，经解析与向量化后可被语义检索' },
+            { id: 'VectorCollection', name: '向量集合', domain: 'rag_kb', type: 'support', desc: '向量数据库中的集合，存储文件向量化后的数据' },
+            { id: 'CapacityQuota', name: '容量配额', domain: 'rag_kb', type: 'support', desc: '租户/用户的存储容量配额与已用容量管理' },
+            
+            // 知识子库
+            { id: 'HistoricalArchive', name: '历史项目档案', domain: 'knowledge_sub', type: 'core', desc: '投标项目完成后自动归档写入的历史档案' },
+            { id: 'CaseLibrary', name: '案例库', domain: 'knowledge_sub', type: 'core', desc: '从历史中标项目提炼的案例，含亮点说明' },
+            { id: 'CompetitorLibrary', name: '竞争对手库', domain: 'knowledge_sub', type: 'relation', desc: '竞争对手档案，含优劣势分析与历史参标记录' },
+            { id: 'IndustryStandard', name: '行业标准库', domain: 'knowledge_sub', type: 'relation', desc: '行业标准文件，含编号、版本、适用行业' },
+            { id: 'MaterialLibrary', name: '素材库', domain: 'knowledge_sub', type: 'core', desc: '资质证书/业绩证明/人员简历等素材，含到期预警' },
+            
+            // 模板库
+            { id: 'Template', name: '模板', domain: 'template_lib', type: 'core', desc: '标准/案例模板，支持引用生成独立副本' },
+            { id: 'TemplateCategory', name: '模板分类', domain: 'template_lib', type: 'support', desc: '按行业分类管理模板，删除时校验关联' },
+            { id: 'TemplateCopy', name: '模板副本', domain: 'template_lib', type: 'relation', desc: '引用模板时生成的独立副本，关联到具体项目' },
+            
+            // 成本分析
+            { id: 'CostBom', name: '工程量清单', domain: 'cost_analysis', type: 'core', desc: '关联投标项目的工程量清单，含总金额与超限标记' },
+            { id: 'CostBomItem', name: '清单条目', domain: 'cost_analysis', type: 'core', desc: '清单中的成本条目，含名称、单位、工程量、单价、限值' },
+            { id: 'CostHistory', name: '历史成本库', domain: 'cost_analysis', type: 'core', desc: '项目归档时自动沉淀的成本数据快照' },
+            { id: 'CostReport', name: '成本报告', domain: 'cost_analysis', type: 'relation', desc: '包含清单汇总、历史对比、合理性总结的分析报告' },
+            
+            // 项目知识挂载
+            { id: 'MountRelation', name: '挂载关系', domain: 'project_mount', type: 'core', desc: '项目与知识库的挂载关联，挂载后AI对话自动检索' },
+            { id: 'SemanticSearch', name: '语义检索集成', domain: 'project_mount', type: 'relation', desc: '通过MCP工具实现自然语言精准检索已挂载知识库' }
+        ];
+        
+        // 3. 关系定义
+        const relations = [
+            // 归档联动
+            { source: 'HistoricalArchive', target: 'CaseLibrary', type: 'has', label: '中标入案例库' },
+            { source: 'CaseLibrary', target: 'Template', type: 'has', label: '提炼案例模板' },
+            { source: 'HistoricalArchive', target: 'CostHistory', type: 'logs', label: '成本自动沉淀' },
+            
+            // 模板引用
+            { source: 'Template', target: 'TemplateCopy', type: 'has', label: '引用生成副本' },
+            { source: 'Template', target: 'CostBom', type: 'belongs', label: '支撑清单编制' },
+            { source: 'MaterialLibrary', target: 'TemplateCopy', type: 'belongs', label: '素材引用' },
+            
+            // RAG检索链路
+            { source: 'RagKnowledgeBase', target: 'RagKnowledgeFile', type: 'contains', label: '包含文件' },
+            { source: 'RagKnowledgeFile', target: 'VectorCollection', type: 'has', label: '向量化写入' },
+            { source: 'RagKnowledgeBase', target: 'MountRelation', type: 'has', label: '被项目挂载' },
+            { source: 'MountRelation', target: 'SemanticSearch', type: 'has', label: '触发语义检索' },
+            { source: 'SemanticSearch', target: 'CaseLibrary', type: 'belongs', label: '检索案例' },
+            { source: 'SemanticSearch', target: 'IndustryStandard', type: 'belongs', label: '检索标准' },
+            
+            // 成本分析链路
+            { source: 'CostBom', target: 'CostBomItem', type: 'contains', label: '包含条目' },
+            { source: 'CostBom', target: 'CostHistory', type: 'has', label: '对比分析' },
+            { source: 'CostBom', target: 'CostReport', type: 'has', label: '生成报告' },
+            
+            // 容量管控
+            { source: 'RagKnowledgeBase', target: 'CapacityQuota', type: 'has', label: '容量管控' }
+        ];
+        
+        // ================= 逻辑区域 =================
+        
+        let chart;
+        let currentView = 'all';
+        
+        function initChart() {
+            const chartDom = document.getElementById('chart');
+            chart = echarts.init(chartDom);
+            updateChart('all');
+            
+            chart.on('click', function(params) {
+                if (params.dataType === 'node') {
+                    showInfoPanel(params.data);
+                }
+            });
+            
+            window.addEventListener('resize', function() {
+                chart.resize();
+            });
+        }
+        
+        function updateChart(view) {
+            currentView = view;
+            let nodes = [];
+            let links = [];
+            
+            if (view === 'domain') {
+                businessDomains.forEach(domain => {
+                    nodes.push({
+                        id: domain.id,
+                        name: domain.name,
+                        category: 'domain',
+                        symbolSize: 80,
+                        itemStyle: { color: domain.color },
+                        label: { show: true, fontSize: 14, fontWeight: 'bold' },
+                        desc: domain.desc,
+                        type: 'domain'
+                    });
+                });
+                
+                // 领域间关系
+                links.push({ source: 'knowledge_sub', target: 'template_lib', label: { show: true, formatter: '案例→模板', fontSize: 10 }, lineStyle: { color: '#666', width: 1.5 } });
+                links.push({ source: 'knowledge_sub', target: 'cost_analysis', label: { show: true, formatter: '成本沉淀', fontSize: 10 }, lineStyle: { color: '#666', width: 1.5 } });
+                links.push({ source: 'rag_kb', target: 'project_mount', label: { show: true, formatter: '知识挂载', fontSize: 10 }, lineStyle: { color: '#666', width: 1.5 } });
+                links.push({ source: 'template_lib', target: 'cost_analysis', label: { show: true, formatter: '支撑编制', fontSize: 10 }, lineStyle: { color: '#666', width: 1.5 } });
+            } else if (view === 'entity') {
+                entities.forEach(entity => {
+                    nodes.push({
+                        id: entity.id,
+                        name: entity.name,
+                        category: entity.type,
+                        symbolSize: getEntitySize(entity.type),
+                        itemStyle: { color: getEntityColor(entity.type) },
+                        label: { show: true, fontSize: 12 },
+                        desc: entity.desc,
+                        type: 'entity',
+                        domain: entity.domain
+                    });
+                });
+                
+                relations.forEach(rel => {
+                    links.push({
+                        source: rel.source,
+                        target: rel.target,
+                        label: { show: true, formatter: rel.label, fontSize: 10 },
+                        lineStyle: { color: '#999', width: 1.5 }
+                    });
+                });
+            } else {
+                businessDomains.forEach(domain => {
+                    nodes.push({
+                        id: domain.id,
+                        name: domain.name,
+                        category: 'domain',
+                        symbolSize: 100,
+                        itemStyle: { color: domain.color },
+                        label: { show: true, fontSize: 16, fontWeight: 'bold' },
+                        desc: domain.desc,
+                        type: 'domain'
+                    });
+                });
+                
+                entities.forEach(entity => {
+                    const domain = businessDomains.find(d => d.id === entity.domain);
+                    nodes.push({
+                        id: entity.id,
+                        name: entity.name,
+                        category: entity.type,
+                        symbolSize: getEntitySize(entity.type),
+                        itemStyle: { color: getEntityColor(entity.type) },
+                        label: { show: true, fontSize: 11 },
+                        desc: entity.desc,
+                        type: 'entity',
+                        domain: entity.domain
+                    });
+                    
+                    links.push({
+                        source: entity.domain,
+                        target: entity.id,
+                        label: { show: false },
+                        lineStyle: { color: domain ? domain.color : '#ccc', width: 1, opacity: 0.3, type: 'dashed' }
+                    });
+                });
+                
+                relations.forEach(rel => {
+                    links.push({
+                        source: rel.source,
+                        target: rel.target,
+                        label: { show: true, formatter: rel.label, fontSize: 9 },
+                        lineStyle: { color: '#666', width: 1.5 }
+                    });
+                });
+            }
+            
+            const option = {
+                title: {
+                    text: getViewTitle(view),
+                    left: 'center',
+                    top: 10,
+                    textStyle: { fontSize: 20, color: '#333' }
+                },
+                tooltip: {
+                    trigger: 'item',
+                    formatter: function(params) {
+                        if (params.dataType === 'node') {
+                            return '<div style="padding: 10px;"><strong>' + params.data.name + '</strong><br/>' + (params.data.desc || '') + '</div>';
+                        }
+                        return params.data.source + ' → ' + params.data.target;
+                    }
+                },
+                series: [{
+                    type: 'graph',
+                    layout: 'force',
+                    data: nodes,
+                    links: links,
+                    roam: true,
+                    focusNodeAdjacency: true,
+                    label: { show: true, position: 'right', formatter: '{b}' },
+                    labelLayout: { hideOverlap: true },
+                    lineStyle: { color: 'source', curveness: 0.3 },
+                    emphasis: { focus: 'adjacency', lineStyle: { width: 4 } },
+                    force: { repulsion: 1000, gravity: 0.1, edgeLength: 150, layoutAnimation: true },
+                    categories: [
+                        { name: 'domain', itemStyle: { color: '#667eea' } },
+                        { name: 'core', itemStyle: { color: '#48bb78' } },
+                        { name: 'relation', itemStyle: { color: '#ed8936' } },
+                        { name: 'support', itemStyle: { color: '#9f7aea' } }
+                    ]
+                }]
+            };
+            
+            chart.setOption(option, true);
+        }
+        
+        function getViewTitle(view) {
+            const titles = {
+                'all': '全部视图 - 知识库与成本管理业务领域与实体关系',
+                'domain': '业务域视图',
+                'entity': '实体关系视图'
+            };
+            return titles[view] || titles['all'];
+        }
+        
+        function getEntitySize(type) {
+            return { 'core': 50, 'relation': 35, 'support': 40 }[type] || 40;
+        }
+        
+        function getEntityColor(type) {
+            return { 'core': '#48bb78', 'relation': '#ed8936', 'support': '#9f7aea' }[type] || '#999';
+        }
+        
+        function switchView(view) {
+            updateChart(view);
+            document.querySelectorAll('.btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+        
+        function resetZoom() {
+            chart.dispatchAction({ type: 'restore' });
+        }
+        
+        function showInfoPanel(data) {
+            const panel = document.getElementById('infoPanel');
+            const title = document.getElementById('infoTitle');
+            const content = document.getElementById('infoContent');
+            
+            title.textContent = data.name;
+            
+            let html = '<p><strong>类型：</strong>' + (data.category === 'domain' ? '业务领域' : '业务实体') + '</p>';
+            if (data.desc) {
+                html += '<p><strong>描述：</strong>' + data.desc + '</p>';
+            }
+            if (data.domain) {
+                const domain = businessDomains.find(d => d.id === data.domain);
+                if (domain) {
+                    html += '<p><strong>所属领域：</strong>' + domain.name + '</p>';
+                }
+            }
+            
+            content.innerHTML = html;
+            panel.classList.add('show');
+        }
+        
+        function closeInfoPanel() {
+            document.getElementById('infoPanel').classList.remove('show');
+        }
+        
+        initChart();
+    </script>
+</body>
+</html>

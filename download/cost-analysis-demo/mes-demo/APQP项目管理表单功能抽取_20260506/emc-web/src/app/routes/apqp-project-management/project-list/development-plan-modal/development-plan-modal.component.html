@@ -1,0 +1,58 @@
+<div class="development-plan-modal">
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <button nz-button nzType="primary" nzSize="small" (click)="importData()">
+        <i nz-icon nzType="import"></i> 导入
+      </button>
+      <button nz-button nzSize="small" (click)="downloadTemplate()" style="margin-left: 8px;">
+        <i nz-icon nzType="download"></i> 下载导入模板
+      </button>
+    </div>
+  </div>
+
+  <div class="table-container">
+    <nz-table #planTable [nzData]="planItems" [nzShowPagination]="false" [nzFrontPagination]="false" nzBordered nzSize="small"
+      [nzScroll]="{ y: 'calc(70vh - 150px)' }">
+      <thead>
+        <tr>
+          <th nzWidth="100px">阶段</th>
+          <th nzWidth="60px">序号</th>
+          <th>内容</th>
+          <th nzWidth="100px">责任部门</th>
+          <th nzWidth="100px">责任人</th>
+          <th nzWidth="140px">审核人</th>
+          <th nzWidth="130px">计划完成时间</th>
+        </tr>
+      </thead>
+      <tbody>
+        <ng-container *ngFor="let item of planTable.data; let i = index; trackBy: trackByFn">
+          <tr>
+            <td *ngIf="isFirstOfStage(i)" [rowSpan]="getRowSpan(i)" class="stage-cell">
+              {{ item.stageName }}
+            </td>
+            <td class="center-cell">{{ item.contentOrder }}</td>
+            <td>{{ item.contentName }}</td>
+            <td>
+              <input nz-input [(ngModel)]="item.departmentName" placeholder="请输入" nzSize="small" style="width: 100%;" />
+            </td>
+            <td>
+              <nz-select [(ngModel)]="item.ownerName" nzPlaceHolder="请选择" nzAllowClear nzSize="small" style="width: 100%;" nzShowSearch [nzServerSearch]="true">
+                <nz-option *ngIf="item.ownerName && !isInUserList(item.ownerName)" [nzValue]="item.ownerName" [nzLabel]="item.ownerName"></nz-option>
+                <nz-option *ngFor="let user of userList" [nzValue]="user.userName" [nzLabel]="user.userName"></nz-option>
+              </nz-select>
+            </td>
+            <td>
+              <nz-select [(ngModel)]="item.reviewerName" nzPlaceHolder="请选择审核人" nzAllowClear nzSize="small" style="width: 100%;" nzShowSearch [nzServerSearch]="true">
+                <nz-option *ngIf="item.reviewerName && !isInUserList(item.reviewerName)" [nzValue]="item.reviewerName" [nzLabel]="item.reviewerName"></nz-option>
+                <nz-option *ngFor="let user of userList" [nzValue]="user.userName" [nzLabel]="user.userName"></nz-option>
+              </nz-select>
+            </td>
+            <td>
+              <nz-date-picker [(ngModel)]="item.planCompleteDate" nzPlaceHolder="请选择" nzSize="small" style="width: 100%;"></nz-date-picker>
+            </td>
+          </tr>
+        </ng-container>
+      </tbody>
+    </nz-table>
+  </div>
+</div>

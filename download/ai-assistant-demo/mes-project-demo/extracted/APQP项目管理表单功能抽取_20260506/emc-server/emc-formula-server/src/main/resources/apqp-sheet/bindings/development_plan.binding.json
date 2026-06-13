@@ -1,0 +1,15 @@
+{
+  "pageKey": "development_plan",
+  "bindings": [
+    {
+      "field": "footer.fileCodeVersion",
+      "type": "text",
+      "target": "C16"
+    },
+    {
+      "field": "footer.retentionYears",
+      "type": "text",
+      "target": "E100"
+    }
+  ]
+}

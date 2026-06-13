@@ -1,0 +1,10 @@
+{
+  "pageKey": "material_spec_confirmation",
+  "bindings": [
+    {
+      "field": "productModel",
+      "type": "text",
+      "target": "C4:F4"
+    }
+  ]
+}

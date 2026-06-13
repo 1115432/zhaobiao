@@ -1,0 +1,58 @@
+<div class="mat-layout-shadow" style="padding: 0 20px 20px 20px;">
+  <app-page-title title="客户管理"></app-page-title>
+
+  <!-- 操作栏：新增按钮 + 搜索框 -->
+  <div style="margin-top: 16px; height: calc(100vh - 170px);">
+    <div class="toolbar-row">
+      <div class="toolbar-left">
+        <button nz-button nzType="primary" (click)="add()">
+          新增客户
+        </button>
+        <button nz-button (click)="openImport()" style="margin-left: 8px;">
+          导入
+        </button>
+      </div>
+      <nz-input-group [nzSuffix]="suffixIconSearch" class="search-input">
+        <input type="text" nz-input placeholder="输入客户名称或代码检索" [formControl]="searchForm.controls['keyword']"
+          (keyup.enter)="search()" />
+      </nz-input-group>
+      <ng-template #suffixIconSearch>
+        <span nz-icon nzType="search" style="cursor: pointer;" (click)="search()"></span>
+      </ng-template>
+    </div>
+
+    <!-- 数据表格 -->
+    <nz-table #basicTable [nzData]="dataSet" [nzLoading]="loading" [nzPageSize]="page.pageSize"
+      [nzPageIndex]="page.pageNum" [nzTotal]="total" [nzShowTotal]="totalTpl" [nzShowPagination]="true"
+      [nzFrontPagination]="false" [nzShowSizeChanger]="true" [nzPageSizeOptions]="[10, 20, 50]"
+      [nzScroll]="{ x: '600px', y: 'calc(100vh - 420px)' }" (nzPageIndexChange)="onPageIndexChange($event)"
+      (nzPageSizeChange)="onPageSizeChange($event)">
+      <thead>
+        <tr>
+          <th nzWidth="80px">序号</th>
+          <th nzWidth="250px">客户名称</th>
+          <th nzWidth="150px">客户代码</th>
+          <th nzWidth="150px">销售负责人</th>
+          <th nzWidth="120px" nzRight>操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of dataSet; index as i; trackBy: trackByFn">
+          <td>{{ (page.pageNum - 1) * page.pageSize + i + 1 }}</td>
+          <td>{{ item.name }}</td>
+          <td>{{ item.code }}</td>
+          <td>{{ item.salesOwner }}</td>
+          <td nzRight>
+            <a nz-button nzType="link" nzSize="small" (click)="edit(item)">编辑</a>
+            <nz-divider nzType="vertical"></nz-divider>
+            <a nz-button nzType="link" nzSize="small" nzDanger nz-popconfirm nzPopconfirmTitle="确定要删除该客户吗？"
+              (nzOnConfirm)="delete(item)">删除</a>
+          </td>
+        </tr>
+      </tbody>
+      <ng-template #totalTpl let-total>
+        <span>共&nbsp;{{total}}&nbsp;条数据&nbsp;</span>
+      </ng-template>
+    </nz-table>
+  </div>
+</div>
