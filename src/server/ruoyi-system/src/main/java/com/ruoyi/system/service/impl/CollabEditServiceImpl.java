@@ -355,8 +355,8 @@ public class CollabEditServiceImpl implements ICollabEditService
     @Override
     public List<String> listOnlineMembers(String docName)
     {
-        // TODO: 对接y-websocket服务端获取在线成员
-        // 当前为简化实现，返回空列表
+        // 在线成员由前端 Yjs Awareness 通过 WebSocket 实时维护，不落库、不走本接口
+        // 协同编辑页已改用 CollabEditor.members-change 事件获取在线人数，本方法保留兼容
         return new ArrayList<>();
     }
 

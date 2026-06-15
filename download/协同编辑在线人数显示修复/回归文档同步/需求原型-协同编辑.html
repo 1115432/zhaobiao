@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>协同编辑</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Microsoft YaHei", "SimHei", "PingFang SC", sans-serif;
+      font-size: 13px; background: #f5f6f8; color: #333;
+      height: 100vh; display: flex; flex-direction: column; overflow: hidden;
+    }
+    .toolbar {
+      background: #fff; border-bottom: 1px solid #dce3ef;
+      padding: 7px 16px; display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+    }
+    .toolbar label { font-size: 12px; color: #666; white-space: nowrap; }
+    .toolbar select {
+      border: 1px solid #ccc; border-radius: 2px; padding: 4px 8px;
+      font-size: 12px; color: #333; outline: none; max-width: 240px;
+    }
+    .toolbar select:focus { border-color: #25aac4; }
+    .t-div { width: 1px; height: 20px; background: #e0e6f0; margin: 0 4px; }
+    .btn { padding: 5px 13px; border-radius: 2px; border: 1px solid; cursor: pointer; font-size: 12px; transition: all 0.12s; }
+    .btn-primary { background: #1c3a6e; color: #fff; border-color: #1c3a6e; }
+    .btn-primary:hover { background: #254d91; }
+    .btn-teal { background: #25aac4; color: #fff; border-color: #25aac4; }
+    .btn-teal:hover { background: #1d93ab; }
+    .btn-default { background: #fff; color: #555; border-color: #ccc; }
+    .btn-default:hover { background: #f5f5f5; }
+    .btn-sm { padding: 3px 9px; font-size: 11px; }
+    .online-bar { display: flex; align-items: center; gap: 5px; margin-left: auto; }
+    .ava {
+      width: 26px; height: 26px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: bold; color: #fff; cursor: pointer;
+      position: relative; flex-shrink: 0;
+    }
+    .ava.editing::after {
+      content: ''; position: absolute; bottom: 0; right: 0;
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #3aad6e; border: 1.5px solid #fff;
+    }
+    .online-label { font-size: 12px; color: #666; }
+
+    .main-body { display: flex; flex: 1; overflow: hidden; }
+
+    /* ====== 编辑区 ====== */
+    .editor-wrap { flex: 1; display: flex; flex-direction: column; overflow: hidden; background: #eef0f3; }
+    .fmt-bar {
+      background: #fff; border-bottom: 1px solid #e8edf5;
+      padding: 5px 12px; display: flex; align-items: center; gap: 2px; flex-shrink: 0;
+    }
+    .fb { padding: 3px 7px; border: 1px solid transparent; border-radius: 2px; cursor: pointer; font-size: 12px; color: #555; background: transparent; }
+    .fb:hover { background: #f0f4fc; border-color: #d0ddf0; }
+    .fb-sep { width: 1px; height: 16px; background: #e0e6f0; margin: 0 3px; }
+    .editor-scroll { flex: 1; overflow-y: auto; padding: 20px 24px; }
+    .editor-page {
+      background: #fff; max-width: 820px; margin: 0 auto;
+      padding: 44px 56px; box-shadow: 0 1px 6px rgba(0,0,0,0.08); min-height: 700px;
+    }
+    .doc-title { text-align: center; font-size: 16px; font-weight: bold; color: #1c3a6e; margin-bottom: 6px; line-height: 1.5; }
+    .doc-subtitle { text-align: center; font-size: 12px; color: #888; margin-bottom: 28px; padding-bottom: 14px; border-bottom: 1px solid #edf0f5; }
+    .ch-title {
+      font-size: 14px; font-weight: bold; color: #1c3a6e;
+      margin: 20px 0 10px; padding: 6px 10px;
+      border-left: 3px solid #1c3a6e; background: #f8faff;
+    }
+    .sec-title { font-size: 13px; font-weight: bold; color: #333; margin: 13px 0 5px; }
+    .doc-p { font-size: 13px; color: #444; line-height: 1.85; margin-bottom: 9px; }
+    .user-editing-block { border-left: 3px solid; padding: 8px 10px; margin: 8px 0; background: rgba(0,0,0,0.02); position: relative; }
+    .user-tag {
+      display: inline-flex; align-items: center; gap: 3px;
+      padding: 1px 7px; border-radius: 3px; font-size: 10px;
+      color: #fff; font-weight: bold; margin-bottom: 5px; position: absolute; top: -10px; left: 8px;
+    }
+    .c-anchor { background: #fffbcc; border-bottom: 2px solid #f5c842; cursor: pointer; }
+    .c-anchor:hover { background: #fff3a0; }
+
+    /* ====== 协同面板 ====== */
+    .collab-panel { width: 310px; background: #fff; border-left: 1px solid #dce3ef; display: flex; flex-direction: column; flex-shrink: 0; }
+    .p-tabs { display: flex; border-bottom: 1px solid #dce3ef; flex-shrink: 0; }
+    .p-tab {
+      flex: 1; text-align: center; padding: 9px 4px; font-size: 12px;
+      color: #888; cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.15s;
+    }
+    .p-tab.active { color: #25aac4; border-bottom-color: #25aac4; font-weight: bold; }
+    .p-tab:hover { color: #25aac4; background: #f5fdff; }
+    .p-body { flex: 1; overflow-y: auto; padding: 10px; }
+    .p-body::-webkit-scrollbar { width: 4px; }
+    .p-body::-webkit-scrollbar-thumb { background: #ccc; border-radius: 2px; }
+
+    .c-item { padding: 10px; border: 1px solid #e8edf5; border-radius: 4px; margin-bottom: 8px; }
+    .c-head { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; }
+    .c-ava { width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: bold; color: #fff; flex-shrink: 0; }
+    .c-name { font-size: 12px; font-weight: bold; color: #333; }
+    .c-time { font-size: 11px; color: #bbb; margin-left: auto; }
+    .c-loc { font-size: 11px; color: #888; margin-bottom: 4px; }
+    .c-text { font-size: 12px; color: #444; line-height: 1.6; }
+    .c-tag { display: inline-block; font-size: 10px; padding: 1px 6px; border-radius: 2px; margin-top: 5px; }
+    .tag-pending { background: #fff8e6; color: #c4a825; }
+    .tag-resolved { background: #e8f8ef; color: #3aad6e; }
+    .c-reply { font-size: 11px; color: #555; margin-top: 6px; padding: 5px 8px; background: #f8f9fc; border-radius: 3px; border-left: 2px solid #ddd; }
+
+    .t-item { padding: 9px 10px; border: 1px solid #e8edf5; border-radius: 4px; margin-bottom: 7px; cursor: pointer; }
+    .t-item:hover { border-color: #25aac4; background: #f5fdff; }
+    .t-head { display: flex; align-items: flex-start; gap: 6px; margin-bottom: 5px; }
+    .t-title { font-size: 12px; font-weight: bold; color: #333; flex: 1; line-height: 1.4; }
+    .t-status { font-size: 10px; padding: 1px 6px; border-radius: 2px; white-space: nowrap; flex-shrink: 0; }
+    .ts-doing { background: #e8f3ff; color: #4a7fc1; }
+    .ts-done { background: #e8f8ef; color: #3aad6e; }
+    .ts-pending { background: #f5f5f5; color: #999; }
+    .t-meta { font-size: 11px; color: #888; display: flex; gap: 12px; }
+
+    .m-item { display: flex; align-items: center; gap: 9px; padding: 8px; border-radius: 4px; margin-bottom: 5px; }
+    .m-item:hover { background: #f5fdff; }
+    .m-ava-lg { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: bold; color: #fff; flex-shrink: 0; position: relative; }
+    .m-ava-lg.online::after { content: ''; position: absolute; bottom: 0; right: 0; width: 9px; height: 9px; border-radius: 50%; background: #3aad6e; border: 2px solid #fff; }
+    .m-info { flex: 1; }
+    .m-name { font-size: 12px; font-weight: bold; color: #333; }
+    .m-stat { font-size: 11px; color: #888; margin-top: 2px; }
+    .m-role { font-size: 10px; padding: 1px 6px; border-radius: 2px; white-space: nowrap; }
+
+    .add-c-area { padding: 10px; border-top: 1px solid #eef0f5; background: #f8f9fc; flex-shrink: 0; }
+    .add-c-area textarea { width: 100%; border: 1px solid #ccc; border-radius: 3px; padding: 6px 8px; font-size: 12px; resize: none; height: 54px; font-family: inherit; outline: none; }
+    .add-c-area textarea:focus { border-color: #25aac4; }
+    .add-c-foot { display: flex; justify-content: flex-end; gap: 6px; margin-top: 5px; }
+
+    .status-bar {
+      background: #f0f4fc; border-top: 1px solid #dce3ef;
+      padding: 5px 16px; display: flex; align-items: center; gap: 20px;
+      flex-shrink: 0; font-size: 11px; color: #888;
+    }
+    .s-dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; margin-right: 4px; }
+
+    /* modal */
+    .modal-mask { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.28); z-index: 999; align-items: center; justify-content: center; }
+    .modal-mask.show { display: flex; }
+    .modal-box { background: #fff; width: 420px; border-radius: 4px; box-shadow: 0 4px 18px rgba(0,0,0,0.15); }
+    .modal-head { padding: 13px 18px; border-bottom: 1px solid #eee; font-weight: bold; color: #1c3a6e; font-size: 14px; display: flex; justify-content: space-between; align-items: center; }
+    .modal-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
+    .modal-foot { padding: 10px 18px; border-top: 1px solid #eee; display: flex; justify-content: flex-end; gap: 8px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .form-item label { display: block; font-size: 12px; color: #666; margin-bottom: 4px; }
+    .form-item input, .form-item select, .form-item textarea {
+      width: 100%; border: 1px solid #ccc; border-radius: 2px; padding: 5px 8px; font-size: 12px; outline: none; font-family: inherit;
+    }
+    .form-item input:focus, .form-item select:focus, .form-item textarea:focus { border-color: #25aac4; }
+
+    .editor-scroll::-webkit-scrollbar { width: 5px; }
+    .editor-scroll::-webkit-scrollbar-thumb { background: #ccc; border-radius: 3px; }
+  </style>
+</head>
+<body>
+
+  <!-- 顶部工具栏 -->
+  <div class="toolbar">
+    <label>项目：</label>
+    <select id="projectSel">
+      <option value="1">2026年某市政府采购信息化系统建设</option>
+      <option value="2">2025年省级医疗信息化平台升级改造</option>
+      <option value="3">智慧城市综合管理平台项目</option>
+      <option value="4">某国企智能运维系统采购</option>
+      <option value="5">某高校数字化校园建设</option>
+    </select>
+    <label>文件：</label>
+    <select id="fileSel">
+      <option value="1">技术方案.docx</option>
+      <option value="2">商务报价表.xlsx</option>
+      <option value="3">资质材料汇总.docx</option>
+      <option value="4">项目实施计划.docx</option>
+      <option value="5">偏离表.xlsx</option>
+    </select>
+    <div class="t-div"></div>
+    <button class="btn btn-teal" onclick="saveDoc()">保 存</button>
+    <button class="btn btn-default" onclick="showHistoryPage()">历史版本</button>
+    <button class="btn btn-default" onclick="submitApproval()">提交审批</button>
+    <div class="t-div"></div>
+    <div class="online-bar">
+      <span class="online-label">在线：</span>
+      <div class="ava editing" style="background:#1c3a6e" title="张伟（编辑中：第三章）">张</div>
+      <div class="ava editing" style="background:#25aac4" title="李娜（编辑中：第五章）">李</div>
+      <div class="ava" style="background:#3aad6e" title="王芳（在线浏览）">王</div>
+      <div class="ava" style="background:#8a5fc8" title="赵明（在线浏览）">赵</div>
+      <span class="online-label">4人</span>
+      <!-- 业务说明：在线人数随同一文档在线成员实时变化，连接断开时为 0 -->
+    </div>
+  </div>
+
+  <!-- 主体 -->
+  <div class="main-body">
+
+    <!-- 编辑区 -->
+    <div class="editor-wrap">
+      <!-- 格式工具条 -->
+      <div class="fmt-bar">
+        <button class="fb"><b>B</b></button>
+        <button class="fb"><i>I</i></button>
+        <button class="fb" style="text-decoration:underline">U</button>
+        <div class="fb-sep"></div>
+        <button class="fb">H1</button>
+        <button class="fb">H2</button>
+        <button class="fb">H3</button>
+        <div class="fb-sep"></div>
+        <button class="fb">左对齐</button>
+        <button class="fb">居中</button>
+        <button class="fb">右对齐</button>
+        <div class="fb-sep"></div>
+        <button class="fb">📎 附件</button>
+        <button class="fb">📋 表格</button>
+        <div class="fb-sep"></div>
+        <button class="fb" onclick="addCommentMode()" style="color:#25aac4">💬 批注</button>
+        <button class="fb" onclick="openModal('taskModal')" style="color:#4a7fc1">✔ 新建任务</button>
+      </div>
+
+      <!-- 文档编辑区 -->
+      <div class="editor-scroll">
+        <div class="editor-page">
+          <div class="doc-title">2026年某市政府采购信息化系统建设项目<br>投标文件 · 技术方案</div>
+          <div class="doc-subtitle">投标单位：某科技有限公司 &nbsp;|&nbsp; 文件版本：V2.1 &nbsp;|&nbsp; 2026-05-26</div>
+
+          <div class="ch-title">第一章 &nbsp;&nbsp; 项目概述</div>
+          <div class="sec-title">1.1 项目背景</div>
+          <div class="doc-p">某市政府信息化建设进入新的发展阶段，现有信息系统已运行7年，存在系统老化、数据孤岛、协同能力不足等问题，亟需通过新一轮信息化系统建设实现整体升级。本项目旨在构建以数据共享为基础、以智能服务为核心的政府信息化综合管理平台。</div>
+
+          <div class="sec-title">1.2 投标人概况</div>
+          <div style="position:relative; margin: 8px 0;">
+            <span class="user-tag" style="background:#8a5fc8">赵明</span>
+            <div class="user-editing-block" style="border-left-color:#8a5fc8;">
+              <div class="doc-p" style="margin-bottom:0;">本公司成立于2008年，专注于政府信息化、智慧城市领域，曾承接<span class="c-anchor" onclick="openComment('c4')">多个省市级重大信息化项目</span>，积累了丰富的项目管理和实施经验。现持有ISO9001质量管理体系认证、ISO27001信息安全管理认证及国家高新技术企业认定。</div>
+            </div>
+          </div>
+
+          <div class="ch-title">第二章 &nbsp;&nbsp; 技术方案</div>
+          <div class="sec-title">2.1 总体技术架构</div>
+          <div class="doc-p">本方案采用微服务架构，基于云原生技术体系，构建四层技术架构：基础设施层（IaaS云资源）、数据服务层（数据库、数据中台）、应用服务层（微服务群）、展现层（PC端、移动端）。</div>
+          <div class="doc-p"><span class="c-anchor" onclick="openComment('c1')">核心 AI 分析功能</span>采用大语言模型 + 知识图谱的混合技术路线，通过向量数据库实现历史数据的语义检索与智能推荐，结合 RAG（检索增强生成）技术提升文本生成质量和准确性。</div>
+
+          <div class="sec-title">2.2 关键技术选型</div>
+          <div class="doc-p">前端框架：Vue 3.0 + TypeScript，组件库 Ant Design Vue；后端框架：Spring Boot 3.x + Spring Cloud Alibaba；数据存储：MySQL 8.0 + Redis 7.0 + Elasticsearch 8.x；AI 引擎：私有化部署大语言模型 + 向量数据库，实现知识库语义检索。</div>
+
+          <div class="ch-title">第三章 &nbsp;&nbsp; 项目实施</div>
+          <div style="position:relative; margin: 8px 0;">
+            <span class="user-tag" style="background:#1c3a6e">张伟 &nbsp;编辑中...</span>
+            <div class="user-editing-block" style="border-left-color:#1c3a6e;">
+              <div class="doc-p" style="margin-bottom:0;">项目采用敏捷开发方式，分三个迭代周期交付。第一期（1-3月）：核心框架搭建与基础模块开发；第二期（4-6月）：AI智能功能集成与业务模块开发；第三期（7-8月）：系统集成测试、性能优化与上线部署。项目团队由10名核心工程师组成，设置项目经理、架构师、前端工程师、后端工程师、测试工程师等专项岗位。</div>
+            </div>
+          </div>
+
+          <div class="ch-title">第四章 &nbsp;&nbsp; 质量保障</div>
+          <div class="doc-p"><span class="c-anchor" onclick="openComment('c3')">质量保障体系</span>遵循 CMMI Level 3 过程规范，并获得 ISO9001 质量管理体系认证，建立完善的测试管理体系，包括单元测试、集成测试、系统测试、压力测试四个层次，测试覆盖率不低于80%。</div>
+
+          <div class="ch-title">第五章 &nbsp;&nbsp; 商务响应</div>
+          <div style="position:relative; margin: 8px 0;">
+            <span class="user-tag" style="background:#25aac4">李娜 &nbsp;编辑中...</span>
+            <div class="user-editing-block" style="border-left-color:#25aac4;">
+              <div class="doc-p" style="margin-bottom:0;"><span class="c-anchor" onclick="openComment('c5')">商务报价</span>严格按照招标文件附件三的格式编制，项目总报价为人民币 <b>¥ 2,380.00 万元</b>（含税），其中软件开发费用 1,680 万元，硬件采购费用 420 万元，实施及培训费用 280 万元。付款方式按里程碑节点分期支付，具体比例参见商务报价表附件。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 协同面板 -->
+    <div class="collab-panel">
+      <div class="p-tabs">
+        <div class="p-tab active" id="tab-comment" onclick="switchTab('comment')">评论批注 <span style="color:#c45757;font-weight:bold;">(4)</span></div>
+        <div class="p-tab" id="tab-task" onclick="switchTab('task')">任务 <span style="color:#4a7fc1;font-weight:bold;">(5)</span></div>
+        <div class="p-tab" id="tab-member" onclick="switchTab('member')">在线成员 <span style="color:#3aad6e;font-weight:bold;">(4)</span></div>
+      </div>
+
+      <!-- 评论列表 -->
+      <div class="p-body" id="body-comment">
+        <div class="c-item" id="c-c1" style="border-left:3px solid #1c3a6e;">
+          <div class="c-head">
+            <div class="c-ava" style="background:#1c3a6e">张</div>
+            <span class="c-name">张伟</span>
+            <span class="c-time">05-26 14:23</span>
+          </div>
+          <div class="c-loc">📍 第二章 · 2.1节 核心AI功能</div>
+          <div class="c-text">AI分析功能这里需要补充具体的技术栈说明，如大模型型号、向量数据库选型，便于评标专家理解技术深度。</div>
+          <span class="c-tag tag-pending">待解决</span>
+          <div class="c-reply"><b>李娜 05-26 15:02：</b>已参考招标文件第18页评审要求补充，请再确认。</div>
+        </div>
+
+        <div class="c-item" id="c-c3" style="border-left:3px solid #e07b3a;">
+          <div class="c-head">
+            <div class="c-ava" style="background:#e07b3a">王</div>
+            <span class="c-name">王芳</span>
+            <span class="c-time">05-26 10:45</span>
+          </div>
+          <div class="c-loc">📍 第四章 · 质量保障</div>
+          <div class="c-text">质量保障体系需要加入ISO认证相关内容，招标文件第12条明确要求提供ISO9001认证，目前文字未充分体现。</div>
+          <span class="c-tag tag-pending">待解决</span>
+        </div>
+
+        <div class="c-item" id="c-c4" style="border-left:3px solid #8a5fc8;">
+          <div class="c-head">
+            <div class="c-ava" style="background:#8a5fc8">赵</div>
+            <span class="c-name">赵明</span>
+            <span class="c-time">05-25 16:30</span>
+          </div>
+          <div class="c-loc">📍 第一章 · 1.2节 投标人概况</div>
+          <div class="c-text">企业资质部分需要补充近三年业绩，且需与企业信息库的业绩档案保持一致，数据确认后请更新。</div>
+          <span class="c-tag tag-resolved">已解决</span>
+        </div>
+
+        <div class="c-item" id="c-c5" style="border-left:3px solid #25aac4;">
+          <div class="c-head">
+            <div class="c-ava" style="background:#1c3a6e">张</div>
+            <span class="c-name">张伟</span>
+            <span class="c-time">05-26 09:15</span>
+          </div>
+          <div class="c-loc">📍 第五章 · 商务响应</div>
+          <div class="c-text">商务报价表格式请严格参照招标文件附件三，报价金额需由财务核定后填入，不能留空。</div>
+          <span class="c-tag tag-pending">待解决</span>
+        </div>
+      </div>
+
+      <!-- 任务列表 -->
+      <div class="p-body" id="body-task" style="display:none">
+        <div class="t-item">
+          <div class="t-head">
+            <span class="t-title">补充技术方案AI模块详细说明</span>
+            <span class="t-status ts-doing">进行中</span>
+          </div>
+          <div class="t-meta"><span>👤 李娜</span><span>📅 2026-05-27</span></div>
+        </div>
+        <div class="t-item">
+          <div class="t-head">
+            <span class="t-title">添加企业资质证书扫描件</span>
+            <span class="t-status ts-done">已完成</span>
+          </div>
+          <div class="t-meta"><span>👤 赵明</span><span>📅 2026-05-26</span></div>
+        </div>
+        <div class="t-item">
+          <div class="t-head">
+            <span class="t-title">完善项目实施计划甘特图</span>
+            <span class="t-status ts-doing">进行中</span>
+          </div>
+          <div class="t-meta"><span>👤 张伟</span><span>📅 2026-05-28</span></div>
+        </div>
+        <div class="t-item">
+          <div class="t-head">
+            <span class="t-title">商务报价表格式校对与金额确认</span>
+            <span class="t-status ts-pending">待处理</span>
+          </div>
+          <div class="t-meta"><span>👤 王芳</span><span>📅 2026-05-27</span></div>
+        </div>
+        <div class="t-item">
+          <div class="t-head">
+            <span class="t-title">投标文件整体格式规范检查</span>
+            <span class="t-status ts-pending">待处理</span>
+          </div>
+          <div class="t-meta"><span>👤 李娜</span><span>📅 2026-05-29</span></div>
+        </div>
+      </div>
+
+      <!-- 在线成员 -->
+      <div class="p-body" id="body-member" style="display:none">
+        <div class="m-item">
+          <div class="m-ava-lg online" style="background:#1c3a6e">张</div>
+          <div class="m-info">
+            <div class="m-name">张伟</div>
+            <div class="m-stat" style="color:#3aad6e;">✏ 编辑中：第三章 项目实施</div>
+          </div>
+          <span class="m-role" style="background:#eef3fc;color:#1c3a6e;">项目经理</span>
+        </div>
+        <div class="m-item">
+          <div class="m-ava-lg online" style="background:#25aac4">李</div>
+          <div class="m-info">
+            <div class="m-name">李娜</div>
+            <div class="m-stat" style="color:#3aad6e;">✏ 编辑中：第五章 商务响应</div>
+          </div>
+          <span class="m-role" style="background:#f0fdff;color:#25aac4;">投标专员</span>
+        </div>
+        <div class="m-item">
+          <div class="m-ava-lg online" style="background:#3aad6e">王</div>
+          <div class="m-info">
+            <div class="m-name">王芳</div>
+            <div class="m-stat">● 在线浏览</div>
+          </div>
+          <span class="m-role" style="background:#f0fff6;color:#3aad6e;">财务人员</span>
+        </div>
+        <div class="m-item">
+          <div class="m-ava-lg online" style="background:#8a5fc8">赵</div>
+          <div class="m-info">
+            <div class="m-name">赵明</div>
+            <div class="m-stat">● 在线浏览</div>
+          </div>
+          <span class="m-role" style="background:#f7f0ff;color:#8a5fc8;">投标专员</span>
+        </div>
+      </div>
+
+      <!-- 添加批注 -->
+      <div class="add-c-area" id="addCommentArea" style="display:none;">
+        <textarea placeholder="输入批注内容，@提及成员..."></textarea>
+        <div class="add-c-foot">
+          <button class="btn btn-default btn-sm" onclick="cancelComment()">取消</button>
+          <button class="btn btn-teal btn-sm">提交批注</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 状态栏 -->
+  <div class="status-bar">
+    <span id="saveStatus"><span class="s-dot" style="background:#3aad6e;"></span>自动保存：2分钟前</span>
+    <span>当前版本：V2.1</span>
+    <span>文档字数：约 4,820 字</span>
+    <span><span class="s-dot" style="background:#25aac4;"></span>4人在线协同</span>
+  </div>
+
+  <!-- 新建任务弹窗 -->
+  <div class="modal-mask" id="taskModal">
+    <div class="modal-box">
+      <div class="modal-head">新建协同任务 <span style="cursor:pointer;color:#999;font-size:18px;" onclick="closeModal('taskModal')">×</span></div>
+      <div class="modal-body">
+        <div class="form-item">
+          <label>任务标题 *</label>
+          <input type="text" placeholder="请输入任务内容描述">
+        </div>
+        <div class="form-row">
+          <div class="form-item">
+            <label>指派给 *</label>
+            <select>
+              <option>张伟（项目经理）</option>
+              <option>李娜（投标专员）</option>
+              <option>王芳（财务人员）</option>
+              <option>赵明（投标专员）</option>
+            </select>
+          </div>
+          <div class="form-item">
+            <label>截止日期 *</label>
+            <input type="date" value="2026-05-30">
+          </div>
+        </div>
+        <div class="form-item">
+          <label>任务说明</label>
+          <textarea style="height:52px;" placeholder="补充任务详情或注意事项..."></textarea>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-default" onclick="closeModal('taskModal')">取消</button>
+        <button class="btn btn-teal">创建任务</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 提交审批弹窗 -->
+  <div class="modal-mask" id="approvalModal">
+    <div class="modal-box">
+      <div class="modal-head">提交审批 <span style="cursor:pointer;color:#999;font-size:18px;" onclick="closeModal('approvalModal')">×</span></div>
+      <div class="modal-body">
+        <div class="form-item">
+          <label>审批文件</label>
+          <input type="text" value="技术方案.docx（V2.1）" readonly style="background:#f5f5f5;">
+        </div>
+        <div class="form-item">
+          <label>审批流程模板 *</label>
+          <select>
+            <option>标准投标文件审批流程（3级）</option>
+            <option>快速审批流程（2级）</option>
+            <option>高层重点项目审批流程（4级）</option>
+          </select>
+        </div>
+        <div class="form-item">
+          <label>审批说明 *</label>
+          <textarea style="height:60px;" placeholder="请说明本次审批的背景及重点关注事项..."></textarea>
+        </div>
+        <div style="background:#f8faff;border:1px solid #dce3ef;border-radius:3px;padding:10px 12px;font-size:12px;">
+          <div style="font-weight:bold;color:#1c3a6e;margin-bottom:6px;">审批流程预览</div>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span style="background:#eef3fc;color:#1c3a6e;padding:3px 8px;border-radius:2px;font-size:11px;">①&nbsp;李娜 发起</span>
+            <span style="color:#ccc;">→</span>
+            <span style="background:#fff8e6;color:#c4a825;padding:3px 8px;border-radius:2px;font-size:11px;">②&nbsp;张伟 技术审核</span>
+            <span style="color:#ccc;">→</span>
+            <span style="background:#fff8e6;color:#c4a825;padding:3px 8px;border-radius:2px;font-size:11px;">③&nbsp;陈建国 部门经理</span>
+            <span style="color:#ccc;">→</span>
+            <span style="background:#f5f5f5;color:#999;padding:3px 8px;border-radius:2px;font-size:11px;">④&nbsp;刘总 高层审批</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-default" onclick="closeModal('approvalModal')">取消</button>
+        <button class="btn btn-teal">提交审批</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function switchTab(tab) {
+      ['comment','task','member'].forEach(function(t) {
+        document.getElementById('tab-' + t).classList.toggle('active', t === tab);
+        document.getElementById('body-' + t).style.display = t === tab ? '' : 'none';
+      });
+      document.getElementById('addCommentArea').style.display = tab === 'comment' ? '' : 'none';
+    }
+
+    function openComment(id) {
+      switchTab('comment');
+      var el = document.getElementById('c-' + id);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.style.boxShadow = '0 0 0 2px #25aac4';
+        setTimeout(function() { el.style.boxShadow = ''; }, 1500);
+      }
+    }
+
+    function addCommentMode() {
+      switchTab('comment');
+      document.getElementById('addCommentArea').style.display = '';
+      document.querySelector('#addCommentArea textarea').focus();
+    }
+
+    function cancelComment() {
+      document.querySelector('#addCommentArea textarea').value = '';
+      document.getElementById('addCommentArea').style.display = 'none';
+    }
+
+    function saveDoc() {
+      document.getElementById('saveStatus').innerHTML = '<span class="s-dot" style="background:#3aad6e;"></span>已保存：刚刚';
+      setTimeout(function() {
+        document.getElementById('saveStatus').innerHTML = '<span class="s-dot" style="background:#3aad6e;"></span>自动保存：刚刚';
+      }, 2000);
+    }
+
+    function submitApproval() { openModal('approvalModal'); }
+    function openModal(id) { document.getElementById(id).classList.add('show'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+
+    function showHistoryPage() {
+      window.open('./需求原型-版本管理.html', '_blank');
+    }
+
+    // 初始化：显示批注输入框
+    document.getElementById('addCommentArea').style.display = '';
+  </script>
+</body>
+</html>

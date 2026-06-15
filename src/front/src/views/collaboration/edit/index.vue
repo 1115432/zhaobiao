@@ -30,6 +30,7 @@
           :initial-content="docContent"
           :min-height="500"
           @connection-change="onConnectionChange"
+          @members-change="onMembersChange"
           @content-change="onContentChange"
           @ready="onEditorReady"
         />
@@ -180,7 +181,7 @@ import CollabToolbar from '@/components/collaboration/CollabToolbar'
 import CommentItem from '@/components/collaboration/CommentItem'
 import TaskItem from '@/components/collaboration/TaskItem'
 import {
-  listProjects, listFiles, listOnlineMembers,
+  listProjects, listFiles,
   listComments, addComment, resolveComment,
   listTasks, addTask, saveDocument, getDocumentContent,
   createApproval, listFlowTemplates
@@ -193,7 +194,7 @@ const USER_COLORS = [
 ]
 
 /** 根据用户名哈希获取颜色 */
-function getUserColor(name) {
+function resolveUserColor(name) {
   let hash = 0
   for (let i = 0; i < name.length; i++) {
     hash = name.charCodeAt(i) + ((hash << 5) - hash)
@@ -209,7 +210,7 @@ export default {
       /* 基础数据 - 从后端接口获取 */
       projectList: [],          // 项目列表（BidCollabDocument，projectId=null时返回全部）
       fileList: [],             // 当前项目下的文件列表
-      onlineMembers: [],        // 在线成员列表（后端返回List<String>）
+      onlineMembers: [],        // 在线成员列表（由 CollabEditor Awareness 实时推送）
       commentList: [],          // 评论批注列表（BidCollabComment）
       taskList: [],             // 协同任务列表（BidCollabTask）
       flowTemplates: [],        // 审批流程模板列表（BidApprovalFlowTemplate含nodes）
@@ -286,6 +287,17 @@ export default {
     this.loadFlowTemplates()
   },
   methods: {
+    /** 根据用户名获取头像颜色（模板中在线成员面板使用） */
+    getUserColor(name) {
+      return resolveUserColor(name)
+    },
+    /**
+     * Awareness 在线成员变化回调
+     * BUG修复：不再调用后端 listOnlineMembers（固定返回空列表），改用 WebSocket Awareness 实时数据
+     */
+    onMembersChange(names) {
+      this.onlineMembers = names || []
+    },
     /** 加载项目列表（调用listProjects接口，返回BidProject列表）
      * 修复：初始时不带projectId请求文件列表，避免undefined类型不匹配
      */
@@ -341,7 +353,6 @@ export default {
       Promise.all([
         listComments(docName).then(res => { this.commentList = res.data || [] }),
         listTasks(docName).then(res => { this.taskList = res.data || [] }),
-        listOnlineMembers(docName).then(res => { this.onlineMembers = res.data || [] }),
         getDocumentContent(docName).then(res => {
           const content = this.ensureHtmlFormat(res.data || '')
           if (content) {
@@ -457,17 +468,13 @@ export default {
       this.loading = true
       Promise.all([
         listComments(docName).then(res => { this.commentList = res.data || [] }),
-        listTasks(docName).then(res => { this.taskList = res.data || [] }),
-        listOnlineMembers(docName).then(res => { this.onlineMembers = res.data || [] })
+        listTasks(docName).then(res => { this.taskList = res.data || [] })
       ]).finally(() => { this.loading = false })
     },
-    /** 协同编辑器连接状态变化 */
+    /** 协同编辑器连接状态变化（在线成员由 members-change 事件维护） */
     onConnectionChange(status) {
-      if (status === 'connected') {
-        // 连接成功后加载在线成员
-        if (this.currentDocName) {
-          listOnlineMembers(this.currentDocName).then(res => { this.onlineMembers = res.data || [] })
-        }
+      if (status === 'disconnected') {
+        this.onlineMembers = []
       }
     },
     /** 协同编辑器内容变化
@@ -490,27 +497,13 @@ export default {
         this.hasUnsavedChanges = true
       }
     },
-    /** 协同编辑器就绪
-     * 修复：编辑器初始化后显式加载文档内容，确保保存的内容能正确回显
-     * 修复：Yjs连接后可能用服务器状态覆盖编辑器内容，需要多次强制同步数据库内容
+    /**
+     * 协同编辑器就绪
+     * BUG修复：内容回显改由 CollabEditor 在 provider.sync 后整量写入，此处不再 forceSetContent
+     * 原因：200ms/1000ms 重复 setContent 会与 Yjs CRDT 合并叠加，导致切换文件后内容倍增
      */
     onEditorReady() {
       this.$message.success('协同编辑器已连接')
-      // 编辑器就绪后，延迟设置文档内容，确保QuillBinding完全初始化
-      // 使用多阶段延迟确保Yjs同步完成后强制覆盖内容
-      const forceSetContent = () => {
-        if (this.docContent && this.$refs.collabEditor) {
-          const currentContent = this.$refs.collabEditor.getHTML()
-          // 仅当编辑器内容与docContent不一致时才设置（排除Quill空编辑器默认HTML）
-          if (currentContent !== this.docContent && this.docContent !== '<p><br></p>') {
-            this.$refs.collabEditor.setContent(this.docContent)
-          }
-        }
-      }
-      // 首次尝试200ms（QuillBinding初始化）
-      setTimeout(forceSetContent, 200)
-      // 二次尝试1000ms（Yjs WebSocket同步可能在此后覆盖内容）
-      setTimeout(forceSetContent, 1000)
     },
     /** 保存文档（调用saveDocument接口，后端自动创建版本快照）
      * 修复：传递HTML内容而非纯文本，确保内容能正确持久化和回显

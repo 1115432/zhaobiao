@@ -10,18 +10,18 @@ setlocal enabledelayedexpansion
 cd /d "%~dp0"
 
 set "BASE_DIR=%~dp0"
+set "SCRIPTS_DIR=%BASE_DIR%scripts\"
 set "SERVER_DIR=%BASE_DIR%src\server"
 set "COLLAB_DIR=%SERVER_DIR%\collab-ws-server"
 set "SERVER_JAR=%SERVER_DIR%\ruoyi-admin\target\ruoyi-admin.jar"
 set "BACKEND_PORT=8081"
 set "COLLAB_PORT=1234"
 set "UPLOAD_PATH=D:\ruoyi\uploadPath"
-:: RAG 远程服务（Ollama / Milvus 不在本机时在此修改）
 set "MILVUS_HOST=182.150.117.139"
 set "MILVUS_PORT=19530"
 set "OLLAMA_BASE_URL=http://182.150.117.139:11434"
 
-call :bootstrap_path
+call "%SCRIPTS_DIR%common.bat" :bootstrap_path
 
 echo.
 echo ============================================================
@@ -29,7 +29,6 @@ echo  bid_cost 后端启动
 echo ============================================================
 echo.
 
-:: ---- 检查依赖工具 ----
 echo [1/5] 检查 Java 与 Maven...
 
 where java >nul 2>&1
@@ -52,32 +51,13 @@ if errorlevel 1 (
 
 echo   Java、Maven、npm 可用
 
-:: ---- 检查 MySQL / Redis ----
 echo [2/5] 检查 MySQL 与 Redis...
 
-call :check_port 3306 "MySQL"
+call "%SCRIPTS_DIR%common.bat" :ensure_dependencies
 if errorlevel 1 (
-    echo   正在尝试启动 MySQL80 服务...
-    net start MySQL80 >nul 2>&1
-    if errorlevel 1 (
-        echo   警告: MySQL 未运行，请手动启动后再试
-    ) else (
-        echo   MySQL80 已启动
-    )
+    echo   警告: MySQL 或 Redis 未就绪，后端可能启动失败
 )
 
-call :check_port 6379 "Redis"
-if errorlevel 1 (
-    echo   正在尝试启动 Redis 服务...
-    net start Redis >nul 2>&1
-    if errorlevel 1 (
-        echo   警告: Redis 未运行，请手动启动后再试
-    ) else (
-        echo   Redis 已启动
-    )
-)
-
-:: ---- 准备上传目录 ----
 echo [3/5] 准备运行时目录...
 
 if not exist "%UPLOAD_PATH%" (
@@ -91,13 +71,22 @@ if not exist "%UPLOAD_PATH%" (
     echo   上传目录已存在: %UPLOAD_PATH%
 )
 
-:: ---- 构建后端 JAR ----
 echo [4/5] 准备后端 JAR (端口 %BACKEND_PORT%)...
 
-if not exist "%SERVER_JAR%" (
-    echo   未找到 JAR，正在编译后端（首次可能需要数分钟）...
+set "NEED_BUILD=0"
+if not exist "%SERVER_JAR%" set "NEED_BUILD=1"
+if !NEED_BUILD! equ 0 (
+    call "%SCRIPTS_DIR%common.bat" :is_backend_jar_valid "%SERVER_JAR%"
+    if errorlevel 1 (
+        echo   检测到 JAR 无效，缺少 Spring Boot 主清单，将重新编译...
+        set "NEED_BUILD=1"
+    )
+)
+
+if !NEED_BUILD! equ 1 (
+    echo   正在编译后端 fat JAR，首次可能需要数分钟...
     pushd "%SERVER_DIR%"
-    call mvn clean package -DskipTests -f pom.xml
+    call mvn clean package -DskipTests -pl ruoyi-admin -am -f pom.xml
     if errorlevel 1 (
         echo   错误: 后端编译失败
         popd
@@ -111,8 +100,14 @@ if not exist "%SERVER_JAR%" (
     goto :fail
 )
 
-call :kill_port %BACKEND_PORT%
-call :kill_port %COLLAB_PORT%
+call "%SCRIPTS_DIR%common.bat" :is_backend_jar_valid "%SERVER_JAR%"
+if errorlevel 1 (
+    echo   错误: JAR 仍无效，请查看上方 Maven 编译日志
+    goto :fail
+)
+echo   后端 JAR 校验通过
+
+call "%SCRIPTS_DIR%common.bat" :stop_all_services %BACKEND_PORT% 0 %COLLAB_PORT% "%BASE_DIR%"
 
 set "LOCAL_YML=%SERVER_DIR%\ruoyi-admin\src\main\resources\application-local.yml"
 set "BACKEND_JAVA_OPTS=-Duser.timezone=Asia/Shanghai -Xms512m -Xmx1024m"
@@ -131,12 +126,12 @@ echo   等待后端就绪...
 set BE_READY=0
 for /L %%i in (1,1,90) do (
     if !BE_READY! equ 0 (
-        call :check_port %BACKEND_PORT%
+        call "%SCRIPTS_DIR%common.bat" :check_port %BACKEND_PORT%
         if not errorlevel 1 (
             set BE_READY=1
             echo   后端已就绪: http://localhost:%BACKEND_PORT%
         ) else (
-            call :sleep 2
+            call "%SCRIPTS_DIR%common.bat" :sleep 2
         )
     )
 )
@@ -146,15 +141,16 @@ if !BE_READY! equ 0 (
     echo   配置文件: src\server\ruoyi-admin\src\main\resources\application-druid.yml
 )
 
-:: ---- 启动协同 WebSocket ----
 echo [5/5] 启动协同 WebSocket (端口 %COLLAB_PORT%)...
 
 if exist "%COLLAB_DIR%\package.json" (
-    if not exist "%COLLAB_DIR%\node_modules" (
-        start "bid_cost-Collab-WS" cmd /k "cd /d %COLLAB_DIR% && npm install && npm start"
-    ) else (
-        start "bid_cost-Collab-WS" cmd /k "cd /d %COLLAB_DIR% && npm start"
+    if not exist "%COLLAB_DIR%\node_modules\yjs\dist\yjs.cjs" (
+        echo   协同服务依赖缺失，正在 npm install...
+        pushd "%COLLAB_DIR%"
+        call npm install
+        popd
     )
+    start "bid_cost-Collab-WS" cmd /k "cd /d %COLLAB_DIR% && npm start"
     echo   协同 WebSocket 已在新窗口启动: ws://localhost:%COLLAB_PORT%
 ) else (
     echo   未找到协同服务，已跳过
@@ -168,41 +164,6 @@ echo  Collab  : ws://localhost:%COLLAB_PORT%
 echo ============================================================
 echo.
 goto :end
-
-:bootstrap_path
-if defined JAVA_HOME set "PATH=%JAVA_HOME%\bin;%PATH%"
-if defined MAVEN_HOME set "PATH=%MAVEN_HOME%\bin;%PATH%"
-if defined NODE_HOME set "PATH=%NODE_HOME%;%PATH%"
-exit /b 0
-
-:sleep
-set /a "_SEC=%~1"
-if not defined _SEC set /a "_SEC=1"
-set /a "_PING=_SEC+1"
-ping 127.0.0.1 -n !_PING! >nul
-exit /b 0
-
-:check_port
-set "TARGET_PORT=%~1"
-set "PORT_LABEL=%~2"
-netstat -ano | findstr ":%TARGET_PORT% " | findstr "LISTENING" >nul 2>&1
-if errorlevel 1 exit /b 1
-if defined PORT_LABEL echo   %PORT_LABEL% 已在端口 %TARGET_PORT% 运行
-exit /b 0
-
-:kill_port
-set "TARGET_PORT=%~1"
-set "KILLED_PIDS="
-for /f "tokens=5" %%a in ('netstat -ano 2^>nul ^| findstr ":%TARGET_PORT% " ^| findstr "LISTENING"') do (
-    set "CUR_PID=%%a"
-    echo !KILLED_PIDS! | findstr /C:" !CUR_PID! " >nul 2>&1
-    if errorlevel 1 (
-        echo   释放端口 %TARGET_PORT%，结束 PID: %%a
-        taskkill /F /PID %%a >nul 2>&1
-        set "KILLED_PIDS=!KILLED_PIDS! !CUR_PID! "
-    )
-)
-exit /b 0
 
 :fail
 echo.

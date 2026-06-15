@@ -10,10 +10,11 @@ setlocal enabledelayedexpansion
 cd /d "%~dp0"
 
 set "BASE_DIR=%~dp0"
+set "SCRIPTS_DIR=%BASE_DIR%scripts\"
 set "FRONT_DIR=%BASE_DIR%src\front"
 set "FRONTEND_PORT=8080"
 
-call :bootstrap_path
+call "%SCRIPTS_DIR%common.bat" :bootstrap_path
 
 echo.
 echo ============================================================
@@ -21,7 +22,6 @@ echo  bid_cost 前端启动
 echo ============================================================
 echo.
 
-:: ---- 检查依赖工具 ----
 echo [1/3] 检查 Node.js...
 
 where npm >nul 2>&1
@@ -32,7 +32,6 @@ if errorlevel 1 (
 
 echo   npm 可用
 
-:: ---- 检查前端项目 ----
 echo [2/3] 检查前端工程...
 
 if not exist "%FRONT_DIR%\package.json" (
@@ -42,9 +41,40 @@ if not exist "%FRONT_DIR%\package.json" (
 
 echo   前端目录: %FRONT_DIR%
 
-call :kill_port %FRONTEND_PORT%
+call "%SCRIPTS_DIR%common.bat" :is_frontend_ready %FRONTEND_PORT%
+if not errorlevel 1 (
+    echo   前端已在运行: http://localhost:%FRONTEND_PORT%
+    echo.
+    echo ============================================================
+    echo  前端启动完成 (复用已有实例))
+    echo  访问地址: http://localhost:%FRONTEND_PORT%
+    echo  后端代理: http://localhost:8081
+    echo ============================================================
+    echo.
+    if /I not "%~1"=="nopause" (
+        start "" "http://localhost:%FRONTEND_PORT%"
+        pause
+    )
+    exit /b 0
+)
 
-:: ---- 启动前端 ----
+taskkill /FI "WINDOWTITLE eq bid_cost-Frontend*" /F /T >nul 2>&1
+taskkill /FI "WINDOWTITLE eq RuoYi-Frontend*" /F /T >nul 2>&1
+call "%SCRIPTS_DIR%common.bat" :kill_port %FRONTEND_PORT%
+call "%SCRIPTS_DIR%common.bat" :sleep 2
+
+netstat -ano 2>nul | findstr ":%FRONTEND_PORT% " | findstr "LISTENING" >nul 2>&1
+if not errorlevel 1 (
+    echo   警告: 端口 %FRONTEND_PORT% 仍被占用，再次尝试释放...
+    call "%SCRIPTS_DIR%common.bat" :kill_port %FRONTEND_PORT%
+    call "%SCRIPTS_DIR%common.bat" :sleep 2
+    netstat -ano 2>nul | findstr ":%FRONTEND_PORT% " | findstr "LISTENING" >nul 2>&1
+    if not errorlevel 1 (
+        echo   错误: 端口 %FRONTEND_PORT% 无法释放，请手动结束占用进程或以管理员运行
+        goto :fail
+    )
+)
+
 echo [3/3] 启动前端开发服务器 (端口 %FRONTEND_PORT%)...
 
 if not exist "%FRONT_DIR%\node_modules" (
@@ -56,21 +86,12 @@ if not exist "%FRONT_DIR%\node_modules" (
 
 echo   前端已在新窗口启动
 
-echo   等待前端就绪...
+echo   等待前端编译完成...
+call "%SCRIPTS_DIR%common.bat" :wait_frontend_ready %FRONTEND_PORT%
 set FE_READY=0
-for /L %%i in (1,1,90) do (
-    if !FE_READY! equ 0 (
-        call :check_port %FRONTEND_PORT%
-        if not errorlevel 1 (
-            set FE_READY=1
-            echo   前端已就绪: http://localhost:%FRONTEND_PORT%
-        ) else (
-            call :sleep 2
-        )
-    )
-)
+if not errorlevel 1 set FE_READY=1
 if !FE_READY! equ 0 (
-    echo   警告: 前端 180 秒内未就绪，请查看 bid_cost-Frontend 窗口日志
+    echo   警告: 前端未在预期时间内编译完成，请查看 bid_cost-Frontend 窗口日志
 )
 
 echo.
@@ -86,37 +107,6 @@ if !FE_READY! equ 1 (
 )
 
 goto :end
-
-:bootstrap_path
-if defined NODE_HOME set "PATH=%NODE_HOME%;%PATH%"
-exit /b 0
-
-:sleep
-set /a "_SEC=%~1"
-if not defined _SEC set /a "_SEC=1"
-set /a "_PING=_SEC+1"
-ping 127.0.0.1 -n !_PING! >nul
-exit /b 0
-
-:check_port
-set "TARGET_PORT=%~1"
-netstat -ano | findstr ":%TARGET_PORT% " | findstr "LISTENING" >nul 2>&1
-if errorlevel 1 exit /b 1
-exit /b 0
-
-:kill_port
-set "TARGET_PORT=%~1"
-set "KILLED_PIDS="
-for /f "tokens=5" %%a in ('netstat -ano 2^>nul ^| findstr ":%TARGET_PORT% " ^| findstr "LISTENING"') do (
-    set "CUR_PID=%%a"
-    echo !KILLED_PIDS! | findstr /C:" !CUR_PID! " >nul 2>&1
-    if errorlevel 1 (
-        echo   释放端口 %TARGET_PORT%，结束 PID: %%a
-        taskkill /F /PID %%a >nul 2>&1
-        set "KILLED_PIDS=!KILLED_PIDS! !CUR_PID! "
-    )
-)
-exit /b 0
 
 :fail
 echo.

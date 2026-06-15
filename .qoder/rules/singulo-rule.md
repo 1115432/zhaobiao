@@ -102,4 +102,4 @@ alwaysApply: true
 5. B类文档（非[资料]开头的），上传的时候需要用{"id":"（从上面的接口返回数据中可以获得requirement_id）","project_id":"{project_id}","file_path":{全路径}} 以后提交。注意json中是id，不是requirement_id
 
 
-我的项目ID = 270382839743254528 （设为project_id）
+我的项目ID = 317115839450402816 （设为project_id）

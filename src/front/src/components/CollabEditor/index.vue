@@ -13,6 +13,24 @@ import Quill from 'quill'
 import 'quill/dist/quill.snow.css'
 import { getToken } from '@/utils/auth'
 
+/** 用户头像颜色池（与协同编辑页 Demo 保持一致） */
+const USER_COLORS = [
+  '#1c3a6e', '#25aac4', '#3aad6e', '#8a5fc8', '#e07b3a',
+  '#c45757', '#4a7fc1', '#2d8c5a', '#d4a843', '#7b6db5'
+]
+
+/**
+ * 根据用户名哈希生成固定头像颜色
+ * BUG修复：Awareness 需要为每个在线用户附带 color 字段，供工具栏头像展示
+ */
+function getUserColor(name) {
+  let hash = 0
+  for (let i = 0; i < name.length; i++) {
+    hash = name.charCodeAt(i) + ((hash << 5) - hash)
+  }
+  return USER_COLORS[Math.abs(hash) % USER_COLORS.length]
+}
+
 export default {
   name: 'CollabEditor',
   props: {
@@ -59,7 +77,13 @@ export default {
       connectionTimer: null,
       fallbackMode: false,
       /* 初始化阶段标志，防止初始化时的内容变化事件覆盖已加载的内容 */
-      _initializing: false
+      _initializing: false,
+      /* WS 同步完成后是否已写入 DB 内容，防止重复覆盖 */
+      _contentApplied: false,
+      /* sync 事件回调引用，销毁时需解绑 */
+      _syncHandler: null,
+      /* Awareness 变化回调引用，销毁时需解绑 */
+      _awarenessChangeHandler: null
     }
   },
   computed: {
@@ -146,30 +170,7 @@ export default {
       // 3. 获取Yjs共享文本类型
       const ytext = this.ydoc.getText('quill')
 
-      // 4. 如果有初始内容，填充到编辑器
-      // 使用Quill的dangerouslyPasteHTML方法正确转换HTML为delta，再同步到Yjs
-      if (this.initialContent) {
-        try {
-          // 使用Quill API正确设置HTML内容
-          this.Quill.clipboard.dangerouslyPasteHTML(this.initialContent)
-          // 从Quill获取delta并同步到Yjs
-          const delta = this.Quill.getContents()
-          if (delta && delta.ops && this.ydoc) {
-            const ytext = this.ydoc.getText('quill')
-            if (ytext.length === 0) {
-              this.ydoc.transact(() => {
-                ytext.applyDelta(delta.ops)
-              })
-            }
-          }
-        } catch (e) {
-          console.warn('[CollabEditor] 初始化内容失败:', e)
-          // 降级方案：直接设置innerHTML
-          this.Quill.root.innerHTML = this.initialContent
-        }
-      }
-
-      // 5. 创建WebSocket连接
+      // 4. 创建WebSocket连接（不在连接前注入 initialContent，避免与服务端 room 残留状态 CRDT 合并）
       this.provider = new WebsocketProvider(
         this.wsUrl,
         this.docName,
@@ -180,7 +181,10 @@ export default {
         }
       )
 
-      // 6. 监听连接状态
+      // 6. 接入 Yjs Awareness：在线成员由 WebSocket 会话实时同步，不依赖后端 HTTP 接口
+      this.setupAwareness()
+
+      // 7. 监听连接状态
       this.provider.on('status', ({ status }) => {
         this.connected = status === 'connected'
         // BUG修复：连接成功后清除超时计时器
@@ -193,6 +197,8 @@ export default {
             this.fallbackMode = false
             this.statusText = '已连接 - 实时协同中'
             this.statusClass = 'status-connected'
+            // 连接成功后设置本地 Awareness 用户信息，触发在线人数更新
+            this.setLocalAwarenessUser()
             break
           case 'connecting':
             this.statusText = '连接中...'
@@ -203,6 +209,8 @@ export default {
               this.statusText = '已断开 - 离线模式'
               this.statusClass = 'status-disconnected'
             }
+            // 断开后清空在线成员列表
+            this.$emit('members-change', [])
             break
         }
         this.$emit('connection-change', status)
@@ -216,25 +224,74 @@ export default {
           this.statusText = '离线编辑模式'
           this.statusClass = 'status-disconnected'
           this.$emit('connection-change', 'disconnected')
+          // 离线模式下可能收不到 sync，仍需用 DB 内容覆盖编辑器
+          this.finishInitialization()
         }
       }, 5000)
 
-      // 7. 绑定Quill与Yjs
+      // 8. 绑定Quill与Yjs
       this.binding = new QuillBinding(ytext, this.Quill, this.provider.awareness)
 
-      // 8. 监听内容变化（初始化阶段不触发，避免覆盖已加载的内容）
+      // 9. 监听内容变化（初始化阶段不触发，避免覆盖已加载的内容）
       this.ydoc.on('update', () => {
         if (!this._initializing) {
           this.$emit('content-change', this.getHTML())
         }
       })
 
-      this.$emit('ready')
+      // 10. WS 同步完成后再写入 DB 内容，整量替换而非 CRDT 合并
+      this._contentApplied = false
+      this._syncHandler = (isSynced) => {
+        if (isSynced) {
+          this.finishInitialization()
+        }
+      }
+      this.provider.on('sync', this._syncHandler)
+      if (this.provider.synced) {
+        this.finishInitialization()
+      }
+    },
 
-      // 初始化完成，延迟关闭初始化标志，确保内容变化事件能正常触发
-      this.$nextTick(() => {
+    /**
+     * WS 同步完成后一次性写入数据库内容
+     * BUG修复：切回同一 docName 时服务端 Yjs room 有残留，必须在 synced 后整量覆盖
+     */
+    finishInitialization() {
+      if (this._contentApplied || !this.Quill) return
+      this._contentApplied = true
+      this.applyContentOverlay(this.initialContent)
+      this.$emit('ready')
+    },
+
+    /**
+     * 整量替换编辑器与 Yjs 共享文本，避免 CRDT 合并导致内容倍增
+     * BUG修复：ytext.delete + setContents 实现覆盖语义，禁止 applyDelta 合并写入
+     */
+    applyContentOverlay(html) {
+      if (!this.Quill || !this.ydoc) return
+      const ytext = this.ydoc.getText('quill')
+      this._initializing = true
+      try {
+        // 先清空 Yjs 共享文本，断开与服务端残留状态的合并链路
+        if (ytext.length > 0) {
+          this.ydoc.transact(() => {
+            ytext.delete(0, ytext.length)
+          })
+        }
+        // 整量写入数据库内容，silent 避免中间态触发 content-change
+        if (html) {
+          const delta = this.Quill.clipboard.convert(html)
+          if (delta) {
+            this.Quill.setContents(delta, 'silent')
+          }
+        } else {
+          this.Quill.setContents({ ops: [{ insert: '\n' }] }, 'silent')
+        }
+      } catch (e) {
+        console.warn('[CollabEditor] 覆盖内容失败:', e)
+      } finally {
         this._initializing = false
-      })
+      }
     },
 
     /** 重新连接到新文档 */
@@ -247,12 +304,65 @@ export default {
       })
     },
 
+    /**
+     * 初始化 Awareness 监听
+     * BUG修复：原在线人数依赖后端空接口，改为通过 Yjs Awareness 实时同步同房间在线用户
+     */
+    setupAwareness() {
+      if (!this.provider || !this.provider.awareness) return
+      this._awarenessChangeHandler = () => {
+        this.emitOnlineMembers()
+      }
+      this.provider.awareness.on('change', this._awarenessChangeHandler)
+      // 设置本地用户状态并立即推送一次成员列表
+      this.setLocalAwarenessUser()
+    },
+
+    /** 将当前登录用户写入 Awareness 本地状态 */
+    setLocalAwarenessUser() {
+      if (!this.provider || !this.provider.awareness) return
+      const name = this.$store.getters.nickName || this.$store.getters.name || '当前用户'
+      this.provider.awareness.setLocalStateField('user', {
+        name,
+        color: getUserColor(name)
+      })
+      this.emitOnlineMembers()
+    },
+
+    /**
+     * 遍历 Awareness 状态收集在线用户名并通知父组件
+     * 同名用户去重，避免同一用户多标签页重复计数
+     */
+    emitOnlineMembers() {
+      if (!this.provider || !this.provider.awareness) {
+        this.$emit('members-change', [])
+        return
+      }
+      const nameSet = new Set()
+      this.provider.awareness.getStates().forEach((state) => {
+        if (state && state.user && state.user.name) {
+          nameSet.add(state.user.name)
+        }
+      })
+      this.$emit('members-change', Array.from(nameSet))
+    },
+
     /** 销毁协同连接 */
     destroyCollab() {
       // BUG修复：清除连接超时计时器
       if (this.connectionTimer) {
         clearTimeout(this.connectionTimer)
         this.connectionTimer = null
+      }
+      // 移除 sync 监听，防止切换文档后旧回调写入内容
+      if (this.provider && this._syncHandler) {
+        this.provider.off('sync', this._syncHandler)
+        this._syncHandler = null
+      }
+      // 移除 Awareness 监听，防止组件销毁后仍触发回调
+      if (this.provider && this.provider.awareness && this._awarenessChangeHandler) {
+        this.provider.awareness.off('change', this._awarenessChangeHandler)
+        this._awarenessChangeHandler = null
       }
       if (this.binding) {
         this.binding.destroy()
@@ -270,6 +380,7 @@ export default {
       this.connected = false
       this.fallbackMode = false
       this._initializing = false
+      this._contentApplied = false
       this.statusText = ''
     },
 
@@ -285,13 +396,9 @@ export default {
       return this.Quill.getText()
     },
 
-    /** 设置HTML内容 */
+    /** 设置HTML内容（整量覆盖，写 Quill 前先清空 Yjs 避免 CRDT 合并） */
     setContent(html) {
-      if (!this.Quill) return
-      const delta = this.Quill.clipboard.convert(html)
-      if (delta) {
-        this.Quill.setContents(delta, 'api')
-      }
+      this.applyContentOverlay(html)
     },
 
     /** 设置只读 */
